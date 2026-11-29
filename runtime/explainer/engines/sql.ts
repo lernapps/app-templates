@@ -4,7 +4,8 @@
 // the first "Ausführen" imports it, starts its worker and loads its WebAssembly, both from the app's own origin, then
 // the tables of the databases the page's components use, each into a schema of its name. Then it switches off
 // extensions and access to files and the network and locks its configuration, so that a query reaches no other host
-// and loads nothing more. Each query runs on one database (search_path) in a transaction that is rolled back.
+// and loads nothing more. Each query runs on one database (USE; each is a database of its own in the engine, so that a learner's tables
+// with foreign keys work) in a transaction that is rolled back.
 //
 // SqlQuery is the component an app's own component wraps: a field for the query, "Ausführen" (also Ctrl+Enter), the
 // size the first run loads, said before it, the result as a table with its caption, an error in words of the page's
@@ -14,8 +15,10 @@
 // the types of the modules the build writes, for an app's type check too, which reads this file from node_modules
 // oxlint-disable-next-line typescript/triple-slash-reference
 /// <reference path="./virtual.d.ts" />
-import { defineComponent, h, onBeforeUnmount, onMounted, ref, useId, type VNode } from "vue";
+import { defineComponent, h, onBeforeUnmount, onMounted, ref, useId, type PropType, type VNode } from "vue";
 import { UNAVAILABLE_EVENT } from "../tasks.ts";
+import { explainError } from "./sql-errors.ts";
+import { attachDatabase, createTable, useDatabase } from "./sql-tables.ts";
 import { databases, engine } from "virtual:lernapps/sql-engine";
 import { tableOf, type ArrowTable, type Cell, type Result, type SqlAnswer, type Table } from "./sql-result.ts";
 
@@ -38,10 +41,6 @@ interface Runner {
 /** The browser cannot run the engine: no WebAssembly, no worker, or the engine did not start. */
 export class EngineUnavailable extends Error {}
 
-/** An identifier, quoted for SQL. */
-const identifier = (name: string) => `"${name.replaceAll('"', '""')}"`;
-/** A string literal for SQL. */
-const literal = (text: string) => `'${text.replaceAll("'", "''")}'`;
 /** The first line of an error's message. */
 const messageOf = (error: unknown) =>
   (error instanceof Error ? error.message : String(error)).split("\n")[0]?.trim() ?? "";
@@ -75,17 +74,16 @@ async function open(names: ReadonlySet<string>): Promise<Runner> {
   }
   for (const name of names) {
     const tables = databases[name]?.tables ?? {};
-    await connection.query(`CREATE SCHEMA ${identifier(name)}`);
-    for (const [table, { url }] of Object.entries(tables)) {
+    await connection.query(attachDatabase(name));
+    for (const statement of useDatabase(name)) await connection.query(statement);
+    for (const [table, { url, schema }] of Object.entries(tables)) {
       const response = await fetch(url);
       if (!response.ok) throw new EngineUnavailable(`${url}: ${response.status}`);
       // a gzipped table as the engine reads it, unless the server already unpacked it (Content-Encoding: gzip)
       const bytes = new Uint8Array(await response.arrayBuffer());
       const file = `${name}/${table}.csv${bytes[0] === 0x1f && bytes[1] === 0x8b ? ".gz" : ""}`;
       await db.registerFileBuffer(file, bytes);
-      await connection.query(
-        `CREATE TABLE ${identifier(name)}.${identifier(table)} AS SELECT * FROM read_csv(${literal(file)})`,
-      );
+      for (const statement of createTable(table, file, schema)) await connection.query(statement);
     }
   }
   for (const setting of LOCKED) await connection.query(setting);
@@ -94,7 +92,7 @@ async function open(names: ReadonlySet<string>): Promise<Runner> {
     databases: names,
     run(database, sql) {
       const next = queue.then(async (): Promise<Result> => {
-        await connection.query(`SET search_path = ${literal(database)}`);
+        for (const statement of useDatabase(database)) await connection.query(statement);
         await connection.query("BEGIN TRANSACTION");
         try {
           return tableOf(await connection.query(sql));
@@ -216,6 +214,8 @@ export const SqlQuery = defineComponent({
     initial: { type: String, default: "" },
     /** Whether the explainer checked the answer the component has now. */
     checked: { type: Boolean, default: false },
+    /** The tables the field lists under "Tabellen", for a task that needs only some; all of the database without it. */
+    tables: { type: Array as PropType<readonly string[] | undefined>, default: undefined },
   },
   emits: { answer: (_answer: SqlAnswer | undefined) => true },
   setup(props, { emit }) {
@@ -257,7 +257,9 @@ export const SqlQuery = defineComponent({
     onBeforeUnmount(() => form?.removeEventListener("submit", onSubmit, { capture: true }));
     const texts = () => (props.lang === "de" ? TEXTS.de : TEXTS.en);
     const used = () => (props.hidden === undefined ? [props.database] : [props.database, props.hidden]);
-    const bytes = () => engine.bytes + used().reduce((sum, name) => sum + (databases[name]?.bytes ?? 0), 0);
+    // the first run loads the engine and the databases of the page's fields: one number for every field, the
+    // engine with all the app's databases, as the build measured them
+    const bytes = () => engine.bytes + Object.values(databases).reduce((sum, database) => sum + database.bytes, 0);
 
     async function run(): Promise<void> {
       const query = sql.value.trim();
@@ -308,7 +310,12 @@ export const SqlQuery = defineComponent({
       const field = `${id}-sql`;
       const note = `${id}-note`;
       const captionId = `${id}-caption`;
-      const tables = databases[props.database]?.tables ?? {};
+      const all = databases[props.database]?.tables ?? {};
+      // the tables the field lists: those it names, else all of its database
+      const tables =
+        props.tables === undefined
+          ? all
+          : Object.fromEntries(Object.entries(all).filter(([table]) => props.tables?.includes(table)));
       const children: (VNode | undefined)[] = [
         h("details", { class: "explainer-sql-tables" }, [
           h("summary", t.tables),
@@ -352,8 +359,9 @@ export const SqlQuery = defineComponent({
       } else if (result.value !== undefined && "error" in result.value) {
         children.push(
           h("div", { class: "explainer-sql-error", role: "alert" }, [
-            h("p", t.error),
-            h("pre", [h("code", result.value.error)]),
+            // what the error means, where it is a common one, and the engine's own words as code
+            h("p", explainError(result.value.error, props.lang) ?? t.error),
+            h("pre", { lang: "en" }, [h("code", result.value.error)]),
           ]),
         );
       } else if (result.value !== undefined) {
@@ -363,7 +371,7 @@ export const SqlQuery = defineComponent({
           children.push(
             h("div", { class: "explainer-sql-error", role: "alert" }, [
               h("p", t.hiddenError),
-              h("pre", [h("code", hiddenError.value)]),
+              h("pre", { lang: "en" }, [h("code", hiddenError.value)]),
             ]),
           );
         }

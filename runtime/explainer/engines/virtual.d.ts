@@ -18,6 +18,14 @@ declare module "virtual:lernapps/sql-engine" {
   };
   /** The app's databases: each table's file and columns, and the size of its files gzipped. */
   export const databases: Readonly<
-    Record<string, { bytes: number; tables: Readonly<Record<string, { url: string; columns: readonly string[] }>> }>
+    Record<
+      string,
+      {
+        bytes: number;
+        tables: Readonly<
+          Record<string, { url: string; columns: readonly string[]; schema?: import("./sql-tables.ts").TableSchema }>
+        >;
+      }
+    >
   >;
 }

@@ -14,6 +14,7 @@
 // oxlint-disable-next-line typescript/triple-slash-reference
 /// <reference path="./virtual.d.ts" />
 import results, { tables } from "virtual:lernapps/sql-results";
+import { explainError } from "./sql-errors.ts";
 import { difference, isSqlAnswer, isTable, resultKey, type Result, type SqlAnswer, type Table } from "./sql-result.ts";
 
 export type { SqlAnswer, Table } from "./sql-result.ts";
@@ -26,8 +27,13 @@ export interface SqlTaskProps {
   solution: string;
   /** Whether the order of the rows counts ("exact", for a task with ORDER BY) or not ("any", the default). */
   order?: "any" | "exact";
-  /** The typical mistakes: a query, with the app's message for it. */
-  mistakes?: readonly { sql: string; message: string }[];
+  /** The tables the field lists, when the task needs only some (SqlQuery's prop tables). */
+  tables?: readonly string[];
+  /**
+   * The typical mistakes, each with the app's message for it: a query (sql), whose results the build computes, or a
+   * pattern of the engine's error (error, a regular expression, case ignored), for a mistake that does not run.
+   */
+  mistakes?: readonly { sql?: string; error?: string; message: string }[];
 }
 
 /** The props of an SQL exercise component that its logic reads. */
@@ -47,7 +53,10 @@ export interface SqlTask {
   solution: string;
   order: "any" | "exact";
   expected: { visible: Table; hidden: Table };
-  mistakes: SqlAnswer[];
+  /** The typical mistakes that are queries, with their results, by their index in the block's mistakes. */
+  mistakes: (SqlAnswer & { index: number })[];
+  /** The typical mistakes that are errors: the pattern of the engine's message, by their index. */
+  errors: { index: number; pattern: string }[];
 }
 
 /** The texts of the logic, in German and English; another language gets the English ones. */
@@ -101,6 +110,15 @@ const TEXTS = {
   },
 } as const;
 
+/** Whether the engine's `error` matches the `pattern` of a typical mistake (a regular expression, case ignored). */
+function matches(pattern: string, error: string): boolean {
+  try {
+    return new RegExp(pattern, "i").test(error);
+  } catch {
+    return false;
+  }
+}
+
 /** The texts of `lang`. */
 const textsOf = (lang: string) => (lang === "de" ? TEXTS.de : TEXTS.en);
 
@@ -145,11 +163,21 @@ export function sqlExercise(languages: readonly string[] = ["de"]) {
         visible: expectedTable(props.database, task.solution),
         hidden: expectedTable(props.hidden, task.solution),
       },
-      mistakes: (task.mistakes ?? []).map((mistake) => ({
-        sql: mistake.sql,
-        visible: computed(props.database, mistake.sql),
-        hidden: computed(props.hidden, mistake.sql),
-      })),
+      mistakes: (task.mistakes ?? []).flatMap((mistake, index) =>
+        mistake.sql === undefined
+          ? []
+          : [
+              {
+                index,
+                sql: mistake.sql,
+                visible: computed(props.database, mistake.sql),
+                hidden: computed(props.hidden, mistake.sql),
+              },
+            ],
+      ),
+      errors: (task.mistakes ?? []).flatMap((mistake, index) =>
+        mistake.error === undefined ? [] : [{ index, pattern: mistake.error }],
+      ),
     };
   }
   /** Whether the answer's results on both databases are those of the solution. */
@@ -167,7 +195,7 @@ export function sqlExercise(languages: readonly string[] = ["de"]) {
   /** A wrong answer: the first typical mistake, else a result with one column more. */
   function wrong(task: SqlTask): SqlAnswer {
     const first = task.mistakes[0];
-    if (first !== undefined) return first;
+    if (first !== undefined) return { sql: first.sql, visible: first.visible, hidden: first.hidden };
     const wider = (table: Table): Table => ({ columns: [...table.columns, "?"], rows: [], count: table.count });
     return { sql: "SELECT NULL", visible: wider(task.expected.visible), hidden: wider(task.expected.hidden) };
   }
@@ -175,8 +203,16 @@ export function sqlExercise(languages: readonly string[] = ["de"]) {
   function reason(task: SqlTask, answer: unknown, props: SqlProps, lang: string): string | undefined {
     if (!isSqlAnswer(answer)) return undefined;
     const texts = textsOf(lang);
+    const given = props.tasks[task.index]?.mistakes ?? [];
     for (const result of [answer.visible, answer.hidden]) {
-      if (!isTable(result)) return `${texts.error} ${result.error}`;
+      if (isTable(result)) continue;
+      // the app's message for this error, else what the error means, with the engine's own words as code
+      const own = task.errors.find((one) => matches(one.pattern, result.error));
+      const message = own === undefined ? undefined : given[own.index]?.message;
+      if (message !== undefined && message.trim() !== "") return message;
+      const engine = `\`${result.error.replaceAll("`", "'")}\``;
+      const explained = explainError(result.error, lang);
+      return explained === undefined ? `${texts.error} ${engine}` : `${explained} ${engine}`;
     }
     const visible = answer.visible as Table;
     const hidden = answer.hidden as Table;
@@ -187,7 +223,7 @@ export function sqlExercise(languages: readonly string[] = ["de"]) {
         difference(visible, one.visible, task.order) === undefined &&
         difference(hidden, one.hidden, task.order) === undefined,
     );
-    const message = mistake < 0 ? undefined : props.tasks[task.index]?.mistakes?.[mistake]?.message;
+    const message = mistake < 0 ? undefined : given[task.mistakes[mistake]?.index ?? -1]?.message;
     if (message !== undefined && message.trim() !== "") return message;
     const seen = difference(visible, task.expected.visible, task.order);
     if (seen === undefined) return texts.hiddenOnly;

@@ -5,3 +5,11 @@ source:
   de: Gerundete Einwohnerzahlen, für diese App zusammengestellt
   en: Rounded numbers of inhabitants, compiled for this app
 licence: CC0-1.0
+tables:
+  laender:
+    columns: { kuerzel: VARCHAR, name: VARCHAR }
+    primaryKey: [kuerzel]
+  stadt:
+    columns: { name: VARCHAR, land: VARCHAR, einwohner: INTEGER }
+    primaryKey: [name]
+    references: { land: laender.kuerzel }

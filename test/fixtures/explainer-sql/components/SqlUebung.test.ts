@@ -39,3 +39,34 @@ test("an error, describe and the text before an answer, in the page's language",
   expect(describe(task, props, "de").solution).toContain("1000000");
   expect(unanswered(props, "de")).toContain("Ausführen");
 });
+
+test("an error: the app's message for its pattern, else what the error means, with the engine's words as code", () => {
+  const withError = {
+    ...props,
+    tasks: [
+      {
+        ...props.tasks[0]!,
+        mistakes: [
+          ...props.tasks[0]!.mistakes,
+          { error: 'Referenced column "AT"', message: "Einfache Anführungszeichen." },
+        ],
+      },
+    ],
+  };
+  const task = generate(1, withError);
+  const error = (message: string) => ({ sql: "…", visible: { error: message }, hidden: { error: message } });
+  expect(reason(task, error('Binder Error: Referenced column "AT" not found in FROM clause!'), withError, "de")).toBe(
+    "Einfache Anführungszeichen.",
+  );
+  const unknown = reason(
+    task,
+    error('Binder Error: Referenced column "landd" not found in FROM clause!'),
+    withError,
+    "de",
+  );
+  expect(unknown).toContain("Die Spalte „landd“ gibt es nicht");
+  expect(unknown).toContain("`Binder Error: Referenced column");
+  expect(reason(task, error("Something Else: odd"), withError, "en")).toBe(
+    "The query does not run. The database says: `Something Else: odd`",
+  );
+});
