@@ -79,7 +79,7 @@ const contents: [string, string, number, ComponentPages | undefined][] = [
       assessments: ["einschaetzung/"],
       island: /<div class="explainer-island" hidden><div class="prozent-feld"[^>]*><p[^>]*>Das Feld hat 40 Kästchen/,
       component:
-        '<div class="explainer-component" id="prozentfeld" data-component="ProzentFeld" data-exercise data-seeds="[1,2,4,',
+        '<div class="explainer-component" id="prozentfeld" data-component="ProzentFeld" data-island="prozentfeld-" data-exercise data-seeds="[1,2,4,',
       task: { de: "Färbe 5 % davon." },
       solution: /<details class="explainer-solution"><summary>[^<]+<\/summary><p>2 Kästchen: /,
       unanswered: { de: "Bearbeite zuerst die Aufgabe." },
@@ -95,7 +95,7 @@ const contents: [string, string, number, ComponentPages | undefined][] = [
       assessments: [],
       island: /<div class="explainer-island" hidden><div class="assign-labels"[^>]*><svg /,
       component:
-        '<div class="explainer-component" id="assign-labels" data-component="AssignLabels" data-exercise data-seeds="[1,2,5,7,10]" data-checked>',
+        '<div class="explainer-component" id="assign-labels" data-component="AssignLabels" data-island="assign-labels-" data-exercise data-seeds="[1,2,5,7,10]" data-checked>',
       task: { de: "Zur Wahl stehen, in dieser Reihenfolge:", en: "The choices, in this order:" },
       solution: /<details class="explainer-solution"><summary>[^<]+<\/summary><p>(Stufe|Level) 1: /,
       unanswered: { de: "Wähle zuerst für eine Stufe eine Beschriftung.", en: "First choose a label for a level." },

@@ -18,6 +18,14 @@ blocks:
             A query starts with **SELECT** and names the columns it shows. **FROM** names the table, **WHERE** the
             condition a row has to meet. **ORDER BY** sorts the result.
       - type: vue-component
+        component: SqlSpielwiese
+        props:
+          database: staedte
+          initial: SELECT * FROM stadt
+        nojs:
+          de: Hier kannst du mit JavaScript eigene Abfragen auf der Tabelle stadt (name, land, einwohner) ausprobieren.
+          en: With JavaScript you can try your own queries on the table stadt (name, land, einwohner) here.
+      - type: vue-component
         component: SqlUebung
         props:
           database: staedte

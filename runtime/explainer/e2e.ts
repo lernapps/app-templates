@@ -711,7 +711,7 @@ async function checkComponents(page: Page, item: PageOutline): Promise<void> {
       await expect(details).not.toHaveAttribute("open");
     } else await expect(nojs, "the component replaces its nojs text").toBeHidden();
     if (component.engine === "sql") {
-      await checkSqlComponent(page, item, index, component.name);
+      await checkSqlComponent(page, item, index, component.name, component.exercise);
       await page.goto(`./${item.url}`);
       await expect(element).toHaveAttribute("data-hydrated", "");
     }
@@ -834,18 +834,38 @@ async function answerComponent(
  * its caption; a query with an error says so with the engine's message, also when it is run with Ctrl+Enter; a query
  * that would read from another host fails and sends no request.
  */
-async function checkSqlComponent(page: Page, item: PageOutline, index: number, name: string): Promise<void> {
+async function checkSqlComponent(
+  page: Page,
+  item: PageOutline,
+  index: number,
+  name: string,
+  exercise: boolean,
+): Promise<void> {
   const requests: string[] = [];
   page.on("request", (request) => requests.push(request.url()));
   await page.goto(`./${item.url}`);
   const element = page.locator("main .explainer-component").nth(index);
   await expect(element, `${name} hydrates`).toHaveAttribute("data-hydrated", "");
+  // each island has ids of its own (data-island): the page has each id once, however many components it has
+  const ids = await page.locator("main [id]").evaluateAll((nodes) => nodes.map((node) => node.id));
+  expect(ids.length, `${item.url}: each id once`).toBe(new Set(ids).size);
   const engine = (url: string) => /duckdb|\.wasm(\?|$)/.test(url);
   expect(requests.filter(engine), `${item.url}: ${name} loads no engine before a click`).toEqual([]);
   const query = element.locator(".explainer-sql");
   await expect(query.locator(".explainer-sql-note"), `${name} says what the first run loads`).toContainText("MB");
   const input = query.locator(".explainer-sql-input");
   await expect(input, `${name}: the field has a label`).toHaveAccessibleName(/SQL/);
+  if (exercise) {
+    // "Prüfen" while the first run still loads the engine: it waits, rather than asking for a query
+    await input.fill("SELECT 1");
+    await query.locator(".explainer-sql-run").click();
+    await element.locator(":scope > form .question-check").click();
+    await expect(query.locator(".explainer-sql-status"), `${name}: "Prüfen" waits for the first run`).toHaveText(
+      /startet noch|still starting/,
+    );
+    await expect(query).toHaveAttribute("data-runs", "1", { timeout: 30_000 });
+    await expect(element.locator(":scope > .question-feedback")).not.toHaveText(/zuerst|First/);
+  }
   const run = async (sql: string, keys = false) => {
     const before = Number(await query.getAttribute("data-runs"));
     await input.fill(sql);
@@ -869,10 +889,36 @@ async function checkSqlComponent(page: Page, item: PageOutline, index: number, n
   await expect(table.locator("caption"), `${name}: the result has its caption`).toContainText("1");
   await expect(table.locator("th[scope=col]")).toHaveText(["eins", "zwei"]);
   await expect(table.locator("tbody td")).toHaveText(["1", "a"]);
+  // the size of the result shows once, in the caption; the status says it to a screen reader alone
+  await expect(query.locator(".explainer-sql-status")).toHaveClass(/explainer-sql-only-read/);
   const origin = new URL(page.url()).origin;
   const away = requests.filter((url) => !url.startsWith(origin) && !url.startsWith("data:"));
   expect(away, `${item.url}: ${name} reaches no other host`).toEqual([]);
   expect(requests.some(engine), `${item.url}: ${name} loads the engine from the app's own origin`).toBe(true);
+  if (!exercise) return;
+  // without WebAssembly: the component says so, the explainer cannot check, and "Lösung zeigen" leads to the solution
+  const context = await page.context().browser()?.newContext({ viewport: page.viewportSize() });
+  if (context === undefined) return;
+  const bare = await context.newPage();
+  try {
+    await bare.addInitScript(() => {
+      Reflect.deleteProperty(globalThis, "WebAssembly");
+    });
+    await bare.goto(new URL(page.url()).href.replace(/[?#].*$/, ""));
+    const component = bare.locator("main .explainer-component").nth(index);
+    await expect(component).toHaveAttribute("data-hydrated", "");
+    await expect(component.locator(".explainer-sql-error[role=alert]"), `${name}: says it cannot run`).toContainText(
+      "WebAssembly",
+    );
+    await expect(component.locator(":scope > .question-feedback"), `${name}: says it cannot be checked`).toHaveText(
+      /nicht prüfen|cannot check/,
+    );
+    await expect(component.locator(":scope > form .question-check")).toBeHidden();
+    await component.locator(":scope > form .question-solve").click();
+    await expect(component.locator(":scope > .explainer-component-solution"), `${name}: its solution`).toBeVisible();
+  } finally {
+    await context.close();
+  }
 }
 
 /** The instance of the component in an island: the child of the explainer's wrapper for an exercise component. */

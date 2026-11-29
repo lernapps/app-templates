@@ -8,6 +8,8 @@ import { fractionHtml, fractionProblems } from "../runtime/shared/text/fraction.
 import { pieces } from "../runtime/shared/text/pieces.ts";
 import { formulaAlternative } from "../runtime/shared/text/speech.ts";
 import { tokenize } from "../runtime/explainer/generated/texts.ts";
+import { questionIn, type Question } from "../runtime/shared/questions/question.ts";
+import { answerText, renderQuestion } from "../runtime/shared/questions/render.ts";
 
 describe("a plain text of an exercise", () => {
   test("\\$ is a dollar sign, code is code, $…$ a formula", () => {
@@ -55,5 +57,33 @@ describe("a generated exercise's template", () => {
 
   test("renders \\$ as a dollar sign in its Markdown", () => {
     expect(renderInline(tokenize("Zelle \\$D\\$4"), (href) => href)).toBe("Zelle $D$4");
+  });
+});
+
+describe("a matching question's right entries", () => {
+  const question = questionIn(
+    {
+      id: "bezuege",
+      type: "matching",
+      text: "Ordne zu.",
+      pairs: [
+        { left: "absolut", right: "\\$A\\$1" },
+        { left: "gemischt", right: "$A1" },
+      ],
+      explanation: "Ein $ hält die Spalte oder Zeile fest.",
+    } as unknown as Question<string>,
+    "de",
+  );
+
+  test("show \\$ as a dollar sign in the choices, and never as a formula", () => {
+    const html = renderQuestion(question);
+    expect(html).toContain(">$A$1</option>");
+    expect(html).toContain(">$A1</option>");
+  });
+
+  test("show as text in the solution line too", () => {
+    const line = answerText(question, "de", renderWithFormulas);
+    expect(line).toContain("$A$1");
+    expect(line).not.toContain("<math");
   });
 });

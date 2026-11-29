@@ -10,6 +10,9 @@
 // component runs the learner's query on both databases in the browser and emits the query with its two results
 // (SqlAnswer); check compares them with those of the solution. The hidden database is what the learner does not see:
 // a query that only gives the visible result (the rows typed in) is wrong on it. It is not secret: the page ships it.
+// the types of the modules the build writes, for an app's type check too, which reads this file from node_modules
+// oxlint-disable-next-line typescript/triple-slash-reference
+/// <reference path="./virtual.d.ts" />
 import results, { tables } from "virtual:lernapps/sql-results";
 import { difference, isSqlAnswer, isTable, resultKey, type Result, type SqlAnswer, type Table } from "./sql-result.ts";
 
@@ -59,7 +62,7 @@ const TEXTS = {
       `Das Ergebnis hat ${given} ${given === 1 ? "Zeile" : "Zeilen"}, gesucht ${expected === 1 ? "ist" : "sind"} ${expected}.`,
     values: "Das Ergebnis hat die richtige Größe, aber andere Werte.",
     tables: "Die Tabellen",
-    unanswered: "Schreibe zuerst eine Abfrage und führe sie mit „Ausführen“ aus.",
+    unanswered: "Schreibe zuerst eine Abfrage, führe sie mit „Ausführen“ aus und warte auf ihr Ergebnis.",
     about: {
       task: "Die Lernenden schreiben eine SQL-Abfrage zu einer Aufgabe und führen sie auf einer Datenbank aus.",
       answer:
@@ -83,7 +86,7 @@ const TEXTS = {
       `The result has ${given} ${given === 1 ? "row" : "rows"}; ${expected} ${expected === 1 ? "is" : "are"} asked for.`,
     values: "The result has the right size, but other values.",
     tables: "The tables",
-    unanswered: "First write a query and run it with “Run”.",
+    unanswered: "First write a query, run it with “Run” and wait for its result.",
     about: {
       task: "Learners write an SQL query for a task and run it on a database.",
       answer: "The query with its result on the database they see and on a hidden database with the same tables.",
