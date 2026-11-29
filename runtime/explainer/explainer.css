@@ -3720,7 +3720,7 @@ body:has(.explainer-diff-banner) .explainer-progress {
   }
 
   main.explainer > section.explainer-section[hidden] {
-    display: block;
+    display: block !important;
   }
 
   .explainer-definition,
