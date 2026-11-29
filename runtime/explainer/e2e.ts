@@ -910,6 +910,9 @@ async function checkSqlComponent(
   await expect(table.locator("tbody td")).toHaveText(["1", "a"]);
   // the size of the result shows once, in the caption; the status says it to a screen reader alone
   await expect(query.locator(".explainer-sql-status")).toHaveClass(/explainer-sql-only-read/);
+  await expect(query.locator(".explainer-sql-status"), `${name}: the status says the query finished`).toHaveText(
+    /fertig: 1 Zeile|finished: 1 row/,
+  );
   const origin = new URL(page.url()).origin;
   const away = requests.filter((url) => !url.startsWith(origin) && !url.startsWith("data:"));
   expect(away, `${item.url}: ${name} reaches no other host`).toEqual([]);

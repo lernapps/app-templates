@@ -150,6 +150,7 @@ const TEXTS = {
     empty: "Schreibe zuerst eine Abfrage.",
     result: (count: number, shown: number) =>
       `Ergebnis: ${count} ${count === 1 ? "Zeile" : "Zeilen"}${count > shown ? `, die ersten ${shown} gezeigt` : ""}`,
+    finished: (count: number) => `Die Abfrage ist fertig: ${count} ${count === 1 ? "Zeile" : "Zeilen"}.`,
     changed: "Die Abfrage hat sich geändert. Führe sie aus, um ihr Ergebnis zu sehen.",
     error: "Die Abfrage läuft nicht. Die Datenbank meldet:",
     unavailable:
@@ -170,6 +171,7 @@ const TEXTS = {
     empty: "First write a query.",
     result: (count: number, shown: number) =>
       `Result: ${count} ${count === 1 ? "row" : "rows"}${count > shown ? `, the first ${shown} shown` : ""}`,
+    finished: (count: number) => `The query has finished: ${count} ${count === 1 ? "row" : "rows"}.`,
     changed: "The query has changed. Run it to see its result.",
     error: "The query does not run. The database says:",
     unavailable:
@@ -293,7 +295,8 @@ export const SqlQuery = defineComponent({
         result.value = visible;
         ran.value = sql.value;
         hiddenError.value = "error" in hidden && !("error" in visible) ? hidden.error : undefined;
-        status.value = "error" in visible ? "" : texts().result(visible.count, SHOWN_ROWS);
+        // for a screen reader: that the query has finished, not the caption of the table once more
+        status.value = "error" in visible ? "" : texts().finished(visible.count);
         statusHidden.value = !("error" in visible);
         if (props.hidden !== undefined) emit("answer", { sql: query, visible, hidden });
       } catch (error) {
