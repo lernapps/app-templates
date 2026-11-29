@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v1.schema.json
+# An app with the spreadsheet building block (dec-spreadsheet): thin components of its own around the runtime's
+# Spreadsheet (components/Rechenblatt.vue, editable, with a formula to copy), SpreadsheetExercise
+# (components/FormelAufgabe.vue, whose logic is the runtime's spreadsheetExercise) and SpreadsheetFlow
+# (components/Datenfluss.vue). The tasks copy a formula with $, require a function, check a hidden sheet in which a
+# fixed number fails, and have a formula with text in the page's language.
+title:
+  de: Rechnen mit Tabellen
+  en: Calculating with spreadsheets
+intro:
+  de: Wie Formeln in einem Rechenblatt rechnen, wie Bezüge beim Kopieren mitwandern und wie Funktionen helfen. Für die Klassen 8 bis 10.
+  en: How formulas in a spreadsheet work things out, how references move when you copy them, and how functions help. For years 8 to 10.
+languages: [de, en]
+chapters: [tabellen]

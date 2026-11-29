@@ -284,6 +284,8 @@ export interface ComponentInfo {
   lang?: boolean;
   /** The vetted engine its code uses (dec-vetted-engine). */
   engine?: "sql";
+  /** The building block of this runtime its code uses (dec-spreadsheet), for its end-to-end tests. */
+  block?: "spreadsheet";
   /** The absolute path of its logic module <Name>.ts, for an exercise. */
   logic?: string;
 }

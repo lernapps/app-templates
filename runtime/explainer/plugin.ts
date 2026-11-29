@@ -65,6 +65,7 @@ import { imageType } from "../shared/blocks/image.ts";
 import { AUDIO_TYPE, byteRange } from "../shared/audio.ts";
 import { PAGE_LIST, pageList } from "./page-list.ts";
 import { exampleAnswers, sqlEngine } from "./engines/sql-build.ts";
+import { spreadsheetBudget, spreadsheetShare } from "./components/spreadsheet-build.ts";
 import type { Result } from "./engines/sql-result.ts";
 
 const MARKER = "<!-- explainer -->";
@@ -460,7 +461,9 @@ export function explainer(): Plugin[] {
             .filter((imported) => imported !== undefined && imported.moduleIds.every((id) => id.startsWith(folder)))
             .map((imported) => imported?.code ?? ""),
         ].join("\n");
-        const size = gzipSync(own).length;
+        // without the spreadsheet building block where its chunk holds it, which has a budget of its own (dec-spreadsheet)
+        const share = spreadsheetShare(chunk);
+        const size = gzipSync(own).length - (share === 0 ? 0 : Math.round(gzipSync(chunk.code).length * share));
         if (size > SIZE_BUDGET) {
           problems.push(
             `${component.file}: ${(size / 1000).toFixed(1)} kB gzip of its own code, more than the budget of ${SIZE_BUDGET / 1000} kB; split it into smaller components, or ask for a built-in block (vue-component-size)`,
@@ -571,5 +574,5 @@ export function explainer(): Plugin[] {
       });
     },
   };
-  return [vueWhenComponents(), sql, main];
+  return [vueWhenComponents(), sql, spreadsheetBudget(), main];
 }

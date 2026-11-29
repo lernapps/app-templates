@@ -45,7 +45,7 @@ import {
   type Sfc,
 } from "../../shared/vue-code.ts";
 import { CONTRACT } from "./exercise.ts";
-import { usesSql } from "../engines/detect.ts";
+import { usesSpreadsheet, usesSql } from "../engines/detect.ts";
 
 type TypeResolveContext = Parameters<Sfc["resolveTypeElements"]>[0];
 
@@ -438,10 +438,13 @@ export function readComponents(root: string): {
     }
     if (problems.length > before) continue;
     // the vetted engine its code uses, by its import (dec-vetted-engine)
-    const sql = usesSql([
+    const sources = [
       readFileSync(path, "utf8"),
       ...(logic !== undefined && existsSync(logic) ? [readFileSync(logic, "utf8")] : []),
-    ]);
+    ];
+    const sql = usesSql(sources);
+    // the building block of this runtime it uses (dec-spreadsheet), for the end-to-end tests
+    const spreadsheet = usesSpreadsheet(sources);
     components.set(component, {
       name: component,
       file,
@@ -452,6 +455,7 @@ export function readComponents(root: string): {
       caption,
       ...(lang ? { lang } : {}),
       ...(sql ? { engine: "sql" as const } : {}),
+      ...(spreadsheet ? { block: "spreadsheet" as const } : {}),
       ...(logic === undefined ? {} : { logic }),
     });
   }

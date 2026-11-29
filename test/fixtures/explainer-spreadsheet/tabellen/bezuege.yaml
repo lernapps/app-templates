@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v1.schema.json
+title:
+  de: Bezüge kopieren
+  en: Copying references
+blocks:
+  - type: section
+    id: kopieren
+    title:
+      de: Wandern oder fest bleiben
+      en: Move along or stay fixed
+    blocks:
+      - type: text
+        text:
+          de: Kopierst du eine Formel, wandert jeder Bezug mit. Ein Bezug mit \$ bleibt fest. Drück auf „kopieren“ und wähl dann C4 an. Du kannst auch selbst Zellen ändern.
+          en: When you copy a formula, every reference moves along. A reference with \$ stays fixed. Press “Copy” and then select C4. You can change cells yourself too.
+      - type: vue-component
+        component: Rechenblatt
+        props:
+          name: { de: Waffelstand, en: Waffle stall }
+          editable: true
+          start: C3
+          copy: { from: C3, to: [C4, C5, C6] }
+          cells:
+            - { cell: A1, text: { de: Preis je Waffel, en: Price per waffle } }
+            - { cell: B1, value: 2.5 }
+            - { cell: B2, text: { de: verkauft, en: sold } }
+            - { cell: C2, text: { de: Einnahmen, en: Takings } }
+            - { cell: B3, value: 18 }
+            - { cell: C3, formula: "=B3*B1" }
+            - { cell: B4, value: 25 }
+            - { cell: B5, value: 31 }
+            - { cell: B6, value: 12 }
+        nojs:
+          de: |-
+            Ein Rechenblatt des Waffelstands. B1: Preis je Waffel 2,5. Spalte B: verkauft 18, 25, 31, 12. In C3 steht =B3\*B1 und ergibt 45.
+
+            Kopiert man die Formel nach C4 bis C6, steht in C4 =B4\*B2. C4 zeigt #WERT!, weil B2 den Text „verkauft“ enthält.
+          en: |-
+            A spreadsheet of the waffle stall. B1: price per waffle 2.5. Column B: sold 18, 25, 31, 12. C3 holds =B3\*B1, which gives 45.
+
+            If you copy the formula to C4 to C6, C4 holds =B4\*B2. C4 shows #VALUE!, because B2 holds the text “sold”.
+      - type: vue-component
+        component: FormelAufgabe
+        props:
+          tasks:
+            - task:
+                de: Schreib in C3 eine Formel für die Einnahmen der Stunde, die du nach C4 bis C6 kopieren kannst.
+                en: Write a formula in C3 for the takings of the hour that you can copy to C4 to C6.
+              cells:
+                - { cell: A1, text: { de: Preis je Waffel, en: Price per waffle } }
+                - { cell: B1, value: 2.5 }
+                - { cell: B2, text: { de: verkauft, en: sold } }
+                - { cell: B3, value: 18 }
+                - { cell: B4, value: 25 }
+                - { cell: B5, value: 31 }
+                - { cell: B6, value: 12 }
+              target: C3
+              copyTo: [C4, C5, C6]
+              solution: "=B3*$B$1"
+              vary: [B1, B3, B4, B5, B6]
+              hidden:
+                - values: [2, 15, 28, 33, 9]
+                - values: [1.5, 50, 12, 7, 26]
+              mistakes:
+                - formula: "=B3*B$2"
+                  message:
+                    de: In B2 steht kein Preis, sondern ein Text.
+                    en: B2 holds no price but text.
+            - task:
+                de: Schreib in D2 eine Formel für die Einnahmen aus Preis und Anzahl.
+                en: Write a formula in D2 for the takings from price and number sold.
+              cells:
+                - { cell: B1, text: { de: Preis, en: Price } }
+                - { cell: C1, text: { de: Anzahl, en: Number } }
+                - { cell: B2, value: 2.5 }
+                - { cell: C2, value: 40 }
+              target: D2
+              solution: "=B2*C2"
+              vary: [B2, C2]
+              # a hidden sheet: the fixed number 100 is right only in the sheet shown
+              hidden:
+                - values: [1.5, 7]
+        examples:
+          accepted:
+            - seed: 1
+              answer: { formula: "=$B$1*B3", lang: de }
+            - seed: 2
+              answer: { formula: "=C2*B2", lang: de }
+          rejected:
+            - seed: 1
+              answer: { formula: "=B3*B1", lang: de }
+            - seed: 2
+              answer: { formula: "=100", lang: de }
+  - type: section
+    id: uebung
+    title:
+      de: Übung
+      en: Exercise
+    blocks:
+      - type: true-false
+        id: bezug-wandert
+        text:
+          de: Kopierst du =B3\*B1 eine Zeile nach unten, steht dort =B4\*B2.
+          en: If you copy =B3\*B1 one row down, it becomes =B4\*B2.
+        answer: true
+        explanation:
+          de: Jeder Bezug ohne \$ wandert eine Zeile mit, auch B1.
+          en: Every reference without \$ moves one row along, B1 too.

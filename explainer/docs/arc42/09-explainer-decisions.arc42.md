@@ -654,3 +654,39 @@ date: 2026-11-29
 addresses: con-component-rules, con-frontend-only, con-no-request-before-click, qg-checkable, qg-accessibility, qg-explainer-readable-without-js
 :::
 ```
+
+## A Spreadsheet Building Block in the Runtime, Not a Copy per App
+
+Explainers on spreadsheets need a sheet that works formulas out, an exercise that checks a formula by what it works out
+rather than by its text, and a view of the data flow. The app lernapps/informatik-tabellen built these as its own
+components (informatik-tabellen@de43f65, MIT). Every other app on spreadsheets would copy them, and each copy would
+count against the 20 kB of its components (`dec-explainer-component-size`). So the runtime holds them as one general
+building block, with an English API: `components/spreadsheet-formula` (parser and evaluator, a notation per
+language: German with German names, `;` and a decimal comma, English for every other language; the built-in
+functions and those an app adds), `components/spreadsheet` (the components `Spreadsheet`, `SpreadsheetExercise` and
+`SpreadsheetFlow`, with their texts in German and English, which an app may replace) and
+`components/spreadsheet-logic` (`spreadsheetExercise`, the exercise contract). An app wraps them in thin components of
+its own and gives only the content: the sheets, the tasks and its own texts.
+
+The exercise stays checkable as every exercise is (`dec-explainer-checks`): the logic is synchronous and pure. A
+formula is right when it gives the solution's values in the target and every copied cell, in the sheet shown and in
+hidden sheets with other numbers, and contains the functions a task requires. A typed-in result is right only for
+the numbers shown, and the hidden sheet rejects it. Formulas in a block are written the English way, so the build
+reads them without knowing the page's language; the page shows them in its own. Each cell's type has a symbol and a
+label besides its colour, the grid is a table that the arrow keys move through, and the arrows of a formula are a
+sentence too (`qg-accessibility`). Without JavaScript the page shows the task and its sheet as a list from `describe`.
+
+The build reports the size of the building block's code in the app's bundle, gzipped, and fails above its budget of
+20 kB; a component's own 20 kB leave it out. Rejected: keeping a copy per app (each would drift, and each would
+spend its component's budget); a third-party spreadsheet library (far beyond the budget, and a library in components
+needs its own review, `con-component-rules`).
+
+```arc42
+:::decision
+id: dec-spreadsheet
+title: A general spreadsheet building block in the runtime, from informatik-tabellen, within 20 kB
+status: accepted
+date: 2026-11-29
+addresses: con-component-rules, qg-checkable, qg-accessibility, qg-explainer-readable-without-js
+:::
+```

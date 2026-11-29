@@ -715,6 +715,12 @@ async function checkComponents(page: Page, item: PageOutline): Promise<void> {
       await page.goto(`./${item.url}`);
       await expect(element).toHaveAttribute("data-hydrated", "");
     }
+    if (component.block === "spreadsheet") {
+      await checkSpreadsheetComponent(page, item, index, component.name, component.exercise);
+      await page.goto(`./${item.url}`);
+      await showAllSections(page);
+      await expect(element).toHaveAttribute("data-hydrated", "");
+    }
     if (!component.exercise) continue;
     // a card with the label of an exercise, as every exercise has
     await expect(element.locator(":scope > .explainer-exercise-label")).toHaveText(messageOf("de", "exerciseLabel"));
@@ -926,6 +932,93 @@ async function checkSqlComponent(
     await expect(component.locator(":scope > .explainer-component-solution"), `${name}: its solution`).toBeVisible();
   } finally {
     await context.close();
+  }
+}
+
+/**
+ * With JavaScript, a component of the spreadsheet building block (dec-spreadsheet), at 360 px: the page does not scroll
+ * sideways (a wide grid scrolls in its own wrapper) and has each id once; the arrow keys move the chosen cell; in an
+ * exercise a formula typed for the target cell shows its value and its type there at once, and a formula with an
+ * error its explanation; in an editable sheet a cell's new formula does the same; a data flow says its arrows as text.
+ */
+async function checkSpreadsheetComponent(
+  page: Page,
+  item: PageOutline,
+  index: number,
+  name: string,
+  exercise: boolean,
+): Promise<void> {
+  const viewport = page.viewportSize();
+  await page.setViewportSize({ width: 360, height: viewport?.height ?? 800 });
+  try {
+    await page.goto(`./${item.url}`);
+    await showAllSections(page);
+    const element = page.locator("main .explainer-component").nth(index);
+    await expect(element, `${name} hydrates`).toHaveAttribute("data-hydrated", "");
+    const ids = await page.locator("main [id]").evaluateAll((nodes) => nodes.map((node) => node.id));
+    expect(ids.length, `${item.url}: each id once`).toBe(new Set(ids).size);
+    const sideways = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(sideways, `${item.url}: ${name} does not make the page scroll sideways at 360 px`).toBeLessThanOrEqual(0);
+    if ((await element.locator(".explainer-sheet").count()) === 0) {
+      // a data flow: each view with its caption and its arrows as text
+      const flow = element.locator(".explainer-sheet-flow figure");
+      await expect(flow.first().locator("figcaption"), `${name}: the view has its caption`).not.toBeEmpty();
+      await expect(
+        flow.first().locator(".explainer-sheet-flow-text li").first(),
+        `${name}: its arrows as text`,
+      ).toContainText("→");
+      return;
+    }
+    // the keyboard: the chosen cell takes the focus, an arrow key chooses the next cell
+    const first = element.locator('.explainer-sheet-cell[tabindex="0"]');
+    await expect(first, `${name}: one cell takes the focus`).toHaveCount(1);
+    await first.focus();
+    const start = await first.getAttribute("data-cell");
+    let moved: string | null = null;
+    for (const key of ["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"]) {
+      await page.keyboard.press(key);
+      moved = await page.evaluate(() => document.activeElement?.getAttribute("data-cell") ?? null);
+      if (moved !== null && moved !== start) break;
+    }
+    expect(moved, `${name}: an arrow key moves to another cell`).not.toBe(start);
+    const chosen = element.locator(`.explainer-sheet-cell[data-cell="${moved ?? ""}"]`);
+    await expect(chosen, `${name}: the cell the arrow key moved to is chosen`).toHaveAttribute("aria-pressed", "true");
+    const status = element.locator(".explainer-sheet-status");
+    const input = element.locator(".explainer-sheet-input");
+    if (exercise) {
+      const target = (await element.locator(".explainer-sheet-exercise").getAttribute("data-target")) ?? "";
+      const cell = element.locator(`.explainer-sheet-cell[data-cell="${target}"]`);
+      await expect(input, `${name}: the field is labelled with the target cell`).toHaveAccessibleName(
+        new RegExp(target),
+      );
+      await input.fill("=1+1");
+      await expect(cell.locator(".explainer-sheet-value"), `${name}: the target shows the value at once`).toHaveText(
+        "2",
+      );
+      await expect(cell, `${name}: and its type`).toHaveClass(/explainer-sheet-number/);
+      await expect(cell.locator(".explainer-sheet-symbol")).toHaveText("#");
+      await expect(status).toContainText(/Zahl|number/);
+      await input.fill("=1/0");
+      await expect(cell.locator(".explainer-sheet-value")).toHaveText("#DIV/0!");
+      await expect(cell, `${name}: an error value is marked as one`).toHaveClass(/explainer-sheet-error/);
+      await expect(status.locator(".explainer-sheet-reason"), `${name}: an error is explained`).toContainText("0");
+      await input.fill("1+");
+      await expect(status.locator(".explainer-sheet-reason"), `${name}: a formula without =`).toContainText("=");
+      return;
+    }
+    if ((await input.count()) > 0) {
+      await expect(input, `${name}: the field is labelled with the chosen cell`).toHaveAccessibleName(
+        new RegExp(moved ?? ""),
+      );
+      await input.fill("=1/0");
+      await input.press("Enter");
+      await expect(chosen.locator(".explainer-sheet-value"), `${name}: a new formula works out`).toHaveText("#DIV/0!");
+      await expect(status.locator(".explainer-sheet-reason"), `${name}: an error is explained`).toContainText("0");
+    } else await expect(status, `${name}: says what the chosen cell shows`).toContainText(moved ?? "");
+  } finally {
+    if (viewport !== null) await page.setViewportSize(viewport);
   }
 }
 
