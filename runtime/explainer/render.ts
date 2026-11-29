@@ -14,6 +14,7 @@ import { questionMessagesIn } from "../shared/questions/render.ts";
 import { propsIn } from "./components/props.ts";
 import {
   inLanguage,
+  islandPrefix,
   mapUrl,
   termId as termIdOf,
   timelineEvents,
@@ -454,6 +455,7 @@ function renderComponent(context: Context, block: BlockOf<"vue-component">): str
   const attributes = [
     ...(use.id === undefined ? [] : [`id="${use.id}"`]),
     `data-component="${component.name}"`,
+    `data-island="${plain(islandPrefix(context.site, use))}"`,
     // the seed of each task number, which the islands draw the task from
     ...(component.exercise
       ? [`data-exercise data-seeds="${JSON.stringify(context.descriptions.get(block)?.seeds ?? [1])}"`]

@@ -32,7 +32,14 @@ import type { Plugin, ViteDevServer } from "vite-plus";
 import { describedProblems, exampleProblems, propertyProblems, type ExerciseLogic } from "./components/exercise.ts";
 import { propsIn } from "./components/props.ts";
 import { SIZE_BUDGET } from "./components/read.ts";
-import { inLanguage, type Block, type ComponentDescription, type Descriptions, type Site } from "./content.ts";
+import {
+  inLanguage,
+  islandPrefix,
+  type Block,
+  type ComponentDescription,
+  type Descriptions,
+  type Site,
+} from "./content.ts";
 import { ContentError, loadSite } from "./load.ts";
 import { dataOf, taskSeeds } from "./exercises.ts";
 import { MAX_TASKS } from "./tasks.ts";
@@ -156,7 +163,8 @@ async function renderComponents(
   if (site.components.length === 0) return { islands, descriptions, problems };
   const { createSSRApp } = (await load("vue")) as unknown as typeof import("vue");
   const { renderToString } = (await load("vue/server-renderer")) as unknown as typeof import("vue/server-renderer");
-  for (const { block, component, place, examples } of site.components) {
+  for (const use of site.components) {
+    const { block, component, place, examples } = use;
     if (component.logic !== undefined) {
       const logic = (await load(`/${component.file.replace(/\.vue$/, ".ts")}`)) as unknown as ExerciseLogic;
       const props = propsIn(block.props, component, "de");
@@ -191,6 +199,8 @@ async function renderComponents(
         ...(component.checked ? { checked: false } : {}),
         ...(component.lang === true ? { lang } : {}),
       });
+      // ids of its own (useId), as the islands hydrate it
+      app.config.idPrefix = islandPrefix(site, use);
       const warnings = new Set<string>();
       app.config.warnHandler = (message) => warnings.add(message);
       try {

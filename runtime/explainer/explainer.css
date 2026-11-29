@@ -615,9 +615,11 @@
   margin: 0 0 1.75rem;
 }
 
+/* at least 15rem for the title, or way A goes below it: beside it at 360 px the title had about 100 px, and its words
+   broke in the middle ("SELE-CT") */
 .explainer-title-row > h1 {
-  flex: 1 1 0;
-  min-width: 0;
+  flex: 1 1 15rem;
+  min-width: min(15rem, 100%);
   margin: 0;
 }
 
@@ -4168,6 +4170,16 @@ dialog.explainer-read-aloud-dialog::backdrop {
 
 .explainer-sql-status:empty {
   display: none;
+}
+
+/* the size of the result for a screen reader alone: the table's caption shows it */
+.explainer-sql-only-read {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .explainer-sql-error {

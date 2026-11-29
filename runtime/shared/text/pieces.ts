@@ -36,3 +36,12 @@ export function pieces(text: string): Piece[] {
 /** The TeX of each formula of `text`. */
 export const formulasOf = (text: string): string[] =>
   pieces(text).flatMap((piece) => (piece.kind === "formula" ? [piece.text] : []));
+
+/**
+ * A text as it reads where nothing can be formatted (an option of a select): \$ as $, code as written, a formula as
+ * its $…$.
+ */
+export const literalText = (text: string): string =>
+  pieces(text)
+    .map((piece) => (piece.kind === "formula" ? `$${piece.text}$` : piece.text))
+    .join("");

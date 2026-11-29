@@ -88,7 +88,10 @@ Its logic module `<Name>.ts` exports:
 The build tests these exports over fixed seeds and every task number. The block of an exercise component needs at
 least one accepted and one rejected example.
 
-A component may also declare `lang: string`: the explainer then gives it the page's language.
+A component may also declare `lang: string`: the explainer then gives it the page's language. Each component's ids
+from `useId()` are its own, also with several components on a page. An exercise component that cannot run in the
+browser dispatches `explainer-component-unavailable` with `detail.message`: the page then shows that message, no
+"Prüfen", and "Lösung zeigen".
 
 ### SQL engine
 
@@ -106,8 +109,9 @@ One library beyond `vue` is vetted for components: the database engine DuckDB-WA
   tables, the engine allows no extensions, no files and no network.
 - The build reports the engine's size; its budget is 10 MB gzipped. The 20 kB budget still holds for the component's
   own code.
-- Without WebAssembly, the component says so and the page stays readable; without JavaScript, the page shows the
-  task and the tables from `describe`.
+- Without WebAssembly, the component says so, the page says it cannot check the query and offers "Lösung zeigen";
+  without JavaScript, the page shows the task and the tables from `describe`. "Prüfen" during the first run waits
+  for it.
 
 Each database is a folder `src/datasets/<database>/` with a file `<table>.csv` per table, or `<table>.csv.gz`
 (gzipped, read as it is), and `dataset.yaml` with its `title`, `source` and `licence`. The build reports each

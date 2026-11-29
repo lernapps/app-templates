@@ -300,6 +300,14 @@ export interface ComponentExamples {
   rejected?: readonly ComponentExample[];
 }
 
+/**
+ * The prefix of the ids (useId) of a component's island: each island is a Vue app of its own, so that two on one page
+ * would otherwise both get v-0; the build renders it with the same prefix as the islands hydrate it (data-island).
+ */
+export function islandPrefix(site: Pick<Site, "components">, use: ComponentUse): string {
+  return `${use.id ?? `${use.component.name.toLowerCase()}-${site.components.indexOf(use) + 1}`}-`;
+}
+
 /** A vue-component block of a page, with the component it uses. */
 export interface ComponentUse {
   block: BlockOf<"vue-component">;

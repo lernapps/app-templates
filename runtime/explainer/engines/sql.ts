@@ -11,7 +11,11 @@
 // language with the engine's message, and a text when the browser cannot run the engine. With a hidden database it
 // runs each query on both and emits answer with the query and the two results (SqlAnswer), the answer of an SQL
 // exercise (sql-logic.ts); it emits undefined once the query changes, until it runs again.
-import { defineComponent, h, ref, useId, type VNode } from "vue";
+// the types of the modules the build writes, for an app's type check too, which reads this file from node_modules
+// oxlint-disable-next-line typescript/triple-slash-reference
+/// <reference path="./virtual.d.ts" />
+import { defineComponent, h, onBeforeUnmount, onMounted, ref, useId, type VNode } from "vue";
+import { UNAVAILABLE_EVENT } from "../tasks.ts";
 import { databases, engine } from "virtual:lernapps/sql-engine";
 import { tableOf, type ArrowTable, type Cell, type Result, type SqlAnswer, type Table } from "./sql-result.ts";
 
@@ -129,6 +133,9 @@ const TEXTS = {
     size: (mb: string) => `Beim ersten Ausführen lädt die Seite die Datenbank, etwa ${mb} MB.`,
     tables: "Tabellen",
     loading: "Die Datenbank wird geladen …",
+    starting: "Die Datenbank startet noch. Warte auf das Ergebnis, dann prüfe.",
+    cannotCheck:
+      "Hier kann die Abfrage nicht laufen, darum kann die Seite sie nicht prüfen. Schreibe sie trotzdem auf und vergleiche sie mit der Lösung.",
     running: "Die Abfrage läuft …",
     empty: "Schreibe zuerst eine Abfrage.",
     result: (count: number, shown: number) =>
@@ -146,6 +153,9 @@ const TEXTS = {
     size: (mb: string) => `The first run loads the database, about ${mb} MB.`,
     tables: "Tables",
     loading: "Loading the database …",
+    starting: "The database is still starting. Wait for the result, then check.",
+    cannotCheck:
+      "The query cannot run here, so the page cannot check it. Write it down anyway and compare it with the solution.",
     running: "Running the query …",
     empty: "First write a query.",
     result: (count: number, shown: number) =>
@@ -219,6 +229,32 @@ export const SqlQuery = defineComponent({
     const busy = ref(false);
     // how many runs ended, for the end-to-end tests to wait for one
     const runs = ref(0);
+    // the status says the result's size only to a screen reader: the table's caption shows it
+    const statusHidden = ref(false);
+    const root = ref<HTMLElement | null>(null);
+    /** The browser cannot run the engine: says so, and tells the explainer, which offers the solution. */
+    function markUnavailable(): void {
+      unavailable.value = true;
+      root.value?.dispatchEvent(
+        new CustomEvent(UNAVAILABLE_EVENT, { bubbles: true, detail: { message: texts().cannotCheck } }),
+      );
+    }
+    // "Prüfen" while the first query still runs: wait for it, rather than "write a query first"
+    const onSubmit = (event: Event) => {
+      if (!busy.value) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      status.value = texts().starting;
+      statusHidden.value = false;
+    };
+    let form: HTMLFormElement | null = null;
+    onMounted(() => {
+      // after the explainer has hydrated the island and listens
+      if (typeof WebAssembly !== "object" || typeof Worker !== "function") setTimeout(markUnavailable, 0);
+      form = root.value?.closest("form") ?? null;
+      form?.addEventListener("submit", onSubmit, { capture: true });
+    });
+    onBeforeUnmount(() => form?.removeEventListener("submit", onSubmit, { capture: true }));
     const texts = () => (props.lang === "de" ? TEXTS.de : TEXTS.en);
     const used = () => (props.hidden === undefined ? [props.database] : [props.database, props.hidden]);
     const bytes = () => engine.bytes + used().reduce((sum, name) => sum + (databases[name]?.bytes ?? 0), 0);
@@ -231,6 +267,7 @@ export const SqlQuery = defineComponent({
         return;
       }
       busy.value = true;
+      statusHidden.value = false;
       status.value = started.value ? texts().running : texts().loading;
       try {
         const engineRunner = await runnerFor(used());
@@ -242,9 +279,10 @@ export const SqlQuery = defineComponent({
         ran.value = sql.value;
         hiddenError.value = "error" in hidden && !("error" in visible) ? hidden.error : undefined;
         status.value = "error" in visible ? "" : texts().result(visible.count, SHOWN_ROWS);
+        statusHidden.value = !("error" in visible);
         if (props.hidden !== undefined) emit("answer", { sql: query, visible, hidden });
       } catch (error) {
-        if (error instanceof EngineUnavailable) unavailable.value = true;
+        if (error instanceof EngineUnavailable) markUnavailable();
         else result.value = { error: messageOf(error) };
         status.value = "";
       } finally {
@@ -303,7 +341,11 @@ export const SqlQuery = defineComponent({
           { type: "button", class: "explainer-sql-run", disabled: busy.value || unavailable.value, onClick: run },
           t.run,
         ),
-        h("p", { class: "explainer-sql-status", role: "status" }, status.value),
+        h(
+          "p",
+          { class: ["explainer-sql-status", statusHidden.value ? "explainer-sql-only-read" : ""], role: "status" },
+          status.value,
+        ),
       ];
       if (unavailable.value) {
         children.push(h("p", { class: "explainer-sql-error", role: "alert" }, t.unavailable));
@@ -328,7 +370,12 @@ export const SqlQuery = defineComponent({
       }
       return h(
         "div",
-        { class: ["explainer-sql", props.checked ? "explainer-sql-checked" : ""], "data-runs": runs.value },
+        {
+          ref: root,
+          class: ["explainer-sql", props.checked ? "explainer-sql-checked" : ""],
+          "data-runs": runs.value,
+          "data-unavailable": unavailable.value ? "" : undefined,
+        },
         children.filter((child) => child !== undefined),
       );
     };
