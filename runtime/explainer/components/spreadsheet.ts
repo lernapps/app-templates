@@ -237,7 +237,9 @@ const Grid = defineComponent({
       const step = steps[event.key];
       if (step === undefined) return;
       const next = props.cells[i + step];
-      if (!next || (Math.abs(step) === 1 && Math.floor((i + step) / n) !== Math.floor(i / n))) return;
+      // left and right stay in the row; by the key, not by the step, which is 1 for up and down too in one column
+      const sideways = event.key === "ArrowRight" || event.key === "ArrowLeft";
+      if (!next || (sideways && Math.floor((i + step) / n) !== Math.floor(i / n))) return;
       event.preventDefault();
       emit("select", next.cell);
       void nextTick(() => wrapper.value?.querySelector<HTMLElement>(`[data-cell="${next.cell}"]`)?.focus());

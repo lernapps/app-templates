@@ -487,3 +487,22 @@ describe("the spreadsheet fixture", { timeout: 120_000 }, () => {
     expect(kb * 1000).toBeLessThan(SPREADSHEET_BUDGET);
   });
 });
+
+describe("found in #494", () => {
+  test("the block's texts reach the feedback, a list of { id, text } as the component's prop", () => {
+    const task = generate(1, props);
+    const own = { ...props, texts: [{ id: "no-reference", text: "Nimm einen Zellbezug." }] };
+    expect(reason(task, answer("=1+1"), own, "de")).toBe("Nimm einen Zellbezug.");
+    expect(reason(task, answer("=1+1"), props, "de")).not.toBe("Nimm einen Zellbezug.");
+  });
+
+  test("a formula written for reading: a space after each separator, the same formula", () => {
+    const parsed = parse("=SUM(B2,C2,D2)", "en");
+    if (!parsed.ok) throw new Error("does not parse");
+    expect(write(parsed.node, "de", {}, true)).toBe("SUMME(B2; C2; D2)");
+    expect(write(parsed.node, "de")).toBe("SUMME(B2;C2;D2)");
+    const spaced = spreadsheetExercise({ languages: ["de", "en"], spaced: true });
+    const task = spaced.generate(2, props);
+    expect(spaced.describe(task, props, "de").solution).toMatch(/; |SUMME\(B2:B5\)/);
+  });
+});

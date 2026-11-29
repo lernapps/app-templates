@@ -985,6 +985,29 @@ async function checkSpreadsheetComponent(
     expect(moved, `${name}: an arrow key moves to another cell`).not.toBe(start);
     const chosen = element.locator(`.explainer-sheet-cell[data-cell="${moved ?? ""}"]`);
     await expect(chosen, `${name}: the cell the arrow key moved to is chosen`).toHaveAttribute("aria-pressed", "true");
+    // down and up by their key, also in a sheet of one column (where a row is one cell): at 360 px and wide, where the
+    // section may be a tab of its own
+    const [, column = "", row = "0"] = /^([A-Z]+)(\d+)$/.exec(start ?? "") ?? [];
+    const below = `${column}${Number(row) + 1}`;
+    if ((await element.locator(`.explainer-sheet-cell[data-cell="${below}"]`).count()) > 0) {
+      for (const width of [1280, 360]) {
+        await page.setViewportSize({ width, height: viewport?.height ?? 800 });
+        await showAllSections(page);
+        await element.locator(`.explainer-sheet-cell[data-cell="${start ?? ""}"]`).click();
+        await page.keyboard.press("ArrowDown");
+        await expect
+          .poll(() => page.evaluate(() => document.activeElement?.getAttribute("data-cell") ?? null), {
+            message: `${name}: ArrowDown moves to ${below} at ${width} px`,
+          })
+          .toBe(below);
+        await page.keyboard.press("ArrowUp");
+        await expect
+          .poll(() => page.evaluate(() => document.activeElement?.getAttribute("data-cell") ?? null))
+          .toBe(start);
+      }
+      // back to the cell chosen before, at 360 px, for the checks below
+      await chosen.click();
+    }
     const status = element.locator(".explainer-sheet-status");
     const input = element.locator(".explainer-sheet-input");
     if (exercise) {
