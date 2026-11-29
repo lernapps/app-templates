@@ -170,15 +170,16 @@ jobs:
   # (test/fixtures/explainer-history: timeline, quote, definition, an ordering exercise, a generated exercise from a
   # data file, and a component, a figure whose levels the learner labels, with its logic module and its test); and an
   # app with the vetted SQL engine (test/fixtures/explainer-sql, dec-vetted-engine: an SQL exercise on a database and a
-  # hidden one). The build, the checks of the built app, the unit tests and the end-to-end tests of every explainer
-  # pass on each.
+  # hidden one); and an app with the spreadsheet building block (test/fixtures/explainer-spreadsheet, dec-spreadsheet:
+  # a sheet, an exercise with copying, $ and hidden sheets, a data flow). The build, the checks of the built app, the
+  # unit tests and the end-to-end tests of every explainer pass on each.
   explainer-fixtures:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     strategy:
       fail-fast: false
       matrix:
-        fixture: [explainer-all-blocks, explainer-history, explainer-sql]
+        fixture: [explainer-all-blocks, explainer-history, explainer-sql, explainer-spreadsheet]
     name: ${{ matrix.fixture }}
     runs-on: ubuntu-latest
     steps:

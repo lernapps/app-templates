@@ -2,3 +2,4 @@ node_modules/
 dist/
 # the apps of test/explainer-sql.test.ts, while it runs
 test/.sql-app-*/
+test/.spreadsheet-app-*/

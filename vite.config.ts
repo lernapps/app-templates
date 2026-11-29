@@ -35,7 +35,12 @@ export default defineConfig({
   test: {
     include: ["test/**/*.test.ts"],
     // the SQL fixture's own test needs the modules the explainer's plugin writes: its CI job runs it in the app
-    exclude: ["test/fixtures/explainer-sql/**", "test/.sql-app-*/**", "**/node_modules/**"],
+    exclude: [
+      "test/fixtures/explainer-sql/**",
+      "test/.sql-app-*/**",
+      "test/.spreadsheet-app-*/**",
+      "**/node_modules/**",
+    ],
   },
   pack: {
     // What apps import: the engine (browser), the build step and the end-to-end tests (Node), and the questions the
@@ -58,6 +63,10 @@ export default defineConfig({
       // modules the build step writes for an app that declares engines: [sql]
       "explainer-engine-sql": "runtime/explainer/engines/sql.ts",
       "explainer-engine-sql-logic": "runtime/explainer/engines/sql-logic.ts",
+      // the spreadsheet building block (dec-spreadsheet): its components, the logic of its exercise and its formulas
+      "explainer-spreadsheet": "runtime/explainer/components/spreadsheet.ts",
+      "explainer-spreadsheet-logic": "runtime/explainer/components/spreadsheet-logic.ts",
+      "explainer-spreadsheet-formula": "runtime/explainer/components/spreadsheet-formula.ts",
       interactive: "runtime/interactive/interactive.ts",
       "interactive-plugin": "runtime/interactive/plugin.ts",
       "interactive-e2e": "runtime/interactive/e2e.ts",

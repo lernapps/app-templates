@@ -150,6 +150,58 @@ rows; the names of the columns do not count). A query that only types in the row
 database. The hidden database is not secret: the page ships it. The example is the fixture
 [`test/fixtures/explainer-sql`](../test/fixtures/explainer-sql/app.yaml).
 
+### Spreadsheet
+
+A building block for formulas in a spreadsheet, with an exercise and a data-flow view (`dec-spreadsheet`). It needs
+no library and no declaration in `app.yaml`. An app wraps its components in thin components of its own, as for the
+SQL engine:
+
+- `Spreadsheet` from `@lernapps/app-templates/explainer/components/spreadsheet`: a sheet to look at and try out. Props:
+  `cells`, `name` (for a screen reader), `editable`, `copy: { from, to }` (a button copies the formula of `from` into
+  the cells `to`), `start` (the cell chosen first). The grid is a table; each cell shows its type by a symbol and a
+  label, not by colour alone. A cell is chosen by click or with the arrow keys; arrows and a sentence show which cells
+  its formula reads.
+- `SpreadsheetExercise`: the input of an exercise. Props: `task` (the task `generate(seed, props)` of the logic
+  module gives), `checked`. It shows the sheet and a labelled field for the formula of the target cell, works the
+  formula out at once and explains an error. It emits `{ formula, lang }`, `undefined` while the field is empty. The
+  cells it is copied to show it after "Prüfen".
+- `SpreadsheetFlow`: the data flow. Props: `cells`, `names` (`{ cell, text }`, short names for the boxes), `show`
+  (the cells to show), `expand` (a cell whose formula a second view shows step by step), `name`, `nameSteps`,
+  `result`. Its arrows are also a list of text.
+- Each takes `lang` (the explainer gives it), `texts` (the app's own texts by id, replacing the built-in ones in
+  German and English) and `functions`.
+
+A cell is `{ cell, value }` (a number), `{ cell, text }`, `{ cell, bool }` or `{ cell, formula }`. Formulas in props
+are written the English way (`=SUM(B2:B5)*$B$7`); `formulaText` is such a formula whose texts are in the page's
+language (`{ de: '=IF(B2>=300,"Ziel","weiter")', en: '=IF(B2>=300,"goal","go on")' }`). The page shows formulas in
+its language: in German with German function names, `;` and a decimal comma; in English, and in every other
+language, the English way. The functions are SUM, IF, AND, OR, NOT, AVERAGE, MIN, MAX, ROUND, COUNT and ABS. An app
+may add its own: `{ NAME: { de, en, args: [min, max], evaluate(values) } }`. The parser and evaluator are in
+`…/explainer/components/spreadsheet-formula`.
+
+The logic module of the exercise is the runtime's:
+
+```ts
+// src/components/FormelAufgabe.ts
+import { spreadsheetExercise } from "@lernapps/app-templates/explainer/components/spreadsheet-logic";
+export const { generate, check, solution, wrong, reason, describe, about, unanswered, template, params, mistakes, show } =
+  spreadsheetExercise(["de", "en"]);
+```
+
+`spreadsheetExercise({ languages, functions, texts })` takes the extra functions and the app's texts by language.
+The block gives `tasks`, each with `task`, `cells`, `target`, `copyTo` (optional), `solution` (English notation),
+`solutionText` (optional, with texts in the page's language), `require` (functions the formula must contain, by
+their English names), `vary` (the cells whose numbers change) and `hidden` (hidden sheets, `{ values }` with a
+number per cell of `vary`), and optional `mistakes` with the app's `message`, each by a `formula` that works out the
+same or a `pattern` of the formula as typed (a regular expression, case ignored). A formula is right when it gives
+the solution's values in the target and in every copied cell, in the sheet shown and in every hidden sheet, and
+contains the required functions. The built-in reasons explain errors in reading (a missing `=`, brackets, the
+separator, a function's name in the other language), error values, a fixed number instead of a reference, a `$`
+missing or too many, a wrong copy, a missing function and a different text. Its examples are
+`{ formula, lang }` objects. The build reports the building block's size; its budget is 20 kB gzipped, apart from
+the component's own 20 kB. The example is the fixture
+[`test/fixtures/explainer-spreadsheet`](../test/fixtures/explainer-spreadsheet/app.yaml).
+
 ## AI tutor
 
 The learner can bring an AI assistant of their own, with their own account. The app does not offer it; lernapps.net

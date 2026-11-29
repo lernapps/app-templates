@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v1.schema.json
+title:
+  de: Funktionen
+  en: Functions
+blocks:
+  - type: section
+    id: summe
+    title:
+      de: Summe und Bedingung
+      en: Sum and condition
+    blocks:
+      - type: text
+        text:
+          de: Eine Funktion wie SUMME rechnet mit einem Bereich. WENN wählt nach einer Bedingung einen von zwei Werten. Das Bild zeigt, welche Zelle aus welcher liest, und die Rechenschritte der Formel in D6.
+          en: A function like SUM works with a range. IF picks one of two values by a condition. The picture shows which cell reads from which, and the steps of the formula in D6.
+      - type: vue-component
+        component: Datenfluss
+        props:
+          name: { de: Datenfluss der Kasse, en: Data flow of the till }
+          expand: D6
+          names:
+            - { cell: D5, text: { de: Summe, en: Sum } }
+          cells:
+            - { cell: D2, value: 100 }
+            - { cell: D3, value: 93 }
+            - { cell: D4, value: 120 }
+            - { cell: D5, formula: "=SUM(D2:D4)" }
+            - { cell: D6, formulaText: { de: '=IF(D5>=300,"Ziel","weiter")', en: '=IF(D5>=300,"goal","go on")' } }
+        nojs:
+          de: D5 liest aus D2, D3 und D4 und ergibt 313. D6 liest aus D5 und zeigt „Ziel“, weil 313 mindestens 300 ist.
+          en: D5 reads from D2, D3 and D4 and gives 313. D6 reads from D5 and shows “goal”, because 313 is at least 300.
+      - type: vue-component
+        component: FormelAufgabe
+        props:
+          tasks:
+            - task:
+                de: Schreib in D5 eine Formel mit SUMME für die Einnahmen aller Stände.
+                en: Write a formula with SUM in D5 for the takings of all stalls.
+              cells:
+                - { cell: D1, text: { de: Einnahmen, en: Takings } }
+                - { cell: D2, value: 100 }
+                - { cell: D3, value: 93 }
+                - { cell: D4, value: 120 }
+              target: D5
+              solution: "=SUM(D2:D4)"
+              require: [SUM]
+              vary: [D2, D3, D4]
+              hidden:
+                - values: [10, 20, 30]
+              mistakes:
+                - pattern: "^=D2\\+D3$"
+                  message:
+                    de: D4 fehlt noch.
+                    en: D4 is still missing.
+            - task:
+                de: Schreib in D6 eine Formel, die „Ziel“ zeigt, wenn D5 mindestens 300 ist, sonst „weiter“.
+                en: Write a formula in D6 that shows “goal” when D5 is at least 300, else “go on”.
+              cells:
+                - { cell: D2, value: 100 }
+                - { cell: D3, value: 93 }
+                - { cell: D4, value: 120 }
+                - { cell: D5, formula: "=SUM(D2:D4)" }
+              target: D6
+              solution: '=IF(D5>=300,"goal","go on")'
+              solutionText: { de: '=IF(D5>=300,"Ziel","weiter")', en: '=IF(D5>=300,"goal","go on")' }
+              vary: [D2, D3, D4]
+              hidden:
+                - values: [50, 60, 70]
+                - values: [100, 100, 100]
+        examples:
+          accepted:
+            - seed: 1
+              answer: { formula: "=SUMME(D2:D4)", lang: de }
+            - seed: 2
+              answer: { formula: '=WENN(D5>=300;"Ziel";"weiter")', lang: de }
+          rejected:
+            - seed: 1
+              answer: { formula: "=D2+D3+D4", lang: de }
+            - seed: 2
+              answer: { formula: '=WENN(D5>300;"Ziel";"weiter")', lang: de }
+  - type: section
+    id: uebung
+    title:
+      de: Übung
+      en: Exercise
+    blocks:
+      - type: true-false
+        id: summe-bereich
+        text:
+          de: SUMME(D2:D4) rechnet D2+D3+D4.
+          en: SUM(D2:D4) works out D2+D3+D4.
+        answer: true
+        explanation:
+          de: Der Bereich D2:D4 umfasst die Zellen D2, D3 und D4.
+          en: The range D2:D4 covers the cells D2, D3 and D4.

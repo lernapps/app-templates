@@ -77,6 +77,18 @@
       "types": "./runtime/explainer/engines/sql-logic.ts",
       "default": "./dist/explainer-engine-sql-logic.mjs"
     },
+    "./explainer/components/spreadsheet": {
+      "types": "./runtime/explainer/components/spreadsheet.ts",
+      "default": "./dist/explainer-spreadsheet.mjs"
+    },
+    "./explainer/components/spreadsheet-logic": {
+      "types": "./runtime/explainer/components/spreadsheet-logic.ts",
+      "default": "./dist/explainer-spreadsheet-logic.mjs"
+    },
+    "./explainer/components/spreadsheet-formula": {
+      "types": "./runtime/explainer/components/spreadsheet-formula.ts",
+      "default": "./dist/explainer-spreadsheet-formula.mjs"
+    },
     "./interactive": {
       "types": "./runtime/interactive/interactive.ts",
       "default": "./dist/interactive.mjs"
