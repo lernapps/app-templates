@@ -199,8 +199,44 @@ contains the required functions. The built-in reasons explain errors in reading 
 separator, a function's name in the other language), error values, a fixed number instead of a reference, a `$`
 missing or too many, a wrong copy, a missing function and a different text. Its examples are
 `{ formula, lang }` objects. The build reports the building block's size; its budget is 20 kB gzipped, apart from
-the component's own 20 kB. The example is the fixture
-[`test/fixtures/explainer-spreadsheet`](../test/fixtures/explainer-spreadsheet/app.yaml).
+the component's own 20 kB. `texts` in the block (a list of `{ id, text }`) replaces built-in texts in the feedback
+too; `spaced: true` writes the solution with a space after each separator. A short example, the fixture
+[`test/fixtures/explainer-spreadsheet`](../test/fixtures/explainer-spreadsheet/app.yaml) in this repository has more:
+
+```vue
+<!-- src/components/FormelAufgabe.vue: the props of the tasks as in the fixture, abridged here -->
+<script setup lang="ts">
+import { computed } from "vue";
+import { SpreadsheetExercise, type FormulaAnswer } from "@lernapps/app-templates/explainer/components/spreadsheet";
+import { generate } from "./FormelAufgabe.ts";
+// tasks: declared inline with its fields, as in the fixture (the build reads the prop types here)
+const props = defineProps<{ tasks: { task: string; target: string /* … */ }[]; seed: number; checked: boolean; lang: string }>();
+const emit = defineEmits<{ answer: [FormulaAnswer | undefined] }>();
+const task = computed(() => generate(props.seed, props));
+</script>
+<template>
+  <SpreadsheetExercise :task="task" :checked="checked" :lang="lang" @answer="(a) => emit('answer', a)" />
+</template>
+```
+
+```yaml
+- type: vue-component
+  component: FormelAufgabe
+  props:
+    tasks:
+      - task: { de: Rechne in B4 die Summe von B2 und B3., en: Work out the sum of B2 and B3 in B4. }
+        cells: [{ cell: B2, value: 4 }, { cell: B3, value: 6 }]
+        target: B4
+        solution: =SUM(B2:B3)
+        require: [SUM]
+        vary: [B2, B3]
+        hidden: [{ values: [7, 1] }]
+  examples:
+    accepted: [{ answer: { formula: "=SUMME(B2:B3)", lang: de } }]
+    rejected: [{ answer: { formula: "=10", lang: de } }]
+```
+
+The fixture shows the full declaration of the wrapper's props.
 
 ## AI tutor
 

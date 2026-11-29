@@ -65,7 +65,21 @@ export interface SpreadsheetTaskProps {
 /** The props of a spreadsheet exercise component that its logic reads. */
 export interface SpreadsheetProps {
   tasks: readonly SpreadsheetTaskProps[];
+  /**
+   * The app's own texts, in the page's language, replacing built-in ones: by id, or as a list of { id, text } (a block
+   * gives them as such a list, as the component's prop texts).
+   */
+  texts?: Texts | readonly { id: string; text: string }[];
 }
+
+/** The texts of a block's props, by id. */
+const ownTexts = (props: SpreadsheetProps | undefined): Texts => {
+  const given = props?.texts;
+  if (given === undefined) return {};
+  return Array.isArray(given)
+    ? Object.fromEntries((given as readonly { id: string; text: string }[]).map((one) => [one.id, one.text]))
+    : (given as Texts);
+};
 
 /** A task: the block's task of its number, with its index. */
 export interface SpreadsheetTask {
@@ -95,6 +109,8 @@ export interface SpreadsheetOptions {
   functions?: Functions;
   /** The app's own texts by language and id, replacing built-in ones. */
   texts?: Readonly<Record<string, Texts>>;
+  /** Whether formulas the page shows (solution, tutor) have a space after each separator, for reading. */
+  spaced?: boolean;
 }
 
 export const isFormulaAnswer = (answer: unknown): answer is FormulaAnswer =>
@@ -124,8 +140,11 @@ export function spreadsheetExercise(options: readonly string[] | SpreadsheetOpti
     languages,
     functions = {},
     texts = {},
+    spaced = false,
   } = Array.isArray(options) ? { languages: options as readonly string[] } : (options as SpreadsheetOptions);
-  const t = (lang: string, id: string, values?: Record<string, string>) => textIn(lang, id, values, texts[lang]);
+  // the block's texts before the module's, before the built-in ones
+  const t = (lang: string, id: string, values?: Record<string, string>, props?: SpreadsheetProps) =>
+    textIn(lang, id, values, { ...texts[lang], ...ownTexts(props) });
   const targets = (task: SpreadsheetTask) => [task.target, ...task.copyTo].map((cell) => cell.toUpperCase());
 
   /** The numbers of each sheet: the one shown first, then the hidden ones. */
@@ -229,9 +248,9 @@ export function spreadsheetExercise(options: readonly string[] | SpreadsheetOpti
   const same = (a: { col: number; row: number }, b: { col: number; row: number }) => a.col === b.col && a.row === b.row;
 
   /** The message for a wrong answer: the app's for its mistake, else what is wrong with it. */
-  function reason(task: SpreadsheetTask, answer: unknown, _props: SpreadsheetProps, lang: string): string | undefined {
+  function reason(task: SpreadsheetTask, answer: unknown, props: SpreadsheetProps, lang: string): string | undefined {
     if (!isFormulaAnswer(answer)) return undefined;
-    const say = (id: string, values?: Record<string, string>) => dollars(t(lang, id, values));
+    const say = (id: string, values?: Record<string, string>) => dollars(t(lang, id, values, props));
     const own = task.mistakes.find((one) => one.pattern !== undefined && matches(one.pattern, answer.formula));
     if (own !== undefined && own.message.trim() !== "") return own.message;
     const parsed = parse(answer.formula, answer.lang, functions);
@@ -278,7 +297,7 @@ export function spreadsheetExercise(options: readonly string[] | SpreadsheetOpti
   }
 
   /** The sheet as a list and the task's solution, in restricted Markdown, for the page without JavaScript. */
-  function describe(task: SpreadsheetTask, _props: SpreadsheetProps, lang: string) {
+  function describe(task: SpreadsheetTask, props: SpreadsheetProps, lang: string) {
     const sheet = build(task.cells, lang, {}, functions);
     const run = evaluator(sheet, lang, functions);
     const lines = task.cells.map((def) => {
@@ -287,17 +306,17 @@ export function spreadsheetExercise(options: readonly string[] | SpreadsheetOpti
       const value = asText(run.value(cell), lang);
       return content?.kind === "formula" ? `- ${cell}: ${content.text} (${value})` : `- ${cell}: ${value}`;
     });
-    lines.push(`- ${task.target}: ${t(lang, "your-formula")}`);
+    lines.push(`- ${task.target}: ${t(lang, "your-formula", undefined, props)}`);
     const [first, last] = [task.copyTo[0], task.copyTo.at(-1)];
-    const copied = first === undefined ? "" : " " + t(lang, "copied", { from: first, to: last ?? first });
+    const copied = first === undefined ? "" : " " + t(lang, "copied", { from: first, to: last ?? first }, props);
     return {
       task: escapeMarkdown(task.task) + "\n\n" + lines.map(escapeMarkdown).join("\n"),
-      solution: escapeMarkdown("=" + write(solutionNode(task), lang, functions) + copied),
+      solution: escapeMarkdown("=" + write(solutionNode(task), lang, functions, spaced) + copied),
     };
   }
 
   /** What "Prüfen" says before the learner typed a formula. */
-  const unanswered = (_props: SpreadsheetProps, lang: string): string => t(lang, "unanswered");
+  const unanswered = (props: SpreadsheetProps, lang: string): string => t(lang, "unanswered", undefined, props);
 
   /** For a tutor's table of the tasks: the task once, with its text as the input. */
   const template = (_props: SpreadsheetProps, _lang: string): string => "{task}";
@@ -307,7 +326,9 @@ export function spreadsheetExercise(options: readonly string[] | SpreadsheetOpti
   /** An answer as the learner writes it on a page in `lang`. */
   function show(answer: FormulaAnswer, _task?: SpreadsheetTask, _props?: SpreadsheetProps, lang = answer.lang): string {
     const parsed = parse(answer.formula, answer.lang, functions);
-    return parsed.ok && answer.lang !== lang ? "=" + write(parsed.node, lang, functions) : answer.formula;
+    return parsed.ok && (answer.lang !== lang || spaced)
+      ? "=" + write(parsed.node, lang, functions, spaced)
+      : answer.formula;
   }
 
   const inLanguages = (id: string) => Object.fromEntries(languages.map((lang) => [lang, t(lang, id)]));

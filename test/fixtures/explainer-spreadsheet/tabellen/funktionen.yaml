@@ -78,6 +78,27 @@ blocks:
               answer: { formula: "=D2+D3+D4", lang: de }
             - seed: 2
               answer: { formula: '=WENN(D5>300;"Ziel";"weiter")', lang: de }
+      # a sheet of one column: up and down by the arrow keys (#494)
+      - type: vue-component
+        component: Rechenblatt
+        props:
+          name: { de: Einkaufsliste, en: Shopping list }
+          editable: false
+          start: A1
+          cells:
+            - { cell: A1, value: 3 }
+            - { cell: A2, value: 4 }
+            - { cell: A3, value: 5 }
+            - { cell: A4, value: 6 }
+            - { cell: A5, value: 7 }
+            - { cell: A6, value: 8 }
+            - { cell: A7, value: 9 }
+            - { cell: A8, value: 10 }
+            - { cell: A9, value: 11 }
+            - { cell: A10, formula: "=SUM(A1:A9)" }
+        nojs:
+          de: Eine Spalte mit den Zahlen 3 bis 11 in A1 bis A9; A10 rechnet =SUMME(A1:A9) und ergibt 63.
+          en: One column with the numbers 3 to 11 in A1 to A9; A10 works out =SUM(A1:A9), which gives 63.
   - type: section
     id: uebung
     title:

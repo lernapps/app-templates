@@ -4284,8 +4284,11 @@ dialog.explainer-read-aloud-dialog::backdrop {
   text-align: center;
 }
 
+/* the row numbers: "10" stays on one line at 360 px */
 .explainer-sheet-grid th:first-child {
   width: 1.4rem;
+  min-width: 2ch;
+  white-space: nowrap;
 }
 
 .explainer-sheet-grid td {

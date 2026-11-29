@@ -376,8 +376,10 @@ export function numberText(value: number, lang: string): string {
 }
 
 /** A formula's tree as text in the notation of `lang`, without its "=". */
-export function write(node: Node, lang: string, functions: Functions = {}): string {
+export function write(node: Node, lang: string, functions: Functions = {}, spaced = false): string {
   const n = notation(lang, functions);
+  // spaced: a space after each separator of arguments, for reading (=SUMME(B2; C2)); the same formula
+  const separator = spaced ? `${n.separator} ` : n.separator;
   const go = (k: Node): string => {
     switch (k.kind) {
       case "number":
@@ -399,7 +401,7 @@ export function write(node: Node, lang: string, functions: Functions = {}): stri
       case "call":
       case "unknown": {
         const name = k.kind === "call" ? (n.names[k.name] ?? k.name) : k.name;
-        const args = k.args.map(go).join(n.separator);
+        const args = k.args.map(go).join(separator);
         return k.kind === "unknown" && k.args.length === 0 ? name : `${name}(${args})`;
       }
     }
