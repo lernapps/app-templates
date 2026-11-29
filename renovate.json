@@ -1,4 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>lernapps/tooling"]
+  "extends": ["github>lernapps/tooling"],
+  "packageRules": [
+    {
+      "description": "The vetted SQL engine (dec-vetted-engine) moves only with a new decision: its version is pinned in runtime/explainer/engines/sql-build.ts, the peer dependency and the CI job of the SQL fixture.",
+      "matchPackageNames": ["@duckdb/duckdb-wasm"],
+      "enabled": false
+    }
+  ]
 }

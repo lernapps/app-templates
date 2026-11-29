@@ -34,6 +34,8 @@ export default defineConfig({
   },
   test: {
     include: ["test/**/*.test.ts"],
+    // the SQL fixture's own test needs the modules the explainer's plugin writes: its CI job runs it in the app
+    exclude: ["test/fixtures/explainer-sql/**", "test/.sql-app-*/**", "**/node_modules/**"],
   },
   pack: {
     // What apps import: the engine (browser), the build step and the end-to-end tests (Node), and the questions the
@@ -52,6 +54,10 @@ export default defineConfig({
       "explainer-e2e": "runtime/explainer/e2e.ts",
       // the hydration of an explainer's components, which the build step points the islands module of a page to
       "explainer-islands": "runtime/explainer/islands.ts",
+      // the vetted SQL engine (dec-vetted-engine): in the browser, and the logic of an SQL exercise; both import the
+      // modules the build step writes for an app that declares engines: [sql]
+      "explainer-engine-sql": "runtime/explainer/engines/sql.ts",
+      "explainer-engine-sql-logic": "runtime/explainer/engines/sql-logic.ts",
       interactive: "runtime/interactive/interactive.ts",
       "interactive-plugin": "runtime/interactive/plugin.ts",
       "interactive-e2e": "runtime/interactive/e2e.ts",
@@ -59,6 +65,7 @@ export default defineConfig({
     format: "esm",
     platform: "node",
     dts: false,
+    external: [/^virtual:lernapps\//],
   },
   staged: {
     // The pre-commit hook (.vite-hooks/pre-commit) formats and fixes the staged files of the runtime package and checks

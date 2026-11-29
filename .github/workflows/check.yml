@@ -168,15 +168,17 @@ jobs:
   # two pages in German and English with two section levels, every block type on every page and every exercise type
   # (test/fixtures/explainer-all-blocks, with an open task on every page and a scope); and a short history app with one chapter, which the navigation hides
   # (test/fixtures/explainer-history: timeline, quote, definition, an ordering exercise, a generated exercise from a
-  # data file, and a component, a figure whose levels the learner labels, with its logic module and its test). The
-  # build, the checks of the built app, the unit tests and the end-to-end tests of every explainer pass on both.
+  # data file, and a component, a figure whose levels the learner labels, with its logic module and its test); and an
+  # app with the vetted SQL engine (test/fixtures/explainer-sql, dec-vetted-engine: an SQL exercise on a database and a
+  # hidden one). The build, the checks of the built app, the unit tests and the end-to-end tests of every explainer
+  # pass on each.
   explainer-fixtures:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     strategy:
       fail-fast: false
       matrix:
-        fixture: [explainer-all-blocks, explainer-history]
+        fixture: [explainer-all-blocks, explainer-history, explainer-sql]
     name: ${{ matrix.fixture }}
     runs-on: ubuntu-latest
     steps:
@@ -189,6 +191,10 @@ jobs:
       - run: npm install --no-audit --no-fund
         working-directory: explainer
       - run: rm -r src/app.yaml src/prozent && cp -r "../test/fixtures/${{ matrix.fixture }}/." src/
+        working-directory: explainer
+      # the SQL fixture declares engines: [sql], which needs the engine in the version vetted (dec-vetted-engine)
+      - if: matrix.fixture == 'explainer-sql'
+        run: npm install --save-dev --save-exact --no-audit --no-fund @duckdb/duckdb-wasm@1.32.0
         working-directory: explainer
       - run: npx lernapps check --pre-push
         working-directory: explainer

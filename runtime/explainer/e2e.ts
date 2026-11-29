@@ -126,7 +126,7 @@ async function runAssessment(page: Page, app: Outline, assessment: AssessmentOut
           (node, [name, seed]) => node.dispatchEvent(new CustomEvent(String(name), { detail: { seed } })),
           [ASSESSMENT_TASK_EVENT, example.seed ?? 1] as const,
         );
-        await element.evaluate(emitAnswer, example.answer);
+        await answerComponent(element, component, example.answer);
         continue;
       }
       const exercise = content?.exercises.find((candidate) => candidate.id === item.id);
@@ -706,6 +706,11 @@ async function checkComponents(page: Page, item: PageOutline): Promise<void> {
       );
       await expect(details).not.toHaveAttribute("open");
     } else await expect(nojs, "the component replaces its nojs text").toBeHidden();
+    if (component.engine === "sql") {
+      await checkSqlComponent(page, item, index, component.name);
+      await page.goto(`./${item.url}`);
+      await expect(element).toHaveAttribute("data-hydrated", "");
+    }
     if (!component.exercise) continue;
     // a card with the label of an exercise, as every exercise has
     await expect(element.locator(":scope > .explainer-exercise-label")).toHaveText(messageOf("de", "exerciseLabel"));
@@ -744,7 +749,7 @@ async function checkComponents(page: Page, item: PageOutline): Promise<void> {
       await page.goto(`./${item.url}`);
       await expect(element).toHaveAttribute("data-hydrated", "");
       await showSeed(page, component, example.seed);
-      await element.evaluate(emitAnswer, example.answer);
+      await answerComponent(element, component, example.answer);
       await expect(check).toBeEnabled();
       await check.click();
       await expect(feedback, `${component.name}: the feedback on the ${kind} example`).toHaveText(
@@ -774,7 +779,7 @@ async function checkComponents(page: Page, item: PageOutline): Promise<void> {
       expect((await solution.locator(".explainer-component-solution-text").textContent())?.trim()).not.toBe("");
       // the answer changes: "Prüfen" is ready again; "Richtig!" and the solution go, as they held only for the answer
       // checked, and a wrong answer's feedback stays, as the hint to correct it, with "Lösung zeigen" again
-      await element.evaluate(emitAnswer, example.answer);
+      await answerComponent(element, component, example.answer);
       await expect(check, `${component.name}: "Prüfen" is ready for the changed answer`).toBeEnabled();
       await expect(solution, `${component.name}: the solution goes once the answer changes`).toBeHidden();
       if (kind === "accepted") {
@@ -793,6 +798,75 @@ async function checkComponents(page: Page, item: PageOutline): Promise<void> {
     await checkTaskNumber(page, item, component);
   }
   expect(errors, `${item.url}: no console error`).toEqual([]);
+}
+
+/**
+ * Gives `answer` to the exercise component in `element` as a learner does: an SQL exercise's query typed and run (it
+ * emits the query with its results), any other emitted as the component itself emits it.
+ */
+async function answerComponent(
+  element: Locator,
+  component: ComponentOutline | undefined,
+  answer: unknown,
+): Promise<void> {
+  if (component?.engine !== "sql" || typeof answer !== "string") {
+    await element.evaluate(emitAnswer, answer);
+    return;
+  }
+  const query = element.locator(".explainer-sql");
+  const before = Number(await query.getAttribute("data-runs"));
+  await element.locator(".explainer-sql-input").fill(answer);
+  await element.locator(".explainer-sql-run").click();
+  await expect(query, `${component.name}: the query ran`).toHaveAttribute("data-runs", String(before + 1), {
+    timeout: 30_000,
+  });
+}
+
+/**
+ * With JavaScript, an SQL component (dec-vetted-engine): nothing of the engine loads with the page, and its size is
+ * said before the first run; the first run loads it from the app's own origin and shows the result as a table with
+ * its caption; a query with an error says so with the engine's message, also when it is run with Ctrl+Enter; a query
+ * that would read from another host fails and sends no request.
+ */
+async function checkSqlComponent(page: Page, item: PageOutline, index: number, name: string): Promise<void> {
+  const requests: string[] = [];
+  page.on("request", (request) => requests.push(request.url()));
+  await page.goto(`./${item.url}`);
+  const element = page.locator("main .explainer-component").nth(index);
+  await expect(element, `${name} hydrates`).toHaveAttribute("data-hydrated", "");
+  const engine = (url: string) => /duckdb|\.wasm(\?|$)/.test(url);
+  expect(requests.filter(engine), `${item.url}: ${name} loads no engine before a click`).toEqual([]);
+  const query = element.locator(".explainer-sql");
+  await expect(query.locator(".explainer-sql-note"), `${name} says what the first run loads`).toContainText("MB");
+  const input = query.locator(".explainer-sql-input");
+  await expect(input, `${name}: the field has a label`).toHaveAccessibleName(/SQL/);
+  const run = async (sql: string, keys = false) => {
+    const before = Number(await query.getAttribute("data-runs"));
+    await input.fill(sql);
+    if (keys) await input.press("Control+Enter");
+    else await query.locator(".explainer-sql-run").click();
+    await expect(query, `${name}: the query ran`).toHaveAttribute("data-runs", String(before + 1), {
+      timeout: 30_000,
+    });
+  };
+  // a query with an error, run with Ctrl+Enter: the engine's message, in an alert
+  await run("SELEC 1", true);
+  await expect(query.locator(".explainer-sql-error[role=alert]"), `${name}: an error says so`).toContainText(
+    /syntax|parser/i,
+  );
+  // a query that would read from another host: an error, and no request leaves the origin
+  await run("SELECT * FROM read_csv('https://example.org/x.csv')");
+  await expect(query.locator(".explainer-sql-error[role=alert]")).toBeVisible();
+  // a query with a result: a table with its caption, a column header per column
+  await run("SELECT 1 AS eins, 'a' AS zwei");
+  const table = query.locator(".explainer-sql-result table");
+  await expect(table.locator("caption"), `${name}: the result has its caption`).toContainText("1");
+  await expect(table.locator("th[scope=col]")).toHaveText(["eins", "zwei"]);
+  await expect(table.locator("tbody td")).toHaveText(["1", "a"]);
+  const origin = new URL(page.url()).origin;
+  const away = requests.filter((url) => !url.startsWith(origin) && !url.startsWith("data:"));
+  expect(away, `${item.url}: ${name} reaches no other host`).toEqual([]);
+  expect(requests.some(engine), `${item.url}: ${name} loads the engine from the app's own origin`).toBe(true);
 }
 
 /** The instance of the component in an island: the child of the explainer's wrapper for an exercise component. */
@@ -834,7 +908,7 @@ async function answerRejected(page: Page, component: ComponentOutline): Promise<
   }
   await showSeed(page, component, example.seed);
   const element = page.locator(`[id="${component.id}"]`);
-  await element.evaluate(emitAnswer, example.answer);
+  await answerComponent(element, component, example.answer);
   await element.locator(":scope > form.explainer-component-form .question-check").click();
   return Number(new URL(page.url()).searchParams.get(component.id));
 }
@@ -2008,8 +2082,9 @@ function explainerSuite(root: string, part: "content" | "runtime"): void {
               if (example === undefined) continue;
               const element = view.locator(`[data-key="${item.key}"] .explainer-component`);
               await expect(element).toHaveAttribute("data-hydrated", "");
-              await element.evaluate(emitAnswer, example.answer);
-              await element.evaluate(emitAnswer, undefined);
+              await answerComponent(element, component, example.answer);
+              if (component?.engine === "sql") await element.locator(".explainer-sql-input").fill("");
+              else await element.evaluate(emitAnswer, undefined);
             }
             // each component has ids of its own
             const ids = await view.locator("[id]").evaluateAll((nodes) => nodes.map((node) => node.id));
