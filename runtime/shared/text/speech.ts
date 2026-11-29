@@ -6,7 +6,8 @@
 import untyped from "speech-rule-engine";
 import { escape } from "../html.ts";
 import { isLanguage, LANGUAGES } from "../languages.ts";
-import { FORMULA, renderFormula } from "./formula.ts";
+import { renderFormula } from "./formula.ts";
+import { pieces } from "./pieces.ts";
 
 /** The part of Speech Rule Engine that this file uses. */
 interface Engine {
@@ -43,7 +44,10 @@ export function renderSpokenFormula(tex: string, display: boolean, lang: string)
  * for a name to be made of.
  */
 export function formulaAlternative(text: string, lang: string): string | undefined {
-  const formulas = [...text.matchAll(FORMULA)];
-  if (formulas.length === 0 || text.replace(FORMULA, "").trim() !== "") return undefined;
-  return formulas.map((formula) => speakFormula(formula[1] ?? "", lang)).join(" ");
+  const all = pieces(text);
+  const formulas = all.filter((piece) => piece.kind === "formula");
+  if (formulas.length === 0 || all.some((piece) => piece.kind !== "formula" && piece.text.trim() !== "")) {
+    return undefined;
+  }
+  return formulas.map((formula) => speakFormula(formula.text, lang)).join(" ");
 }

@@ -29,6 +29,9 @@ Chapters of pages that explain a topic, with exercises on every page. Every page
   way to the solution. They can use roots, powers, trigonometry and chemical formulas from a data file. The build
   tests them over fixed seeds. Without JavaScript, three worked tasks show with their solutions. How to write them is
   in the [schema](../runtime/explainer/explainer.v1.schema.json) (`$defs/generated`).
+- Formulas in texts are `$…$`. A dollar sign that is no formula is `\$`, in every text, so a cell reference shows as
+  `\$D\$4`. In an exercise's texts (question, options, info, explanation, generated, feedback) `` `$D$4` `` shows as
+  code and is never a formula either.
 - Task numbers: every generated exercise and exercise component numbers its different tasks, up to 67. The page shows
   "Aufgabe Nr. <n>" and "Neue Aufgabe". The address holds the number of each exercise (`?<id>=<n>`), so a link opens
   the same tasks, for example in class. An exercise starts at a random number, or at 1 with `tasks: { start: first }`

@@ -293,7 +293,8 @@ const json = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c");
 
 /** The texts of a question that hold a formula, $…$. */
 function formulaTexts(value: unknown): string[] {
-  if (typeof value === "string") return value.includes("$") && /\$[^$\n]+\$/.test(value) ? [value] : [];
+  // a formula, an escaped $ or code: what the build renders (renderWithFormulas)
+  if (typeof value === "string") return /\$[^$\n]+\$|\\\$|`[^`\n]+`/.test(value) ? [value] : [];
   if (Array.isArray(value)) return value.flatMap(formulaTexts);
   if (typeof value === "object" && value !== null) return Object.values(value).flatMap(formulaTexts);
   return [];

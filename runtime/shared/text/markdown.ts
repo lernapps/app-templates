@@ -4,6 +4,7 @@
 // too. Rendered at build time; formulas become MathML.
 import { Marked, type Token, type Tokens } from "marked";
 import { FORMULA, formulaProblem, renderFormula } from "./formula.ts";
+import { formulasOf, pieces } from "./pieces.ts";
 import { renderSpokenFormula } from "./speech.ts";
 import { escape } from "../html.ts";
 
@@ -175,25 +176,29 @@ export function renderInline(source: string, resolve: (href: string) => string, 
 /** A plain text as HTML. */
 export const plain = escape;
 
-/** A plain text as HTML in which only $…$ is a formula (MathML); everything else stays text, as in a quiz. */
+/**
+ * A plain text as HTML in which only $…$ is a formula (MathML), `…` is code and \$ a dollar sign (pieces.ts); everything
+ * else stays text, as in a quiz.
+ */
 export function renderWithFormulas(text: string, lang?: string): string {
-  let html = "";
-  let from = 0;
-  for (const match of text.matchAll(FORMULA)) {
-    const tex = match[1] ?? "";
-    html +=
-      escape(text.slice(from, match.index)) +
-      (lang === undefined ? renderFormula(tex, false) : renderSpokenFormula(tex, false, lang));
-    from = match.index + match[0].length;
-  }
-  return html + escape(text.slice(from));
+  return pieces(text)
+    .map((piece) =>
+      piece.kind === "text"
+        ? escape(piece.text)
+        : piece.kind === "code"
+          ? `<code>${escape(piece.text)}</code>`
+          : lang === undefined
+            ? renderFormula(piece.text, false)
+            : renderSpokenFormula(piece.text, false, lang),
+    )
+    .join("");
 }
 
 /** What is wrong with the formulas $…$ of a plain text; none when each is in the command list and parses. */
 export function formulaProblems(text: string): string[] {
-  return [...text.matchAll(FORMULA)].flatMap((match) => {
-    const problem = formulaProblem(match[1] ?? "");
-    return problem === undefined ? [] : [`$${match[1]}$: ${problem}`];
+  return formulasOf(text).flatMap((tex) => {
+    const problem = formulaProblem(tex);
+    return problem === undefined ? [] : [`$${tex}$: ${problem}`];
   });
 }
 

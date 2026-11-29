@@ -4,6 +4,7 @@
 // numbers, letters, + − = < >, \cdot \times \div, parentheses and \frac{…}{…} (not within another), as the MathML Temml gives for the same
 // formula. Anything else is a problem the build reports; the browser then shows the text as written.
 import { escape } from "../html.ts";
+import { formulasOf, pieces } from "./pieces.ts";
 
 const OPERATORS: Readonly<Record<string, string>> = {
   "+": "+",
@@ -81,35 +82,34 @@ function formula(tex: string): string {
   return `<math>${group(html)}</math>`;
 }
 
-const FORMULA = /\$((?:\\.|[^\\$\n])+?)\$/g;
-
-/** A plain text as HTML in which $…$ is a formula as far as this renders it; the rest, and any other $…$, stays text. */
+/**
+ * A plain text as HTML in which $…$ is a formula as far as this renders it, `…` code and \$ a dollar sign (pieces.ts);
+ * the rest, and any other $…$, stays text.
+ */
 export function fractionHtml(text: string): string {
-  let html = "";
-  let from = 0;
-  for (const match of text.matchAll(FORMULA)) {
-    let shown: string;
-    try {
-      shown = formula(match[1] ?? "");
-    } catch (error) {
-      if (!(error instanceof Unsupported)) throw error;
-      continue;
-    }
-    html += escape(text.slice(from, match.index)) + shown;
-    from = match.index + match[0].length;
-  }
-  return html + escape(text.slice(from));
+  return pieces(text)
+    .map((piece) => {
+      if (piece.kind === "text") return escape(piece.text);
+      if (piece.kind === "code") return `<code>${escape(piece.text)}</code>`;
+      try {
+        return formula(piece.text);
+      } catch (error) {
+        if (!(error instanceof Unsupported)) throw error;
+        return escape(`$${piece.text}$`);
+      }
+    })
+    .join("");
 }
 
 /** What is wrong with the formulas $…$ of a feedback text; none when each is in the part this renders. */
 export function fractionProblems(text: string): string[] {
-  return [...text.matchAll(FORMULA)].flatMap((match) => {
+  return formulasOf(text).flatMap((tex) => {
     try {
-      formula(match[1] ?? "");
+      formula(tex);
       return [];
     } catch (error) {
       if (!(error instanceof Unsupported)) throw error;
-      return [`$${match[1]}$: ${error.message}; feedback may use only ${ALLOWED}`];
+      return [`$${tex}$: ${error.message}; feedback may use only ${ALLOWED}`];
     }
   });
 }
