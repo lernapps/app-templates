@@ -711,7 +711,9 @@ async function checkComponents(page: Page, item: PageOutline): Promise<void> {
       await expect(details).not.toHaveAttribute("open");
     } else await expect(nojs, "the component replaces its nojs text").toBeHidden();
     if (component.engine === "sql") {
-      await checkSqlComponent(page, item, index, component.name, component.exercise);
+      // the engine and its checks once per page, at its first SQL field; each other field its own markup
+      const first = item.components.findIndex((one) => one.engine === "sql") === index;
+      await checkSqlComponent(page, item, index, component.name, component.exercise, first);
       await page.goto(`./${item.url}`);
       await expect(element).toHaveAttribute("data-hydrated", "");
     }
@@ -846,6 +848,7 @@ async function checkSqlComponent(
   index: number,
   name: string,
   exercise: boolean,
+  first = true,
 ): Promise<void> {
   const requests: string[] = [];
   page.on("request", (request) => requests.push(request.url()));
@@ -861,6 +864,8 @@ async function checkSqlComponent(
   await expect(query.locator(".explainer-sql-note"), `${name} says what the first run loads`).toContainText("MB");
   const input = query.locator(".explainer-sql-input");
   await expect(input, `${name}: the field has a label`).toHaveAccessibleName(/SQL/);
+  // the engine is the same for every field of the page: its runs at the first field
+  if (!first) return;
   if (exercise) {
     // "Prüfen" while the first run still loads the engine: it waits, rather than asking for a query
     await input.fill("SELECT 1");
@@ -909,6 +914,25 @@ async function checkSqlComponent(
   const away = requests.filter((url) => !url.startsWith(origin) && !url.startsWith("data:"));
   expect(away, `${item.url}: ${name} reaches no other host`).toEqual([]);
   expect(requests.some(engine), `${item.url}: ${name} loads the engine from the app's own origin`).toBe(true);
+  // another field of the page runs on the same engine: no second load of its WebAssembly (#505)
+  const fields = page.locator("main .explainer-sql");
+  if ((await fields.count()) > 1) {
+    const other =
+      (await query.evaluate((node) => [...document.querySelectorAll("main .explainer-sql")].indexOf(node))) === 0
+        ? 1
+        : 0;
+    const field = fields.nth(other);
+    const loads = requests.filter((url) => /\.wasm(\?|$)/.test(url)).length;
+    await field.locator(".explainer-sql-input").fill("SELECT 2 AS zwei");
+    await field.locator(".explainer-sql-run").click();
+    await expect(field, `${name}: another field of the page runs too`).toHaveAttribute("data-runs", "1", {
+      timeout: 30_000,
+    });
+    await expect(field.locator(".explainer-sql-result tbody td")).toHaveText(["2"]);
+    expect(requests.filter((url) => /\.wasm(\?|$)/.test(url)).length, `${item.url}: one engine for every field`).toBe(
+      loads,
+    );
+  }
   if (!exercise) return;
   // without WebAssembly: the component says so, the explainer cannot check, and "Lösung zeigen" leads to the solution
   const context = await page.context().browser()?.newContext({ viewport: page.viewportSize() });
@@ -1802,6 +1826,9 @@ function explainerSuite(root: string, part: "content" | "runtime"): void {
           test(`${item.url}: each component hydrates without a console error (${item.components.map((component) => component.name).join(", ")})`, async ({
             page,
           }) => {
+            // an SQL field loads its engine and databases on its first run, each a few seconds with large data
+            const sql = item.components.filter((component) => component.engine === "sql").length;
+            if (sql > 0) test.setTimeout(30_000 + sql * 30_000);
             await checkComponents(page, item);
             expect(
               (await page.evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)])).filter(

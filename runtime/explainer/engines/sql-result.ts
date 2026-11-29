@@ -70,6 +70,9 @@ export function cellOf(value: unknown, typeId: number, scale = 0): Cell {
   return json(plain);
 }
 
+/** The engine's own name of a column, as SQL writes it: count(*) for its count_star(). */
+const readableColumn = (name: string) => (name === "count_star()" ? "count(*)" : name);
+
 /** The result of an Arrow table, with at most MAX_ROWS rows. */
 export function tableOf(arrow: ArrowTable): Table {
   const fields = arrow.schema.fields;
@@ -78,7 +81,7 @@ export function tableOf(arrow: ArrowTable): Table {
   for (let row = 0; row < Math.min(arrow.numRows, MAX_ROWS); row++) {
     rows.push(fields.map((field, index) => cellOf(children[index]?.get(row), field.type.typeId, field.type.scale)));
   }
-  return { columns: fields.map((field) => field.name), rows, count: arrow.numRows };
+  return { columns: fields.map((field) => readableColumn(field.name)), rows, count: arrow.numRows };
 }
 
 /** Whether `value` is a result table. */
