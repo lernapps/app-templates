@@ -2240,16 +2240,19 @@ function explainerSuite(root: string, part: "content" | "runtime"): void {
         await page.goto(`./${multiSection.url}`);
         const sections = page.locator("main.explainer > section.explainer-section");
         const progress = page.locator(".explainer-progress");
+        // the progress bar is a page's place among the app's content pages: an app with one has none
+        const lessons = (app.pages["de"] ?? []).filter((candidate) => candidate.kind === "page").length;
+        if (lessons < 2) await expect(progress, "one content page, no progress bar").toHaveCount(0);
         const wide = (page.viewportSize()?.width ?? 1280) >= 768;
         if (wide) {
           await expect(sections.nth(0)).toBeVisible();
           await expect(sections.nth(1)).toBeHidden();
-          await expect(progress).toHaveAttribute("aria-valuenow", "1");
+          if (lessons >= 2) await expect(progress).toHaveAttribute("aria-valuenow", "1");
           await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
           await page.locator("main .explainer-step-next").click();
           await expect(sections.nth(0)).toBeHidden();
           await expect(sections.nth(1)).toBeVisible();
-          await expect(progress).toHaveAttribute("aria-valuenow", "2");
+          if (lessons >= 2) await expect(progress).toHaveAttribute("aria-valuenow", "2");
           await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
           await page.locator("main .explainer-stepper-step").first().click();
           await expect(sections.nth(0)).toBeVisible();
@@ -2271,7 +2274,9 @@ function explainerSuite(root: string, part: "content" | "runtime"): void {
           await expect(sections.nth(0)).toBeVisible();
           await expect(sections.nth(1)).toBeVisible();
           await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-          await expect(progress.locator(".explainer-progress-fill")).toHaveAttribute("style", /width:\s*100%/);
+          if (lessons >= 2) {
+            await expect(progress.locator(".explainer-progress-fill")).toHaveAttribute("style", /width:\s*100%/);
+          }
         }
       });
     }
