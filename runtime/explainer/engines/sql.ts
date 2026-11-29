@@ -1,0 +1,336 @@
+// The vetted SQL engine in the browser (@lernapps/app-templates/explainer/engines/sql, dec-vetted-engine): DuckDB-WASM,
+// which only an app that declares engines: [sql] in src/app.yaml gets (sql-build.ts writes virtual:lernapps/sql-engine
+// for it, and fails the build of any other app that imports this module). Nothing of the engine loads with the page:
+// the first "Ausführen" imports it, starts its worker and loads its WebAssembly, both from the app's own origin, then
+// the tables of the databases the page's components use, each into a schema of its name. Then it switches off
+// extensions and access to files and the network and locks its configuration, so that a query reaches no other host
+// and loads nothing more. Each query runs on one database (search_path) in a transaction that is rolled back.
+//
+// SqlQuery is the component an app's own component wraps: a field for the query, "Ausführen" (also Ctrl+Enter), the
+// size the first run loads, said before it, the result as a table with its caption, an error in words of the page's
+// language with the engine's message, and a text when the browser cannot run the engine. With a hidden database it
+// runs each query on both and emits answer with the query and the two results (SqlAnswer), the answer of an SQL
+// exercise (sql-logic.ts); it emits undefined once the query changes, until it runs again.
+import { defineComponent, h, ref, useId, type VNode } from "vue";
+import { databases, engine } from "virtual:lernapps/sql-engine";
+import { tableOf, type ArrowTable, type Cell, type Result, type SqlAnswer, type Table } from "./sql-result.ts";
+
+export type { Cell, Result, SqlAnswer, Table } from "./sql-result.ts";
+
+/** The rows a result shows; the caption says how many it has. */
+export const SHOWN_ROWS = 50;
+
+/** The engine's connection, as far as this module uses it. */
+interface Connection {
+  query(sql: string): Promise<ArrowTable>;
+}
+
+/** Runs one query on one database at a time. */
+interface Runner {
+  databases: ReadonlySet<string>;
+  run(database: string, sql: string): Promise<Result>;
+}
+
+/** The browser cannot run the engine: no WebAssembly, no worker, or the engine did not start. */
+export class EngineUnavailable extends Error {}
+
+/** An identifier, quoted for SQL. */
+const identifier = (name: string) => `"${name.replaceAll('"', '""')}"`;
+/** A string literal for SQL. */
+const literal = (text: string) => `'${text.replaceAll("'", "''")}'`;
+/** The first line of an error's message. */
+const messageOf = (error: unknown) =>
+  (error instanceof Error ? error.message : String(error)).split("\n")[0]?.trim() ?? "";
+
+/** What the engine may do once the tables are loaded: no extensions, no files, no network, nothing to change that. */
+const LOCKED = [
+  "SET autoinstall_known_extensions = false",
+  "SET autoload_known_extensions = false",
+  "SET custom_extension_repository = '/no-extensions'",
+  "SET enable_external_access = false",
+  "SET lock_configuration = true",
+];
+
+let runner: Promise<Runner> | undefined;
+/** The databases the components of the page use, which the engine loads on its first run. */
+const wanted = new Set<string>();
+
+/** Starts the engine with the tables of `names`. */
+async function open(names: ReadonlySet<string>): Promise<Runner> {
+  if (typeof WebAssembly !== "object" || typeof Worker !== "function") throw new EngineUnavailable("no WebAssembly");
+  let connection: Connection;
+  let duckdb: Awaited<ReturnType<typeof engine.load>>;
+  let db: InstanceType<typeof duckdb.AsyncDuckDB>;
+  try {
+    duckdb = await engine.load();
+    db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), new Worker(engine.worker));
+    await db.instantiate(engine.wasm);
+    connection = (await db.connect()) as unknown as Connection;
+  } catch (error) {
+    throw new EngineUnavailable(messageOf(error));
+  }
+  for (const name of names) {
+    const tables = databases[name]?.tables ?? {};
+    await connection.query(`CREATE SCHEMA ${identifier(name)}`);
+    for (const [table, { url }] of Object.entries(tables)) {
+      const response = await fetch(url);
+      if (!response.ok) throw new EngineUnavailable(`${url}: ${response.status}`);
+      // a gzipped table as the engine reads it, unless the server already unpacked it (Content-Encoding: gzip)
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      const file = `${name}/${table}.csv${bytes[0] === 0x1f && bytes[1] === 0x8b ? ".gz" : ""}`;
+      await db.registerFileBuffer(file, bytes);
+      await connection.query(
+        `CREATE TABLE ${identifier(name)}.${identifier(table)} AS SELECT * FROM read_csv(${literal(file)})`,
+      );
+    }
+  }
+  for (const setting of LOCKED) await connection.query(setting);
+  let queue: Promise<unknown> = Promise.resolve();
+  return {
+    databases: names,
+    run(database, sql) {
+      const next = queue.then(async (): Promise<Result> => {
+        await connection.query(`SET search_path = ${literal(database)}`);
+        await connection.query("BEGIN TRANSACTION");
+        try {
+          return tableOf(await connection.query(sql));
+        } catch (error) {
+          return { error: messageOf(error) };
+        } finally {
+          await connection.query("ROLLBACK").catch(() => undefined);
+        }
+      });
+      queue = next.catch(() => undefined);
+      return next;
+    },
+  };
+}
+
+/** The engine with the databases the page's components use, started on first use, again for a database it lacks. */
+async function runnerFor(names: readonly string[]): Promise<Runner> {
+  for (const name of names) wanted.add(name);
+  const current = runner === undefined ? undefined : await runner.catch(() => undefined);
+  if (current !== undefined && names.every((name) => current.databases.has(name))) return current;
+  const opening = open(new Set(wanted));
+  runner = opening;
+  opening.catch(() => (runner = undefined));
+  return opening;
+}
+
+/** Whether the engine has run on this page, so that its size need not be said again. */
+const started = ref(false);
+
+/** The texts of SqlQuery in German and English; another language gets the English ones. */
+const TEXTS = {
+  de: {
+    label: "Deine SQL-Abfrage",
+    run: "Ausführen",
+    keys: "Strg+Enter führt die Abfrage auch aus.",
+    size: (mb: string) => `Beim ersten Ausführen lädt die Seite die Datenbank, etwa ${mb} MB.`,
+    tables: "Tabellen",
+    loading: "Die Datenbank wird geladen …",
+    running: "Die Abfrage läuft …",
+    empty: "Schreibe zuerst eine Abfrage.",
+    result: (count: number, shown: number) =>
+      `Ergebnis: ${count} ${count === 1 ? "Zeile" : "Zeilen"}${count > shown ? `, die ersten ${shown} gezeigt` : ""}`,
+    changed: "Die Abfrage hat sich geändert. Führe sie aus, um ihr Ergebnis zu sehen.",
+    error: "Die Abfrage läuft nicht. Die Datenbank meldet:",
+    unavailable:
+      "Dein Browser kann die Datenbank nicht starten: Sie braucht WebAssembly, das hier fehlt oder abgeschaltet ist. Die Aufgabe und die Tabellen stehen trotzdem hier, du kannst die Abfrage auch auf Papier schreiben.",
+    hiddenError: "Auf den verdeckten Daten läuft die Abfrage nicht:",
+  },
+  en: {
+    label: "Your SQL query",
+    run: "Run",
+    keys: "Ctrl+Enter runs the query too.",
+    size: (mb: string) => `The first run loads the database, about ${mb} MB.`,
+    tables: "Tables",
+    loading: "Loading the database …",
+    running: "Running the query …",
+    empty: "First write a query.",
+    result: (count: number, shown: number) =>
+      `Result: ${count} ${count === 1 ? "row" : "rows"}${count > shown ? `, the first ${shown} shown` : ""}`,
+    changed: "The query has changed. Run it to see its result.",
+    error: "The query does not run. The database says:",
+    unavailable:
+      "Your browser cannot start the database: it needs WebAssembly, which is missing or switched off here. The task and the tables are still here; you can write the query on paper too.",
+    hiddenError: "On the hidden data the query does not run:",
+  },
+} as const;
+
+/** The size of `bytes` in whole MB, rounded up. */
+const megabytes = (bytes: number) => String(Math.max(1, Math.ceil(bytes / 1_000_000)));
+
+/** A cell as the table shows it. */
+const shownCell = (cell: Cell): VNode | string =>
+  cell === null ? h("span", { class: "explainer-sql-null" }, "NULL") : String(cell);
+
+/** The table of a result, with its caption. */
+function resultTable(table: Table, caption: string, captionId: string): VNode {
+  return h("div", { class: "explainer-sql-result", role: "region", "aria-labelledby": captionId, tabindex: 0 }, [
+    h("table", [
+      h("caption", { id: captionId }, caption),
+      h("thead", [
+        h(
+          "tr",
+          table.columns.map((column) => h("th", { scope: "col" }, column)),
+        ),
+      ]),
+      h(
+        "tbody",
+        table.rows.slice(0, SHOWN_ROWS).map((row) =>
+          h(
+            "tr",
+            row.map((cell) => h("td", shownCell(cell))),
+          ),
+        ),
+      ),
+    ]),
+  ]);
+}
+
+/**
+ * A query on a database of the app: the field, "Ausführen" and the result. With `hidden`, it runs each query on that
+ * database too and emits answer with both results.
+ */
+export const SqlQuery = defineComponent({
+  name: "SqlQuery",
+  props: {
+    /** The database the learner sees, by its folder in src/datasets/. */
+    database: { type: String, required: true },
+    /** The database with the same tables that the learner does not see, for an exercise. */
+    hidden: { type: String, default: undefined },
+    /** The page's language, which the explainer gives the app's component as its prop lang. */
+    lang: { type: String, default: "de" },
+    /** The query the field starts with. */
+    initial: { type: String, default: "" },
+    /** Whether the explainer checked the answer the component has now. */
+    checked: { type: Boolean, default: false },
+  },
+  emits: { answer: (_answer: SqlAnswer | undefined) => true },
+  setup(props, { emit }) {
+    const id = useId();
+    const sql = ref(props.initial);
+    const ran = ref<string | undefined>(undefined);
+    const result = ref<Result | undefined>(undefined);
+    const hiddenError = ref<string | undefined>(undefined);
+    const status = ref("");
+    const unavailable = ref(false);
+    const busy = ref(false);
+    // how many runs ended, for the end-to-end tests to wait for one
+    const runs = ref(0);
+    const texts = () => (props.lang === "de" ? TEXTS.de : TEXTS.en);
+    const used = () => (props.hidden === undefined ? [props.database] : [props.database, props.hidden]);
+    const bytes = () => engine.bytes + used().reduce((sum, name) => sum + (databases[name]?.bytes ?? 0), 0);
+
+    async function run(): Promise<void> {
+      const query = sql.value.trim();
+      if (busy.value) return;
+      if (query === "") {
+        status.value = texts().empty;
+        return;
+      }
+      busy.value = true;
+      status.value = started.value ? texts().running : texts().loading;
+      try {
+        const engineRunner = await runnerFor(used());
+        started.value = true;
+        status.value = texts().running;
+        const visible = await engineRunner.run(props.database, query);
+        const hidden = props.hidden === undefined ? visible : await engineRunner.run(props.hidden, query);
+        result.value = visible;
+        ran.value = sql.value;
+        hiddenError.value = "error" in hidden && !("error" in visible) ? hidden.error : undefined;
+        status.value = "error" in visible ? "" : texts().result(visible.count, SHOWN_ROWS);
+        if (props.hidden !== undefined) emit("answer", { sql: query, visible, hidden });
+      } catch (error) {
+        if (error instanceof EngineUnavailable) unavailable.value = true;
+        else result.value = { error: messageOf(error) };
+        status.value = "";
+      } finally {
+        busy.value = false;
+        runs.value++;
+      }
+    }
+
+    function onInput(event: Event): void {
+      sql.value = (event.target as HTMLTextAreaElement).value;
+      if (ran.value !== undefined && props.hidden !== undefined) emit("answer", undefined);
+    }
+
+    function onKeydown(event: KeyboardEvent): void {
+      if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        void run();
+      }
+    }
+
+    return () => {
+      const t = texts();
+      const field = `${id}-sql`;
+      const note = `${id}-note`;
+      const captionId = `${id}-caption`;
+      const tables = databases[props.database]?.tables ?? {};
+      const children: (VNode | undefined)[] = [
+        h("details", { class: "explainer-sql-tables" }, [
+          h("summary", t.tables),
+          h(
+            "ul",
+            Object.entries(tables).map(([table, { columns }]) =>
+              h("li", [h("code", table), ` (${columns.join(", ")})`]),
+            ),
+          ),
+        ]),
+        h("label", { for: field }, t.label),
+        h("textarea", {
+          id: field,
+          class: "explainer-sql-input",
+          value: sql.value,
+          rows: 4,
+          spellcheck: false,
+          autocapitalize: "off",
+          autocomplete: "off",
+          "aria-describedby": note,
+          onInput,
+          onKeydown,
+        }),
+        h("p", { id: note, class: "explainer-sql-note" }, [
+          t.keys,
+          started.value ? "" : ` ${t.size(megabytes(bytes()))}`,
+        ]),
+        h(
+          "button",
+          { type: "button", class: "explainer-sql-run", disabled: busy.value || unavailable.value, onClick: run },
+          t.run,
+        ),
+        h("p", { class: "explainer-sql-status", role: "status" }, status.value),
+      ];
+      if (unavailable.value) {
+        children.push(h("p", { class: "explainer-sql-error", role: "alert" }, t.unavailable));
+      } else if (result.value !== undefined && "error" in result.value) {
+        children.push(
+          h("div", { class: "explainer-sql-error", role: "alert" }, [
+            h("p", t.error),
+            h("pre", [h("code", result.value.error)]),
+          ]),
+        );
+      } else if (result.value !== undefined) {
+        if (ran.value !== sql.value) children.push(h("p", { class: "explainer-sql-changed" }, t.changed));
+        children.push(resultTable(result.value, t.result(result.value.count, SHOWN_ROWS), captionId));
+        if (hiddenError.value !== undefined) {
+          children.push(
+            h("div", { class: "explainer-sql-error", role: "alert" }, [
+              h("p", t.hiddenError),
+              h("pre", [h("code", hiddenError.value)]),
+            ]),
+          );
+        }
+      }
+      return h(
+        "div",
+        { class: ["explainer-sql", props.checked ? "explainer-sql-checked" : ""], "data-runs": runs.value },
+        children.filter((child) => child !== undefined),
+      );
+    };
+  },
+});

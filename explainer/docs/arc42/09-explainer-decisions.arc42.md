@@ -611,3 +611,46 @@ date: 2026-11-27
 addresses: qg-accessibility, qg-explainer-readable-without-js, con-frontend-only, con-no-request-before-click, con-state-on-device
 :::
 ```
+
+## One Vetted Engine for Queries on Data, Not a General Exception
+
+Explainers on databases and on large datasets need real queries on real data. The rules of components forbid every
+library but `vue` (`con-component-rules`), and a database engine is far beyond 20 kB. So the explainer vets one
+engine, DuckDB-WASM (MIT) in version 1.32.0, pinned exactly: the last version without a dev suffix, checked in the
+build's Node, with its eh build and with CSV, also gzipped. A component uses it only through this runtime
+(`engines/sql`, `engines/sql-logic`), and only in an app that declares `engines: [sql]` in `app.yaml`; any other app
+builds nothing of it and fails when a component imports it. Renovate does not raise it.
+
+Nothing of it loads with a page. The first "Ausführen" imports it, starts its worker and loads its WebAssembly, all
+from the app's own origin; the field says the size before (`con-no-request-before-click`). Once the tables are loaded,
+the engine allows no extensions, no files and no network, and locks that (`con-frontend-only`). Only the eh build
+ships, 8 MB gzipped; the build measures the engine and fails above its budget of 10 MB, while 20 kB still holds for a
+component's own code. The databases are CSV files in `src/datasets/`, each with its source and licence; the build
+reports their size and warns above 20 MB.
+
+An SQL exercise stays checkable as every exercise is (`dec-explainer-checks`): the logic is synchronous. The build runs
+each solution, typical mistake and example on the database shown and on a hidden one with the same tables, with the
+same engine in Node, and gives the logic the results. The component runs the learner's query on both and emits it with
+both results; check compares them with the solution's. A query that types in the rows shown is wrong on the hidden
+database, which is not secret: the page ships it. Without WebAssembly the component says so; without JavaScript the
+page shows the task and the tables.
+
+The apps set no Content-Security-Policy today. Should one come, only an app with `engines: [sql]` needs
+`'wasm-unsafe-eval'` in `script-src` and `worker-src 'self'`; `eval` and `new Function` stay forbidden in every
+component.
+
+Open: Parquet. Its reader is an extension of the engine that only extensions.duckdb.org serves. Shipping that signed
+file from the app's own origin would allow it; it needs its own approval. Rejected: allowing libraries in components
+in general (each would need the review this one had); a CDN (`con-no-request-before-click`); the mvp and coi builds
+(41 MB more); sql.js (small, but no large data and no columnar files); checking the answer in the browser against the
+solution run there (the build could not test the exercise).
+
+```arc42
+:::decision
+id: dec-vetted-engine
+title: One vetted engine, DuckDB-WASM, for queries on data, declared by the app and loaded on the first run
+status: accepted
+date: 2026-11-29
+addresses: con-component-rules, con-frontend-only, con-no-request-before-click, qg-checkable, qg-accessibility, qg-explainer-readable-without-js
+:::
+```

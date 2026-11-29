@@ -460,6 +460,7 @@ function renderComponent(context: Context, block: BlockOf<"vue-component">): str
       : []),
     // it declares the prop checked, which the islands set once "Prüfen" judged its answer
     ...(component.checked ? ["data-checked"] : []),
+    ...(component.lang === true ? ["data-lang"] : []),
     ...(component.caption ? [`data-nojs="caption" data-caption="${plain(context.t("textDescription"))}"`] : []),
   ];
   // the solution of each task number, as its describe states it: after the right answer, or on "Lösung zeigen" after a
@@ -988,6 +989,7 @@ function assessmentComponent(
     `data-component="${component.name}"`,
     `data-exercise data-assessment data-seeds="${JSON.stringify(seeds)}"`,
     ...(component.checked ? ["data-checked"] : []),
+    ...(component.lang === true ? ["data-lang"] : []),
   ];
   const html = [
     `<div class="explainer-component" ${attributes.join(" ")}>`,

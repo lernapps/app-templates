@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v1.schema.json
+title:
+  de: Zeilen auswählen
+  en: Selecting rows
+blocks:
+  - type: section
+    id: select
+    title:
+      de: SELECT und WHERE
+      en: SELECT and WHERE
+    blocks:
+      - type: text
+        text:
+          de: |
+            Eine Abfrage beginnt mit **SELECT** und nennt die Spalten, die sie zeigt. **FROM** nennt die Tabelle,
+            **WHERE** die Bedingung, die eine Zeile erfüllen muss. **ORDER BY** sortiert das Ergebnis.
+          en: |
+            A query starts with **SELECT** and names the columns it shows. **FROM** names the table, **WHERE** the
+            condition a row has to meet. **ORDER BY** sorts the result.
+      - type: vue-component
+        component: SqlUebung
+        props:
+          database: staedte
+          hidden: staedte-verdeckt
+          tasks:
+            - task:
+                de: Welche Städte haben mehr als eine Million Einwohner? Gib ihre Namen aus.
+                en: Which cities have more than a million inhabitants? Give their names.
+              solution: SELECT name FROM stadt WHERE einwohner > 1000000
+              mistakes:
+                - sql: SELECT name FROM stadt WHERE einwohner >= 100000
+                  message:
+                    de: Eine Million hat sechs Nullen.
+                    en: A million has six zeros.
+            - task:
+                de: Gib alle Städte in Österreich (Land AT) aus, mit Name und Einwohnerzahl, die größte zuerst.
+                en: Give all cities in Austria (country AT), with name and inhabitants, the largest first.
+              solution: SELECT name, einwohner FROM stadt WHERE land = 'AT' ORDER BY einwohner DESC
+              order: exact
+              mistakes:
+                - sql: SELECT name, einwohner FROM stadt WHERE land = 'AT' ORDER BY einwohner
+                  message:
+                    de: Die größte Stadt kommt zuerst; sortiere absteigend mit DESC.
+                    en: The largest city comes first; sort in descending order with DESC.
+            - task:
+                de: Wie viele Städte hat jedes Land? Gib das Land und die Anzahl aus.
+                en: How many cities does each country have? Give the country and the count.
+              solution: SELECT land, count(*) FROM stadt GROUP BY land
+        # the build runs each example's query on both databases (dec-vetted-engine)
+        examples:
+          accepted:
+            - seed: 1
+              answer: SELECT name FROM stadt WHERE einwohner >= 1000000
+            - seed: 3
+              answer: SELECT land, count(name) AS anzahl FROM stadt GROUP BY land ORDER BY land
+          rejected:
+            - seed: 1
+              answer: SELECT name FROM stadt WHERE name IN ('Berlin', 'Hamburg', 'München', 'Köln', 'Wien')
+            - seed: 2
+              answer: SELECT name, einwohner FROM stadt WHERE land = 'AT'
+  - type: section
+    id: uebung
+    title:
+      de: Übung
+      en: Exercise
+    blocks:
+      - type: true-false
+        id: where-vor-select
+        text:
+          de: WHERE wählt Zeilen aus, SELECT wählt Spalten aus.
+          en: WHERE selects rows, SELECT selects columns.
+        answer: true
+        explanation:
+          de: WHERE prüft jede Zeile auf ihre Bedingung; SELECT nennt die Spalten des Ergebnisses.
+          en: WHERE checks each row against its condition; SELECT names the columns of the result.

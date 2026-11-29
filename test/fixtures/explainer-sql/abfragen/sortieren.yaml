@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v1.schema.json
+title:
+  de: Ergebnisse sortieren
+  en: Sorting results
+blocks:
+  - type: section
+    id: order-by
+    title:
+      de: ORDER BY
+      en: ORDER BY
+    blocks:
+      - type: text
+        text:
+          de: |
+            **ORDER BY** sortiert das Ergebnis nach einer Spalte, aufsteigend oder mit **DESC** absteigend. Ohne
+            ORDER BY hat das Ergebnis keine feste Reihenfolge.
+          en: |
+            **ORDER BY** sorts the result by a column, in ascending order or, with **DESC**, in descending order.
+            Without ORDER BY the result has no fixed order.
+      - type: true-false
+        id: ohne-order-by
+        text:
+          de: Ohne ORDER BY kommen die Zeilen immer in derselben Reihenfolge.
+          en: Without ORDER BY the rows always come in the same order.
+        answer: false
+        explanation:
+          de: Ohne ORDER BY legt die Datenbank die Reihenfolge nicht fest; sie kann sich ändern.
+          en: Without ORDER BY the database does not fix the order; it may change.

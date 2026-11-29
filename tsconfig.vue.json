@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.json",
-  "include": ["test/fixtures/*/components"],
+  "include": ["test/fixtures/*/components", "runtime/explainer/engines/virtual.d.ts"],
   "exclude": []
 }

@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v1.schema.json
+# An app with the vetted SQL engine (dec-vetted-engine): engines: [sql], two databases in datasets/ (the one the
+# learner sees, and a hidden one with the same tables, its table gzipped: stadt.csv.gz), and an SQL exercise
+# (components/SqlUebung.vue) whose logic is the runtime's sqlExercise. Its CI job installs @duckdb/duckdb-wasm, the
+# version vetted.
+title:
+  de: Daten abfragen mit SQL
+  en: Querying data with SQL
+intro:
+  de: Wie man mit SELECT, WHERE und ORDER BY Zeilen aus einer Tabelle holt. Für die Klassen 9 und 10.
+  en: How to get rows from a table with SELECT, WHERE and ORDER BY. For years 9 and 10.
+languages: [de, en]
+chapters: [abfragen]
+engines: [sql]
+sources:
+  - title:
+      de: SELECT (DuckDB-Dokumentation)
+      en: SELECT (DuckDB documentation)
+    url: https://duckdb.org/docs/sql/statements/select

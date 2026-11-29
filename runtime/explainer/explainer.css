@@ -4114,3 +4114,107 @@ dialog.explainer-read-aloud-dialog::backdrop {
     color: #ffffff;
   }
 }
+
+/* The SQL engine's query (engines/sql.ts, dec-vetted-engine): a field as wide as the page, "Ausführen" as a button of
+   the explainer, the result as a table that scrolls on its own at 360 px, an error in the colours of a wrong answer */
+.explainer-sql label {
+  display: block;
+  margin: 0.75rem 0 0.25rem;
+  font-weight: 600;
+}
+
+.explainer-sql-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 6rem;
+  padding: 0.5rem;
+  border: 1px solid var(--page-border);
+  border-radius: 0.375rem;
+  background: var(--page-background, transparent);
+  color: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1rem;
+}
+
+.explainer-sql-input:focus-visible,
+.explainer-sql-run:focus-visible,
+.explainer-sql-result:focus-visible {
+  outline: 3px solid var(--page-text);
+  outline-offset: 2px;
+}
+
+.explainer-sql-note,
+.explainer-sql-changed {
+  margin: 0.25rem 0;
+  color: var(--page-muted);
+  font-size: 0.9rem;
+}
+
+.explainer-sql-run {
+  min-height: 44px;
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--page-accent);
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--page-text);
+  cursor: pointer;
+}
+
+.explainer-sql-run:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.explainer-sql-status:empty {
+  display: none;
+}
+
+.explainer-sql-error {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid var(--page-wrong);
+  background: var(--page-wrong-background);
+}
+
+.explainer-sql-error p {
+  margin: 0;
+}
+
+.explainer-sql-error pre {
+  margin: 0.25rem 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.explainer-sql-result {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0.5rem 0;
+}
+
+.explainer-sql-result table {
+  border-collapse: collapse;
+}
+
+.explainer-sql-result caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 0.25rem;
+}
+
+.explainer-sql-result th,
+.explainer-sql-result td {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--page-border);
+  text-align: left;
+}
+
+.explainer-sql-null {
+  color: var(--page-muted);
+  font-style: italic;
+}
+
+.explainer-sql-tables ul {
+  margin: 0.25rem 0;
+}
