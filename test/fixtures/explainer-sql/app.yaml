@@ -2,7 +2,8 @@
 # An app with the vetted SQL engine (dec-vetted-engine): engines: [sql], two databases in datasets/ (the one the
 # learner sees, and a hidden one with the same tables, its table gzipped: stadt.csv.gz), and an SQL exercise
 # (components/SqlUebung.vue) whose logic is the runtime's sqlExercise. Its CI job installs @duckdb/duckdb-wasm, the
-# version vetted.
+# version vetted. Both databases have a table leser, as the database of the explainer on databases does, which
+# the end-to-end tests' own tables must not collide with.
 title:
   de: Daten abfragen mit SQL
   en: Querying data with SQL

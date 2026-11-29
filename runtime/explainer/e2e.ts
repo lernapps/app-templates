@@ -885,7 +885,8 @@ async function checkSqlComponent(
   await expect(query.locator(".explainer-sql-error[role=alert]")).toBeVisible();
   // a learner's own tables with a foreign key, in the database of the field: the key holds (#498)
   await run(
-    "CREATE TABLE leser (id INTEGER PRIMARY KEY); CREATE TABLE ausleihe (leser INTEGER REFERENCES leser (id)); INSERT INTO leser VALUES (1); INSERT INTO ausleihe VALUES (99)",
+    // names no app's database has (lernapps_e2e_…), so that the test runs on any database; rolled back after the run
+    "CREATE TABLE lernapps_e2e_reader (id INTEGER PRIMARY KEY); CREATE TABLE lernapps_e2e_loan (reader INTEGER REFERENCES lernapps_e2e_reader (id)); INSERT INTO lernapps_e2e_reader VALUES (1); INSERT INTO lernapps_e2e_loan VALUES (99)",
   );
   await expect(query.locator(".explainer-sql-error[role=alert]"), `${name}: a foreign key holds`).toContainText(
     /foreign key/i,
