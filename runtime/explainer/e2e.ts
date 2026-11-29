@@ -327,7 +327,11 @@ async function expectVocabularies(page: Page, item: PageOutline): Promise<void> 
 /** Expands all sections when the page's section stepper is active, so block-level checks can reach every section. */
 async function showAllSections(page: Page): Promise<void> {
   const button = page.locator("main .explainer-stepper-all");
-  if ((await button.count()) > 0 && (await button.getAttribute("aria-pressed")) === "false") {
+  if (
+    (await button.count()) > 0 &&
+    (await button.isVisible()) &&
+    (await button.getAttribute("aria-pressed")) === "false"
+  ) {
     await button.click();
   }
 }
@@ -747,6 +751,7 @@ async function checkComponents(page: Page, item: PageOutline): Promise<void> {
       // each example on a fresh page, no solution shown yet: the page without a task number in its address, then
       // the example's (the same address again would only move to its anchor)
       await page.goto(`./${item.url}`);
+      await showAllSections(page);
       await expect(element).toHaveAttribute("data-hydrated", "");
       await showSeed(page, component, example.seed);
       await answerComponent(element, component, example.answer);
@@ -796,6 +801,7 @@ async function checkComponents(page: Page, item: PageOutline): Promise<void> {
         await expect(solution, `${component.name}: the solution after checking again`).toBeVisible();
     }
     await checkTaskNumber(page, item, component);
+    await showAllSections(page);
   }
   expect(errors, `${item.url}: no console error`).toEqual([]);
 }
@@ -894,6 +900,7 @@ async function showSeed(page: Page, component: ComponentOutline, seed: number | 
   address.searchParams.set(component.id, String(number));
   address.hash = component.id;
   await page.goto(address.href);
+  await showAllSections(page);
   await expect(element).toHaveAttribute("data-hydrated", "");
 }
 

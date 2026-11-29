@@ -1,8 +1,9 @@
-// Fractions in the feedback of an exercise, in the browser. The feedback of an exercise component and the messages of the
-// typical mistakes of a generated exercise are made when the learner answers, so the build cannot render their formulas,
-// and Temml stays out of the page (architecture.test.ts). This renders the small part of $…$ that such feedback needs:
-// numbers, letters, + − = < >, \cdot \times \div, parentheses and \frac{…}{…} (not within another), as the MathML Temml gives for the same
-// formula. Anything else is a problem the build reports; the browser then shows the text as written.
+// Fractions and simple formulas in the feedback of an exercise, in the browser. The feedback of an exercise component
+// and the messages of the typical mistakes of a generated exercise are made when the learner answers, so the build
+// cannot render their formulas, and Temml stays out of the page (architecture.test.ts). This renders the small part of
+// $…$ that such feedback needs: numbers, letters, + − = < >, \cdot \times \div \%, parentheses, subscripts (_),
+// superscripts (^) and \frac{…}{…} (not within another), as the MathML Temml gives for the same formula. Anything else
+// is a problem the build reports; the browser then shows the text as written.
 import { escape } from "../html.ts";
 import { formulasOf, pieces } from "./pieces.ts";
 
@@ -22,7 +23,7 @@ const OPERATORS: Readonly<Record<string, string>> = {
 
 /** What the formula may use, for the message of a problem. */
 const ALLOWED =
-  "numbers (also 0{,}5), letters, + - = < > ( ), \\cdot, \\times, \\div, \\% and \\frac{…}{…} (not within another)";
+  "numbers (also 0{,}5), letters, + - = < > ( ), \\cdot, \\times, \\div, \\%, _ (subscript), ^ (superscript) and \\frac{…}{…} (not within another)";
 
 class Unsupported extends Error {}
 
@@ -46,6 +47,29 @@ function parse(tex: string, start: number, inBraces: boolean, inFraction = false
     } else if (/^[A-Za-z]/.test(rest)) {
       html.push(`<mi>${char}</mi>`);
       at++;
+    } else if (char === "_" || char === "^") {
+      const base = html.pop();
+      if (base === undefined) throw new Unsupported(`${char} needs a base`);
+      at++;
+      while (/\s/.test(tex[at] ?? "")) at++;
+      let script: string;
+      if (tex[at] === "{") {
+        const inner = parse(tex, at + 1, true, inFraction);
+        if (tex[inner.end] !== "}") throw new Unsupported("a brace is not closed");
+        if (inner.html.length === 0) throw new Unsupported(`${char} has an empty script`);
+        script = group(inner.html);
+        at = inner.end + 1;
+      } else if (/^\d/.test(tex.slice(at))) {
+        script = `<mn>${tex[at]}</mn>`;
+        at++;
+      } else if (/^[A-Za-z]/.test(tex.slice(at))) {
+        script = `<mi>${tex[at]}</mi>`;
+        at++;
+      } else {
+        throw new Unsupported(`${char} needs a single digit, letter, or braces: ${char}{…}`);
+      }
+      const tag = char === "_" ? "msub" : "msup";
+      html.push(`<${tag}>${base}${script}</${tag}>`);
     } else if ((match = /^\\frac(?![A-Za-z])/.exec(rest))) {
       if (inFraction) throw new Unsupported("a fraction inside a fraction");
       at += match[0].length;
