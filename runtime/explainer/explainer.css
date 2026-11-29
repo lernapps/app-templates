@@ -3719,10 +3719,6 @@ body:has(.explainer-diff-banner) .explainer-progress {
     display: none;
   }
 
-  main.explainer > section.explainer-section[hidden] {
-    display: block !important;
-  }
-
   .explainer-definition,
   .explainer-box {
     padding: 0.8rem 0.9rem;
@@ -3739,9 +3735,14 @@ body:has(.explainer-diff-banner) .explainer-progress {
   }
 }
 
+/* The stepper shows one section at a time at desktop width only; below it, and in print, every section shows. */
 @media (min-width: 48rem) {
+  main.explainer > section.explainer-section[data-step-hidden] {
+    display: none;
+  }
+
   main.explainer > .explainer-stepper + section.explainer-section,
-  main.explainer:has(> section.explainer-section[hidden]) > section.explainer-section {
+  main.explainer:has(> section.explainer-section[data-step-hidden]) > section.explainer-section {
     margin-top: 0;
     padding-top: 0;
     border-top: 0;
@@ -3749,10 +3750,6 @@ body:has(.explainer-diff-banner) .explainer-progress {
 }
 
 @media print {
-  main.explainer > section.explainer-section[hidden] {
-    display: block !important;
-  }
-
   .explainer-stepper,
   .explainer-step-pager {
     display: none !important;
