@@ -94,6 +94,10 @@ export function readDatasets(root: string, problems: string[]): Map<string, Data
         if (typeof parsed === "object" && parsed !== null && !Array.isArray(parsed)) {
           meta = parsed as Record<string, unknown>;
         }
+      } else if (CSV.test(file) && file.startsWith("lernapps_")) {
+        problems.push(
+          `${at}: table names starting with lernapps_ are kept for the explainer's own tests; rename the table (${RULE})`,
+        );
       } else if (CSV.test(file) && !tables.has(file.replace(CSV, "$1"))) {
         tables.set(file.replace(CSV, "$1"), join(path, file));
       } else {
