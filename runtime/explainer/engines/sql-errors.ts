@@ -71,14 +71,14 @@ const EXPLANATIONS: readonly Explanation[] = [
   {
     pattern: /^Parser Error: syntax error at or near "([^"]*)"/,
     de: ([near]) =>
-      `Die Abfrage ist so kein SQL, bei „${near}“. Prüfe die Schreibweise der Schlüsselwörter (SELECT, FROM, WHERE), die Kommas und Klammern; ein Text steht in einfachen Anführungszeichen.`,
+      `Bei „${near}“ ist die Abfrage kein gültiges SQL. Prüfe, wie die Schlüsselwörter (SELECT, FROM, WHERE) geschrieben sind, und die Kommas und Klammern; Text steht in einfachen Anführungszeichen.`,
     en: ([near]) =>
-      `The query is not SQL as written, at “${near}”. Check the spelling of the keywords (SELECT, FROM, WHERE), the commas and brackets; a text goes in single quotes.`,
+      `Near “${near}” this is not valid SQL. Check how the keywords (SELECT, FROM, WHERE) are spelt, and the commas and brackets; text goes in single quotes.`,
   },
   {
     pattern: /^Parser Error: /,
-    de: () => "Die Abfrage ist so kein SQL. Prüfe die Schlüsselwörter, die Kommas und Klammern.",
-    en: () => "The query is not SQL as written. Check the keywords, the commas and brackets.",
+    de: () => "Das ist kein gültiges SQL. Prüfe die Schlüsselwörter, die Kommas und die Klammern.",
+    en: () => "This is not valid SQL. Check the keywords, the commas and the brackets.",
   },
 ];
 

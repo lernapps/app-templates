@@ -55,8 +55,18 @@ const LOCKED = [
 ];
 
 let runner: Promise<Runner> | undefined;
-/** The databases the components of the page use, which the engine loads on its first run. */
+/** The engine's worker, ended when the engine starts again with more databases. */
+let worker: Worker | undefined;
+/**
+ * The databases the components of the page use, which the engine loads on its first run: each field adds its own as
+ * it mounts, so that one engine serves every field of the page, loaded once.
+ */
 const wanted = new Set<string>();
+
+/** Adds the databases of a field, mounted, to those the engine loads. */
+export const useDatabases = (names: readonly string[]) => {
+  for (const name of names) wanted.add(name);
+};
 
 /** Starts the engine with the tables of `names`. */
 async function open(names: ReadonlySet<string>): Promise<Runner> {
@@ -66,7 +76,9 @@ async function open(names: ReadonlySet<string>): Promise<Runner> {
   let db: InstanceType<typeof duckdb.AsyncDuckDB>;
   try {
     duckdb = await engine.load();
-    db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), new Worker(engine.worker));
+    worker?.terminate();
+    worker = new Worker(engine.worker);
+    db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), worker);
     await db.instantiate(engine.wasm);
     connection = (await db.connect()) as unknown as Connection;
   } catch (error) {
@@ -249,6 +261,7 @@ export const SqlQuery = defineComponent({
     };
     let form: HTMLFormElement | null = null;
     onMounted(() => {
+      useDatabases(used());
       // after the explainer has hydrated the island and listens
       if (typeof WebAssembly !== "object" || typeof Worker !== "function") setTimeout(markUnavailable, 0);
       form = root.value?.closest("form") ?? null;

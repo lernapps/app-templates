@@ -17,6 +17,39 @@ blocks:
           en: |
             **ORDER BY** sorts the result by a column, in ascending order or, with **DESC**, in descending order.
             Without ORDER BY the result has no fixed order.
+      # three fields on one page with the exercise's page: one engine serves them all (#505)
+      - type: vue-component
+        component: SqlSpielwiese
+        props:
+          database: staedte
+          initial: SELECT name, einwohner FROM stadt ORDER BY einwohner DESC
+        nojs:
+          de: Hier kannst du mit JavaScript die Städte nach ihrer Einwohnerzahl sortieren.
+          en: With JavaScript you can sort the cities by their number of inhabitants here.
+      - type: vue-component
+        component: SqlSpielwiese
+        props:
+          database: staedte
+          initial: SELECT count(*) FROM stadt
+        nojs:
+          de: Hier kannst du mit JavaScript die Städte zählen.
+          en: With JavaScript you can count the cities here.
+      - type: vue-component
+        component: SqlSpielwiese
+        props:
+          database: staedte
+          initial: SELECT land, count(*) FROM stadt GROUP BY land ORDER BY land
+        nojs:
+          de: Hier kannst du mit JavaScript die Städte je Land zählen.
+          en: With JavaScript you can count the cities of each country here.
+      - type: vue-component
+        component: SqlSpielwiese
+        props:
+          database: staedte
+          initial: SELECT * FROM laender
+        nojs:
+          de: Hier kannst du mit JavaScript die Tabelle laender ansehen.
+          en: With JavaScript you can look at the table laender here.
       - type: true-false
         id: ohne-order-by
         text:

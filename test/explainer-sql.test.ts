@@ -222,7 +222,12 @@ describe("an error of the engine", () => {
         "de",
       ),
     ).toContain("GROUP BY");
-    expect(explainError('Parser Error: syntax error at or near "SELEC"', "de")).toContain("„SELEC“");
+    expect(explainError('Parser Error: syntax error at or near "SELEC"', "de")).toContain(
+      "Bei „SELEC“ ist die Abfrage",
+    );
+    expect(explainError('Parser Error: syntax error at or near "SELEC"', "en")).toContain(
+      "Near “SELEC” this is not valid SQL",
+    );
     expect(explainError("Parser Error: syntax error at end of input", "en")).toContain("ends too early");
     expect(explainError("Out of Memory Error: …", "de")).toBeUndefined();
   });
