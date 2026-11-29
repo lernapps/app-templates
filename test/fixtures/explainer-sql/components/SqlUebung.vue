@@ -31,13 +31,23 @@ const props = defineProps<{
      * @verbatim
      */
     order?: "any" | "exact";
-    /** The typical mistakes, each a query with the app's message. */
+    /**
+     * The tables the field lists, when the task needs only some.
+     * @verbatim
+     */
+    tables?: string[];
+    /** The typical mistakes, each a query or a pattern of the engine's error, with the app's message. */
     mistakes?: {
       /**
        * The query of the mistake.
        * @verbatim
        */
-      sql: string;
+      sql?: string;
+      /**
+       * A pattern of the engine's error message, for a mistake that does not run.
+       * @verbatim
+       */
+      error?: string;
       /** The app's message for it. */
       message: string;
     }[];
@@ -63,6 +73,7 @@ const task = computed(() => props.tasks[generate(props.seed, props).index]);
       :hidden="hidden"
       :lang="lang"
       :checked="checked"
+      :tables="task?.tables"
       @answer="(answer: SqlAnswer | undefined) => emit('answer', answer)"
     />
   </div>

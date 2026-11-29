@@ -20,12 +20,13 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
-import { gzipSync } from "node:zlib";
+import { gunzipSync, gzipSync } from "node:zlib";
 import { parse as parseYaml } from "yaml";
 import type { Plugin } from "vite-plus";
 import type { Text } from "../../shared/languages.ts";
 import { isText, propsIn } from "../components/props.ts";
 import type { ComponentExamples, Site } from "../content.ts";
+import { attachDatabase, COLUMN_TYPE, createTable, identifier, type TableSchema, useDatabase } from "./sql-tables.ts";
 import { difference, isTable, MAX_ROWS, resultKey, tableOf, type ArrowTable, type Result } from "./sql-result.ts";
 
 /** The engines an app may declare. */
@@ -46,6 +47,8 @@ export const SQL_ENGINE = "virtual:lernapps/sql-engine";
 const RULE = "dec-vetted-engine";
 
 const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+/** The names of the engine's own databases, which no database of the app may take. */
+const RESERVED = new Set(["main", "memory", "system", "temp"]);
 /** A table's file: CSV, or CSV gzipped, which the engine reads without an extension. */
 const CSV = /^([a-z][a-z0-9_]*)\.csv(?:\.gz)?$/;
 
@@ -55,8 +58,10 @@ export interface Database {
   title: Text;
   source: Text;
   licence: string;
-  /** Each table's CSV file, by the table's name. */
+  /** Each table's CSV file, by the table's name; a table another refers to before it. */
   tables: ReadonlyMap<string, string>;
+  /** The schema of each table that dataset.yaml gives one. */
+  schemas: ReadonlyMap<string, TableSchema>;
   /** Its files, gzipped, in bytes. */
   bytes: number;
 }
@@ -68,6 +73,12 @@ export function readDatasets(root: string, problems: string[]): Map<string, Data
   if (!existsSync(folder)) return found;
   for (const name of readdirSync(folder).sort()) {
     const path = join(folder, name);
+    if (RESERVED.has(name)) {
+      problems.push(
+        `src/datasets/${name}: ${name} is a name the engine keeps for itself; rename the database (${RULE})`,
+      );
+      continue;
+    }
     if (!statSync(path).isDirectory() || !NAME.test(name)) {
       problems.push(
         `src/datasets/${name}: not a database; src/datasets/ holds one folder per database, <name>/ with a lower-case name (${RULE})`,
@@ -97,7 +108,7 @@ export function readDatasets(root: string, problems: string[]): Map<string, Data
       continue;
     }
     const { title, source, licence } = meta;
-    const extra = Object.keys(meta).filter((key) => !["title", "source", "licence"].includes(key));
+    const extra = Object.keys(meta).filter((key) => !["title", "source", "licence", "tables"].includes(key));
     if (!isText(title)) problems.push(`${at}: title is no text; give the database's title`);
     if (!isText(source))
       problems.push(`${at}: source is no text; say where the data come from, or that the app made them`);
@@ -105,13 +116,116 @@ export function readDatasets(root: string, problems: string[]): Map<string, Data
       problems.push(`${at}: licence is missing; give the licence of the data, e.g. CC0-1.0 or CC-BY-4.0`);
     }
     for (const key of extra)
-      problems.push(`${at}: ${key} is no field of a database; its fields are title, source, licence`);
+      problems.push(`${at}: ${key} is no field of a database; its fields are title, source, licence and tables`);
+    const schemas = schemasOf(meta["tables"], tables, at, problems);
     if (tables.size === 0) problems.push(`src/datasets/${name}/: no table; add a file <table>.csv`);
     if (!isText(title) || !isText(source) || typeof licence !== "string") continue;
     const bytes = [...tables.values()].reduce((sum, file) => sum + gzipSync(readFileSync(file)).length, 0);
-    found.set(name, { name, title, source, licence, tables, bytes });
+    found.set(name, { name, title, source, licence, tables: inOrder(tables, schemas), schemas, bytes });
   }
   return found;
+}
+
+/** The header of a table's CSV file: its column names, in order. */
+function headerOf(file: string): string[] {
+  const bytes = readFileSync(file);
+  const text = (file.endsWith(".gz") ? gunzipSync(bytes) : bytes).toString("utf8");
+  return (text.split(/\r?\n/, 1)[0] ?? "").split(",").map((name) => name.trim().replace(/^"(.*)"$/, "$1"));
+}
+
+/**
+ * The schemas of a database's tables (dataset.yaml tables:), each checked against its file: a type for each column of
+ * the file in its order, a primary key and foreign keys of its columns, a foreign key to a column of another table.
+ */
+function schemasOf(
+  value: unknown,
+  tables: ReadonlyMap<string, string>,
+  at: string,
+  problems: string[],
+): Map<string, TableSchema> {
+  const schemas = new Map<string, TableSchema>();
+  if (value === undefined) return schemas;
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    problems.push(`${at}: tables is no map; give each table's columns with their types, its primaryKey and references`);
+    return schemas;
+  }
+  const isMap = (one: unknown): one is Record<string, unknown> =>
+    typeof one === "object" && one !== null && !Array.isArray(one);
+  for (const [table, given] of Object.entries(value)) {
+    const where = `${at}: tables.${table}`;
+    const file = tables.get(table);
+    if (file === undefined) {
+      problems.push(`${where}: the database has no table ${table}; its tables are ${[...tables.keys()].join(", ")}`);
+      continue;
+    }
+    if (!isMap(given) || !isMap(given["columns"])) {
+      problems.push(`${where}: give its columns, each with its type: columns: { id: INTEGER, name: VARCHAR }`);
+      continue;
+    }
+    const extra = Object.keys(given).filter((key) => !["columns", "primaryKey", "references"].includes(key));
+    for (const key of extra)
+      problems.push(`${where}: ${key} is no field of a table; its fields are columns, primaryKey and references`);
+    const columns = Object.entries(given["columns"]);
+    const header = headerOf(file);
+    if (columns.map(([name]) => name).join(",") !== header.join(",")) {
+      problems.push(
+        `${where}: the columns are ${columns.map(([name]) => name).join(", ")}, the file's are ${header.join(", ")}; give every column of the file, in its order`,
+      );
+    }
+    for (const [column, type] of columns) {
+      if (typeof type !== "string" || !COLUMN_TYPE.test(type)) {
+        problems.push(
+          `${where}.columns.${column}: ${JSON.stringify(type)} is no type; use INTEGER, BIGINT, DOUBLE, DECIMAL(p,s), VARCHAR, BOOLEAN, DATE, TIME or TIMESTAMP`,
+        );
+      }
+    }
+    const names = new Set(columns.map(([name]) => name));
+    const key = given["primaryKey"];
+    const primaryKey =
+      key === undefined
+        ? undefined
+        : (Array.isArray(key) ? (key as unknown[]) : [key]).map((one) =>
+            typeof one === "string" ? one : JSON.stringify(one),
+          );
+    for (const column of primaryKey ?? []) {
+      if (!names.has(column)) problems.push(`${where}.primaryKey: ${column} is no column of the table`);
+    }
+    const references: Record<string, string> = {};
+    if (given["references"] !== undefined) {
+      if (!isMap(given["references"]))
+        problems.push(`${where}.references: give each column with table.column: { land: laender.kuerzel }`);
+      else {
+        for (const [column, target] of Object.entries(given["references"])) {
+          const [other = "", otherColumn = ""] = String(target).split(".");
+          if (!names.has(column)) problems.push(`${where}.references.${column}: ${column} is no column of the table`);
+          else if (!tables.has(other) || otherColumn === "") {
+            problems.push(`${where}.references.${column}: ${String(target)} is no table.column of the database`);
+          } else references[column] = `${other}.${otherColumn}`;
+        }
+      }
+    }
+    schemas.set(table, {
+      columns: Object.fromEntries(columns.map(([name, type]) => [name, String(type).toUpperCase()])),
+      ...(primaryKey === undefined ? {} : { primaryKey }),
+      ...(Object.keys(references).length === 0 ? {} : { references }),
+    });
+  }
+  return schemas;
+}
+
+/** The tables in the order the engine creates them: a table that another refers to before that one. */
+function inOrder(tables: ReadonlyMap<string, string>, schemas: ReadonlyMap<string, TableSchema>): Map<string, string> {
+  const ordered = new Map<string, string>();
+  const visiting = new Set<string>();
+  const visit = (table: string) => {
+    if (ordered.has(table) || visiting.has(table)) return;
+    visiting.add(table);
+    for (const target of Object.values(schemas.get(table)?.references ?? {})) visit(target.split(".")[0] ?? "");
+    const file = tables.get(table);
+    if (file !== undefined) ordered.set(table, file);
+  };
+  for (const table of tables.keys()) visit(table);
+  return ordered;
 }
 
 /** The engine's files in the app's node_modules: its WebAssembly, worker and module for the browser, and for Node. */
@@ -176,6 +290,8 @@ interface SqlBlock {
   database?: string;
   hidden?: string;
   queries: Query[];
+  /** What is wrong with its typical mistakes, before anything runs. */
+  patterns: string[];
 }
 
 /** The SQL blocks of the site: its components that use the engine, with the queries of the exercises. */
@@ -188,6 +304,7 @@ function sqlBlocks(site: Site): SqlBlock[] {
       const database = text(props["database"]);
       const hidden = text(props["hidden"]);
       const queries: Query[] = [];
+      const patterns: string[] = [];
       if (component.exercise) {
         // the block's examples, each a query (exampleAnswers)
         for (const kind of ["accepted", "rejected"] as const) {
@@ -210,6 +327,22 @@ function sqlBlocks(site: Site): SqlBlock[] {
             }
             const mistakes = Array.isArray(task["mistakes"]) ? (task["mistakes"] as Record<string, unknown>[]) : [];
             mistakes.forEach((mistake, at) => {
+              // a mistake that is an error has no query to run: its pattern must be a regular expression
+              const error = text(mistake["error"]);
+              if (error !== undefined) {
+                try {
+                  new RegExp(error, "i");
+                } catch {
+                  patterns.push(
+                    `${place}: task ${index + 1}, mistake ${at + 1}: error ${JSON.stringify(error)} is no regular expression (${RULE})`,
+                  );
+                }
+              }
+              if ((error === undefined) === (text(mistake["sql"]) === undefined)) {
+                patterns.push(
+                  `${place}: task ${index + 1}, mistake ${at + 1}: give sql, a query that makes the mistake, or error, a pattern of the engine's message, not both (${RULE})`,
+                );
+              }
               const sql = text(mistake["sql"]);
               if (sql !== undefined) queries.push({ database: db, sql, place, of: at, task: index, order });
             });
@@ -218,6 +351,7 @@ function sqlBlocks(site: Site): SqlBlock[] {
       }
       return {
         place,
+        patterns,
         ...(database === undefined ? {} : { database }),
         ...(hidden === undefined ? {} : { hidden }),
         queries,
@@ -238,8 +372,6 @@ const LOCKED = [
   "SET enable_external_access = false",
   "SET lock_configuration = true",
 ];
-const identifier = (name: string) => `"${name.replaceAll('"', '""')}"`;
-const literal = (text: string) => `'${text.replaceAll("'", "''")}'`;
 const firstLine = (error: unknown) => (error instanceof Error ? error.message : String(error)).split("\n")[0] ?? "";
 
 /** Starts the engine in Node with every table of `databases`, each in the schema of its database. */
@@ -270,13 +402,14 @@ async function nodeEngine(files: EngineFiles, databases: ReadonlyMap<string, Dat
   await db.instantiate();
   const connection = db.connect();
   for (const database of databases.values()) {
-    connection.query(`CREATE SCHEMA ${identifier(database.name)}`);
+    connection.query(attachDatabase(database.name));
+    for (const statement of useDatabase(database.name)) connection.query(statement);
     for (const [table, file] of database.tables) {
       const name = `${database.name}/${table}.csv${file.endsWith(".gz") ? ".gz" : ""}`;
       db.registerFileBuffer(name, new Uint8Array(readFileSync(file)));
-      connection.query(
-        `CREATE TABLE ${identifier(database.name)}.${identifier(table)} AS SELECT * FROM read_csv(${literal(name)})`,
-      );
+      for (const statement of createTable(table, name, database.schemas.get(table))) {
+        connection.query(statement);
+      }
     }
   }
   for (const setting of LOCKED) connection.query(setting);
@@ -285,7 +418,7 @@ async function nodeEngine(files: EngineFiles, databases: ReadonlyMap<string, Dat
 
 /** The result of `sql` on `database`, as the browser runs it: in a transaction that is rolled back. */
 function runIn(connection: NodeConnection, database: string, sql: string): Result {
-  connection.query(`SET search_path = ${literal(database)}`);
+  for (const statement of useDatabase(database)) connection.query(statement);
   connection.query("BEGIN TRANSACTION");
   try {
     return tableOf(connection.query(sql));
@@ -328,6 +461,7 @@ export async function prepare(root: string, site: Site): Promise<Prepared> {
     }
     return prepared;
   }
+  problems.push(...blocks.flatMap((block) => block.patterns));
   const files = engineFiles(root);
   if (typeof files === "string") {
     problems.push(files);
@@ -483,7 +617,10 @@ export function engineModule(root: string, prepared: Prepared): string {
       const id = `table${index++}`;
       lines.push(`import ${id} from ${JSON.stringify(`/${file.slice(root.length + 1).replaceAll("\\", "/")}?url`)};`);
       const columns = prepared.columns.get(database.name)?.get(table) ?? [];
-      tables.push(`${JSON.stringify(table)}: { url: ${id}, columns: ${JSON.stringify(columns)} }`);
+      const schema = database.schemas.get(table);
+      tables.push(
+        `${JSON.stringify(table)}: { url: ${id}, columns: ${JSON.stringify(columns)}${schema === undefined ? "" : `, schema: ${JSON.stringify(schema)}`} }`,
+      );
     }
     databases.push(`${JSON.stringify(database.name)}: { bytes: ${database.bytes}, tables: { ${tables.join(", ")} } }`);
   }

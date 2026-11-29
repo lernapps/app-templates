@@ -10,6 +10,7 @@ import { build } from "vite-plus";
 import { explainer } from "../runtime/explainer/plugin.ts";
 import { cellOf, difference, type Table } from "../runtime/explainer/engines/sql-result.ts";
 import { ENGINE_BUDGET } from "../runtime/explainer/engines/sql-build.ts";
+import { explainError } from "../runtime/explainer/engines/sql-errors.ts";
 
 const FIXTURE = join(import.meta.dirname, "fixtures/explainer-sql");
 const roots: string[] = [];
@@ -97,6 +98,9 @@ describe("the SQL fixture", { timeout: 120_000 }, () => {
   test("a hidden database with other columns, an unknown database, a database no component uses", async () => {
     const root = app();
     edit(root, "datasets/staedte/stadt.csv", "name,land,einwohner", "name,staat,einwohner");
+    // without its schema, which would name the file's columns
+    const meta = join(root, "src/datasets/staedte/dataset.yaml");
+    writeFileSync(meta, readFileSync(meta, "utf8").replace(/^tables:[\s\S]*$/m, ""));
     expect(await built(root)).toContainEqual(
       expect.stringContaining(
         "the table stadt has the columns name, staat, einwohner in staedte and name, land, einwohner",
@@ -107,6 +111,34 @@ describe("the SQL fixture", { timeout: 120_000 }, () => {
     const problems = await built(other);
     expect(problems).toContainEqual(expect.stringContaining("its hidden doerfer is no database of src/datasets/"));
     expect(problems).toContainEqual(expect.stringContaining("src/datasets/staedte-verdeckt/: no component uses"));
+  });
+
+  test("a table's schema in dataset.yaml: the file's columns with their types, and keys the data keep", async () => {
+    const root = app();
+    edit(root, "datasets/staedte/dataset.yaml", "einwohner: INTEGER", "einwohner: NUMBER");
+    edit(
+      root,
+      "datasets/staedte/dataset.yaml",
+      "references: { land: laender.kuerzel }",
+      "references: { land: staaten.kuerzel }",
+    );
+    const problems = await built(root);
+    expect(problems).toContainEqual(expect.stringContaining('tables.stadt.columns.einwohner: "NUMBER" is no type'));
+    expect(problems).toContainEqual(expect.stringContaining("staaten.kuerzel is no table.column of the database"));
+    const other = app();
+    edit(
+      other,
+      "datasets/staedte/dataset.yaml",
+      "columns: { name: VARCHAR, land: VARCHAR,",
+      "columns: { land: VARCHAR, name: VARCHAR,",
+    );
+    expect(await built(other)).toContainEqual(
+      expect.stringContaining("the columns are land, name, einwohner, the file's are name, land, einwohner"),
+    );
+    // a primary key twice in the data: the engine refuses to load it
+    const twice = app();
+    edit(twice, "datasets/staedte/stadt.csv", "Hamburg,DE", "Berlin,DE");
+    expect(await built(twice)).toContainEqual(expect.stringMatching(/could not load the databases: Constraint Error/));
   });
 
   test("a database says where its data come from and under which licence", async () => {
@@ -166,5 +198,32 @@ describe("a result of the engine", () => {
         expected,
       ),
     ).toBeUndefined();
+  });
+});
+
+describe("an error of the engine", () => {
+  test("is explained for its common classes, in German and English, with the name it is about", () => {
+    expect(explainError('Binder Error: Referenced column "AT" not found in FROM clause!', "de")).toContain(
+      "einfache Anführungszeichen: 'AT'",
+    );
+    expect(explainError("Catalog Error: Table with name stadtt does not exist!", "en")).toBe(
+      "There is no table “stadtt”. Check its name in the list of tables.",
+    );
+    expect(explainError("Conversion Error: Could not convert string 'CH' to BOOL", "de")).toContain(
+      "land = 'AT' OR land = 'CH'",
+    );
+    expect(explainError("Conversion Error: Could not convert string 'viel' to INT32", "de")).toContain("'viel'");
+    expect(explainError('Constraint Error: Duplicate key "id: 1" violates primary key constraint.', "de")).toContain(
+      "id: 1",
+    );
+    expect(
+      explainError(
+        'Binder Error: column "name" must appear in the GROUP BY clause or must be part of an aggregate function.',
+        "de",
+      ),
+    ).toContain("GROUP BY");
+    expect(explainError('Parser Error: syntax error at or near "SELEC"', "de")).toContain("„SELEC“");
+    expect(explainError("Parser Error: syntax error at end of input", "en")).toContain("ends too early");
+    expect(explainError("Out of Memory Error: …", "de")).toBeUndefined();
   });
 });

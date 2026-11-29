@@ -883,6 +883,13 @@ async function checkSqlComponent(
   // a query that would read from another host: an error, and no request leaves the origin
   await run("SELECT * FROM read_csv('https://example.org/x.csv')");
   await expect(query.locator(".explainer-sql-error[role=alert]")).toBeVisible();
+  // a learner's own tables with a foreign key, in the database of the field: the key holds (#498)
+  await run(
+    "CREATE TABLE leser (id INTEGER PRIMARY KEY); CREATE TABLE ausleihe (leser INTEGER REFERENCES leser (id)); INSERT INTO leser VALUES (1); INSERT INTO ausleihe VALUES (99)",
+  );
+  await expect(query.locator(".explainer-sql-error[role=alert]"), `${name}: a foreign key holds`).toContainText(
+    /foreign key/i,
+  );
   // a query with a result: a table with its caption, a column header per column
   await run("SELECT 1 AS eins, 'a' AS zwei");
   const table = query.locator(".explainer-sql-result table");

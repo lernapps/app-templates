@@ -34,6 +34,7 @@ blocks:
             - task:
                 de: Welche Städte haben mehr als eine Million Einwohner? Gib ihre Namen aus.
                 en: Which cities have more than a million inhabitants? Give their names.
+              tables: [stadt]
               solution: SELECT name FROM stadt WHERE einwohner > 1000000
               mistakes:
                 - sql: SELECT name FROM stadt WHERE einwohner >= 100000
@@ -50,10 +51,19 @@ blocks:
                   message:
                     de: Die größte Stadt kommt zuerst; sortiere absteigend mit DESC.
                     en: The largest city comes first; sort in descending order with DESC.
+                # a mistake that does not run: "AT" in double quotes is a column's name
+                - error: Referenced column "AT"
+                  message:
+                    de: In SQL steht ein Text in einfachen Anführungszeichen, 'AT'; doppelte meinen einen Spaltennamen.
+                    en: In SQL a text goes in single quotes, 'AT'; double quotes mean a column's name.
             - task:
                 de: Wie viele Städte hat jedes Land? Gib das Land und die Anzahl aus.
                 en: How many cities does each country have? Give the country and the count.
               solution: SELECT land, count(*) FROM stadt GROUP BY land
+            - task:
+                de: Gib jede Stadt mit dem Namen ihres Landes aus (Tabelle laender).
+                en: Give each city with the name of its country (table laender).
+              solution: SELECT stadt.name, laender.name FROM stadt JOIN laender ON stadt.land = laender.kuerzel
         # the build runs each example's query on both databases (dec-vetted-engine)
         examples:
           accepted:

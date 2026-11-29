@@ -103,6 +103,8 @@ One library beyond `vue` is vetted for components: the database engine DuckDB-WA
   the engine fails the build. Renovate does not raise the version; a new version needs a new decision.
 - A component uses it only through this runtime: `SqlQuery` from `@lernapps/app-templates/explainer/engines/sql`, a
   field for the query, "Ausführen" (also Ctrl+Enter) and the result as a table, with its texts in German and English.
+  Its prop `tables` limits the tables it lists to those a task needs. Each database is a database of its own in the
+  engine, so a learner's own tables with foreign keys work as they should.
   It imports nothing of DuckDB itself.
 - Nothing of the engine loads with the page. The first "Ausführen" loads it, about 8 MB gzipped, and the field says
   so before. The engine's WebAssembly, its worker and the tables come from the app's own origin. After loading the
@@ -114,7 +116,17 @@ One library beyond `vue` is vetted for components: the database engine DuckDB-WA
   for it.
 
 Each database is a folder `src/datasets/<database>/` with a file `<table>.csv` per table, or `<table>.csv.gz`
-(gzipped, read as it is), and `dataset.yaml` with its `title`, `source` and `licence`. The build reports each
+(gzipped, read as it is), and `dataset.yaml` with its `title`, `source` and `licence`. Without more, a table has
+the columns and types the engine reads from its file. `dataset.yaml` may give a table's schema, so that it has the
+types and keys an explainer teaches; the build checks it against the file, and data that break a key fail the build:
+
+```yaml
+tables:
+  stadt:
+    columns: { name: VARCHAR, land: VARCHAR, einwohner: INTEGER } # every column of the file, in its order
+    primaryKey: [name]
+    references: { land: laender.kuerzel } # a foreign key to a table of the same database
+``` The build reports each
 database's size and warns above 20 MB. Every database must be used.
 
 An SQL exercise is an exercise component whose logic is the runtime's:
@@ -127,7 +139,11 @@ export const { generate, check, solution, wrong, reason, describe, about, unansw
 
 Its block gives the props `database`, `hidden` (a database with the same tables that the learner does not see) and
 `tasks`, each with its `task`, its `solution` query, `order: exact` when the order of the rows counts, and its
-typical `mistakes` (a query and the message for it). Its examples are queries. The build runs each solution, mistake
+typical `mistakes`, each with its `message`: a query (`sql`), or for a mistake that does not run a pattern of the
+engine's error (`error`, a regular expression, case ignored), such as `Referenced column "AT"` for 'AT' written in
+double quotes. Its examples are queries. For an error without a mistake of its own, the page explains the common
+ones in German and English (a syntax error, an unknown column or table, a missing GROUP BY, types that do not fit,
+a key twice) and shows the engine's message beside it as code. The build runs each solution, mistake
 and example on both databases with the same engine in Node. The component runs the learner's query on both and
 emits the query with both results; it is right when both results equal the solution's (as many columns, the same
 rows; the names of the columns do not count). A query that only types in the rows shown is wrong on the hidden
