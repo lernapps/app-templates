@@ -227,7 +227,9 @@ jobs:
   # core, kept as src/core/typing.ts, under a core that keeps the parameters in its state; playthroughs
   # with a challenge of 2000 characters, one the core does not take, and none; and an end-to-end test that the
   # runtime writes them nowhere. The template's core reads no parameters, so only here do the end-to-end tests of
-  # every interactive app (a new route starts the core again with the same parameters) see that they arrive.
+  # every interactive app (a new route starts the core again with the same parameters) see that they arrive. With
+  # seven routes in two groups (and their lessons), so that they also see the list beside the app and the menu
+  # (dec-interactive-navigation); the template's two routes are tabs.
   interactive-params:
     needs: changes
     if: needs.changes.outputs.code == 'true'

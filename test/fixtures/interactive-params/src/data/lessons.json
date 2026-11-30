@@ -1,0 +1,9 @@
+{
+  "grundreihe": { "letters": "asdfjkl", "count": 10, "seconds": 5 },
+  "obere-reihe": { "letters": "qwertzuiop", "count": 10, "seconds": 5 },
+  "untere-reihe": { "letters": "yxcvbnm", "count": 10, "seconds": 5 },
+  "alle-buchstaben": { "letters": "abcdefghijklmnopqrstuvwxyz", "count": 10, "seconds": 5 },
+  "ziffern": { "letters": "1234567890", "count": 10, "seconds": 5 },
+  "satzzeichen": { "letters": ",.-", "count": 10, "seconds": 5 },
+  "alles": { "letters": "asdfjklqwertzuiopyxcvbnm1234567890,.-", "count": 10, "seconds": 5 }
+}

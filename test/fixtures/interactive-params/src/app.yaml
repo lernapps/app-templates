@@ -18,6 +18,12 @@ competencies:
   - { de: Ich kann die Buchstaben der Grundreihe auf der Tastatur finden., en: I can find the letters of the home row. }
   - { de: Ich kann die Buchstaben der oberen Reihe tippen., en: I can type the letters of the top row. }
 languages: [de, en]
+# more than five routes in two groups: the app page lists them beside the app or in a menu (dec-interactive-navigation)
+groups:
+  - id: buchstaben
+    title: { de: Buchstaben, en: Letters }
+  - id: zeichen
+    title: { de: Zahlen und Zeichen, en: Digits and signs }
 routes:
   - id: grundreihe
     title: { de: Grundreihe, en: Home row }
@@ -25,3 +31,22 @@ routes:
   - id: obere-reihe
     title: { de: Obere Reihe, en: Top row }
     description: { de: q w e r t z u i o p, en: q w e r t z u i o p }
+    group: buchstaben
+  - id: untere-reihe
+    title: { de: Untere Reihe, en: Bottom row }
+    description: { de: y x c v b n m, en: y x c v b n m }
+    group: buchstaben
+  - id: alle-buchstaben
+    title: { de: Alle Buchstaben, en: All letters }
+    group: buchstaben
+  - id: ziffern
+    title: { de: Ziffern, en: Digits }
+    description: { de: 1 2 3 4 5 6 7 8 9 0, en: 1 2 3 4 5 6 7 8 9 0 }
+    group: zeichen
+  - id: satzzeichen
+    title: { de: Satzzeichen, en: Punctuation }
+    description: { de: ", . -", en: ", . -" }
+    group: zeichen
+  - id: alles
+    title: { de: Alles zusammen, en: Everything }
+    group: zeichen
