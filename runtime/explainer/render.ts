@@ -572,6 +572,17 @@ function firstContentPage(site: Site): NonNullable<Route["page"]> | undefined {
   return all.find((page) => page.recap === undefined) ?? all[0];
 }
 
+/**
+ * On the app's first learning page: the app's intro in a box, open. "Loslegen" in the catalog and the start button of the
+ * start page lead here and skip the start page, which is where the intro stands; what the first page may take for granted
+ * (the setting, the characters, the material) stays in reach. Nowhere else, and never on a recap page.
+ */
+function introBox(context: Context): string {
+  const { route, site } = context;
+  if (route.page === undefined || route.page.recap !== undefined || route.page !== firstContentPage(site)) return "";
+  return `<details class="explainer-intro-box" open><summary>${plain(context.t("introBox"))}</summary><div class="explainer-intro">${context.markdown(site.app.intro)}</div></details>`;
+}
+
 /** Thin progress bar at the top of a content page, computed statically from the page's place in the app. */
 function lessonProgress(context: Context): string {
   const { route, site } = context;
@@ -797,6 +808,7 @@ function main(context: Context): string {
         title,
         tutorSection(context),
         `</div>`,
+        introBox(context),
         diffPageNote(context),
         pageContents(context, page.blocks),
         renderBlocks(context, page.blocks, 1),
