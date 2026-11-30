@@ -25,9 +25,9 @@ concurrency:
 
 jobs:
   changes:
-    uses: lernapps/tooling/.github/workflows/changes.yml@c0cb9196965b8328e68b3d4463abde42bcfeecbd # main
+    uses: lernapps/tooling/.github/workflows/changes.yml@c30e5bb2f33f406d20e4ad88890a805e0282edf6 # main
     with:
-      tooling-ref: c0cb9196965b8328e68b3d4463abde42bcfeecbd # the classifier the pre-push hook runs (TOOLING_REF)
+      tooling-ref: c30e5bb2f33f406d20e4ad88890a805e0282edf6 # the classifier the pre-push hook runs (TOOLING_REF)
 
   runtime:
     needs: changes
