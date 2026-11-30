@@ -228,6 +228,7 @@
   "recapText": "You need this for this chapter: {link}.",
   "recapTextSeveral": "You need these for this chapter:",
   "recapLinkHint": "external page, the learning map on lernapps.net",
+  "introBox": "What is this about?",
   "recapNote": "recap",
   "languageWrite": "Write in {language}.",
   "languageTranslate": "Translate. Write in {language}.",

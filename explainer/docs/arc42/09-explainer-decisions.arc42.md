@@ -455,6 +455,26 @@ addresses: qg-understandable, qg-checkable, con-no-request-before-click
 :::
 ```
 
+## The App's Intro Stands Above Its First Learning Page
+
+The catalog's "Loslegen" leads to the first page that is not a recap page and skips the start page, where the intro
+stood, and the recap pages. What the first page may take for granted (the setting, the characters, the material) then
+reached no one. The first learning page shows the app's `intro` in an open box above its content, and the schema says
+what `intro` is for: the app's own world in two to four sentences, not what the map lists as a prerequisite, which
+belongs on a recap page. Rejected: the intro on every page (it would repeat itself); a closed box (nobody opens it,
+and the learner has just skipped it); a second field for the box (authors would write the same text twice); the
+setting on the recap page (it is skipped, and it is no prerequisite of the map).
+
+```arc42
+:::decision
+id: dec-explainer-intro-box
+title: The app's intro stands in an open box above the first learning page, because "Loslegen" skips the start page and the recap pages
+status: accepted
+date: 2026-11-30
+addresses: qg-understandable, con-no-request-before-click
+:::
+```
+
 ## A Language Task Is Written, Then Checked Against the Answers It Lists
 
 Foreign-language learners should write words, forms and sentences, not only choose. Their textbooks differ, so a task
