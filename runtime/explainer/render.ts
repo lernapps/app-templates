@@ -696,15 +696,15 @@ function main(context: Context): string {
       const contents = hiddenChapter(site)
         ? pageList(context, site.chapters[0]?.pages ?? [])
         : `<ol class="explainer-chapters">${site.chapters
-            .map((chapter, index) => {
+            .map((chapter) => {
               const summary = chapter.summary === undefined ? "" : context.markdown(chapter.summary);
               const chapterAssessment = assessmentOf(site, chapter.id);
               const offer =
                 chapterAssessment === undefined
                   ? ""
                   : `<p class="explainer-chapter-assessment"><a href="${context.to(chapterAssessment.local)}">${plain(context.t("assessmentTitle"))}</a></p>`;
-              const open = index === 0 ? " open" : "";
-              return `<li><details class="explainer-chapter-group"${open}><summary class="explainer-chapter-summary"><span class="explainer-chapter-title">${context.text(chapter.title)}</span></summary><div class="explainer-chapter-body">${summary}${offer}${pageList(context, chapter.pages)}</div></details></li>`;
+              // every chapter open: the start page shows what the app holds; the learner may fold one (dec-start-outline-open)
+              return `<li><details class="explainer-chapter-group" open><summary class="explainer-chapter-summary"><span class="explainer-chapter-title">${context.text(chapter.title)}</span></summary><div class="explainer-chapter-body">${summary}${offer}${pageList(context, chapter.pages)}</div></details></li>`;
             })
             .join("")}</ol>`;
       const glossary =

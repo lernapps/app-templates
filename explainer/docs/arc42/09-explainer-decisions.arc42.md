@@ -711,3 +711,22 @@ date: 2026-11-30
 addresses: con-component-rules, qg-checkable
 :::
 ```
+
+## The Start Page Shows Every Chapter With Every Page
+
+The start page shows what the app holds. Learners and teachers should see every chapter and its pages without
+unfolding anything first. Version 0.25.0 (#221, a better way into the app) made the chapters `<details>` groups with
+only the first one open. That hid the rest of the app, and some readers did not notice that they could unfold it
+(#255). So every chapter group is open: the start page lists every chapter with every page, with and without
+JavaScript, at every width. A learner may still fold a group. Rejected: only the first chapter open (it hides what the
+app holds); an option per app to fold the chapters (no app needs it yet; it can come with the first app that does).
+
+```arc42
+:::decision
+id: dec-start-outline-open
+title: The start page shows every chapter open, with every page
+status: accepted
+date: 2026-11-30
+addresses: qg-explainer-readable-without-js
+:::
+```
