@@ -25,6 +25,8 @@ export interface Route {
   id: string;
   title: Text;
   description?: Text;
+  /** DRAFT (#256): the id of its group. */
+  group?: string;
 }
 
 export interface Section {
@@ -42,6 +44,10 @@ export interface App {
   languages: readonly string[];
   routes?: readonly Route[];
   sections?: readonly Section[];
+  /** DRAFT (#256): the groups of the routes. */
+  groups?: readonly { id: string; title: Text }[];
+  /** DRAFT (#256): how the app page lists the routes. */
+  navigation?: "bar" | "sidebar" | "none";
 }
 
 /** A playthrough with its file, for the lines of its problems. */

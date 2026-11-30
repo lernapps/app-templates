@@ -138,7 +138,9 @@ export function interactiveTests(root = "."): void {
           const back = await note.locator("a").evaluate((a) => (a as HTMLAnchorElement).href);
           expect(back, "the note links the start page").toBe(new URL("../", page.url()).href);
           for (const route of routes) {
-            await expect(main.locator(`[id="${route.id}"]`), `the anchor of the route ${route.id}`).toHaveText(
+            // DRAFT (#256): the anchor is an empty mark at the top of the page, the link to the route has its title
+            await expect(page.locator(`[id="${route.id}"]`), `the anchor of the route ${route.id}`).toBeAttached();
+            await expect(main.locator(`a[data-route="${route.id}"]`), `the link of the route ${route.id}`).toHaveText(
               text(route.title),
             );
           }

@@ -86,3 +86,311 @@
 .interactive-app {
   margin: 1rem 0 2rem;
 }
+
+/* ---- DRAFT (#256): the shell of the app page ------------------------------------------------------------------- */
+
+/* the skip link: hidden until it has the focus */
+.page-skip {
+  position: absolute;
+  left: 0.5rem;
+  top: -10rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+  background: var(--page-accent);
+  color: var(--page-on-accent);
+  font-weight: 600;
+}
+
+.page-skip:focus {
+  top: 0.5rem;
+}
+
+/* titles break between words only, never inside one with a hyphen; a long word fits by a fluid size */
+.interactive h1,
+.interactive h2 {
+  hyphens: manual;
+  overflow-wrap: break-word;
+}
+
+.interactive--bar h1,
+.interactive--sidebar h1,
+.interactive--none h1 {
+  font-size: clamp(1.375rem, 0.9rem + 2.4vw, 1.875rem);
+  margin: 0.75rem 0;
+}
+
+/* the heading line: the title, the app's slot, "So geht's" and the language switch */
+.interactive-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.interactive-tools .page-languages ul {
+  gap: 0;
+}
+
+/* every link of the shell is a target of at least 44 × 44 px (WCAG 2.5.5) */
+.interactive-howto-link,
+.interactive-tools .page-languages a,
+.interactive-routes a,
+.interactive-route-menu > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  box-sizing: border-box;
+  padding: 0 0.75rem;
+  border-radius: 0.375rem;
+}
+
+.interactive-howto-link {
+  color: var(--page-accent);
+  font-size: 1rem;
+}
+
+.interactive-tools .page-languages a[aria-current="page"] {
+  background: var(--page-surface);
+}
+
+/* few routes, no groups: tabs */
+.interactive-route-tabs ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.interactive-route-tabs a {
+  border: 1px solid var(--page-border);
+  color: var(--page-text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.interactive-route-tabs a[aria-current="page"] {
+  background: var(--page-accent);
+  border-color: var(--page-accent);
+  color: var(--page-on-accent);
+}
+
+/* the bar: previous, the menu with the route the learner is on, next */
+.interactive-bar {
+  position: relative;
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+  margin: 0.5rem 0 1rem;
+}
+
+.interactive-step {
+  flex: 0 0 auto;
+  gap: 0.375rem;
+  border: 1px solid var(--page-border);
+  color: var(--page-text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.interactive-step[hidden] {
+  display: none;
+}
+
+.interactive-route-menu {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.interactive-route-menu > summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0.375rem 2.25rem 0.375rem 0.75rem;
+  border: 1px solid var(--page-border);
+  background: var(--page-surface);
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  height: 100%;
+}
+
+.interactive-route-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.interactive-route-menu > summary::after {
+  content: "▾";
+  position: absolute;
+  right: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--page-muted);
+}
+
+.interactive-route-menu[open] > summary::after {
+  content: "▴";
+}
+
+.interactive-route-where {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--page-muted);
+}
+
+.interactive-route-group-now:empty {
+  display: none;
+}
+
+.interactive-route-group-now:not(:empty)::after {
+  content: " ·";
+}
+
+.interactive-route-current {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* the menu: every route by group, over the app */
+.interactive-route-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 0.25rem);
+  /* above what the app draws itself (an editor's toolbox) */
+  z-index: 1000;
+  max-height: min(70vh, 36rem);
+  overflow: auto;
+  padding: 0.5rem 0.5rem 0.75rem;
+  border: 1px solid var(--page-border);
+  border-radius: 0.5rem;
+  background: var(--page-background);
+  box-shadow: 0 0.75rem 2rem rgb(15 23 42 / 0.25);
+}
+
+.interactive-route-all {
+  margin: 0.25rem 0.5rem 0.5rem;
+  font-weight: 700;
+}
+
+.interactive-route-group + .interactive-route-group {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--page-border-soft);
+}
+
+.interactive-route-group-title {
+  margin: 0.25rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--page-muted);
+}
+
+.interactive-route-group ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.interactive-route-group a {
+  display: flex;
+  width: 100%;
+  color: var(--page-text);
+  text-decoration: none;
+  line-height: 1.3;
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+}
+
+.interactive-route-group a:hover {
+  background: var(--page-surface);
+}
+
+.interactive-route-group a[aria-current="page"] {
+  background: var(--page-surface);
+  box-shadow: inset 4px 0 0 var(--page-accent);
+  font-weight: 600;
+}
+
+/* on a wide screen the menu shows its groups in columns */
+@media (min-width: 48rem) {
+  .interactive--bar .interactive-route-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.5rem 1rem;
+    align-items: start;
+  }
+
+  .interactive--bar .interactive-route-all {
+    grid-column: 1 / -1;
+  }
+
+  .interactive--bar .interactive-route-group + .interactive-route-group {
+    margin-top: 0;
+  }
+}
+
+.interactive-label {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .interactive-label {
+    display: inline;
+  }
+}
+
+/* the sidebar: on a wide screen the menu stands open beside the app, the bar above it keeps only previous and next */
+@media (min-width: 64rem) {
+  .interactive--sidebar {
+    max-width: calc(var(--page-max-width, 44rem) + 18rem);
+  }
+
+  .interactive-layout {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .interactive--sidebar .interactive-bar {
+    position: sticky;
+    top: 1rem;
+    flex-direction: column;
+    margin: 0;
+  }
+
+  .interactive--sidebar .interactive-step {
+    display: none;
+  }
+
+  .interactive--sidebar .interactive-route-menu > summary {
+    display: none;
+  }
+
+  .interactive--sidebar .interactive-route-panel {
+    position: static;
+    max-height: calc(100vh - 2rem);
+    box-shadow: none;
+    background: var(--page-surface);
+  }
+
+  .interactive--sidebar .interactive-app {
+    margin-top: 0;
+  }
+}
+
+/* the anchors of the routes: at the top of the page, so that app/#<id> does not scroll */
+.interactive-route-anchors {
+  position: absolute;
+  top: 0;
+  left: 0;
+}

@@ -29,7 +29,7 @@ test("the template builds: a start page without script, and the app page with th
   const app = read(root, "app/index.html");
   // the heading line: the title as the h1, and the slot, hidden until an app fills it
   expect(app).toContain(
-    '<div class="interactive-title"><h1>Buchstaben tippen</h1><div class="interactive-title-slot" hidden></div><a class="interactive-howto-link" href="../">So geht\'s</a></div>',
+    '<div class="interactive-title"><h1>Buchstaben tippen</h1><div class="interactive-title-slot" hidden></div><div class="interactive-tools"><a class="interactive-howto-link" href="../">So geht\'s</a></div></div>',
   );
   expect(app.match(/<h1>/g)).toHaveLength(1);
   // one language: no header, and no link with the app's name anywhere in the frame (the title is the h1)
@@ -37,8 +37,10 @@ test("the template builds: a start page without script, and the app page with th
     expect(html).not.toContain("<header");
     expect(html).not.toContain("interactive-brand");
   }
-  expect(app).toContain('<li id="grundreihe"><a href="#grundreihe">Grundreihe</a></li>');
-  expect(app).toContain('<div class="interactive-app" data-routes="[&quot;grundreihe&quot;,&quot;obere-reihe&quot;]">');
+  // DRAFT (#256): the route's anchor is an empty mark, its link carries data-route
+  expect(app).toContain('<span id="grundreihe"></span>');
+  expect(app).toContain('<a href="#grundreihe" data-route="grundreihe">Grundreihe</a>');
+  expect(app).toContain('data-routes="[&quot;grundreihe&quot;,&quot;obere-reihe&quot;]"');
   expect(app).toContain('<a href="../">Zur Startseite</a>');
   // the client module and the stylesheet, at the page's depth
   const script = /<script type="module" crossorigin src="([^"]+)"/.exec(app)?.[1] ?? "";
@@ -81,7 +83,7 @@ test("a bilingual app: German at the root, English below en/, each with its lang
   expect(en).toContain('<a href="../" hreflang="de" lang="de">Deutsch</a>');
   expect(en).toContain('<a class="interactive-start" href="../en/app/">Let\'s go</a>');
   const enApp = read(root, "en/app/index.html");
-  expect(enApp).toContain('<li id="grundreihe"><a href="#grundreihe">Home row</a></li>');
+  expect(enApp).toContain('<a href="#grundreihe" data-route="grundreihe">Home row</a>');
   expect(existsSync(join(root, "dist/en/app", /src="([^"]+\.js)"/.exec(enApp)?.[1] ?? "-"))).toBe(true);
   expect(read(root, "app/index.html")).toContain('<a href="../en/app/" hreflang="en" lang="en">English</a>');
 }, 60_000);

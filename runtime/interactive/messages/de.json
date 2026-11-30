@@ -10,5 +10,10 @@
   "toStart": "Zur Startseite",
   "footer": "Eine interaktive App auf lernapps.net",
   "imprint": "Impressum",
-  "privacy": "Datenschutz"
+  "privacy": "Datenschutz",
+  "skip": "Zum Inhalt springen",
+  "routeOf": "{n} von {count}",
+  "previous": "Zurück",
+  "next": "Weiter",
+  "allRoutes": "Alle Aufgaben"
 }

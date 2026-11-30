@@ -70,22 +70,68 @@ export function startInteractive<S>(core: Core<S>, root: Component, options: Int
   const seed = Number.isInteger(seedParam) && seedParam > 0 ? seedParam : 1 + Math.floor(Math.random() * 2 ** 31 - 1);
   // read once: the same for every start of this visit, kept nowhere but here
   const params: Params = paramsOf(search);
-  const routeOf = (): string => {
-    const id = decodeURIComponent(location.hash.slice(1));
-    return routes.includes(id) ? id : (routes[0] ?? "");
+  // DRAFT (#256): the address names a route (#<route>), a place within it (#<route>/<anchor>), or a place on the page
+  // (#<anchor>, no route: the route stays)
+  const addressOf = (): { route?: string; anchor?: string } => {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    const [head = "", ...rest] = hash.split("/");
+    if (routes.includes(head)) return { route: head, ...(rest.length > 0 ? { anchor: rest.join("/") } : {}) };
+    return hash === "" ? {} : { anchor: hash };
   };
-  let route = routeOf();
+  let route = addressOf().route ?? routes[0] ?? "";
+  const routeOf = (): string => addressOf().route ?? route;
   const state = shallowRef(core.start(seed, route, params));
   const set = (next: S): void => {
     state.value = next;
     Object.assign(host, { [STATE_PROPERTY]: next });
   };
   set(state.value);
+  const menu = document.querySelector<HTMLDetailsElement>(".interactive-route-menu");
+  const wide = matchMedia("(min-width: 64rem)");
+  const sidebar = document.querySelector(".interactive--sidebar") !== null;
   const markRoute = (): void => {
-    for (const link of document.querySelectorAll<HTMLAnchorElement>(".interactive-routes a")) {
-      if (link.hash === `#${route}`) link.setAttribute("aria-current", "true");
-      else link.removeAttribute("aria-current");
+    let current: HTMLAnchorElement | undefined;
+    for (const link of document.querySelectorAll<HTMLAnchorElement>(".interactive-routes a[data-route]")) {
+      if (link.dataset["route"] === route) {
+        link.setAttribute("aria-current", "page");
+        current = link;
+      } else link.removeAttribute("aria-current");
     }
+    const index = routes.indexOf(route);
+    const now = document.querySelector(".interactive-route-current");
+    if (now !== null && current !== undefined) now.textContent = current.textContent;
+    const group = current?.closest(".interactive-route-group")?.querySelector(".interactive-route-group-title");
+    const groupNow = document.querySelector(".interactive-route-group-now");
+    if (groupNow !== null) groupNow.textContent = group?.textContent ?? "";
+    const count = document.querySelector(".interactive-route-count");
+    if (count !== null) {
+      count.textContent = (host.dataset["routeCount"] ?? "")
+        .replace("{n}", String(index + 1))
+        .replace("{count}", String(routes.length));
+    }
+    for (const [step, target] of [
+      ["previous", routes[index - 1]],
+      ["next", routes[index + 1]],
+    ] as const) {
+      const link = document.querySelector<HTMLAnchorElement>(`.interactive-step[data-step="${step}"]`);
+      if (link === null) continue;
+      link.hidden = target === undefined;
+      if (target !== undefined) link.href = `#${target}`;
+    }
+    if (menu !== null) menu.open = sidebar && wide.matches;
+  };
+  wide.addEventListener("change", markRoute);
+  // the skip link goes to the app without changing the address
+  document.querySelector<HTMLAnchorElement>(".page-skip")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    host.focus();
+    host.scrollIntoView();
+  });
+  /** Scrolls to the place within the route that the address names, once the app shows it. */
+  const toAnchor = (): void => {
+    const anchor = addressOf().anchor;
+    if (anchor === undefined) return;
+    requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView());
   };
   markRoute();
   // the language switch opens the same round in the other language: the links as the build wrote them, with the
@@ -112,6 +158,7 @@ export function startInteractive<S>(core: Core<S>, root: Component, options: Int
     if (input({ kind: "key", key: event.key })) event.preventDefault();
   });
   addEventListener("hashchange", () => {
+    toAnchor();
     if (routeOf() === route) return;
     route = routeOf();
     set(core.start(seed, route, params));
@@ -139,4 +186,5 @@ export function startInteractive<S>(core: Core<S>, root: Component, options: Int
   }
   mount(root, host);
   host.dataset["mounted"] = "";
+  toAnchor();
 }

@@ -10,5 +10,10 @@
   "toStart": "To the start page",
   "footer": "An interactive app on lernapps.net",
   "imprint": "Imprint",
-  "privacy": "Privacy"
+  "privacy": "Privacy",
+  "skip": "Skip to content",
+  "routeOf": "{n} of {count}",
+  "previous": "Previous",
+  "next": "Next",
+  "allRoutes": "All tasks"
 }
