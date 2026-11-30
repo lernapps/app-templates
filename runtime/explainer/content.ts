@@ -262,6 +262,11 @@ export interface Field {
    * states of an automaton), checked as names are.
    */
   verbatim?: boolean;
+  /**
+   * Its doc comment says @code <language> (html, css, …): its strings are source code, the same in every language,
+   * that the component shows as text; the build checks only their length, not for HTML or Markdown.
+   */
+  code?: string;
   /** The declaration as written, e.g. "parts: string[]". */
   source: string;
 }

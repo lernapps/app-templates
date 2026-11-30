@@ -329,6 +329,28 @@ describe("a prop whose doc comment says @verbatim holds no learner text (#209)",
   }, 60_000);
 });
 
+describe("a prop whose doc comment says @code html holds source code, shown as text", () => {
+  const events = (source: string) => `[{ source: ${JSON.stringify(source)}, title: { de: Eins, en: One } }]`;
+  test("its HTML is no problem, and it is the same in every language", async () => {
+    const root = app();
+    withDates(
+      root,
+      "/** The markup, shown as text. @code html */ source: string; title: string",
+      events("<h1>Hallo</h1>"),
+    );
+    expect(await problems(root)).toEqual([]);
+  }, 60_000);
+
+  test("without the tag the HTML is raw HTML in a text; with it only too long a code is a problem", async () => {
+    const root = app();
+    withDates(root, "source: string; title: string", events("<h1>Hallo</h1>"));
+    expect(await problems(root)).toContainEqual(expect.stringContaining("raw HTML (<h1>) is not allowed"));
+    const long = app();
+    withDates(long, "/** @code css */ source: string; title: string", events(`p { color: red; }\n`.repeat(600)));
+    expect(await problems(long)).toEqual([expect.stringContaining("more than 10000; show a shorter excerpt")]);
+  }, 60_000);
+});
+
 describe("a data file that nothing names is an error of the check", () => {
   test.each(dataCases)(
     "%s",

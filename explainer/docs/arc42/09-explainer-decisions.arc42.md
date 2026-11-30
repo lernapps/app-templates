@@ -690,3 +690,24 @@ date: 2026-11-29
 addresses: con-component-rules, qg-checkable, qg-accessibility, qg-explainer-readable-without-js
 :::
 ```
+
+## Source Code as a Prop, Shown as Text
+
+An explainer on HTML or CSS shows the code it explains: a component gets the markup `<h1>Hallo</h1>` as a prop and
+shows it. The build checks every string prop as a learner text, and a learner text may not hold raw HTML. So a prop
+whose doc comment says `@code <language>` (`@code html`, `@code css` …) holds source code: it is the same in every
+language, as with `@verbatim`, the build checks neither its HTML nor its Markdown, only that it has at most 10 000
+characters, and so it is in a page's YAML and in a data file in `src/data/`. The component shows the code as text,
+with `{{ }}`, which Vue escapes; `v-html` and `innerHTML` stay forbidden and checked (`con-component-rules`), so the
+code is never markup of the page. Rejected: allowing HTML in `@verbatim` (an id would hide HTML too); escaping the
+code in the YAML (an author would write `&lt;h1&gt;`).
+
+```arc42
+:::decision
+id: dec-code-props
+title: A prop marked @code holds source code, checked only for its length and shown as text
+status: accepted
+date: 2026-11-30
+addresses: con-component-rules, qg-checkable
+:::
+```

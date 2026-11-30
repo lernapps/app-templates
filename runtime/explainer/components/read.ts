@@ -230,12 +230,16 @@ function propTypes(
         throw unsupported;
       }
       const owner = (element as unknown as Scoped)._ownerScope;
-      const verbatim = (element.leadingComments ?? []).some((comment) => /(^|\s)@verbatim\b/.test(comment.value));
+      const comments = (element.leadingComments ?? []).map((comment) => comment.value);
+      const verbatim = comments.some((comment) => /(^|\s)@verbatim\b/.test(comment));
+      // @code html: source code, which the component shows as text, never as markup (dec-code-props)
+      const code = comments.map((comment) => /(^|\s)@code(?:\s+([a-z0-9-]+))?\b/.exec(comment)).find(Boolean);
       result[name] = {
         type: convert(element.typeAnnotation.typeAnnotation, owner),
         optional: element.optional === true,
         source: written(element, owner) ?? name,
-        ...(verbatim ? { verbatim: true } : {}),
+        ...(verbatim || code ? { verbatim: true } : {}),
+        ...(code ? { code: code[2] ?? "text" } : {}),
       };
     }
     return result;

@@ -58,7 +58,10 @@ JavaScript. The example is `src/components/ProzentFeld` on the page `prozent/pro
 squares.
 
 - The build checks each block's props against the component's prop types. A string prop is a text to translate,
-  unless its doc comment says `@verbatim`, for example for an id.
+  unless its doc comment says `@verbatim`, for example for an id. A prop whose doc comment says `@code html` (or
+  `css`, `sql` …) holds source code: the same in every language, without the check for HTML and Markdown, at most
+  10 000 characters. The component shows it as text, for example `{{ source }}` in a `<pre><code>`; `v-html` stays
+  forbidden.
 - The build also checks the component's code: no network, no `eval` or `innerHTML`, browser globals only after it
   mounts, and at most 20 kB gzip. It may import only from `vue`, this runtime, `@lernapps/tooling/storage`, `i18n`,
   `a11y` and `src/components/` itself.
