@@ -7,7 +7,8 @@
 //
 // Without JavaScript every page as its content says, in every language; previous and next (at desktop width); the
 // app's own components and the checks of its exercise components. explainerRuntimeTests() tests the runtime, the same
-// in every app: the exercises of each type, the videos, covering a vocabulary block, the tutor ways, the start page,
+// in every app: the exercises of each type, the videos, covering a vocabulary block, the tutor ways, the start page
+// (every chapter with every page shown, with and without JavaScript),
 // the self-assessments and what is stored. Only this repo runs it, on the template and its fixtures
 // (explainer/e2e/runtime.e2e.ts, not in the scaffold). What follows is what the two parts check together.
 // What they expect comes from the content in src/ (outline.ts), not from the rendered pages. Without JavaScript, for
@@ -1850,6 +1851,24 @@ function explainerSuite(root: string, part: "content" | "runtime"): void {
 
     // everything below tests the runtime
     if (content) return;
+
+    // the start page shows what the app holds: every chapter with every page, without a click, with and without
+    // JavaScript, at every width (#255)
+    for (const javaScriptEnabled of [true, false]) {
+      test.describe(javaScriptEnabled ? "the start page with JavaScript" : "the start page without JavaScript", () => {
+        test.use({ javaScriptEnabled });
+        for (const lang of app.languages) {
+          test(`${lang}: every chapter with every page is visible without a click`, async ({ page }) => {
+            const start = (app.others[lang] ?? []).find((item) => item.kind === "start");
+            await page.goto(`./${start?.url ?? ""}`);
+            for (const item of app.pages[lang] ?? []) {
+              const key = item.url.split("/").filter(Boolean).slice(-2).join("/");
+              await expect(page.locator(`main a[data-page-key="${key}"]`), `${item.title} is listed`).toBeVisible();
+            }
+          });
+        }
+      });
+    }
 
     for (const item of (app.pages["de"] ?? []).filter((candidate) =>
       candidate.exercises.some((exercise) => exercise.kind === "generated"),

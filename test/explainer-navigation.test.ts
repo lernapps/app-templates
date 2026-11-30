@@ -1,4 +1,6 @@
 // Streamlined entry and learning-path navigation for explainers, and back-link on interactive /app/ pages.
+import { cpSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "vite-plus/test";
 import { loadSite } from "../runtime/explainer/load.ts";
@@ -19,6 +21,22 @@ test("explainer start page links primary CTA to the first non-recap page and ren
   if (site.chapters.length > 1) {
     expect(rendered.body).toContain('<details class="explainer-chapter-group" open>');
     expect(rendered.body).not.toContain('class="explainer-chapter-link"');
+  }
+});
+
+test("explainer start page shows every chapter open, with every page (#255)", () => {
+  // the fixture with two chapters, as the src/ of an app
+  const root = mkdtempSync(join(tmpdir(), "explainer-start-"));
+  cpSync(join(import.meta.dirname, "fixtures/explainer-all-blocks"), join(root, "src"), { recursive: true });
+  const site = loadSite(root, 0);
+  rmSync(root, { recursive: true, force: true });
+  expect(site.chapters.length).toBeGreaterThan(1);
+  const startRoute = routes(site).find((r) => r.kind === "start" && r.lang === "de");
+  const rendered = renderPage(site, startRoute!);
+  const groups = rendered.body.match(/<details class="explainer-chapter-group"[^>]*>/g) ?? [];
+  expect(groups).toEqual(site.chapters.map(() => '<details class="explainer-chapter-group" open>'));
+  for (const chapter of site.chapters) {
+    for (const page of chapter.pages) expect(rendered.body).toContain(`data-page-key="${chapter.id}/${page.id}"`);
   }
 });
 
