@@ -195,6 +195,15 @@ blocks:
           - text: { de: "1", en: "1" }
             correct: false
             info: { de: "Das ist 1 % von 100.", en: "That is 1 % of 100." }
+          # an inline code without a place to break: it breaks inside the option at 360 px, the page does not widen
+          - text:
+              {
+                de: "`Math.round(200*0.01).toString().padStart(24,'0')`",
+                en: "`Math.round(200*0.01).toString().padStart(24,'0')`",
+              }
+            correct: false
+            info:
+              { de: "Das ist eine Zahl mit vielen Nullen davor.", en: "That is a number with many zeros before it." }
         examples: { accepted: ["2"], rejected: [1] }
       - type: generated
         id: prozent-rechnen

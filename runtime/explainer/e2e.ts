@@ -17,7 +17,7 @@
 // language, its alternates in the other languages, a language switch and the archetype marker. Previous and next
 // form one chain over all pages, in the order of the lists. Every exercise shows its text in the page's language, and
 // every "Lösung" opens and shows the answer the checker accepts. With JavaScript, in German, one exercise of each type
-// per page, whose solution shows only once it is answered: a question of the question types accepts its right answer
+// per page, at 360 px, after which the page does not scroll sideways, whose solution shows only once it is answered: a question of the question types accepts its right answer
 // and then shows its solution; it rejects a wrong one with the most specific reason it has, stays open for another
 // try, and shows its solution on "Lösung zeigen"; the feedback each time in view with the focus. A generated exercise
 // shows, at its deep link ?seed=<n>#<id>, the task of number n (the seed of its table of distinct tasks), its worked tasks hidden;
@@ -1755,6 +1755,12 @@ function explainerSuite(root: string, part: "content" | "runtime"): void {
               else if (exercise.kind === "speaking") continue; // nothing to check: its own tests record and rate
               else await checkGenerated(page, item.url, exercise);
             }
+            // with its exercises answered, the page still does not scroll sideways at 360 px: a long inline code in an
+            // option or a feedback breaks inside it
+            const sideways = await page.evaluate(
+              () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+            );
+            expect(sideways, `${item.url} does not scroll sideways at 360 px`).toBeLessThanOrEqual(0);
             // only an open task keeps something in sessionStorage, and scrolling to the last exercise may mark the page read
             expect(
               (await page.evaluate(() => Object.keys(localStorage))).filter(
