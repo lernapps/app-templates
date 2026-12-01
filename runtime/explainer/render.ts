@@ -583,6 +583,25 @@ function introBox(context: Context): string {
   return `<details class="explainer-intro-box" open><summary>${plain(context.t("introBox"))}</summary><div class="explainer-intro">${context.markdown(site.app.intro)}</div></details>`;
 }
 
+/**
+ * At the top of a recap page: that it is a recap, and a button to the next page that is not one. Whoever knows the
+ * topic skips straight to the lesson; "Loslegen" in the catalog leads to the first page of the app, a recap page
+ * included. The first lesson page then shows the intro in its box. No lesson page after the recap: no banner.
+ */
+function recapSkip(context: Context): string {
+  const { route, site } = context;
+  const page = route.page;
+  if (page === undefined || page.recap === undefined) return "";
+  const pages = contentPages(site);
+  const index = pages.indexOf(page);
+  const target = pages.slice(index + 1).find((other) => other.recap === undefined);
+  if (target === undefined) return "";
+  const first = pages.slice(0, index).every((other) => other.recap !== undefined);
+  const label = plain(context.t("recap"));
+  const title = inLanguage(target.title, context.lang);
+  return `<aside class="explainer-recap-skip" aria-label="${label}"><div><span class="explainer-recap-chip">${label}</span><p>${plain(context.t(first ? "recapSkipFirst" : "recapSkipNext"))}</p></div><a class="explainer-recap-skip-button" href="${context.to(`${target.chapter}/${target.id}/`)}" aria-label="${plain(context.t("recapSkipGo", { title }))}">${plain(context.t("recapSkipButton"))}</a></aside>`;
+}
+
 /** Thin progress bar at the top of a content page, computed statically from the page's place in the app. */
 function lessonProgress(context: Context): string {
   const { route, site } = context;
@@ -792,6 +811,7 @@ function main(context: Context): string {
       // no table of contents
       if (page.recap !== undefined) {
         return [
+          recapSkip(context),
           `<div class="explainer-title-row explainer-title-row-recap">`,
           title,
           `</div>`,

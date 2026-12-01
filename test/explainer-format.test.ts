@@ -402,8 +402,8 @@ describe("a recap page: recap: <subject>/<competency> instead of competencies", 
     edit(
       root,
       "prozent/chapter.yaml",
-      "pages: [prozentwert, prozentsatz, grundwert]",
-      "pages: [prozentwert, prozentsatz, grundwert, wdh]",
+      "pages: [das-brauchst-du, prozentwert, prozentsatz, grundwert]",
+      "pages: [das-brauchst-du, prozentwert, prozentsatz, grundwert, wdh]",
     );
     // one component is within the limit of two exercises
     expect(problemsOf(root)).toEqual([]);
@@ -435,6 +435,61 @@ describe("a recap page: recap: <subject>/<competency> instead of competencies", 
     expect(problemsOf(root)).toEqual([
       "src/kapitel/chapter.yaml:5: selfAssessment.pages[0].exercises[2]: /kapitel/wdh/#gewichtskraft is on a recap page, whose exercises are left out of the self-assessment; choose an exercise of a page of the app's own competencies",
     ]);
+  });
+
+  describe("the banner at the top of a recap page", () => {
+    /** `root` with the recap page RECAP as the first page of the chapter, before the lesson pages eins and zwei. */
+    const recapFirst = (root: string): string => {
+      writeFileSync(join(root, "src/kapitel/wdh.yaml"), RECAP);
+      edit(root, "kapitel/chapter.yaml", "pages: [eins, zwei]", "pages: [wdh, eins, zwei]");
+      return root;
+    };
+    const bodyOf = (root: string, lang: string, path: string): string => {
+      const site = loadSite(root, 0);
+      return renderPage(
+        site,
+        routes(site).find((route) => route.lang === lang && route.path === path) ?? routes(site)[0]!,
+      ).body;
+    };
+    const banner = (body: string): string =>
+      /<aside class="explainer-recap-skip"[\s\S]*?<\/aside>/.exec(body)?.[0] ?? "";
+
+    test("leads from a recap page at the start to the first lesson page, above the title", () => {
+      const root = recapFirst(v2());
+      const page = bodyOf(root, "de", "kapitel/wdh/");
+      expect(banner(page)).toBe(
+        '<aside class="explainer-recap-skip" aria-label="Wiederholung"><div><span class="explainer-recap-chip">Wiederholung</span><p>Das kennst du schon? Dann spring direkt zur ersten Lernseite.</p></div><a class="explainer-recap-skip-button" href="../../kapitel/eins/" aria-label="Direkt loslegen: Eins">Direkt loslegen →</a></aside>',
+      );
+      expect(page.indexOf("explainer-recap-skip")).toBeLessThan(page.indexOf("<h1"));
+      expect(banner(bodyOf(root, "en", "en/kapitel/wdh/"))).toContain(
+        "Know this already? Skip straight to the first lesson page.",
+      );
+      expect(banner(bodyOf(root, "en", "en/kapitel/wdh/"))).toContain('aria-label="Start right away: One"');
+      // a lesson page has none
+      expect(bodyOf(root, "de", "kapitel/eins/")).not.toContain("explainer-recap-skip");
+    });
+
+    test("several recap pages in a row all lead to the first page that is none", () => {
+      const root = recapFirst(v2());
+      writeFileSync(join(root, "src/kapitel/wdh-zwei.yaml"), RECAP_SEVERAL);
+      edit(root, "kapitel/chapter.yaml", "pages: [wdh, eins, zwei]", "pages: [wdh, wdh-zwei, eins, zwei]");
+      for (const path of ["kapitel/wdh/", "kapitel/wdh-zwei/"]) {
+        expect(banner(bodyOf(root, "de", path))).toContain('href="../../kapitel/eins/"');
+      }
+    });
+
+    test("a recap page after lesson pages leads to the next lesson page, called next", () => {
+      const root = v2();
+      writeFileSync(join(root, "src/kapitel/wdh.yaml"), RECAP);
+      edit(root, "kapitel/chapter.yaml", "pages: [eins, zwei]", "pages: [eins, wdh, zwei]");
+      const text = banner(bodyOf(root, "de", "kapitel/wdh/"));
+      expect(text).toContain('href="../../kapitel/zwei/"');
+      expect(text).toContain("Dann spring direkt zur nächsten Lernseite.");
+    });
+
+    test("a recap page with no lesson page after it has no banner", () => {
+      expect(bodyOf(withRecap(v2()), "de", "kapitel/wdh/")).not.toContain("explainer-recap-skip");
+    });
   });
 
   test("shows that it is a recap and links the competency on the learning map; the contents mark it", () => {
@@ -539,6 +594,7 @@ describe("the page list for the catalog", () => {
     expect(JSON.parse(readFileSync(join(dist, PAGE_LIST), "utf8"))).toEqual({
       format: 1,
       strand: "mathematik/stochastik",
+      recapSkip: true,
       pages: [
         { path: "kapitel/eins/", title: { de: "Eins", en: "One" }, competencies: ["laplace"] },
         { path: "kapitel/zwei/", title: { de: "Zwei", en: "Two" }, competencies: ["laplace", "baumdiagramm"] },
@@ -566,6 +622,7 @@ describe("the page list for the catalog", () => {
     expect(JSON.parse(readFileSync(join(dist, PAGE_LIST), "utf8"))).toEqual({
       format: 1,
       subject: "franzoesisch",
+      recapSkip: true,
       pages: [
         { path: "kapitel/eins/", title: { de: "Eins", en: "One" }, competencies: ["laplace"] },
         { path: "kapitel/zwei/", title: { de: "Zwei", en: "Two" }, competencies: ["laplace", "baumdiagramm"] },
@@ -578,6 +635,7 @@ describe("the page list for the catalog", () => {
     expect(JSON.parse(readFileSync(join(dist, PAGE_LIST), "utf8"))).toEqual({
       format: 1,
       strand: "none",
+      recapSkip: true,
       pages: [
         { path: "kapitel/eins/", title: { de: "Eins", en: "One" } },
         { path: "kapitel/zwei/", title: { de: "Zwei", en: "Two" } },
@@ -613,13 +671,14 @@ describe("the page list for the catalog", () => {
     expect(existsSync(join(dist, PAGE_LIST))).toBe(false);
   }, 30_000);
 
-  test("the template is format 2: its strand, and the competencies of its three pages", async () => {
+  test("the template is format 2: its strand, a recap page, and the competencies of its three lesson pages", async () => {
     const root = mkdtempSync(join(tmpdir(), "explainer-format-template-"));
     cpSync(join(import.meta.dirname, "../explainer/src"), join(root, "src"), { recursive: true });
     const site = check(root, 5).site;
     expect(site?.app.format).toBe(2);
     expect(site?.app.strand).toBe("mathematik/arithmetik");
     expect(site?.chapters.flatMap((chapter) => chapter.pages.map((page) => page.competencies))).toEqual([
+      undefined,
       ["prozent-prozentwert"],
       ["prozent-prozentsatz"],
       ["prozent-grundwert"],

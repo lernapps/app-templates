@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Das brauchst du hier
+description: "Wiederholung für die Prozentrechnung: Prozent als Hundertstel, Grundwert, Prozentwert und Prozentsatz erkennen."
+recap: mathematik/prozent-grundbegriffe
+scope: |
+  Wiederholung der Grundbegriffe, die die drei Seiten des Kapitels voraussetzen: Prozent heißt Hundertstel (12 % sind
+  12 von 100), und in einer Aufgabe lassen sich Grundwert (das Ganze), Prozentwert (der Teil) und Prozentsatz (der
+  Anteil in Prozent) unterscheiden. Eine Übung prüft, ob der Grundwert erkannt wird. Nicht hier: das Ausrechnen einer
+  der drei Größen.
+blocks:
+  - type: section
+    id: grundbegriffe
+    title: Prozent und die drei Größen
+    blocks:
+      - type: text
+        text: |
+          Kannst du das schon? Ich kann Prozent als Hundertstel deuten und in einer Aufgabe Grundwert, Prozentwert und
+          Prozentsatz erkennen. Du brauchst es auf allen drei Seiten.
+      - type: example
+        title: Ein Rabatt
+        blocks:
+          - type: text
+            text: "Ein Fahrrad kostet 200 €, der Rabatt beträgt 15 %. Der **Grundwert** ist das Ganze (200 €), der **Prozentsatz** der Anteil (15 %, also 15 von 100), der **Prozentwert** der Teil (30 €)."
+      - type: single-choice
+        id: grundwert-erkennen
+        text: "Ein Rucksack kostet 80 €. Dafür gibt es 25 % Rabatt. Welche Zahl ist der Grundwert?"
+        options:
+          - text: "25 %"
+            correct: false
+            info: "25 % ist der Prozentsatz, der Anteil. Der Grundwert ist das Ganze."
+          - text: "80 €"
+            correct: true
+            info: "Der Preis, von dem der Rabatt abgezogen wird, ist das Ganze, also 100 %."
+          - text: "20 €"
+            correct: false
+            info: "20 € ist der Teil, den du sparst (25 % von 80 €), also der Prozentwert."
+        explanation: "Der Grundwert ist das Ganze: hier der Preis von 80 €."
