@@ -7,6 +7,13 @@ Seite nimmt eine der drei Größen als die gesuchte und zeigt, wie man sie aus d
 
 ## Prozent
 
+### Das brauchst du hier
+
+Wiederholung der Grundbegriffe, die die drei Seiten des Kapitels voraussetzen: Prozent heißt Hundertstel (12 % sind
+12 von 100), und in einer Aufgabe lassen sich Grundwert (das Ganze), Prozentwert (der Teil) und Prozentsatz (der
+Anteil in Prozent) unterscheiden. Eine Übung prüft, ob der Grundwert erkannt wird. Nicht hier: das Ausrechnen einer
+der drei Größen.
+
 ### Prozentwert
 
 Gesucht ist der Teil des Ganzen, etwa wie viel Euro man bei 20 % Rabatt auf 80 € spart. Man rechnet

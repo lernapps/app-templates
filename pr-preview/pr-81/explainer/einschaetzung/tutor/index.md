@@ -41,6 +41,7 @@ Nennt die Adresse dieser Seite `bedarf=`, gilt jeder Abschnitt, den sie nennt, m
 ### Kapitel „Prozent“
 
 - Selbsteinschätzung des Kapitels
+- „Das brauchst du hier“
 - „Prozentwert“ · Aufgaben A1, A2, A3
 - „Prozentsatz“ · Aufgaben A4, A5
 - „Grundwert“ · Aufgaben A6, A7

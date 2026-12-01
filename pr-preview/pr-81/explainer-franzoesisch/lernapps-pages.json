@@ -1,6 +1,7 @@
 {
   "format": 1,
   "strand": "franzoesisch/wortschatz",
+  "recapSkip": true,
   "pages": [
     {
       "path": "bonjour/se-presenter/",
