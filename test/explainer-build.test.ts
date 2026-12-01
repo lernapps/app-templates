@@ -73,7 +73,7 @@ const contents: [string, string, number, ComponentPages | undefined][] = [
   [
     "the template",
     join(import.meta.dirname, "../explainer/src"),
-    3,
+    4,
     {
       pages: ["prozent/prozentwert/"],
       assessments: ["einschaetzung/"],
@@ -199,7 +199,7 @@ describe("one build writes every page", () => {
         for (const chapter of site.chapters) {
           const tree = join(root, "dist", lang === "de" ? "" : lang);
           expect(existsSync(join(tree, chapter.id, "tutor")), "no tutor page per chapter").toBe(false);
-          for (const { id } of chapter.pages) {
+          for (const { id, recap } of chapter.pages) {
             const page = readFileSync(join(tree, chapter.id, id, "tutor", "index.html"), "utf8");
             expect(page).toMatch(new RegExp(`^<!doctype html>\\n<html lang="${lang}">`));
             expect(page).not.toContain("<script");
@@ -211,8 +211,11 @@ describe("one build writes every page", () => {
             expect(html).toContain(`<a class="explainer-tutor-guide" href="${up}${chapter.id}/${id}/tutor/">`);
             // way A at the top: beside the page's title, in one row with it, inside main; folded until an assistant is on, its name
             // the summary; then a bar with one button
+            // a recap page has its banner above the row and its tutor after the recap notice (explainer-recap-skip, recapNotice)
             expect(html).toMatch(
-              /<main[^>]*>\n<div class="explainer-title-row">\n<h1>[^<]*<\/h1>\n<div class="explainer-tutor explainer-tutor-page">\n<details class="explainer-tutor-off">\n<summary>(Mit einem KI-Tutor lernen|Learn with an AI tutor)<\/summary>/,
+              recap === undefined
+                ? /<main[^>]*>\n<div class="explainer-title-row">\n<h1>[^<]*<\/h1>\n<div class="explainer-tutor explainer-tutor-page">\n<details class="explainer-tutor-off">\n<summary>(Mit einem KI-Tutor lernen|Learn with an AI tutor)<\/summary>/
+                : /<main[^>]*>\n(<aside class="explainer-recap-skip"[\s\S]*?<\/aside>\n)?<div class="explainer-title-row explainer-title-row-recap">\n<h1>[^<]*<\/h1>\n<\/div>[\s\S]*<div class="explainer-tutor explainer-tutor-page">\n<details class="explainer-tutor-off">\n<summary>(Mit einem KI-Tutor lernen|Learn with an AI tutor)<\/summary>/,
             );
             expect(html).toMatch(
               /<p class="explainer-tutor-bar" hidden><button type="button" class="explainer-tutor-go">/,

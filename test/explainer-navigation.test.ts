@@ -45,6 +45,23 @@ test("the first learning page shows the app's intro in an open box; no other pag
   expect(start).not.toContain("explainer-intro-box");
 });
 
+test("the example explainer starts with a recap page whose banner leads to the first lesson page, which shows the intro", () => {
+  const site = loadSite(join(import.meta.dirname, "../explainer"));
+  const page = (path: string) =>
+    renderPage(
+      site,
+      routes(site).find((route) => route.kind === "page" && route.lang === "de" && route.path === path)!,
+    ).body;
+  const recap = page("prozent/das-brauchst-du/");
+  expect(site.chapters[0]?.pages[0]?.recap).toBeDefined();
+  expect(recap).toContain('class="explainer-recap-skip"');
+  expect(recap).toContain('href="../../prozent/prozentwert/"');
+  expect(recap).not.toContain("explainer-intro-box");
+  const lesson = page("prozent/prozentwert/");
+  expect(lesson).toContain('class="explainer-intro-box"');
+  expect(lesson).not.toContain("explainer-recap-skip");
+});
+
 test("explainer start page shows every chapter open, with every page (#255)", () => {
   // the fixture with two chapters, as the src/ of an app
   const root = mkdtempSync(join(tmpdir(), "explainer-start-"));

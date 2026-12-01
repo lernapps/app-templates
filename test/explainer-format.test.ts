@@ -402,8 +402,8 @@ describe("a recap page: recap: <subject>/<competency> instead of competencies", 
     edit(
       root,
       "prozent/chapter.yaml",
-      "pages: [prozentwert, prozentsatz, grundwert]",
-      "pages: [prozentwert, prozentsatz, grundwert, wdh]",
+      "pages: [das-brauchst-du, prozentwert, prozentsatz, grundwert]",
+      "pages: [das-brauchst-du, prozentwert, prozentsatz, grundwert, wdh]",
     );
     // one component is within the limit of two exercises
     expect(problemsOf(root)).toEqual([]);
@@ -671,13 +671,14 @@ describe("the page list for the catalog", () => {
     expect(existsSync(join(dist, PAGE_LIST))).toBe(false);
   }, 30_000);
 
-  test("the template is format 2: its strand, and the competencies of its three pages", async () => {
+  test("the template is format 2: its strand, a recap page, and the competencies of its three lesson pages", async () => {
     const root = mkdtempSync(join(tmpdir(), "explainer-format-template-"));
     cpSync(join(import.meta.dirname, "../explainer/src"), join(root, "src"), { recursive: true });
     const site = check(root, 5).site;
     expect(site?.app.format).toBe(2);
     expect(site?.app.strand).toBe("mathematik/arithmetik");
     expect(site?.chapters.flatMap((chapter) => chapter.pages.map((page) => page.competencies))).toEqual([
+      undefined,
       ["prozent-prozentwert"],
       ["prozent-prozentsatz"],
       ["prozent-grundwert"],

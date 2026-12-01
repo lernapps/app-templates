@@ -25,6 +25,7 @@ describe("the scope", () => {
     const files = scopeFiles(loadSite(example(), 5), "de");
     expect([...files.keys()]).toEqual([
       "prozent/",
+      "prozent/das-brauchst-du/",
       "prozent/prozentwert/",
       "prozent/prozentsatz/",
       "prozent/grundwert/",
@@ -50,9 +51,9 @@ describe("the scope", () => {
     ]);
     const lost = example();
     edit(lost, "app.yaml", /^scope:\n(  .*\n|    .*\n)*/m, "");
-    expect(check(lost, 5).problems).toHaveLength(3);
+    expect(check(lost, 5).problems).toHaveLength(4);
     expect(check(lost, 5).problems[0]).toMatch(
-      /^src\/prozent\/prozentwert\.yaml: has a scope, but src\/app\.yaml has none/,
+      /^src\/prozent\/das-brauchst-du\.yaml: has a scope, but src\/app\.yaml has none/,
     );
   });
 
