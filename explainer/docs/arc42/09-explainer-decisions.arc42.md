@@ -475,6 +475,27 @@ addresses: qg-understandable, con-no-request-before-click
 :::
 ```
 
+## A Recap Page Offers the Way to the Next Lesson Page
+
+The catalog's "Loslegen" skipped the recap pages, and with them what some of them carried. It now leads to the first
+page of the app, a recap page included. A banner above the title of each recap page says "Wiederholung" and asks
+whether the learner knows this already; its button leads to the next page that is not a recap page, which shows the
+app's intro in its box (dec-explainer-intro-box). A recap page with no lesson page after it has no banner. The build
+writes `recapSkip: true` into lernapps-pages.json, so the catalog leads to the first page only for apps whose recap pages
+have the banner and keeps the old target for the others. Rejected: skipping by the catalog alone (it took the recap
+away from those who need it); a quiet line instead of a banner (it is easily missed on a phone); remembering on the
+device that a learner skipped (it does not work for everyone, and a banner costs little).
+
+```arc42
+:::decision
+id: dec-explainer-recap-skip
+title: A recap page carries a banner with a button to the next lesson page, and the catalog leads to the first page
+status: accepted
+date: 2026-12-01
+addresses: qg-understandable, con-no-request-before-click
+:::
+```
+
 ## A Language Task Is Written, Then Checked Against the Answers It Lists
 
 Foreign-language learners should write words, forms and sentences, not only choose. Their textbooks differ, so a task
