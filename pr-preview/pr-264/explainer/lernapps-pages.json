@@ -4,6 +4,11 @@
   "recapSkip": true,
   "pages": [
     {
+      "path": "prozent/das-brauchst-du/",
+      "title": "Das brauchst du hier",
+      "recap": "mathematik/prozent-grundbegriffe"
+    },
+    {
       "path": "prozent/prozentwert/",
       "title": "Prozentwert",
       "competencies": [
