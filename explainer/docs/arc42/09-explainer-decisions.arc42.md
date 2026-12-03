@@ -653,7 +653,6 @@ addresses: qg-accessibility, qg-explainer-readable-without-js, con-frontend-only
 :::
 ```
 
-<<<<<<< HEAD
 ## One Vetted Engine for Queries on Data, Not a General Exception
 
 Explainers on databases and on large datasets need real queries on real data. The rules of components forbid every
@@ -773,24 +772,19 @@ addresses: qg-explainer-readable-without-js
 :::
 ```
 
-## Browser Runtime Sharing Validation and Single-HTML Bundling
+## One Shared Validation and Rendering Core for Build and Browser
 
-To let casual users open and check schema-compatible explainer ZIPs directly in a static browser page without a local
-build environment (`npx`, Node, or GitHub Actions), the explainer runtime exports `@lernapps/app-templates/explainer/browser`
-(`if-explainer-browser`). Rather than duplicating validation or rendering logic, `load-files.ts`, `check-page.ts` and
-`shared/content-core.ts` read through a `FileSource` abstraction (`nodeFiles` in Node, `memoryFiles` in the browser).
-`block-id.ts` uses pure TypeScript SHA-256 instead of `node:crypto`. At package build time (`scripts/build-browser.ts`),
-Ajv standalone validators are precompiled (avoiding `new Function` under strict CSP) and `speech-rule-engine` is aliased
-to a lightweight MathML-only fallback. `bundleSingleHtml` renders all routes into one self-contained HTML document with
-`data:` media URLs, inline CSS, a hash-routed client script and a strict `connect-src 'none'` CSP — serving both
-sandboxed iframe playback (`about:srcdoc`) and offline single-file downloads from one output. Custom Vue components in
-`src/components/` are rejected cleanly in the browser runtime until a dedicated sandboxed SFC module follows. Rejected:
-a separate Python or browser-only validator (drift from the real build checks); server-side compilation (`con-frontend-only`).
+Casual users need to check and open explainer content directly in a static browser page without a local build
+environment. Rather than maintaining a separate browser validator or renderer that would drift from the build, the
+explainer exposes a browser runtime (`if-explainer-browser`) backed by the same validation and rendering core as the
+build. It produces one self-contained output usable for both isolated playback and offline use. Custom components remain
+outside this path until a dedicated sandboxed execution model exists. Rejected: a separate browser-only validator (drift
+from build rules); server-side compilation (`con-frontend-only`).
 
 ```arc42
 :::decision
 id: dec-explainer-browser-runtime
-title: Shared FileSource validation and single-HTML bundling in a browser-safe explainer runtime
+title: One shared validation and rendering core for build and browser
 status: accepted
 date: 2026-11-28
 addresses: qg-checkable, qg-understandable, qg-privacy, con-frontend-only, con-no-request-before-click

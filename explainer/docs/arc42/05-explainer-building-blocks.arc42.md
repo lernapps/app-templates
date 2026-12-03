@@ -678,10 +678,8 @@ path: runtime/explainer/e2e.ts
 
 ### Browser runtime
 
-Built. Validates explainer content from an in-memory `FileSource` (`load-files.ts`, `check-page.ts`, precompiled Ajv
-standalone validators) and bundles all rendered pages, inline CSS, client router and `data:` media URLs into one
-self-contained HTML document (`single-html.ts`, `dec-explainer-browser-runtime`). Custom Vue components are rejected
-cleanly until a sandboxed SFC module follows.
+Built. Validates explainer content and renders it into one self-contained browser app under the same rules as the build,
+without requiring a build environment (`dec-explainer-browser-runtime`). Custom components are not executed here.
 
 ```arc42
 :::building-block
@@ -689,7 +687,7 @@ id: bb-browser-runtime
 title: Browser runtime
 parent: bb-archetype-runtime
 path: runtime/explainer/browser.ts
-technology: TypeScript, precompiled Ajv standalone, Temml, YAML
+technology: TypeScript
 requires: if-archetype-content, if-data-files, if-runtime-texts, if-questions
 implements: concept-languages
 :::
@@ -697,15 +695,14 @@ implements: concept-languages
 
 #### Browser runtime interface
 
-Static browser hosts (such as `lernapps.net/practice/open/`) import `loadAndCheck`, `bundleSingleHtml`, `checkAndBundle`
-and `memoryFiles` without any Node built-in dependency.
+How static hosts validate explainer content and obtain a self-contained app directly in the browser.
 
 ```arc42
 :::interface
 id: if-explainer-browser
-title: Explainer browser runtime (loadAndCheck, bundleSingleHtml)
+title: Explainer browser runtime
 provider: bb-browser-runtime
-protocol: TypeScript/ESM import, @lernapps/app-templates/explainer/browser
+protocol: Browser ESM export of @lernapps/app-templates
 path: runtime/explainer/browser.ts
 :::
 ```
