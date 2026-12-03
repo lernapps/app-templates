@@ -323,12 +323,17 @@ export class PiperWasmBackend implements SpeechBackend {
   }
 
   available(): boolean {
-    return (
-      this.#win !== undefined &&
-      typeof this.#win.caches?.open === "function" &&
-      typeof this.#win.fetch === "function" &&
-      typeof Audio !== "undefined"
-    );
+    if (this.#win === undefined) return false;
+    try {
+      return (
+        typeof this.#win.caches?.open === "function" &&
+        typeof this.#win.fetch === "function" &&
+        typeof Audio !== "undefined"
+      );
+    } catch {
+      // Sandboxed documents without allow-same-origin throw SecurityError on window.caches
+      return false;
+    }
   }
 
   #urlsFor(lang: string): { runtime: string; config: string; model: string } {
