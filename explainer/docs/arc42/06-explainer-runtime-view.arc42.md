@@ -122,3 +122,19 @@ trigger: The learner starts the self-assessment offered on the start page or a c
 involves: bb-render, bb-shell, bb-self-assessment, bb-generated-exercises, bb-questions, bb-task-numbers, bb-tutor-handoff, bb-runtime-texts, bb-tooling
 :::
 ```
+
+## Validating and bundling in the browser
+
+A static host page such as `lernapps.net/practice/open/` unpacks an explainer content ZIP in memory, passes its files to
+`@lernapps/app-templates/explainer/browser` (`if-explainer-browser`), and receives either the same file-and-line
+problems as the Node build or one self-contained HTML document. That document holds every rendered page, inline styles,
+`data:` media URLs and the hash-routed client script, ready for a sandboxed iframe (`srcdoc`) or an offline download.
+
+```arc42
+:::runtime-scenario
+id: scenario-explainer-browser
+title: Validating and bundling an explainer directly in the browser
+trigger: A host page hands an in-memory map of explainer content files to the browser runtime
+involves: bb-browser-runtime, bb-validation, bb-render, bb-shell, bb-explainer-content, bb-explainer-data, bb-runtime-texts
+:::
+```

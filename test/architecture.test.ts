@@ -119,11 +119,14 @@ describe("the package's public paths", () => {
   const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8")) as {
     exports: Record<string, string | { types?: string; default: string }>;
   };
-  const entries = new Set(
-    [...readFileSync(join(root, "vite.config.ts"), "utf8").matchAll(/^\s*"?([\w-]+)"?:\s*"(runtime\/[^"]+)",?$/gm)].map(
+  const entries = new Set([
+    ...[
+      ...readFileSync(join(root, "vite.config.ts"), "utf8").matchAll(/^\s*"?([\w-]+)"?:\s*"(runtime\/[^"]+)",?$/gm),
+    ].map((match) => match[1] ?? ""),
+    ...[...readFileSync(join(root, "scripts/build-browser.ts"), "utf8").matchAll(/dist\/([\w-]+)\.mjs/g)].map(
       (match) => match[1] ?? "",
     ),
-  );
+  ]);
 
   test("each resolves to a file of the runtime", () => {
     const missing = Object.entries(manifest.exports).flatMap(([path, target]) => {

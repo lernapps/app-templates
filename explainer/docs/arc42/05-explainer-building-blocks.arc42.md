@@ -66,6 +66,7 @@ flowchart TB
         bb-feedback-mode["Feedback mode"]
         bb-diff-mode["Diff mode"]
         bb-self-assessment["Self-assessment"]
+        bb-browser-runtime["Browser runtime"]
         bb-e2e["End-to-end tests"]
         bb-runtime-texts["Runtime texts"]
         bb-sql-engine["SQL engine"]
@@ -118,6 +119,9 @@ flowchart TB
     bb-self-assessment -->|"if-task-numbers"| bb-task-numbers
     bb-self-assessment -->|"if-runtime-texts"| bb-runtime-texts
     bb-self-assessment -->|"if-device-storage"| bb-tooling
+    bb-browser-runtime -->|"if-archetype-content"| bb-explainer-content
+    bb-browser-runtime -->|"if-data-files"| bb-explainer-data
+    bb-browser-runtime -->|"if-runtime-texts"| bb-runtime-texts
     bb-e2e -->|"if-archetype-content"| bb-explainer-content
     bb-e2e -->|"if-runtime-texts"| bb-runtime-texts
 ```
@@ -669,6 +673,40 @@ title: explainerTests()
 provider: bb-e2e
 protocol: TypeScript import, @lernapps/app-templates/explainer/e2e
 path: runtime/explainer/e2e.ts
+:::
+```
+
+### Browser runtime
+
+Built. Validates explainer content from an in-memory `FileSource` (`load-files.ts`, `check-page.ts`, precompiled Ajv
+standalone validators) and bundles all rendered pages, inline CSS, client router and `data:` media URLs into one
+self-contained HTML document (`single-html.ts`, `dec-explainer-browser-runtime`). Custom Vue components are rejected
+cleanly until a sandboxed SFC module follows.
+
+```arc42
+:::building-block
+id: bb-browser-runtime
+title: Browser runtime
+parent: bb-archetype-runtime
+path: runtime/explainer/browser.ts
+technology: TypeScript, precompiled Ajv standalone, Temml, YAML
+requires: if-archetype-content, if-data-files, if-runtime-texts, if-questions
+implements: concept-languages
+:::
+```
+
+#### Browser runtime interface
+
+Static browser hosts (such as `lernapps.net/practice/open/`) import `loadAndCheck`, `bundleSingleHtml`, `checkAndBundle`
+and `memoryFiles` without any Node built-in dependency.
+
+```arc42
+:::interface
+id: if-explainer-browser
+title: Explainer browser runtime (loadAndCheck, bundleSingleHtml)
+provider: bb-browser-runtime
+protocol: TypeScript/ESM import, @lernapps/app-templates/explainer/browser
+path: runtime/explainer/browser.ts
 :::
 ```
 
