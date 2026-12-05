@@ -132,7 +132,7 @@
   "devDependencies": {
     "@doctc/arc42": "0.38.0",
     "@duckdb/duckdb-wasm": "1.32.0",
-    "@types/node": "26.6.7",
+    "@types/node": "26.6.11",
     "typescript": "6.0.3",
     "vite-plus": "1.4.0",
     "vue-tsc": "3.3.14"
