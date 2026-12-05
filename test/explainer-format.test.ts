@@ -19,7 +19,9 @@ import { routes } from "../runtime/explainer/routes.ts";
 import { tutorPage } from "../runtime/explainer/tutorpage.ts";
 import { explainer } from "../runtime/explainer/plugin.ts";
 import { PAGE_LIST } from "../runtime/explainer/page-list.ts";
-import { SCHEMA_FILES } from "../runtime/explainer/schema.ts";
+import { BLOCK_DEFINITIONS } from "../runtime/explainer/schema.ts";
+import { QUESTION_BRANCH } from "../runtime/shared/questions/validate.ts";
+import explainerSchemaV1 from "../runtime/explainer/explainer.v1.schema.json" with { type: "json" };
 
 const FIXTURE = join(import.meta.dirname, "fixtures/explainer-broken");
 
@@ -121,11 +123,13 @@ describe("format 1: an app.yaml without format", () => {
     expect(result.site?.app.strand).toBeUndefined();
   });
 
-  test("names the schema of format 1 when it is not valid", () => {
+  test("names format 1 without directing readers to the raw schema file", () => {
     const root = app();
     edit(root, "app.yaml", TITLE, `${TITLE}\nfoo: 1`);
     const result = check(root, 5);
-    expect(new ContentError(result.problems, result.format).message).toContain(SCHEMA_FILES[1]);
+    const message = new ContentError(result.problems, result.format).message;
+    expect(message).toContain("format 1");
+    expect(message).not.toContain(".schema.json");
   });
 
   test.each([
@@ -188,12 +192,14 @@ describe("format 2: format: 2 and the strand in app.yaml, competencies on the pa
     ]);
   });
 
-  test("names the schema of format 2 when it is not valid", () => {
+  test("names format 2 without directing readers to the raw schema file", () => {
     const root = v2();
     edit(root, "app.yaml", "strand: mathematik/stochastik\n", "");
     const result = check(root, 5);
     expect(result.format).toBe(2);
-    expect(new ContentError(result.problems, result.format).message).toContain(SCHEMA_FILES[2]);
+    const message = new ContentError(result.problems, result.format).message;
+    expect(message).toContain("format 2");
+    expect(message).not.toContain(".schema.json");
   });
 
   const cases: [string, (root: string) => void, string][] = [
@@ -684,4 +690,54 @@ describe("the page list for the catalog", () => {
       ["prozent-grundwert"],
     ]);
   }, 30_000);
+});
+
+describe("actionable block schema errors", () => {
+  test("BLOCK_DEFINITIONS covers every non-question block type in explainer.v1.schema.json", () => {
+    const allTypes = explainerSchemaV1.$defs.block.properties.type.enum;
+    const missing = allTypes.filter((type) => !(type in QUESTION_BRANCH) && !(type in BLOCK_DEFINITIONS));
+    expect(missing).toEqual([]);
+  });
+
+  test("unknown field on a vocabulary block lists its allowed fields", () => {
+    const root = app();
+    edit(
+      root,
+      "kapitel/zwei.yaml",
+      "blocks:\n",
+      `blocks:\n  - type: vocabulary\n    caption: { de: Wörter, en: Words }\n    languages: { source: de, target: fr }\n    entries: [{ target: bonjour, source: hallo }]\n    bogus: 1\n`,
+    );
+    const lines = problemsOf(root);
+    expect(lines).toEqual([
+      expect.stringContaining("bogus is not a field of a vocabulary block (allowed: caption, entries, languages)"),
+    ]);
+  });
+
+  test("unknown field on a self-test block lists its allowed fields", () => {
+    const root = app();
+    edit(
+      root,
+      "kapitel/zwei.yaml",
+      "blocks:\n",
+      `blocks:\n  - type: self-test\n    question: { de: Frage?, en: Question? }\n    options:\n      - { text: { de: A, en: A }, correct: true, info: { de: Richtig, en: Right } }\n      - { text: { de: B, en: B }, correct: false, info: { de: Falsch, en: Wrong } }\n    bogus: 1\n`,
+    );
+    const lines = problemsOf(root);
+    expect(lines).toEqual([
+      expect.stringContaining("bogus is not a field of a self-test block (allowed: options, question, right, wrong)"),
+    ]);
+  });
+
+  test("unknown field on a single-choice exercise lists its allowed fields", () => {
+    const root = app();
+    edit(
+      root,
+      "kapitel/zwei.yaml",
+      "blocks:\n",
+      `blocks:\n  - type: single-choice\n    id: sc-test\n    text: { de: Frage?, en: Question? }\n    options:\n      - { text: { de: A, en: A }, correct: true, info: { de: Richtig, en: Right } }\n      - { text: { de: B, en: B }, correct: false, info: { de: Falsch, en: Wrong } }\n    explanation: { de: Darum., en: Because. }\n    bogus: 1\n`,
+    );
+    const lines = problemsOf(root);
+    expect(lines).toEqual([expect.stringContaining("bogus is not a field of a single-choice exercise (allowed:")]);
+    expect(lines[0]).toContain("options");
+    expect(lines[0]).toContain("explanation");
+  });
 });

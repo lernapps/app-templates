@@ -19,7 +19,7 @@ import {
 } from "./content.ts";
 import { allBlocks } from "./routes.ts";
 import { ASSESSMENT, drawsTasks, exerciseOf, parseRef } from "./assessment.ts";
-import { formatOf, SCHEMA_FILES, validate, type Format } from "./schema.ts";
+import { formatOf, validate, type Format } from "./schema.ts";
 import { readAudio } from "../shared/audio.ts";
 import { isObject, Problems, readYamlFrom, Texts, type Path, type YamlFile } from "../shared/content-core.ts";
 import type { FileSource } from "../shared/files.ts";
@@ -57,7 +57,7 @@ export class ContentError extends Error {
       [
         `the explainer's content in src/ is not valid (${RULE_URL}):`,
         ...problems.map((problem) => `  - ${problem}`),
-        `Fix the content as its schema says: ${SCHEMA_FILES[format]}`,
+        `Fix the problems above (format ${format}; see the lernapps-explainer skill references).`,
       ].join("\n"),
     );
     this.problems = problems;
