@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "strand": "mathematik/arithmetik",
+  "recapSkip": true,
+  "pages": [
+    {
+      "path": "prozent/das-brauchst-du/",
+      "title": "Das brauchst du hier",
+      "recap": "mathematik/prozent-grundbegriffe"
+    },
+    {
+      "path": "prozent/prozentwert/",
+      "title": "Prozentwert",
+      "competencies": [
+        "prozent-prozentwert"
+      ]
+    },
+    {
+      "path": "prozent/prozentsatz/",
+      "title": "Prozentsatz",
+      "competencies": [
+        "prozent-prozentsatz"
+      ]
+    },
+    {
+      "path": "prozent/grundwert/",
+      "title": "Grundwert",
+      "competencies": [
+        "prozent-grundwert"
+      ]
+    }
+  ]
+}
