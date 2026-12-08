@@ -60,8 +60,9 @@ export interface PageCheck {
   dataFiles: ReadonlyMap<string, YamlFile>;
   terms: Map<string, string>;
   images: Map<string, string>;
-  /** The 3D models of src/models/, and those a figure names so far. */
+  /** The 3D models of src/models/, those of them with problems of their own, and those a figure names so far. */
   models: ReadonlyMap<string, ModelFile>;
+  brokenModels: ReadonlySet<string>;
   modelsUsed: Set<string>;
   /** The audio files of src/audio/, by their path from src/ (audio/<name>.mp3). */
   audio: ReadonlyMap<string, AudioFile>;
@@ -116,6 +117,7 @@ function appChecks(check: PageCheck, at: Path): AppChecks {
       return true;
     },
     modelNodes: (model) => {
+      if (check.brokenModels.has(model)) return null;
       const found = check.models.get(model);
       if (found !== undefined) check.modelsUsed.add(model);
       return found?.nodes;

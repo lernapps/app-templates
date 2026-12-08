@@ -45,10 +45,11 @@ export interface BlockChecks {
   /** Whether the bundled image `image` (images/<name>) is a file in src/images/ of the app. */
   imageExists(image: string): boolean;
   /**
-   * The names of the nodes of the 3D model `model` (models/<name>.glb), undefined when the app has no such model.
-   * Without it a figure may not name a model: only the explainer shows one (dec-labelled-figure-3d).
+   * The names of the nodes of the 3D model `model` (models/<name>.glb), undefined when the app has no such model, null
+   * when it has one with problems of its own (said where the model is). Without it a figure may not name a model: only
+   * the explainer shows one (dec-labelled-figure-3d).
    */
-  modelNodes?(model: string): readonly string[] | undefined;
+  modelNodes?(model: string): readonly string[] | null | undefined;
   /**
    * What to do with a link to a page of the app in a caption or a text: the page that holds the blocks resolves it
    * later. Without it such a link is a problem, as an app without pages (a quiz) has none.
@@ -89,6 +90,7 @@ function checkModel(
     return;
   }
   const nodes = checks.modelNodes(block.model);
+  if (nodes === null) return;
   if (nodes === undefined) {
     problems.push({
       path: [...at, "model"],

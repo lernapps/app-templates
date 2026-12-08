@@ -26,7 +26,10 @@ export interface ModelFile {
 const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const FIELDS = ["title", "source", "author", "licence"] as const;
 
-/** Whether src/models/ holds only models and their credits, each with the other; the names of the models. */
+/**
+ * Whether src/models/ holds only models and their credits, each with the other; the names of the models (also of one
+ * without its credit, which readModels leaves out).
+ */
 export function modelNames(files: FileSource, problems: Problems): string[] {
   const folder = "src/models";
   const names = new Set<string>();
@@ -49,9 +52,9 @@ export function modelNames(files: FileSource, problems: Problems): string[] {
           ? `${other} is missing beside it: it names the model's title, source, author and licence`
           : `${other} is missing beside it: the model this file names`,
       );
-      continue;
     }
-    names.add(name);
+    // a model without its credit is one the app has, with a problem of its own
+    if (match[2] === "glb") names.add(name);
   }
   return [...names].sort();
 }
@@ -71,6 +74,7 @@ export function readModels(
   const models = new Map<string, ModelFile>();
   for (const name of names) {
     const credit = `src/models/${name}.yaml`;
+    if (!files.exists(credit)) continue;
     const yaml = readYamlFrom(files, credit, problems);
     if (yaml === undefined) continue;
     const value: unknown = yaml.value;

@@ -309,6 +309,7 @@ export function checkFiles(
   // the 3D models with their credits (dec-labelled-figure-3d)
   const models = readModels(files, modelList, texts, problems, assetPath);
   const modelsUsed = new Set<string>();
+  const brokenModels = new Set(modelList.map((name) => `models/${name}.glb`).filter((model) => !models.has(model)));
   // a text by language anywhere in a record, also in the lists and records of a record: a map of strings with a
   // language among its keys; a record whose fields are all texts ({ name: Geige, familie: Streicher }) is no text
   const checkDataTexts = (yaml: YamlFile, path: (string | number)[], value: unknown): void => {
@@ -458,6 +459,7 @@ export function checkFiles(
           terms,
           images,
           models,
+          brokenModels,
           modelsUsed,
           audio,
           anchors: pageAnchors,
