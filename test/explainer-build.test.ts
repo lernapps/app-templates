@@ -327,7 +327,7 @@ describe("an exercise for young learners (#209)", () => {
     const worked = html.split('class="explainer-worked-task"').slice(1);
     expect(worked).toHaveLength(3);
     for (const task of worked)
-      expect(task).toMatch(/<div class="explainer-worked-entries"><p>Gib jedem Eintrag seinen Platz/);
+      expect(task).toMatch(/<div class="explainer-worked-entries"><p>Bringe die Einträge in die richtige Reihenfolge/);
   }, 120_000);
 });
 

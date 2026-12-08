@@ -251,13 +251,31 @@ describe("one question's controls", () => {
         "multiple-choice": [/type="checkbox"/g, item.type === "multiple-choice" ? item.options.length : 0],
         "true-false": [/type="radio"/g, 2],
         number: [/inputmode="decimal"/g, 1],
-        ordering: [/<select /g, item.type === "ordering" ? item.items.length : 0],
+        ordering: [/<li data-item="/g, item.type === "ordering" ? item.items.length : 0],
         matching: [/<select /g, item.type === "matching" ? item.pairs.length : 0],
       } as const;
       const [pattern, expected] = controls[item.type];
       expect(count(html, pattern)).toBe(expected);
     },
   );
+
+  test("an ordering is a list to arrange: a handle and two buttons per entry, hidden until the engine shows them", () => {
+    const item = questions.find((entry) => entry.type === "ordering") as Question;
+    if (item.type !== "ordering") throw new Error("the fixture bank has an ordering question");
+    const html = renderQuestion(item);
+    expect(html).not.toContain("<select");
+    expect(count(html, /<button type="button" class="question-handle"[^>]* hidden>/g)).toBe(item.items.length);
+    expect(count(html, /<button type="button" class="question-move" data-move="-1"[^>]* hidden>/g)).toBe(
+      item.items.length,
+    );
+    expect(count(html, /<button type="button" class="question-move" data-move="1"[^>]* hidden>/g)).toBe(
+      item.items.length,
+    );
+    expect(html).toContain('class="question-order-status question-sr" role="status"');
+    // every entry's controls name the entry, in the language of the page
+    const first = item.items[0] as string;
+    expect(renderQuestion(item, { lang: "en" })).toContain(`aria-label="Move ${first} up"`.replace(/&/g, "&amp;"));
+  });
 
   test("in a list item and with the button to the next question, as in the quiz", () => {
     const item = questions[0] as Question;

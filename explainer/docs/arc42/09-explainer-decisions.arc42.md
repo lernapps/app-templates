@@ -184,17 +184,20 @@ addresses: qg-understandable, qg-checkable
 :::
 ```
 
-## An Ordering Gives Each Place Once, and Its Wrong Places Are Marked
+## An Ordering Is Arranged, Not Numbered, and Its Wrong Places Are Marked
 
-Every item of an ordering could get "Platz 1", and the feedback did not say which item was wrong. So an ordering that
-gives a place twice is incomplete, in a quiz too. In an exercise that may be tried again, a wrong ordering marks the
-items in a wrong place and says how many are right. The solution stays hidden. Rejected: showing the right place (it
-gives the solution away); controls that forbid a place twice (they hide why).
+An ordering is a list that the learner arranges: each entry has a handle to drag and two buttons to move it up or down,
+and the handle takes the arrow keys. The list shows the order as it stands, always holds each place once and is always
+complete. The entry follows the pointer, a dashed slot shows where it lands and the others glide aside. In an exercise
+that may be tried again, a wrong ordering marks the entries in a wrong place by colour, a sign and a hidden text, and
+says how many are right. The solution stays hidden. Rejected: a menu of places per entry (the order cannot be seen, a
+place can be given twice, and a phone needs many taps); dragging alone (not reachable by keyboard or screen reader, and
+unreliable on touch screens); showing the right place (it gives the solution away).
 
 ```arc42
 :::decision
 id: dec-ordering-places
-title: An ordering gives each place once, and a wrong ordering marks the items out of place
+title: An ordering is arranged by dragging or by buttons, and a wrong ordering marks the entries out of place
 status: accepted
 date: 2026-11-26
 addresses: qg-understandable, qg-checkable
