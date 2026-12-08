@@ -11,7 +11,17 @@ Epic Biologie (lernapps/apps#417, 14 Explainer). Zwei Bausteine für die Explain
 Auftraggeber: Orchestrator session_016Nmpwb2ZWifwvNn6AiZ9Lx. Entwurf melden und auf Antwort warten; PR mit Beispielen, Einheits- und e2e-Tests. Merge und Release macht der Mensch.
 
 ## Key Decisions
-*(Entwurf, wartet auf Freigabe; siehe „Entwurf“ unter Explore)*
+- **Umfang (Mensch, 2026-12-08):** Die Reihenfolge wird separat gemacht. Dieser Branch macht nur den 3D-Betrachter. Die angefangene Arbeit an `ordering` liegt als lokaler WIP-Commit auf dem Branch `feat/ordering-arrange`. Die Abschnitte zur Reihenfolge unten gelten dort, nicht hier.
+- **Wartet auf den Menschen:** Antwort auf die Umsetzungsideen (Alternativen three.js / model-viewer / Bildfolge; Poster selbst oder per Skript; Beispielmodell selbst erzeugt, CC0; nur Explainer).
+Entwurf (unter Explore) vom Orchestrator freigegeben, 2026-12-08, mit diesen Antworten:
+1. Block heißt `model-3d` („model“ ist mehrdeutig).
+2. Laden nur auf Klick.
+3. three.js als optionale Peer-Abhängigkeit, die die App nennt (wie DuckDB).
+4. Budgets: Bibliothek 250 kB gzip; Modell 3 MB (Warnung ab 1,5 MB) / 150 000 Dreiecke / 2048 px. Messung auf echten Geräten im PR als ungeprüft nennen.
+5. „Zeige auf …“ als nächster Schritt: Issue in app-templates mit dem Entwurf.
+6. Gruppen als `{ group: [ … ] }`.
+7. Verschiebe-Liste für alle Reihenfolgen bauen; Freigabe des Menschen spätestens mit dem Merge.
+8. tooling (Skill, Regeln): warten, bis der Orchestrator sich meldet.
 
 ## Notes
 - Vorbilder: `dec-vetted-engine` (SQL: Laden beim ersten Klick, Größe vor dem Klick, Budget im Build, Nachweis je Datensatz), `dec-spreadsheet` (Baustein in der Runtime), `dec-explainer-video-two-click`, `dec-ordering-places`, `dec-media-overview`.
@@ -23,13 +33,13 @@ Auftraggeber: Orchestrator session_016Nmpwb2ZWifwvNn6AiZ9Lx. Entwurf melden und 
 
 ## Explore
 ### Tasks
-- [ ] Antwort des Orchestrators auf den Entwurf
 
 ### Completed
 - [x] Created development plan file
 - [x] Fragetyp `ordering`, Blöcke, Medienübersicht, SQL-Engine und Rechenblatt gelesen
 - [x] three.js gemessen
 - [x] tooling 0.23.2 angesehen (Regeln, Skills)
+- [x] Entwurf an den Orchestrator, freigegeben (2026-12-08)
 
 ### Entwurf
 
@@ -68,15 +78,48 @@ Auftraggeber: Orchestrator session_016Nmpwb2ZWifwvNn6AiZ9Lx. Entwurf melden und 
 8. Skill `lernapps-explainer` und die Regeln `explainer-visual`/`explainer-interaction` liegen in lernapps/tooling. Zweiter PR dort? Dann brauche ich Zugriff auf lernapps/tooling.
 
 ## Plan
+### Aufbau 3D-Betrachter (`model-3d`)
+- **YAML des Blocks:** `type: model-3d`, `model: models/<name>.glb`, `poster: images/<…>` (gebündeltes Bild), `alt`, `caption`, `parts?: [{ node, label, text?, marker? }]`, `view?: { yaw?, pitch? }` (Grad, Startansicht). Nur im Explainer (Block, nicht Material).
+- **Dateien:** `src/models/<name>.glb` + `<name>.yaml` (title, source, author, licence). `load-files.ts`: `models/` erlaubt, Name reserviert. Jedes Modell benutzt.
+- **Laden ohne Bruch für andere Apps:** `explainer.ts` bleibt unverändert (auch das Single-HTML-Bündel). Wie die Islands: Das Plugin gibt nur Seiten mit `model-3d` ein eigenes Skript (`\0lernapps-explainer-model-3d`). Es importiert `@lernapps/app-templates/explainer/model-3d` (klein: Knopf, Größe, Fehlermeldungen); erst der Klick importiert dynamisch `…/explainer/model-3d-viewer` (three.js). Apps ohne Block lösen `three` nie auf.
+- **Prüfung im Build (Node, `model-3d/gltf.ts`, rein und getestet):** GLB 2.0, kein `uri` in buffers/images, `extensionsRequired` nur aus einer Liste ohne Dekoder; Dreiecke (Primitive × Nutzung in Knoten); Kantenlänge der Texturen (PNG/JPEG-Kopf); Namen der Knoten (jeder `parts[].node` vorhanden). Datei ≤ 3 MB (Warnung ab 1,5 MB), ≤ 150 000 Dreiecke, Textur ≤ 2048 px.
+- **Peer:** Mit Block muss `three` in genau der gepinnten Version auflösbar sein, sonst Build-Fehler mit Hinweis.
+- **Budget:** `generateBundle` misst die Chunks mit Modulen aus `three` bzw. dem Viewer (gzip). Fehler über 250 kB. Die Seiten werden danach gerendert, also nennt der Knopf die gemessene Größe von Bibliothek + Modell. Im Dev-Server steht „≤ 250 kB“.
+- **Render (Build, ohne JS):** `<figure class="model-3d">` mit Poster, Bildunterschrift, Nachweis und Legende (`<ol>` mit Marker, Name, Text); dazu ein versteckter Knopf „3D-Modell laden (≈ …)“, den das Skript zeigt.
+- **Viewer (Browser):** WebGLRenderer, nur bei Änderung neu zeichnen, OrbitControls (Damping nur ohne reduced motion); Tastatur auf der Zeichenfläche (Pfeile, +/−, Pos1/0); Knöpfe zum Drehen, Zoomen und Zurücksetzen; Marker-Knöpfe über der Zeichenfläche (Mitte der Bounding-Box, verdeckt → blass per Raycast); Legende mit Kästchen „anzeigen“ und Hervorheben (Emissive). Ohne WebGL: Hinweis, Poster bleibt. Status in `data-*` für e2e.
+- **Medienübersicht:** Art `model` (Titel, Quelle, Urheber, Lizenz, Seiten); das Poster als Bild mit dem Nachweis des Modells.
+- **Tutor/Outline/Read-aloud/Check:** Block mit Bildunterschrift und Legende als Text.
+
+### Aufbau Reihenfolge
+- **Typ:** `items: (Item | { group: Item[] })[]`, `Item = Text | { text?, image?, alt?, source?, licence? }`; `layout?: list|timeline|cycle`; `mistakes?: [{ order: (Index|Text)[], message }]`. Flache Einträge über `orderingItems(question)` → `{ text?, image?, alt?, rank }`; die Antwort zählt in diese flache Liste.
+- **Prüfen:** `orderingMarks(question, answer)` je Eintrag (Liste: Platz im Bereich seines Rangs; Kreislauf: Drehung mit den meisten Treffern). `isCorrect` = alle richtig. `matchedPairs` nutzt es.
+- **mistakes:** Liste – Einträge in dieser Reihenfolge (Teilfolge); Kreislauf – in dieser Reihenfolge im Kreis, mindestens 3. Build: Index oder Text auflösen, ≥ 2 verschiedene, passt auf keine richtige Antwort (Liste: Ränge nicht aufsteigend; Kreislauf: mehr als ein Abstieg im Kreis).
+- **Render ohne JS:** Auswahllisten wie heute, mit Bild; Hinweis je Anordnung (Kreislauf: „beginne bei einem beliebigen Schritt“). Lösungstext: Gruppen als „2./3. A, B (beliebig)“, Kreislauf mit „→ zurück zu …“.
+- **Browser:** `shared/questions/ordering.ts` baut die Verschiebe-Liste (Pointer Events, Knöpfe, aria-live), schreibt die Plätze in die versteckten Listen; Mischen mit Seed. Rückmeldung je Eintrag (✓/✗ + Text) in Quiz und Übung.
+- **e2e-Helfer:** `answerQuestion` ordnet mit den Knöpfen, ohne JS mit den Listen.
+- **Tutor, Ergebnis, Übungstabelle, Medien, Quiz-Bilder:** flache Einträge (Text oder alt).
+
+### Tests und Beispiele
+- Unit: `test/ordering.test.ts` (Prüfung, Kreislauf, Gruppen, mistakes, Validierung, Render), `test/model-3d.test.ts` (GLB-Prüfung, Laden der Dateien, Render, Medien, Build mit Budget).
+- e2e: generische Prüfungen in `runtime/explainer/e2e.ts` (Block: Poster ohne JS; laden, drehen per Taste, zurücksetzen, Teil ausblenden) und in `questions/e2e.ts` (Reihenfolge mit Knöpfen).
+- Beispiele: Fixture `test/fixtures/explainer-biology` (Zelle als GLB, selbst erzeugt, CC0; Poster SVG; Reihenfolgen Liste/Zeitleiste/Kreislauf mit Bild und Gruppe) als CI-Job wie explainer-sql; Quiz-Beispiel mit erweiterter Reihenfolge.
+
+### Doku
+- arc42 Explainer: `dec-model-3d` (neu), `dec-ordering-arrange` (neu), Bausteine, Qualität/Risiko (Leistung auf Tablets ungeprüft), Glossar. explainer/README. Schema-Beschreibungen so, dass eine Explainer-Session ohne Rückfrage schreiben kann. Skill in tooling: wartet (Entscheidung 8).
+
 ### Tasks
-- [ ] *To be added when this phase becomes active*
+- [x] Aufbau festlegen
+- [x] Issue „Zeige auf …“: lernapps/app-templates#278
 
 ### Completed
-*None yet*
+*siehe Tasks*
 
 ## Code
 ### Tasks
-- [ ] *To be added when this phase becomes active*
+- [ ] ~~Reihenfolge~~ → separat, Branch `feat/ordering-arrange` (WIP)
+- [ ] 3D: gltf-Prüfung, Dateien, Block (Typ, Schema, Check, Render, Medien, Tutor/Outline/Read-aloud), Plugin (Skript, Peer, Budget, Dev), Loader, Viewer, CSS, Texte de/en
+- [ ] Tests Unit + e2e; Fixture explainer-biology + CI-Job; Quiz-Beispiel
+- [ ] Doku: arc42, README, Schema-Beschreibungen
 
 ### Completed
 *None yet*
