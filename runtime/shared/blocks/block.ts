@@ -8,9 +8,13 @@
 import { inLanguage, type Text } from "../languages.ts";
 import type { CodeLanguage } from "./code.ts";
 
-/** Where a bundled image or a quote comes from: a URL, the same in every language, or a citation, and its licence. */
+/**
+ * Where a bundled image or a quote comes from: a URL, the same in every language, or a citation; who made it (the
+ * author, whom a licence with attribution asks to name); and its licence.
+ */
 export interface Credit<T extends Text = string> {
   source?: T;
+  author?: T;
   licence?: string;
 }
 
@@ -101,6 +105,7 @@ export function materialIn(blocks: readonly MaterialBlock<Text>[], lang: string)
   const t = (text: Text) => inLanguage(text, lang);
   const credit = (block: Credit<Text>): Credit => ({
     ...(block.source === undefined ? {} : { source: t(block.source) }),
+    ...(block.author === undefined ? {} : { author: t(block.author) }),
     ...(block.licence === undefined ? {} : { licence: block.licence }),
   });
   return blocks.map((block): MaterialBlock => {

@@ -824,3 +824,61 @@ date: 2026-11-28
 addresses: qg-checkable, qg-understandable, qg-privacy, con-frontend-only, con-no-request-before-click
 :::
 ```
+
+## A Wrong Multiple Choice Tells No Option as Right
+
+After a wrong multiple choice, the feedback gave the background of every wrong option chosen. A child who ticked all
+options learnt which were right from the first try; "Es fehlt noch mindestens eine richtige Antwort" told the chosen
+ones as right too. So a multiple choice that may be tried again gives the background of one wrong option chosen at most,
+and says that an answer may be wrong or missing, not which. The solution shows on "Lösung zeigen" only. A single choice
+gives nothing away (one option). A matching or ordering still marks its wrong pairs and counts the right ones: the
+entries stay to be found. Rejected: no background at all (a child learns from it); a count of right options (it narrows
+the solution down).
+
+```arc42
+:::decision
+id: dec-multiple-choice-tells-no-option
+title: A wrong multiple choice gives the background of one wrong option at most and tells no option as right
+status: accepted
+date: 2026-12-08
+addresses: qg-understandable
+:::
+```
+
+## A Table Wider Than the Column Says So
+
+Biology tables of seven columns were cut off at 360 px; the box scrolled, but nothing showed that it did. So a table
+wider than its column shows a short note above it ("Die Tabelle geht weiter: seitlich wischen") and a shadow at the edge
+where it goes on. Its box keeps the focus for the arrow keys. The cells wrap between words but do not hyphenate: every
+column squeezed to a syllable read worse than scrolling. The browser decides when it is wider (a phone turned may fit
+it); without JavaScript the box scrolls as before. The build notes a table that hardly fits a phone, as a hint. Rejected:
+shrinking the font (unreadable); turning the table into a list on narrow screens (loses the columns' comparison).
+
+```arc42
+:::decision
+id: dec-wide-table-says-so
+title: A table wider than its column shows a note and a shadow where it goes on, and the build notes it
+status: accepted
+date: 2026-12-08
+addresses: qg-accessibility, qg-understandable
+:::
+```
+
+## The Credit of an Image Names Its Author
+
+The media overview showed only the licence of an image; its source was in a tooltip, and there was no field for the
+author. Creators wrote the author into the licence. CC BY and CC BY-SA ask to name the author. So the credit has
+`author` beside `source` and `licence`, and the media overview lists all three as text, the source as a link when it is
+a URL, as it does for a 3D model. The tooltip on the image names the author too. The build notes, as a hint, a licence
+with attribution without an author, and a licence that is no SPDX identifier. Not an error: published apps keep
+building. Rejected: the author in source (not checkable); requiring author for every image (own drawings need none).
+
+```arc42
+:::decision
+id: dec-image-credit-author
+title: The credit of an image has its author, and the media overview lists author, source and licence as text
+status: accepted
+date: 2026-12-08
+addresses: qg-checkable, qg-understandable
+:::
+```

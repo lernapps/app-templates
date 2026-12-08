@@ -58,7 +58,7 @@ export interface AudioRef {
 }
 
 /**
- * The credit of an image or a quotation: its source and its licence, as a small "© <licence>" with the credit as its tooltip
+ * The credit of an image or a quotation: its author if given, its source and its licence, as a small "© <licence>" with the credit as its tooltip
  * (at once on hover and on focus, and as its name for a screen reader); "" without a credit. A source that is a URL
  * makes the "©" a link to it, so that the credit stays one click from its source. On an image the style lays it as an
  * overlay on the lower right corner (overlaid); in a quotation it stands at the end of the caption.
@@ -66,9 +66,12 @@ export interface AudioRef {
 export function renderCredit(item: Credit<Text>, lang: string): string {
   if (item.source === undefined || item.licence === undefined) return "";
   const given = inLanguage(item.source, lang);
+  const texts = textsIn(BLOCK_MESSAGES, lang);
+  // the author first, where the content names one (lernapps/apps#417)
+  const author = item.author === undefined ? undefined : inLanguage(item.author, lang);
   const text = escape(
-    textsIn(BLOCK_MESSAGES, lang)
-      .credit.replace("{licence}", () => item.licence ?? "")
+    (author === undefined ? texts.credit : texts.creditAuthor.replace("{author}", () => author))
+      .replace("{licence}", () => item.licence ?? "")
       .replace("{source}", () => given),
   );
   // the licence shows in the mark itself, the source in the tooltip
@@ -169,7 +172,12 @@ function renderBlock(block: MaterialBlock<Text>, context: MaterialContext): stri
               .join("")}</tr>`,
         )
         .join("");
-      return `<div class="block-table" role="region" aria-label="${caption}" tabindex="0"><table><caption>${caption}</caption>${head}<tbody>${rows}</tbody></table></div>`;
+      // a table wider than the column scrolls in its own box (.block-table), which the keyboard reaches; the browser
+      // shows the note above it and a shadow at the edge where it goes on while it is wider (table-client.ts). A
+      // screen reader reads the table cell by cell, so not the note (lernapps/apps#417)
+      const more = `<p class="block-table-more" aria-hidden="true" hidden>${escape(textsIn(BLOCK_MESSAGES, lang).tableMore)}</p>`;
+      const box = `<div class="block-table" role="region" aria-label="${caption}" tabindex="0"><table><caption>${caption}</caption>${head}<tbody>${rows}</tbody></table></div>`;
+      return `<div class="block-table-frame">${more}<div class="block-table-view">${box}</div></div>`;
     }
     case "quote": {
       const { author, work, year } = block.origin;

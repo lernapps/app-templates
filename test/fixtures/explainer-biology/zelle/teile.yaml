@@ -29,3 +29,35 @@ blocks:
     explanation:
       de: In den Mitochondrien wird Zucker mit Sauerstoff abgebaut; dabei wird Energie frei.
       en: In the mitochondria sugar is broken down with oxygen, which releases energy.
+  - type: table
+    caption: { de: Die Organellen im Vergleich, en: The organelles compared }
+    header:
+      [
+        { de: Organell, en: Organelle },
+        { de: Aufbau, en: Structure },
+        { de: Aufgabe, en: Task },
+        { de: Tierzelle, en: Animal cell },
+        { de: Pflanzenzelle, en: Plant cell },
+        { de: Größe, en: Size },
+        { de: Besonderheit, en: Special feature },
+      ]
+    rowHeaders: true
+    rows:
+      - [
+          { de: Endoplasmatisches Retikulum, en: endoplasmic reticulum },
+          { de: Membransystem aus Kanälen und Bläschen, en: a system of membranes with channels and vesicles },
+          { de: Proteinbiosynthese und Stofftransport, en: protein biosynthesis and transport },
+          { de: vorhanden, en: present },
+          { de: vorhanden, en: present },
+          { de: unterschiedlich, en: varies },
+          { de: rau oder glatt, en: rough or smooth },
+        ]
+      - [
+          { de: Mitochondrium, en: mitochondrion },
+          { de: Doppelmembran mit Einstülpungen, en: double membrane with folds },
+          { de: Zellatmung, en: cellular respiration },
+          { de: vorhanden, en: present },
+          { de: vorhanden, en: present },
+          { de: 1 bis 10 Mikrometer, en: 1 to 10 micrometres },
+          { de: eigene Erbinformation, en: genetic information of its own },
+        ]

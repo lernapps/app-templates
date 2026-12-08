@@ -20,12 +20,14 @@ import {
   questionSchemas,
   renderQuestion,
   renderSolution,
+  retryReasons,
   rightAnswer,
   validateQuestion,
   wrongAnswer,
   wrongReasons,
   type Question,
 } from "../runtime/shared/questions/index.ts";
+import de from "../runtime/shared/questions/messages/de.json" with { type: "json" };
 import en from "../runtime/shared/questions/messages/en.json" with { type: "json" };
 import { renderQuiz } from "../runtime/quiz/render.ts";
 import { parseBank, problems } from "../runtime/quiz/validate.ts";
@@ -371,6 +373,60 @@ describe("why a wrong answer is wrong", () => {
     expect(wrongReasons({ ...item, hint: "Der höchste Berg kommt zuletzt." }, wrongAnswer(item))).toEqual([
       { text: "Der höchste Berg kommt zuletzt." },
     ]);
+  });
+});
+
+describe("a multiple choice that may be tried again gives no option away (lernapps/apps#417)", () => {
+  const found = questions.find((one) => one.type === "multiple-choice") as Extract<
+    Question,
+    { type: "multiple-choice" }
+  >;
+  // with a second wrong option, so that the feedback could name more than one
+  const item = {
+    ...found,
+    options: [
+      ...found.options,
+      { text: "Mount Rushmore", correct: false, info: "Das ist ein Denkmal, kein Naturwunder." },
+    ],
+  };
+  const all = item.options.map((_option, index) => index);
+  const right = item.options.flatMap((option, index) => (option.correct ? [index] : []));
+  const wrong = item.options.flatMap((option, index) => (option.correct ? [] : [index]));
+
+  test("the fixture has right and wrong options, each wrong one with its background", () => {
+    expect(right.length).toBeGreaterThan(1);
+    expect(wrong.length).toBeGreaterThan(1);
+    expect(wrong.every((index) => item.options[index]?.info !== "")).toBe(true);
+  });
+
+  test("every option chosen: the background of one wrong option, not of each, so the others stay open", () => {
+    const reasons = retryReasons(item, all);
+    expect(reasons).toHaveLength(1);
+    expect(wrong.map((index) => item.options[index]?.text)).toContain(reasons[0]?.option);
+  });
+
+  test("only right options chosen, one missing: nothing that says the chosen ones are right", () => {
+    const reasons = retryReasons(item, right.slice(1));
+    expect(reasons.every((reason) => reason.option === undefined)).toBe(true);
+  });
+
+  test("a right and a wrong option chosen: the wrong one's background alone, as with a single choice", () => {
+    const chosen = [right[0] ?? 0, wrong[0] ?? 0].sort((a, b) => a - b);
+    expect(retryReasons(item, chosen)).toEqual([
+      { option: item.options[wrong[0] ?? 0]?.text, text: item.options[wrong[0] ?? 0]?.info },
+    ]);
+  });
+
+  test("a single choice gives the background of its one chosen option, as before", () => {
+    const choice = questions.find((one) => one.type === "single-choice") as Question;
+    const answer = wrongAnswer(choice);
+    expect(retryReasons(choice, answer)).toEqual(wrongReasons(choice, answer));
+  });
+
+  test("the feedback says that something is wrong without saying what: a message in every language", () => {
+    expect(de.checkEachChoice).toMatch(/\S/);
+    expect(en.checkEachChoice).toMatch(/\S/);
+    expect(de.checkEachChoice).not.toBe(de.missingRight);
   });
 });
 
