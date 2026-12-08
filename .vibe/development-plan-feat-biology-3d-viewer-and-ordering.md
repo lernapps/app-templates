@@ -11,8 +11,9 @@ Epic Biologie (lernapps/apps#417, 14 Explainer). Zwei Bausteine für die Explain
 Auftraggeber: Orchestrator session_016Nmpwb2ZWifwvNn6AiZ9Lx. Entwurf melden und auf Antwort warten; PR mit Beispielen, Einheits- und e2e-Tests. Merge und Release macht der Mensch.
 
 ## Key Decisions
-- **Umfang (Mensch, 2026-12-08):** Die Reihenfolge wird separat gemacht. Dieser Branch macht nur den 3D-Betrachter. Die angefangene Arbeit an `ordering` liegt als lokaler WIP-Commit auf dem Branch `feat/ordering-arrange`. Die Abschnitte zur Reihenfolge unten gelten dort, nicht hier.
-- **Wartet auf den Menschen:** Antwort auf die Umsetzungsideen (Alternativen three.js / model-viewer / Bildfolge; Poster selbst oder per Skript; Beispielmodell selbst erzeugt, CC0; nur Explainer).
+- **Umfang (Mensch, 2026-12-08):** Die Reihenfolge wird separat gemacht. Dieser Branch macht nur den 3D-Betrachter. Die Reihenfolge wurde anderswo gemacht; der lokale WIP-Branch `feat/ordering-arrange` ist gelöscht. Die Abschnitte zur Reihenfolge unten gelten nicht mehr.
+- **3D als Erweiterung von `labelled-figure` (Mensch, 2026-12-08):** kein eigener Block `model-3d`. `labelled-figure` bekommt optional `model: models/<name>.glb` und je Marker `node`. Das Bild ist das Poster, die Marker mit `x`/`y` gelten ohne JavaScript und vor dem Laden. Anzeige und Prüfung bleiben getrennt: Geprüft wird mit `matching` + `pairsFrom: material` + `legend: false`. „Zeige auf …“ (#278) wird später eine Übung auf `labelled-figure`.
+- **Mockup:** Artifact „Beschriftete Abbildung 3D“ (three.js 0.149 vom CDN, Modell aus Grundformen), wartet auf Rückmeldung.
 Entwurf (unter Explore) vom Orchestrator freigegeben, 2026-12-08, mit diesen Antworten:
 1. Block heißt `model-3d` („model“ ist mehrdeutig).
 2. Laden nur auf Klick.
@@ -116,7 +117,7 @@ Entwurf (unter Explore) vom Orchestrator freigegeben, 2026-12-08, mit diesen Ant
 
 ## Code
 ### Tasks
-- [ ] ~~Reihenfolge~~ → separat, Branch `feat/ordering-arrange` (WIP)
+- [ ] ~~Reihenfolge~~ → anderswo gemacht, entfällt
 - [ ] 3D: gltf-Prüfung, Dateien, Block (Typ, Schema, Check, Render, Medien, Tutor/Outline/Read-aloud), Plugin (Skript, Peer, Budget, Dev), Loader, Viewer, CSS, Texte de/en
 - [ ] Tests Unit + e2e; Fixture explainer-biology + CI-Job; Quiz-Beispiel
 - [ ] Doku: arc42, README, Schema-Beschreibungen
