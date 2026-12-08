@@ -115,7 +115,9 @@ function renderBlock(block: MaterialBlock<Text>, context: MaterialContext): stri
       // a 3D model the learner may load in place of the image (dec-labelled-figure-3d): the client module offers it
       const model = block.model === undefined ? undefined : context.model?.(block.model);
       const node = (label: (typeof block.labels)[number]) =>
-        model === undefined || label.node === undefined ? "" : ` data-node="${escape(label.node)}"`;
+        model === undefined || label.node === undefined
+          ? ""
+          : ` data-node="${escape(label.node)}"${label.at === undefined ? "" : ` data-at="${escape(label.at)}"`}`;
       const markers = block.labels
         .map(
           (label, index) =>
@@ -142,10 +144,10 @@ function renderBlock(block: MaterialBlock<Text>, context: MaterialContext): stri
       const load =
         model === undefined
           ? ""
-          : `<button type="button" class="block-model-load" hidden>${escape(textsIn(BLOCK_MESSAGES, lang).modelLoad)}</button>`;
+          : `<div class="block-model-bar block-model-offer" hidden><button type="button" class="block-model-load">${escape(textsIn(BLOCK_MESSAGES, lang).modelLoad)}</button></div>`;
       return [
         `<figure class="block-figure block-labelled"${offer}${caption === "" ? ` aria-label="${plain(block.alt)}"` : ""}>`,
-        `<div class="block-labelled-image${fill}"><img src="${escape(context.href(image))}" alt="${plain(block.alt)}" loading="lazy" decoding="async">${markers}${renderCredit(block, lang)}${load}</div>`,
+        `${model === undefined ? "" : `<div class="block-model-view">`}<div class="block-labelled-image${fill}"><img src="${escape(context.href(image))}" alt="${plain(block.alt)}" loading="lazy" decoding="async">${markers}${renderCredit(block, lang)}</div>${load}${model === undefined ? "" : "</div>"}`,
         legend,
         caption === "" ? "" : `<figcaption>${caption}</figcaption>`,
         `</figure>`,

@@ -21,7 +21,7 @@ blocks:
     licence: CC0-1.0
     model: models/zelle.glb
     labels:
-      - { x: 88, y: 62, node: Zellmembran, text: { de: Zellmembran, en: cell membrane } }
+      - { x: 88, y: 62, node: Zellmembran, at: Zellmembran-Punkt, text: { de: Zellmembran, en: cell membrane } }
       - { x: 44, y: 46, node: Zellkern, text: { de: Zellkern, en: nucleus } }
       - { x: 72, y: 34, node: Mitochondrium, text: { de: Mitochondrium, en: mitochondrion } }
       - { x: 64, y: 70, node: Golgi-Apparat, text: { de: Golgi-Apparat, en: Golgi apparatus } }

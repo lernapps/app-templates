@@ -39,7 +39,15 @@ Plan vom Orchestrator freigegeben (2026-12-08):
 
 ## Code
 ### Tasks
-- [ ] *To be added when this phase becomes active*
+- [ ] PR mit Tests und CI; Link an den Orchestrator
+
+### Completed
+- [x] Marker unabhängig vom Poster: `model/anchors.ts` (`placeMarkers`, rein), sichtbarer Punkt nahe der Mitte, Abstand 40 px, durchsichtige Hülle am Rand; `at: <Knoten>` (Schema, Prüfung, `data-at`); Beispielmodell mit Empty `Zellmembran-Punkt`
+- [x] Knopf „3D-Modell laden“ unter dem Bild (`.block-model-offer`)
+- [x] Höhe ≤ 70dvh; Legende neben dem Bild, wo Platz ist (Flex-Umbruch statt fester 960 px: die Spalte des Explainers ist auch auf großen Bildschirmen ~650 px breit, ein breites Bild ließe daneben keinen Platz); hohe Abbildung in der Fixture (`teile`)
+- [x] Umschalten Zeichnung ↔ 3D (`data-model-state` drawing/live), Ansicht und ausgeblendete Teile bleiben, aria-live
+- [x] Tests: 30 Einheitstests; e2e (Knopf unter dem Bild, Höhe, Abstand der Marker, Umschalten ohne Neuladen); `lernapps check --pre-push` der Fixture grün
+- [x] arc42 dec-labelled-figure-3d ergänzt
 
 ### Completed
 *None yet*

@@ -170,8 +170,12 @@ export function cellModel(): Uint8Array {
   const json = {
     asset: { version: "2.0", generator: "lernapps app-templates scripts/cell-model.ts", copyright: "CC0-1.0" },
     scene: 0,
-    scenes: [{ name: "Zelle", nodes: parts.map((_part, index) => index) }],
-    nodes: parts.map((part, index) => ({ name: part.name, mesh: index })),
+    scenes: [{ name: "Zelle", nodes: [...parts.map((_part, index) => index), parts.length] }],
+    nodes: [
+      ...parts.map((part, index) => ({ name: part.name, mesh: index })),
+      // an empty on the membrane, where its marker sits (a label's at)
+      { name: "Zellmembran-Punkt", translation: [1.2, -0.5, 0.727] },
+    ],
     meshes,
     materials: parts.map((part) => ({
       name: part.name,

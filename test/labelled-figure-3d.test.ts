@@ -20,6 +20,7 @@ import {
 } from "../runtime/explainer/model/gltf.ts";
 import { libraryBytes, libraryReport } from "../runtime/explainer/model/build.ts";
 import { LIBRARY_BUDGET } from "../runtime/explainer/model/library.ts";
+import { placeMarkers, type ViewPoint } from "../runtime/explainer/model/anchors.ts";
 import { ContentError, loadSite } from "../runtime/explainer/load.ts";
 import { mediaOf } from "../runtime/explainer/media.ts";
 import { renderSite } from "../runtime/explainer/render.ts";
@@ -77,6 +78,7 @@ describe("the build reads a model", () => {
       "Golgi-Apparat",
       "Endoplasmatisches-Retikulum",
       "Ribosomen",
+      "Zellmembran-Punkt",
     ]);
     expect(info.triangles).toBeGreaterThan(1000);
     expect(info.triangles).toBeLessThan(MODEL_TRIANGLES);
@@ -205,6 +207,25 @@ describe("each label of a figure with a model names a node of it", () => {
     ]);
   });
 
+  test("a label's at names a node of the model, once; without a model neither node nor at", () => {
+    expect(
+      messages(
+        figure([
+          { x: 1, y: 2, text: "Zellmembran", node: "Zellmembran", at: "Zellkern" },
+          { x: 1, y: 2, text: "Zellkern", node: "Zellkern", at: "Punkt" },
+          { x: 1, y: 2, text: "Ribosom", node: "Zellmembran", at: "Ribosomen" },
+        ]),
+      ),
+    ).toEqual([
+      "0.labels.1.at: Punkt is no node of models/zelle.glb; name the empty that marks the place of the marker, one of Zellmembran, Zellkern, Ribosomen, Ribosomen",
+      "0.labels.2.node: Zellmembran is named by two labels; give each part one label",
+      "0.labels.2.at: models/zelle.glb has 2 nodes named Ribosomen; give the empty a name of its own in the model",
+    ]);
+    expect(messages(figure([{ x: 1, y: 2, text: "Zellkern", at: "Zellkern" }], { model: undefined }))).toEqual([
+      "0.labels.0.at: names a point of a 3D model, but the figure has none; add model: models/<name>.glb, or leave at out",
+    ]);
+  });
+
   test("a model the app does not have", () => {
     expect(messages(figure([{ x: 1, y: 2, text: "a", node: "a" }], { model: "models/herz.glb" }))).toEqual([
       "0.model: models/herz.glb is missing: put the file into src/models/, with models/herz.yaml beside it",
@@ -302,7 +323,7 @@ describe("the page offers the model", () => {
   });
   const block = figure([{ x: 10, y: 20, text: "Zellkern", node: "Zellkern" }]);
 
-  test("with its address, its size and that of the library, the node of each marker, and a hidden button", () => {
+  test("with its address, its size and that of the library, the node of each marker, and a hidden button under the image", () => {
     const html = renderMaterial(
       [block],
       context(() => ({ href: "../models/zelle.glb", bytes: 354420, library: "155000" })),
@@ -312,7 +333,9 @@ describe("the page offers the model", () => {
       '<span class="block-marker" style="left: 10%; top: 20%" data-node="Zellkern" aria-hidden="true">1</span>',
     );
     expect(html).toContain('<li data-node="Zellkern">Zellkern</li>');
-    expect(html).toContain('<button type="button" class="block-model-load" hidden>3D-Modell laden</button>');
+    expect(html).toContain(
+      '</div><div class="block-model-bar block-model-offer" hidden><button type="button" class="block-model-load">3D-Modell laden</button></div>',
+    );
   });
 
   test("where no viewer comes with the page, the figure is its image as before", () => {
@@ -326,7 +349,7 @@ describe("the page offers the model", () => {
     const site = loadSite(app(), 0);
     const pages = renderSite(site, new Map(), new Map(), undefined, { libraryBytes: 155000 });
     const offering = pages.filter((page) => page.models).map((page) => page.route.path);
-    expect(offering).toEqual(["zelle/bau/", "en/zelle/bau/"]);
+    expect(offering).toEqual(["zelle/bau/", "zelle/teile/", "en/zelle/bau/", "en/zelle/teile/"]);
     const bau = pages.find((page) => page.route.path === "zelle/bau/");
     expect(bau?.body).toContain('data-library-bytes="155000"');
   });
@@ -335,7 +358,7 @@ describe("the page offers the model", () => {
     const site = loadSite(app(), 0);
     const model = mediaOf(site).find((item) => item.kind === "model");
     expect(model?.name).toBe("models/zelle.glb");
-    expect(model?.uses.map((use) => use.page.id)).toEqual(["bau"]);
+    expect(model?.uses.map((use) => use.page.id)).toEqual(["bau", "teile"]);
     const overview = renderSite(site).find((page) => page.route.path === "medien/")?.body ?? "";
     expect(overview).toContain("<h2>3D-Modelle</h2>");
     expect(overview).toContain("Urheber: lernapps.net.");
@@ -409,12 +432,58 @@ describe("the library loads only on the click, within its budget", () => {
       readFileSync(join(root, "dist/models/zelle.glb")).equals(readFileSync(join(fixture, "models/zelle.glb"))),
     ).toBe(true);
     const bau = readFileSync(join(root, "dist/zelle/bau/index.html"), "utf8");
-    const teile = readFileSync(join(root, "dist/zelle/teile/index.html"), "utf8");
+    const start = readFileSync(join(root, "dist/index.html"), "utf8");
     expect(bau).toMatch(/<script type="module" crossorigin src="[^"]*model-3d-[^"]*\.js"><\/script>/);
-    expect(teile).not.toContain("model-3d-");
+    expect(start, "a page without a model loads nothing of it").not.toContain("model-3d-");
     const library = Number(/data-library-bytes="(\d+)"/.exec(bau)?.[1]);
     expect(library).toBeGreaterThan(50_000);
     expect(library).toBeLessThanOrEqual(LIBRARY_BUDGET);
     expect(existsSync(join(root, "dist/medien/index.html"))).toBe(true);
   }, 120_000);
+});
+
+describe("the markers on the model do not depend on the poster", () => {
+  const point = (x: number, y: number, visible = true): ViewPoint => ({ x, y, visible });
+
+  test("each sits on a visible point of its part, the nearest to its middle", () => {
+    const chosen = placeMarkers(
+      [
+        { points: [point(0, 0, false), point(48, 50), point(90, 90)], middle: { x: 50, y: 50 } },
+        { points: [point(200, 200), point(160, 160)], middle: { x: 150, y: 150 } },
+      ],
+      40,
+    );
+    expect(chosen).toEqual([1, 1]);
+  });
+
+  test("a marker keeps apart from those before it and from fixed ones, on its next point", () => {
+    // a shell and a part in its middle: both middles are the same; the second marker moves away
+    const shell = { points: [point(100, 100), point(100, 30), point(170, 100)], middle: { x: 100, y: 100 } };
+    const core = { points: [point(100, 100), point(110, 100), point(100, 135)], middle: { x: 100, y: 100 } };
+    expect(placeMarkers([shell, core], 40)).toEqual([0, 2]);
+    // a fixed marker at the middle: the shell moves to its next point
+    expect(placeMarkers([{ fixed: { x: 100, y: 100 } }, shell], 40)).toEqual([undefined, 1]);
+  });
+
+  test("a shell one sees through sits on its rim, the visible point farthest from its middle", () => {
+    const shell = {
+      points: [point(100, 100), point(100, 30), point(160, 100)],
+      middle: { x: 100, y: 100 },
+      shell: true,
+    };
+    expect(placeMarkers([shell], 40)).toEqual([1]);
+  });
+
+  test("a part the view hides sits at its middle; with no point far enough, the farthest one", () => {
+    expect(placeMarkers([{ points: [point(1, 1, false)], middle: { x: 5, y: 5 } }], 40)).toEqual([undefined]);
+    expect(
+      placeMarkers(
+        [
+          { points: [point(0, 0)], middle: { x: 0, y: 0 } },
+          { points: [point(5, 0), point(20, 0)], middle: { x: 0, y: 0 } },
+        ],
+        40,
+      ),
+    ).toEqual([0, 1]);
+  });
 });

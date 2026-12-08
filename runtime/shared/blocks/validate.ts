@@ -72,12 +72,13 @@ function checkModel(
 ): void {
   if (block.model === undefined) {
     block.labels.forEach((label, number) => {
-      if (label.node !== undefined) {
-        problems.push({
-          path: [...at, "labels", number, "node"],
-          message:
-            "names a part of a 3D model, but the figure has none; add model: models/<name>.glb, or leave node out",
-        });
+      for (const field of ["node", "at"] as const) {
+        if (label[field] !== undefined) {
+          problems.push({
+            path: [...at, "labels", number, field],
+            message: `names a ${field === "node" ? "part" : "point"} of a 3D model, but the figure has none; add model: models/<name>.glb, or leave ${field} out`,
+          });
+        }
       }
     });
     return;
@@ -126,6 +127,19 @@ function checkModel(
       });
     }
     named.add(label.node);
+    // the point that fixes the marker: a node of the model, once
+    if (label.at !== undefined) {
+      const points = nodes.filter((node) => node === label.at).length;
+      if (points !== 1) {
+        problems.push({
+          path: [...path, "at"],
+          message:
+            points === 0
+              ? `${label.at} is no node of ${block.model}; name the empty that marks the place of the marker, one of ${nodes.join(", ")}`
+              : `${block.model} has ${points} nodes named ${label.at}; give the empty a name of its own in the model`,
+        });
+      }
+    }
   });
 }
 

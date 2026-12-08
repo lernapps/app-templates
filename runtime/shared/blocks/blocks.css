@@ -180,12 +180,7 @@ figcaption p {
 
 /* the 3D model of a labelled figure (dec-labelled-figure-3d): the offer to load it on the image, then the model in its
    place, the full width of the column, with the markers on its parts and its buttons under it */
-.block-model-load {
-  position: absolute;
-  left: 50%;
-  bottom: 0.75rem;
-  transform: translateX(-50%);
-  max-width: calc(100% - 1rem);
+.block-model-bar .block-model-load {
   padding: 0.5rem 1rem;
   border: 0;
   border-radius: 0.5rem;
@@ -193,11 +188,37 @@ figcaption p {
   color: var(--page-on-accent);
   font: inherit;
   cursor: pointer;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
 }
 
-.block-model-load small {
+.block-model-bar .block-model-load small {
   font-size: 0.85em;
+}
+
+/* a figure with a model is at most 70 % of the window high, its image as wide as that height allows */
+figure[data-model] .block-labelled-image img {
+  max-height: 70dvh;
+  width: auto;
+}
+
+/* its legend stands beside the image where there is room (a tall image), else under it */
+figure[data-model] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  align-items: flex-start;
+}
+
+.block-model-view {
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+
+figure[data-model] > .block-legend {
+  flex: 1 1 14rem;
+}
+
+figure[data-model] > figcaption {
+  flex-basis: 100%;
 }
 
 .block-model-live {
@@ -207,6 +228,14 @@ figcaption p {
   border: 1px solid var(--page-border-soft);
   border-radius: 0.5rem;
   background: var(--page-surface);
+}
+
+/* the drawing again, after the model: in the model's place, the whole image */
+.block-model-live img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
 }
 
 .block-model-canvas {
@@ -252,6 +281,12 @@ figcaption p {
   gap: 0.375rem;
   align-items: center;
   margin-top: 0.5rem;
+}
+
+.block-model-bar[hidden],
+.block-model-bar [hidden],
+.block-model-eye[hidden] {
+  display: none;
 }
 
 .block-model-bar button,

@@ -22,5 +22,9 @@
   "modelHide": "Hide {part}",
   "modelShowAgain": "Show {part}",
   "modelShown": "{part} shown.",
-  "modelHidden": "{part} hidden."
+  "modelHidden": "{part} hidden.",
+  "modelShowDrawing": "Show drawing",
+  "modelShowModel": "Show 3D model",
+  "modelDrawingShown": "Drawing shown.",
+  "modelModelShown": "3D model shown."
 }

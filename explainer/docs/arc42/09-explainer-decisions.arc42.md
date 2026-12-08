@@ -744,11 +744,19 @@ The model is a file of the app with its credit, as an image is. The build checks
 stays within a size a school tablet on a mobile network can load and draw, and has each part a label names. The library
 is the exception to the budget of a component (the human's decision): it loads only on the learner's click, from the
 app's own origin, within a budget of its own that the build measures; the button says the size before. The learner
-turns and zooms with pointer, keyboard or buttons, hides parts, and resets the view; nothing moves by itself.
+turns and zooms with pointer, keyboard or buttons, hides parts, resets the view, and switches back to the drawing and
+to the model again without loading it again; nothing moves by itself.
+
+Where a marker sits on the model does not depend on the poster, which may show another view (a section): on a point of
+its part that the model's first view shows, near the part's middle (a shell one sees through, on its rim), apart from
+the other markers. A label may fix it on an empty of the model (`at`): a node, not coordinates, as 3D programs differ
+in their axes and scale. The offer to load stands under the image, so that it covers nothing; a figure with a model is
+at most 70 % of the window high, with its legend beside it where there is room.
 
 Alternatives:
 
 - A block of its own beside the labelled figure: a second way to say the same, and an exercise of its own.
+- Markers placed where the poster shows them: the model's view and the poster's must then agree, which a section breaks.
 - A ready-made web component for 3D models: little code to write, but hiding single parts is not what it is made for,
   and it may load decoders from elsewhere.
 - Pre-rendered views from several sides: small and simple, but no free turning and no hidden parts.

@@ -29,3 +29,27 @@ blocks:
     explanation:
       de: In den Mitochondrien wird Zucker mit Sauerstoff abgebaut; dabei wird Energie frei.
       en: In the mitochondria sugar is broken down with oxygen, which releases energy.
+  - type: labelled-figure
+    image: images/zelle-hoch.svg
+    alt:
+      de: Eine tierische Zelle, hochkant, mit Zellmembran, Zellkern, Mitochondrien, Golgi-Apparat und endoplasmatischem Retikulum.
+      en: An animal cell, upright, with cell membrane, nucleus, mitochondria, Golgi apparatus and endoplasmic reticulum.
+    caption:
+      de: Ein hohes Bild mit Modell; seine Legende steht daneben, wo Platz ist.
+      en: A tall image with a model; its legend stands beside it where there is room.
+    source:
+      de: eigene Zeichnung
+      en: own drawing
+    licence: CC0-1.0
+    model: models/zelle.glb
+    labels:
+      - { x: 88, y: 60, node: Zellmembran, text: { de: Zellmembran, en: cell membrane } }
+      - { x: 47, y: 45, node: Zellkern, text: { de: Zellkern, en: nucleus } }
+      - { x: 62, y: 21, node: Mitochondrium, text: { de: Mitochondrium, en: mitochondrion } }
+      - { x: 54, y: 74, node: Golgi-Apparat, text: { de: Golgi-Apparat, en: Golgi apparatus } }
+      - {
+          x: 32,
+          y: 61,
+          node: Endoplasmatisches-Retikulum,
+          text: { de: Endoplasmatisches Retikulum, en: endoplasmic reticulum },
+        }

@@ -646,6 +646,22 @@ async function checkModels(page: Page, item: PageOutline): Promise<void> {
     `${item.url}: no model before a click`,
   ).toEqual([]);
   await expect(figure.locator("canvas"), "no model before a click").toHaveCount(0);
+  // the offer is under the image: it covers no marker and no credit; the image is at most 70 % of the window high
+  const stage = figure.locator(".block-labelled-image");
+  const below = async (what: string) => {
+    const [image, button] = await Promise.all([stage.boundingBox(), load.boundingBox()]);
+    expect(button?.y ?? 0, `${what} is under the image`).toBeGreaterThanOrEqual(
+      (image?.y ?? 0) + (image?.height ?? 0) - 1,
+    );
+  };
+  await below("the offer to load");
+  const high = async (what: string) => {
+    const window = page.viewportSize()?.height ?? 0;
+    expect((await stage.boundingBox())?.height ?? 0, `${what}: at most 70 % of the window high`).toBeLessThanOrEqual(
+      window * 0.7 + 1,
+    );
+  };
+  await high("the image");
   await load.click();
   await expect(figure, "the model shows after the click").toHaveAttribute("data-model-state", /live|no-webgl/);
   if ((await figure.getAttribute("data-model-state")) === "no-webgl") {
@@ -660,6 +676,21 @@ async function checkModels(page: Page, item: PageOutline): Promise<void> {
   const canvas = figure.locator("canvas");
   await expect(canvas, "the model takes the focus").toBeFocused();
   await expect(figure.locator("img"), "in place of the image").toBeHidden();
+  await high("the model");
+  // no two markers on the model cover each other in the first view
+  const centres = await figure.locator(".block-marker[data-node]:visible").evaluateAll((markers) =>
+    markers.map((marker) => {
+      const box = marker.getBoundingClientRect();
+      return { x: box.x + box.width / 2, y: box.y + box.height / 2, size: box.width };
+    }),
+  );
+  for (const [index, one] of centres.entries()) {
+    for (const other of centres.slice(index + 1)) {
+      expect(Math.hypot(one.x - other.x, one.y - other.y), "two markers apart").toBeGreaterThanOrEqual(
+        Math.min(one.size, other.size) * 0.9,
+      );
+    }
+  }
   const first = await figure.getAttribute("data-view");
   await page.keyboard.press("ArrowRight");
   await expect(figure, "an arrow key turns it").not.toHaveAttribute("data-view", first ?? "");
@@ -678,6 +709,32 @@ async function checkModels(page: Page, item: PageOutline): Promise<void> {
       await expect(figure.locator(`.block-marker[data-node="${node}"]`), "its marker goes").toBeHidden();
     }
   }
+  // to the drawing and back: nothing loads again, the view and the hidden part stay
+  const view = await figure.getAttribute("data-view");
+  const loaded = requested.filter((path) => path.endsWith(".glb")).length;
+  const toggle = figure.getByRole("button", { name: modelTexts("de").modelShowDrawing });
+  await toggle.click();
+  await expect(figure, "the drawing again").toHaveAttribute("data-model-state", "drawing");
+  await expect(figure.locator("img"), "its image").toBeVisible();
+  await expect(figure.locator("canvas"), "in the model's place").toBeHidden();
+  const back = figure.getByRole("button", { name: modelTexts("de").modelShowModel });
+  await expect(back, "the focus stays on the switch").toBeFocused();
+  await back.click();
+  await expect(figure, "the model again").toHaveAttribute("data-model-state", "live");
+  await expect(figure, "in the view it had").toHaveAttribute("data-view", view ?? "");
+  if (
+    node !== undefined &&
+    (await figure.locator(`.block-legend li[data-node="${node}"] .block-model-eye`).count()) > 0
+  ) {
+    await expect(
+      figure.locator(`.block-legend li[data-node="${node}"] .block-model-eye`),
+      "the hidden part stays hidden",
+    ).toHaveAttribute("aria-pressed", "false");
+  }
+  expect(
+    requested.filter((path) => path.endsWith(".glb")),
+    "the model is not loaded again",
+  ).toHaveLength(loaded);
   await figure.getByRole("button", { name: modelTexts("de").modelReset }).click();
   await expect(figure, "Zurücksetzen: the first view").toHaveAttribute("data-view", first ?? "");
   await expect(figure.locator('.block-model-eye[aria-pressed="false"]'), "and every part again").toHaveCount(0);
