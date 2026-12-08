@@ -13,6 +13,7 @@ Auftraggeber: Orchestrator session_016Nmpwb2ZWifwvNn6AiZ9Lx. Entwurf melden und 
 ## Key Decisions
 - **Umfang (Mensch, 2026-12-08):** Die Reihenfolge wird separat gemacht. Dieser Branch macht nur den 3D-Betrachter. Die Reihenfolge wurde anderswo gemacht; der lokale WIP-Branch `feat/ordering-arrange` ist gelöscht. Die Abschnitte zur Reihenfolge unten gelten nicht mehr.
 - **3D als Erweiterung von `labelled-figure` (Mensch, 2026-12-08):** kein eigener Block `model-3d`. `labelled-figure` bekommt optional `model: models/<name>.glb` und je Marker `node`. Das Bild ist das Poster, die Marker mit `x`/`y` gelten ohne JavaScript und vor dem Laden. Anzeige und Prüfung bleiben getrennt: Geprüft wird mit `matching` + `pairsFrom: material` + `legend: false`. „Zeige auf …“ (#278) wird später eine Übung auf `labelled-figure`.
+- **Legende (Mensch, 2026-12-08):** ein Zustand je Teil: ein Knopf mit Auge bzw. durchgestrichenem Auge blendet das Teil ein und aus (`aria-pressed`, Name „<Teil> anzeigen“). Kein eigener Zustand „hervorgehoben“; Zeigen oder Fokus auf eine Zeile lässt das Teil nur vorübergehend aufleuchten.
 - **Mockup:** Artifact „Beschriftete Abbildung 3D“ (three.js 0.149 vom CDN, Modell aus Grundformen), wartet auf Rückmeldung.
 Entwurf (unter Explore) vom Orchestrator freigegeben, 2026-12-08, mit diesen Antworten:
 1. Block heißt `model-3d` („model“ ist mehrdeutig).
