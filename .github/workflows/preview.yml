@@ -32,9 +32,9 @@ concurrency:
 
 jobs:
   changes:
-    uses: lernapps/tooling/.github/workflows/changes.yml@541296791b70a88eaff63ee9c783e221edf6c114 # main
+    uses: lernapps/tooling/.github/workflows/changes.yml@c549d2bf6bcd089288cdaaa854d84b6ebfe1ff6a # main
     with:
-      tooling-ref: 541296791b70a88eaff63ee9c783e221edf6c114
+      tooling-ref: c549d2bf6bcd089288cdaaa854d84b6ebfe1ff6a
 
   bundle:
     needs: changes
@@ -116,7 +116,7 @@ jobs:
       pull-requests: write
       pages: read # the address, for the comment
     steps:
-      - uses: lernapps/tooling/actions/app-preview@541296791b70a88eaff63ee9c783e221edf6c114 # main
+      - uses: lernapps/tooling/actions/app-preview@c549d2bf6bcd089288cdaaa854d84b6ebfe1ff6a # main
 
   deploy:
     # main only: the bundle of the templates' example apps, published at the repo's address
@@ -127,4 +127,4 @@ jobs:
       contents: write
       pages: write
     steps:
-      - uses: lernapps/tooling/actions/app-publish@541296791b70a88eaff63ee9c783e221edf6c114 # main
+      - uses: lernapps/tooling/actions/app-publish@c549d2bf6bcd089288cdaaa854d84b6ebfe1ff6a # main
