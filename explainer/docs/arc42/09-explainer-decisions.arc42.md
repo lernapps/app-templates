@@ -732,6 +732,55 @@ addresses: con-component-rules, qg-checkable, qg-accessibility, qg-explainer-rea
 :::
 ```
 
+## A Labelled Figure May Show a 3D Model, Loaded on a Click
+
+Biology is a subject of looking: where space is the content (a cell, the heart, the eye, a flower, DNA), the learner
+should turn a model. A labelled figure already has what that needs: an image, markers at its parts, their texts as a
+legend, and, with `legend: false`, the material of a matching exercise (`pairsFrom: material`). So the model is an
+option of the labelled figure, not a block of its own, and the exercise stays the matching it is: the model only shows.
+The figure names `model: models/<name>.glb`, each label the node of the model it stands for (`node`). Its image is the
+poster: without JavaScript, before the click and where no viewer comes with the page (the single-HTML bundle, the
+quiz), the figure is the image with its markers and legend, so every page stays complete.
+
+The model is a binary glTF 2.0 file in `src/models/` with `<name>.yaml` beside it, which names its title, source,
+author and licence; the media overview lists them. The build fails on a missing credit, a model no figure shows, a
+label without a node or with one the model lacks, a buffer or texture at an address of its own (the page would load
+it from elsewhere), an extension that needs a decoder (Draco, meshopt, KTX2), a file above 3 MB (a warning from
+1.5 MB), more than 150 000 triangles, and a texture longer than 2048 pixels. With the library a learner loads about
+3.3 MB at most, about 5 s on a mobile network of 5 Mbit/s or in a class's shared Wi-Fi; 2048² pixels take 16 MB of a
+tablet's graphics memory. Not checked: how such a model runs on a real school tablet.
+
+The library is three.js, version 0.187.0 (MIT), pinned exactly, an optional peer that an app with a model names in its
+devDependencies; the build fails without it. The human decided that the budget of 20 kB per component does not hold
+for it: the viewer and the library form a chunk of their own, which only the click on "3D-Modell laden" loads, from
+the app's own origin (`con-no-request-before-click`). The button says the size the click loads, measured by the build.
+Its budget is 250 kB gzipped (measured: 156 kB); the build measures it in the app's bundle and fails above. A page
+with a model loads only the small offer to load (about 2 kB gzipped), a page without one nothing at all. No `eval`, no
+CDN, no network after the model; the library needs no WebAssembly.
+
+The model is drawn only when something changes and never moves by itself, so `prefers-reduced-motion` needs nothing
+more. The learner turns it by dragging (mouse, finger, pen), zooms with the wheel or two fingers, and with the keyboard
+on the model (arrows, + and −, Home); buttons under it do the same. Each marker sits on the point of its part nearest
+to its place on the poster and turns pale where another part hides it. The texts are never in the model: they are the
+labels, in every language of the app. In the legend one button per part, an eye, shows and hides it (one state per
+part, `aria-pressed`); pointing at a line lights the part up. "Zurücksetzen" brings back the first view and every part.
+
+Rejected: a block of its own beside the labelled figure (two ways to say the same, and an exercise of its own); the
+web component `<model-viewer>` (it hides parts only by workarounds and may load decoders from a CDN); a series of
+pre-rendered views (no real turning, no hiding parts); the library with the page (every reader would load it); the
+library from a CDN (`con-no-request-before-click`). Next: an exercise "Zeige auf …" on a labelled figure, with or
+without a model (lernapps/app-templates#278).
+
+```arc42
+:::decision
+id: dec-labelled-figure-3d
+title: A labelled figure may show a 3D model, three.js loaded on a click within its own budget
+status: accepted
+date: 2026-12-08
+addresses: con-component-rules, con-no-request-before-click, con-frontend-only, qg-explainer-readable-without-js, qg-accessibility, qg-checkable, risk-explainer-3d-on-tablets
+:::
+```
+
 ## Source Code as a Prop, Shown as Text
 
 An explainer on HTML or CSS shows the code it explains: a component gets the markup `<h1>Hallo</h1>` as a prop and

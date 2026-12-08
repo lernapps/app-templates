@@ -96,6 +96,45 @@ from `useId()` are its own, also with several components on a page. An exercise 
 browser dispatches `explainer-component-unavailable` with `detail.message`: the page then shows that message, no
 "Prüfen", and "Lösung zeigen".
 
+### 3D model of a labelled figure
+
+A labelled figure may show a 3D model that the learner turns, zooms and takes apart (`dec-labelled-figure-3d`), for
+explainers where space is the content: a cell, the heart, the eye, a flower. The figure stays a labelled figure: its
+image is the model's poster, its labels the markers on the model's parts.
+
+```yaml
+- type: labelled-figure
+  image: images/zelle.svg # the poster: the model from the front, with the markers at their parts
+  alt: Eine tierische Zelle von vorn, mit Zellkern, Mitochondrien …
+  caption: Der Bau einer tierischen Zelle
+  source: eigene Zeichnung
+  licence: CC0-1.0
+  model: models/zelle.glb
+  labels:
+    - { x: 44, y: 46, node: Zellkern, text: Zellkern } # node: the name of the part in the model
+    - { x: 72, y: 34, node: Mitochondrium, text: Mitochondrium }
+```
+
+- The model is a binary glTF 2.0 file `src/models/<name>.glb`, with `src/models/<name>.yaml` beside it:
+  `title`, `source`, `author` and `licence`, all four required; the media overview lists them.
+- Everything is in the file: no buffer or texture at an address of its own, no Draco, meshopt or KTX2 compression.
+  At most 3 MB (a warning from 1.5 MB), 150 000 triangles and textures of 2048 pixels.
+- Each label names the node of the model it stands for (`node`), each node once; the texts are the labels', never in
+  the model. Every model is used by a figure.
+- The app installs the library in the version vetted: `npm install --save-dev --save-exact three@0.187.0`. Renovate
+  does not raise it.
+- Nothing of the model loads with the page. Its button "3D-Modell laden" says the size the click loads; the click
+  loads the viewer with three.js (budget 250 kB gzipped, measured by the build) and the model, from the app's own
+  origin. Without JavaScript, before the click and without WebGL, the figure is its image with markers and legend.
+- In the viewer: drag to turn, wheel or two fingers to zoom; on the model the arrow keys turn, + and − zoom, Home
+  resets; buttons under it do the same. An eye per part in the legend shows and hides it; "Zurücksetzen" brings back
+  the first view and every part.
+- An exercise on the parts is a `matching` with the figure as its material, `legend: false` and
+  `pairsFrom: material`, as for any labelled figure; the model only shows.
+
+The example is the fixture [`test/fixtures/explainer-biology`](../test/fixtures/explainer-biology/app.yaml); its model
+is made from basic shapes by [`scripts/cell-model.ts`](../scripts/cell-model.ts).
+
 ### SQL engine
 
 One library beyond `vue` is vetted for components: the database engine DuckDB-WASM, for queries on real data

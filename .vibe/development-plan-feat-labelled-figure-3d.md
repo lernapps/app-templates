@@ -1,4 +1,4 @@
-# Development Plan: app-templates (feat/biology-3d-viewer-and-ordering branch)
+# Development Plan: app-templates (feat/labelled-figure-3d branch)
 
 *Generated on 2026-12-08 by Vibe Feature MCP*
 *Workflow: [epcc](https://codemcp.github.io/workflows/workflows/epcc)*
@@ -120,12 +120,16 @@ Entwurf (unter Explore) vom Orchestrator freigegeben, 2026-12-08, mit diesen Ant
 ## Code
 ### Tasks
 - [ ] ~~Reihenfolge~~ → anderswo gemacht, entfällt
-- [ ] 3D: gltf-Prüfung, Dateien, Block (Typ, Schema, Check, Render, Medien, Tutor/Outline/Read-aloud), Plugin (Skript, Peer, Budget, Dev), Loader, Viewer, CSS, Texte de/en
-- [ ] Tests Unit + e2e; Fixture explainer-biology + CI-Job; Quiz-Beispiel
-- [ ] Doku: arc42, README, Schema-Beschreibungen
+- [ ] Skill `lernapps-explainer` und tooling-Regeln (`explainer-visual` zählt das Modell nicht eigens): PR in lernapps/tooling, wartet auf Zugriff
 
 ### Completed
-*None yet*
+- [x] `labelled-figure`: `model`, `node` je Marker; Schema, Prüfung (Knoten vorhanden, einmal, Modell vorhanden; nur im Explainer)
+- [x] `runtime/explainer/model/`: gltf.ts (Prüfung des GLB), files.ts (src/models/ mit Nachweis), build.ts (three.js als Peer, Modul, Budget), library.ts, client.ts (Knopf mit Größe), viewer.ts (three.js, Marker, Augen, Zurücksetzen), texts.ts
+- [x] Plugin: Modelle als Dateien, Modul nur auf Seiten mit Modell, Budget gemessen (156 kB von 250 kB), Dev-Server; Single-HTML zeigt das Bild
+- [x] Medienübersicht: 3D-Modelle mit Titel, Urheber, Quelle, Lizenz
+- [x] Beispiel: scripts/cell-model.ts (Zelle aus Grundformen, CC0, 354 kB), Fixture test/fixtures/explainer-biology, CI-Job, Renovate
+- [x] Tests: test/labelled-figure-3d.test.ts (25), e2e `checkModels` (vor dem Klick nichts, drehen, ausblenden, zurücksetzen); `lernapps check --pre-push` auf der Fixture grün (lokal Node 22, Chromium 1243)
+- [x] Doku: arc42 dec-labelled-figure-3d, bb-model-3d, risk-explainer-3d-on-tablets; explainer/README; Schema-Beschreibungen
 
 ## Commit
 ### Tasks
