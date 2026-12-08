@@ -266,6 +266,14 @@ describe("the credit of each image in the media overview (lernapps/apps#417)", (
     );
   });
 
+  test("the biology fixture: an image under CC BY without author is noted, the build goes on", () => {
+    const root = mkdtempSync(join(tmpdir(), "explainer-media-"));
+    cpSync(join(fixtures, "explainer-biology"), join(root, "src"), { recursive: true });
+    expect(creditHint(loadSite(root, 0))).toBe(
+      "lernapps explainer: 1 image has a credit to complete, which the media overview shows: src/zelle/teile.yaml images/mitochondrium.svg: CC-BY-4.0 asks for the author's name; give author",
+    );
+  });
+
   test("a hint for a licence that is no SPDX identifier, e.g. with the author in it", () => {
     const root = withCredit(
       "            source: https://example.org/kreis.svg\n            licence: Max Muster, CC BY-SA 4.0\n",
