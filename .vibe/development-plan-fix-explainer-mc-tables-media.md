@@ -84,7 +84,7 @@ Drei Funde aus den Biologie-Erklär-Apps (Epic lernapps/apps#417), für alle App
 - [x] `vp check`, `check:vue`, `vp test run` (828 Tests), `scripts/arc42.ts`
 - [x] Playwright lokal: explainer-biology (48 bestanden), explainer-all-blocks (144 bestanden), quiz-material (38 bestanden)
 - [x] Biologie-Fixture: Bild `images/mitochondrium.svg` mit CC-BY-4.0 ohne `author` löst den Build-Hinweis aus (Wunsch des Orchestrators); Test in explainer-media.test.ts; Playwright 56 bestanden
-- [ ] CI des PR #284
+- [x] CI des PR #284: alle Jobs grün auf 3bdc088, mergebar; Ergebnis an den Orchestrator gemeldet
 
 ### Completed
 *None yet*
