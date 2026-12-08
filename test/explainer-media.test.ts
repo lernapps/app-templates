@@ -9,7 +9,7 @@ import { describe, expect, test } from "vite-plus/test";
 import { build } from "vite-plus";
 import { explainer } from "../runtime/explainer/plugin.ts";
 import { ContentError, loadSite } from "../runtime/explainer/load.ts";
-import { mediaOf } from "../runtime/explainer/media.ts";
+import { creditHint, mediaOf } from "../runtime/explainer/media.ts";
 import { renderPage } from "../runtime/explainer/render.ts";
 import { routes } from "../runtime/explainer/routes.ts";
 
@@ -196,4 +196,82 @@ describe("the build", () => {
     }
     expect(readFileSync(join(root, "dist/medien/index.html"), "utf8")).toContain("KI-Stimme");
   }, 60_000);
+});
+
+describe("the credit of each image in the media overview (lernapps/apps#417)", () => {
+  const overview = (site: ReturnType<typeof loadSite>, lang = "de") => {
+    const route = routes(site).find((one) => one.kind === "media" && one.lang === lang);
+    if (route === undefined) throw new Error(`no media page in ${lang}`);
+    return renderPage(site, route).body;
+  };
+  /** The entry of the overview for the image `name`, as text without tags. */
+  const entryOf = (html: string, name: string) => {
+    const entry = html.split("<li>").find((one) => one.includes(`<code>${name}</code>`));
+    if (entry === undefined) throw new Error(`no entry for ${name}`);
+    return entry
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  };
+  /** The credit of the first figure of zahlen-01 (images/raster.svg, its first use) replaced by `credit`. */
+  const OWN =
+    '            source: { de: "eigene Zeichnung", en: "own drawing" }\n            author: lernapps.net\n            licence: CC0-1.0\n';
+  const withCredit = (credit: string) => {
+    const root = app();
+    const page = readFileSync(join(root, PAGE), "utf8");
+    if (!page.includes(OWN)) throw new Error("the fixture's first figure has changed");
+    writeFileSync(join(root, PAGE), page.replace(OWN, credit));
+    return root;
+  };
+
+  test("an image shows its author, its source and its licence as text, not only as a tooltip", () => {
+    const site = loadSite(app(), 0);
+    const raster = entryOf(overview(site), "images/raster.svg");
+    expect(raster).toContain("Urheber: lernapps.net.");
+    expect(raster).toContain("Quelle: eigene Zeichnung.");
+    expect(raster).toContain("Lizenz: CC0-1.0.");
+    expect(entryOf(overview(site, "en"), "images/raster.svg")).toContain("Source: own drawing.");
+  });
+
+  test("a source that is a URL is a link; without an author, none is named", () => {
+    const root = withCredit("            source: https://example.org/kreis.svg\n            licence: CC0-1.0\n");
+    const html = overview(loadSite(root, 0));
+    const raster = entryOf(html, "images/raster.svg");
+    expect(raster).toContain("Quelle: https://example.org/kreis.svg");
+    expect(raster).not.toContain("Urheber");
+    expect(html).toContain('href="https://example.org/kreis.svg"');
+  });
+
+  test("an image only an exercise uses is listed with its credit too", () => {
+    const outline = entryOf(overview(loadSite(app(), 0)), "images/umriss.svg");
+    expect(outline).toContain("Quelle: eigene Zeichnung.");
+    expect(outline).toContain("Lizenz: CC0-1.0.");
+  });
+
+  test("the credit on the page names the author too", () => {
+    const site = loadSite(app(), 0);
+    const route = routes(site).find((one) => one.kind === "page" && one.page?.id === "zahlen-01" && one.lang === "de");
+    const html = renderPage(site, route!).body;
+    expect(html).toContain('data-info="Urheber: lernapps.net. Quelle: eigene Zeichnung. Lizenz: CC0-1.0."');
+  });
+
+  test("no hint while every licence is an SPDX identifier and names its author where it asks for one", () => {
+    expect(creditHint(loadSite(app(), 0))).toBeUndefined();
+  });
+
+  test("a hint for a licence that asks for the author without one", () => {
+    const root = withCredit("            source: https://example.org/kreis.svg\n            licence: CC-BY-SA-4.0\n");
+    expect(creditHint(loadSite(root, 0))).toBe(
+      "lernapps explainer: 1 image has a credit to complete, which the media overview shows: src/zahlen/zahlen-01.yaml images/raster.svg: CC-BY-SA-4.0 asks for the author's name; give author",
+    );
+  });
+
+  test("a hint for a licence that is no SPDX identifier, e.g. with the author in it", () => {
+    const root = withCredit(
+      "            source: https://example.org/kreis.svg\n            licence: Max Muster, CC BY-SA 4.0\n",
+    );
+    expect(creditHint(loadSite(root, 0))).toContain(
+      'src/zahlen/zahlen-01.yaml images/raster.svg: licence "Max Muster, CC BY-SA 4.0" is no SPDX identifier',
+    );
+  });
 });

@@ -334,8 +334,56 @@ math {
   margin: 1.25rem 0;
 }
 
-.block-table {
+/* A table wider than the column scrolls in its own box, which the keyboard reaches (tabindex). While it is wider, the
+   browser (table-client.ts) shows the note above it and a shadow at the edge where it goes on, so that it never ends
+   unseen at the edge of a phone (lernapps/apps#417). The cells wrap between words; they do not hyphenate, which would
+   squeeze every column to a syllable and make the table harder to read than scrolling it. */
+.block-table-frame {
   margin: 1rem 0;
+}
+
+.block-table-more {
+  margin: 0 0 0.25rem;
+  color: var(--page-muted);
+  font-size: 0.875rem;
+}
+
+.block-table-more[hidden] {
+  display: none;
+}
+
+.block-table-view {
+  position: relative;
+}
+
+.block-table-view::before,
+.block-table-view::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.block-table-view::before {
+  left: 0;
+  background: linear-gradient(to right, rgb(0 0 0 / 0.28), transparent);
+}
+
+.block-table-view::after {
+  right: 0;
+  background: linear-gradient(to left, rgb(0 0 0 / 0.28), transparent);
+}
+
+.block-table-wide.block-table-scrolled .block-table-view::before,
+.block-table-wide:not(.block-table-end) .block-table-view::after {
+  opacity: 1;
+}
+
+.block-table {
   overflow-x: auto;
 }
 

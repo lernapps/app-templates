@@ -16,6 +16,7 @@
   "tryAgain": "Versuche es noch einmal oder lass dir die Lösung zeigen.",
   "lookAgain": "Lies dazu noch einmal auf dieser Seite nach.",
   "missingRight": "Es fehlt noch mindestens eine richtige Antwort.",
+  "checkEachChoice": "Prüfe jede Antwort noch einmal. Vielleicht ist eine Wahl falsch, vielleicht fehlt eine.",
   "pairsRight": "Richtig zugeordnet: {right} von {total}. Ändere die markierten Einträge.",
   "placesRight": "Am richtigen Platz: {right} von {total}. Ändere die markierten Einträge.",
   "showSolution": "Lösung",

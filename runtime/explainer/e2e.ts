@@ -16,7 +16,8 @@
 // below its place), every section heading is visible, the number of <math> elements is the number of formulas in the
 // content, every figure is visible with its accessible name, every link to an anchor finds it, and the page has its
 // language, its alternates in the other languages, a language switch and the archetype marker. Previous and next
-// form one chain over all pages, in the order of the lists. Every exercise shows its text in the page's language, and
+// form one chain over all pages, in the order of the lists. At 360 px with JavaScript, in every language, no table
+// makes its page wider, and a table wider than its column shows its note and scrolls by the keyboard. Every exercise shows its text in the page's language, and
 // every "Lösung" opens and shows the answer the checker accepts. With JavaScript, in German, one exercise of each type
 // per page, at 360 px, after which the page does not scroll sideways, whose solution shows only once it is answered: a question of the question types accepts its right answer
 // and then shows its solution; it rejects a wrong one with the most specific reason it has, stays open for another
@@ -66,7 +67,7 @@ import {
   rightAnswer,
   wrongAnswer,
   optionLabel,
-  wrongReasons,
+  retryReasons,
   type Answer,
   type Question,
 } from "../shared/questions/question.ts";
@@ -1221,13 +1222,15 @@ const feedback = (page: Page, id: string) => page.locator(`[id="${id}"] .questio
 /** The first reason the feedback gives for the wrong `answer`: the most specific the question has. */
 function reasonFor(question: Question, answer: Answer): string {
   const quiz = questionMessagesIn("de");
-  const [first] = wrongReasons(question, answer);
+  const [first] = retryReasons(question, answer);
   if (first !== undefined) {
     if (first.option === undefined) return shownText(first.text);
     // the option with a colon after it, none when it ends a sentence (engine.ts)
     const colon = optionLabel(first.option).slice(first.option.length);
     return `${shownText(first.option)}${colon} ${shownText(first.text)}`;
   }
+  // a multiple choice tells no chosen option as right (lernapps/apps#417)
+  if (question.type === "multiple-choice") return quiz.checkEachChoice;
   if (missesRight(question, answer)) return quiz.missingRight;
   // a true/false question is told to read the statement again (engine.ts)
   return question.type === "true-false" ? quiz.lookAgainStatement : quiz.lookAgain;
@@ -1274,6 +1277,69 @@ async function checkQuestion(
   const wrong = wrongAnswer(question);
   await answerQuestion(page, question, wrong);
   await wrongThenSolution(page, exercise.id, question, reasonFor(question, wrong));
+  if (question.type === "multiple-choice") await expectNoOptionGivenAway(page, exercise.id, question);
+}
+
+/**
+ * A multiple choice with every option ticked: the feedback names one wrong option at most and does not say that one is
+ * missing, so that it tells no option as right; the solution stays hidden (lernapps/apps#417).
+ */
+async function expectNoOptionGivenAway(
+  page: Page,
+  exercise: string,
+  question: Extract<Question, { type: "multiple-choice" }>,
+): Promise<void> {
+  const item = page.locator(`[id="${questionId(question)}"]`);
+  await page.reload();
+  const all = question.options.map((_option, index) => index);
+  if (!question.options.some((option) => !option.correct)) return;
+  await answerQuestion(page, question, all);
+  const quiz = questionMessagesIn("de");
+  await expect(feedback(page, questionId(question))).toContainText(quiz.checkEachChoice);
+  await expect(
+    item.locator(".question-feedback .question-diagnosis strong"),
+    `${exercise}: every option ticked, the feedback names one wrong option at most`,
+  ).toHaveCount(retryReasons(question, all).filter((reason) => reason.option !== undefined).length);
+  expect(retryReasons(question, all).length, `${exercise}: one reason at most`).toBeLessThanOrEqual(1);
+  await expect(feedback(page, questionId(question))).not.toContainText(quiz.missingRight);
+  await expect(item.locator(".question-reveal"), `${exercise}: no solution after a wrong answer`).toBeHidden();
+}
+
+/**
+ * The tables of the page at `url`, at 360 px: the page does not scroll sideways; a table wider than its box shows the
+ * note and the shadow at its right edge, and its box takes the focus and scrolls by the arrow key; a table that fits
+ * shows neither (lernapps/apps#417).
+ */
+async function expectTables(page: Page, url: string): Promise<void> {
+  await page.goto(`./${url}`);
+  const boxes = page.locator(".block-table-frame .block-table");
+  const count = await boxes.count();
+  for (let index = 0; index < count; index += 1) {
+    const box = boxes.nth(index);
+    // the box sits in its view, the view in the frame with the note (shared/blocks/render.ts)
+    const frame = box.locator("xpath=../..");
+    await box.scrollIntoViewIfNeeded();
+    const wide = await box.evaluate((element) => element.scrollWidth - element.clientWidth > 1);
+    const name = `${url}: the table "${(await box.getAttribute("aria-label")) ?? index}"`;
+    const more = frame.locator(".block-table-more");
+    if (!wide) {
+      await expect(more, `${name} fits and has no note`).toBeHidden();
+      continue;
+    }
+    await expect(more, `${name} is wider than its column and says so`).toBeVisible();
+    await expect(frame, `${name} has a shadow at the edge where it goes on`).toHaveClass(/\bblock-table-wide\b/);
+    await expect(frame).not.toHaveClass(/\bblock-table-end\b/);
+    await expect(box, `${name} takes the focus`).toHaveAttribute("tabindex", "0");
+    await box.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect
+      .poll(() => box.evaluate((element) => element.scrollLeft), `${name} scrolls by the arrow key`)
+      .toBeGreaterThan(0);
+  }
+  const sideways = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(sideways, `${url} does not scroll sideways at 360 px`).toBeLessThanOrEqual(0);
 }
 
 /** An example answer to an open task, which the tests type. */
@@ -1793,6 +1859,20 @@ function explainerSuite(root: string, part: "content" | "runtime"): void {
               await page.waitForURL((url) => url.href !== here);
             }
             expect(backward, "previous leads back through every page").toEqual([...order].reverse());
+          });
+        }
+      });
+
+    // every table of the content at 360 px, in every language: none makes its page wider, and one wider than its box
+    // says so and scrolls by the keyboard (lernapps/apps#417)
+    if (content)
+      test.describe("tables at 360 px", () => {
+        test.skip(({ viewport }) => (viewport?.width ?? 0) > 400, "the tables are checked at 360 px");
+        for (const lang of app.languages) {
+          test(`${lang}: no table makes a page wider; one wider than its column says so and the keyboard scrolls it`, async ({
+            page,
+          }) => {
+            for (const item of app.pages[lang] ?? []) await expectTables(page, item.url);
           });
         }
       });

@@ -48,7 +48,6 @@ import { renderSelfTest } from "./selftest.ts";
 import { renderVocabulary } from "./vocabulary.ts";
 import { mediaOf, type MediaItem } from "./media.ts";
 import { languageOfAudio } from "../shared/audio.ts";
-import { renderCredit } from "../shared/blocks/render.ts";
 import { assessmentOf } from "./assessment.ts";
 import { assessmentMain, assessmentOffer, type AssessmentContext } from "./assessment-page.ts";
 import { piperDownloadSizeMb, piperVoiceFor, READ_ALOUD_TEMPOS } from "./read-aloud.ts";
@@ -715,14 +714,21 @@ function mediaOverview(context: Context): string {
   const entry = (item: MediaItem): string => {
     switch (item.kind) {
       case "image": {
-        const credit = renderCredit(
-          {
-            ...(item.source === undefined ? {} : { source: item.source }),
-            ...(item.licence === undefined ? {} : { licence: item.licence }),
-          },
-          context.lang,
-        );
-        return `<li><img class="explainer-media-preview" src="${plain(context.material.href(item.name))}" alt="${context.text(item.alt)}" loading="lazy" decoding="async"><p><code>${plain(item.name)}</code>${credit}</p>${uses(item)}</li>`;
+        // the credit as text, as the content gives it: author, source (a link when it is a URL) and licence, which a
+        // licence with attribution asks for (lernapps/apps#417)
+        const source = item.source === undefined ? undefined : inLanguage(item.source, context.lang);
+        const credit = [
+          item.author === undefined
+            ? ""
+            : plain(context.t("mediaModelAuthor", { author: inLanguage(item.author, context.lang) })),
+          source === undefined
+            ? ""
+            : `${plain(context.t("mediaModelSource"))} ${isUrl(source) ? external(source, source) : plain(source)}.`,
+          item.licence === undefined ? "" : plain(context.t("mediaLicence", { licence: item.licence })),
+        ]
+          .filter((part) => part !== "")
+          .join(" ");
+        return `<li><img class="explainer-media-preview" src="${plain(context.material.href(item.name))}" alt="${context.text(item.alt)}" loading="lazy" decoding="async"><p><code>${plain(item.name)}</code></p>${credit === "" ? "" : `<p class="explainer-media-credit">${credit}</p>`}${uses(item)}</li>`;
       }
       case "audio": {
         const { meta } = item;

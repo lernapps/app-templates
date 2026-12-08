@@ -218,6 +218,7 @@ export function checkMaterial(blocks: readonly MaterialBlock<Text>[], checks: Bl
           }
         }
         text([...at, "source"], block.source, "credit");
+        text([...at, "author"], block.author, "name");
         break;
       }
       case "table": {
@@ -241,6 +242,7 @@ export function checkMaterial(blocks: readonly MaterialBlock<Text>[], checks: Bl
         text([...at, "origin", "work"], block.origin.work, "name");
         if (typeof block.origin.year !== "number") text([...at, "origin", "year"], block.origin.year, "plain");
         text([...at, "source"], block.source, "credit");
+        text([...at, "author"], block.author, "name");
         break;
       case "code":
         text([...at, "caption"], block.caption, "plain");
