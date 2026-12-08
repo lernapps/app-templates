@@ -10,6 +10,8 @@
 // nothing is loaded from another server before a click; a video is such a link, with its player only after a click
 // (video.ts). The end-to-end tests rely on the classes, ids and rel
 // attributes written here.
+import { LIBRARY_PLACEHOLDER } from "./model/library.ts";
+import { isUrl } from "../shared/text/check.ts";
 import { questionMessagesIn } from "../shared/questions/render.ts";
 import { propsIn } from "./components/props.ts";
 import {
@@ -57,6 +59,13 @@ export interface RenderOptions {
   assetUrl?: (asset: string) => string | undefined;
   /** Overrides SVG intrinsic-size detection without reading from Node's filesystem. */
   isSizelessSvg?: (image: string) => boolean;
+  /**
+   * Whether a labelled figure with a 3D model offers to load it (dec-labelled-figure-3d): true by default; false where
+   * no viewer comes with the page (the single-HTML bundle), so that the figure shows its image alone.
+   */
+  models?: boolean;
+  /** The size of the 3D library in the bundle, gzipped, in bytes, as the build measured it; a placeholder without it. */
+  libraryBytes?: number;
 }
 
 function sizeless(site: Site, image: string, options?: RenderOptions): boolean {
@@ -72,6 +81,8 @@ export interface RenderedPage {
   body: string;
   /** Whether it has a component, which the islands module hydrates. */
   islands: boolean;
+  /** Whether it offers a 3D model, which the model module shows (dec-labelled-figure-3d). */
+  models: boolean;
 }
 
 /** The markup of each vue-component block in each language, as the build rendered it (plugin.ts). */
@@ -88,6 +99,8 @@ class Context {
   readonly material: MaterialContext;
   /** Whether a component was rendered. */
   hasIslands = false;
+  /** Whether the page offers a 3D model so far. */
+  hasModels = false;
   /** The blocks of the page wrapped so far, for the order of the next (renderBlocks). */
   blockOrder = 0;
   /** What the version differs in from its base, when the build compares (diff.ts), and for this page. */
@@ -117,6 +130,16 @@ class Context {
       href: (image) => options?.assetUrl?.(image) ?? relative(route.path, image),
       resolve: this.resolve,
       sizeless: (image) => sizeless(site, image, options),
+      model: (model) => {
+        const file = site.models?.get(model);
+        if (file === undefined || options?.models === false || this.quiet > 0) return undefined;
+        this.hasModels = true;
+        return {
+          href: options?.assetUrl?.(model) ?? relative(route.path, model),
+          bytes: file.bytes,
+          library: String(options?.libraryBytes ?? LIBRARY_PLACEHOLDER),
+        };
+      },
       audio: (name) => {
         const asset = `audio/${name}`;
         const file = site.audio.get(asset);
@@ -717,15 +740,32 @@ function mediaOverview(context: Context): string {
       }
       case "video":
         return `<li><p>${external(watchAddress(item.youtube), item.title)} ${plain(context.t("mediaVideoBy", { channel: item.channel }))}</p>${uses(item)}</li>`;
+      case "model": {
+        const { model } = item;
+        const source = inLanguage(model.source, context.lang);
+        const size = context.t("mediaModelSize", {
+          size: `${new Intl.NumberFormat(context.locale, { maximumFractionDigits: 1 }).format(model.bytes / 1_000_000)} MB`,
+          triangles: new Intl.NumberFormat(context.locale).format(model.triangles),
+        });
+        return `<li><p><strong>${context.text(model.title)}</strong> <code>${plain(item.name)}</code> (${plain(size)})</p><p>${plain(context.t("mediaModelAuthor", { author: inLanguage(model.author, context.lang) }))} ${plain(context.t("mediaModelSource"))} ${isUrl(source) ? external(source, source) : plain(source)}. ${plain(context.t("mediaLicence", { licence: model.licence }))}</p>${uses(item)}</li>`;
+      }
     }
   };
-  const section = (kind: MediaItem["kind"], title: "mediaImages" | "mediaAudio" | "mediaVideos"): string => {
+  const section = (
+    kind: MediaItem["kind"],
+    title: "mediaImages" | "mediaModels" | "mediaAudio" | "mediaVideos",
+  ): string => {
     const list = items.filter((item) => item.kind === kind);
     return list.length === 0
       ? ""
       : `<section class="explainer-media-section"><h2>${plain(context.t(title))}</h2><ul class="explainer-media">${list.map(entry).join("")}</ul></section>`;
   };
-  return [section("image", "mediaImages"), section("audio", "mediaAudio"), section("video", "mediaVideos")]
+  return [
+    section("image", "mediaImages"),
+    section("model", "mediaModels"),
+    section("audio", "mediaAudio"),
+    section("video", "mediaVideos"),
+  ]
     .filter((part) => part !== "")
     .join("\n");
 }
@@ -1452,7 +1492,7 @@ export function renderPage(
   ]
     .filter((part) => part !== "")
     .join("\n");
-  return { route, head: head(context), body, islands: context.hasIslands };
+  return { route, head: head(context), body, islands: context.hasIslands, models: context.hasModels };
 }
 
 /** Every page of the app, in every language. */

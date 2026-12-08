@@ -17,6 +17,7 @@ import {
   type Event,
   type Text,
   type AudioFile,
+  type ModelFile,
 } from "./content.ts";
 import { ExpressionError, parse, variables } from "./expression.ts";
 import { languageTaskProblems, normalize, SyntaxProblem, wholeVariants, type LanguageItem } from "./language.ts";
@@ -59,6 +60,9 @@ export interface PageCheck {
   dataFiles: ReadonlyMap<string, YamlFile>;
   terms: Map<string, string>;
   images: Map<string, string>;
+  /** The 3D models of src/models/, and those a figure names so far. */
+  models: ReadonlyMap<string, ModelFile>;
+  modelsUsed: Set<string>;
   /** The audio files of src/audio/, by their path from src/ (audio/<name>.mp3). */
   audio: ReadonlyMap<string, AudioFile>;
   /** The anchors of the page's sections: warum, regel/merkhilfe. */
@@ -110,6 +114,11 @@ function appChecks(check: PageCheck, at: Path): AppChecks {
       if (file === undefined) return false;
       check.images.set(image, file);
       return true;
+    },
+    modelNodes: (model) => {
+      const found = check.models.get(model);
+      if (found !== undefined) check.modelsUsed.add(model);
+      return found?.nodes;
     },
     onLink: (link) =>
       texts.links.push({ yaml, path: [...at, ...link.path], lang: link.lang, offset: 0, href: link.href }),

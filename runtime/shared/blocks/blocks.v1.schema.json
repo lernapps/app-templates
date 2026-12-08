@@ -154,7 +154,7 @@
       "type": "object"
     },
     "labelledFigure": {
-      "description": "A bundled image with labels at positions. Each label shows its marker (A, B, 1a; else its number in order). The texts of the labels are listed beside the image (the legend), unless legend is false.",
+      "description": "A bundled image with labels at positions. Each label shows its marker (A, B, 1a; else its number in order). The texts of the labels are listed beside the image (the legend), unless legend is false. With model, the image is the still of a 3D model (its poster): the page shows the image with its markers until the learner loads the model (explainer only); then the learner turns and zooms the model, the markers stay at the parts their labels name (node), and the legend shows and hides each part. Without JavaScript, and before the click, the figure is the image as it is.",
       "required": ["image", "alt", "labels", "source", "licence"],
       "allOf": [
         {
@@ -176,6 +176,11 @@
         "legend": {
           "description": "Whether the texts of the labels are listed beside the image. Default true. With false the figure shows only the markers (for a figure the learner labels), and alt names every marker with its part.",
           "type": "boolean"
+        },
+        "model": {
+          "description": "Optional, explainer only: a 3D model of what the image shows, a binary glTF 2.0 file in src/models/, as a path from src/: models/<name>.glb. Beside it src/models/<name>.yaml names its title, source, author and licence; all four are required, and the media overview lists them. The model holds everything it shows (no addresses of its own, no Draco, meshopt or KTX2 compression), is at most 3 MB, draws at most 150 000 triangles and has textures of at most 2048 pixels. Its texts are not in the model: the labels name its parts. The image is its poster: a still of the model from the front, with the markers at their parts. Every label then names its part (node).",
+          "type": "string",
+          "pattern": "^models/[a-z0-9]+(-[a-z0-9]+)*\\.glb$"
         },
         "labels": {
           "type": "array",
@@ -206,6 +211,11 @@
               "text": {
                 "description": "What the label names.",
                 "$ref": "urn:lernapps:schema:text.v1#/$defs/text"
+              },
+              "node": {
+                "description": "With model: the name of the node of the model that the label names, as the model file has it (e.g. Zellkern); the same in every language, never shown. The marker sits on that part, and the legend shows and hides it. Each label names a node of its own. Without model, leave it out.",
+                "type": "string",
+                "minLength": 1
               }
             }
           }

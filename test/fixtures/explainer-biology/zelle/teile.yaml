@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v1.schema.json
+title:
+  de: Wozu die Teile da sind
+  en: What the parts are for
+blocks:
+  - type: text
+    text:
+      de: Der Zellkern enthält die Erbinformation. Die Mitochondrien gewinnen Energie aus der Nahrung. Der Golgi-Apparat verpackt Stoffe, die die Zelle abgibt.
+      en: The nucleus holds the genetic information. The mitochondria gain energy from food. The Golgi apparatus packs substances the cell gives off.
+  - type: single-choice
+    id: energie
+    text:
+      de: Welcher Teil der Zelle gewinnt Energie aus der Nahrung?
+      en: Which part of the cell gains energy from food?
+    options:
+      - text: { de: das Mitochondrium, en: the mitochondrion }
+        correct: true
+        info:
+          {
+            de: Mitochondrien heißen auch die Kraftwerke der Zelle.,
+            en: Mitochondria are also called the power plants of the cell.,
+          }
+      - text: { de: der Zellkern, en: the nucleus }
+        correct: false
+        info: { de: Der Zellkern enthält die Erbinformation., en: The nucleus holds the genetic information. }
+      - text: { de: der Golgi-Apparat, en: the Golgi apparatus }
+        correct: false
+        info: { de: Der Golgi-Apparat verpackt Stoffe., en: The Golgi apparatus packs substances. }
+    explanation:
+      de: In den Mitochondrien wird Zucker mit Sauerstoff abgebaut; dabei wird Energie frei.
+      en: In the mitochondria sugar is broken down with oxygen, which releases energy.

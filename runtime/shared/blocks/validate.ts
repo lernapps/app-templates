@@ -45,6 +45,11 @@ export interface BlockChecks {
   /** Whether the bundled image `image` (images/<name>) is a file in src/images/ of the app. */
   imageExists(image: string): boolean;
   /**
+   * The names of the nodes of the 3D model `model` (models/<name>.glb), undefined when the app has no such model.
+   * Without it a figure may not name a model: only the explainer shows one (dec-labelled-figure-3d).
+   */
+  modelNodes?(model: string): readonly string[] | undefined;
+  /**
    * What to do with a link to a page of the app in a caption or a text: the page that holds the blocks resolves it
    * later. Without it such a link is a problem, as an app without pages (a quiz) has none.
    */
@@ -52,7 +57,75 @@ export interface BlockChecks {
 }
 
 /** What the checks need to know about the app beyond its languages. */
-export type AppChecks = Pick<BlockChecks, "imageExists" | "onLink">;
+export type AppChecks = Pick<BlockChecks, "imageExists" | "onLink" | "modelNodes">;
+
+/**
+ * The 3D model of a labelled figure: one the app has, with a node for each label, each named once; without a model, a
+ * label names no node.
+ */
+function checkModel(
+  block: Extract<MaterialBlock<Text>, { type: "labelled-figure" }>,
+  at: (string | number)[],
+  checks: BlockChecks,
+  problems: BlockProblem[],
+): void {
+  if (block.model === undefined) {
+    block.labels.forEach((label, number) => {
+      if (label.node !== undefined) {
+        problems.push({
+          path: [...at, "labels", number, "node"],
+          message:
+            "names a part of a 3D model, but the figure has none; add model: models/<name>.glb, or leave node out",
+        });
+      }
+    });
+    return;
+  }
+  if (checks.modelNodes === undefined) {
+    problems.push({
+      path: [...at, "model"],
+      message: "a 3D model shows only on a page of an explainer; leave model out here, the image shows as it is",
+    });
+    return;
+  }
+  const nodes = checks.modelNodes(block.model);
+  if (nodes === undefined) {
+    problems.push({
+      path: [...at, "model"],
+      message: `${block.model} is missing: put the file into src/models/, with ${block.model.replace(/\.glb$/, ".yaml")} beside it`,
+    });
+    return;
+  }
+  const named = new Set<string>();
+  block.labels.forEach((label, number) => {
+    const path = [...at, "labels", number];
+    if (label.node === undefined) {
+      problems.push({
+        path,
+        message: `node is missing; with a model, each label names the part it stands for: one of ${nodes.join(", ")}`,
+      });
+      return;
+    }
+    const found = nodes.filter((node) => node === label.node).length;
+    if (found === 0) {
+      problems.push({
+        path: [...path, "node"],
+        message: `${label.node} is no node of ${block.model}; name one of ${nodes.join(", ")}`,
+      });
+    } else if (found > 1) {
+      problems.push({
+        path: [...path, "node"],
+        message: `${block.model} has ${found} nodes named ${label.node}; give each part a name of its own in the model`,
+      });
+    } else if (named.has(label.node)) {
+      problems.push({
+        path: [...path, "node"],
+        message: `${label.node} is named by two labels; give each part one label`,
+      });
+    }
+    named.add(label.node);
+  });
+}
 
 /** The problems of `blocks`. */
 export function checkMaterial(blocks: readonly MaterialBlock<Text>[], checks: BlockChecks): BlockProblem[] {
@@ -124,6 +197,7 @@ export function checkMaterial(blocks: readonly MaterialBlock<Text>[], checks: Bl
             }
             seen.add(marker);
           });
+          checkModel(block, at, checks, problems);
           // without a legend, alt is the only text that tells which part a marker stands for
           if (block.legend === false) {
             for (const lang of checks.languages) {

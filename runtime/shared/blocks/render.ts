@@ -30,8 +30,20 @@ export interface MaterialContext {
    * draws such an image with zero width.
    */
   sizeless?: (image: string) => boolean;
+  /**
+   * The 3D model `model` of a labelled figure (models/<name>.glb): its address from the page, its size, and the size of
+   * the library that shows it (or a placeholder the build fills in). Without it the figure shows its image alone.
+   */
+  model?: (model: string) => ModelRef | undefined;
   /** An audio file of the app by its name in src/audio/ (<name>.mp3): its address from the page, and a label when a model made the voice. */
   audio?: (name: string) => AudioRef | undefined;
+}
+
+/** What a page needs to offer a 3D model: where it is, its size in bytes, and that of the library, as text. */
+export interface ModelRef {
+  href: string;
+  bytes: number;
+  library: string;
 }
 
 /** What a page needs to show an audio file: where it is, and "KI-Stimme" (in the page's language) for a voice a model made. */
@@ -100,18 +112,22 @@ function renderBlock(block: MaterialBlock<Text>, context: MaterialContext): stri
     }
     case "labelled-figure": {
       const image = inLanguage(block.image, lang);
+      // a 3D model the learner may load in place of the image (dec-labelled-figure-3d): the client module offers it
+      const model = block.model === undefined ? undefined : context.model?.(block.model);
+      const node = (label: (typeof block.labels)[number]) =>
+        model === undefined || label.node === undefined ? "" : ` data-node="${escape(label.node)}"`;
       const markers = block.labels
         .map(
           (label, index) =>
-            `<span class="block-marker" style="left: ${label.x}%; top: ${label.y}%" aria-hidden="true">${escape(markerOf(label, index))}</span>`,
+            `<span class="block-marker" style="left: ${label.x}%; top: ${label.y}%"${node(label)} aria-hidden="true">${escape(markerOf(label, index))}</span>`,
         )
         .join("");
       // a legend names the markers the image shows: numbered by the list as long as no label names its own marker
       const named = block.labels.some((label) => label.marker !== undefined);
       const item = (label: (typeof block.labels)[number], index: number) =>
         named
-          ? `<li><b>${escape(markerOf(label, index))}</b> ${plain(label.text)}</li>`
-          : `<li>${plain(label.text)}</li>`;
+          ? `<li${node(label)}><b>${escape(markerOf(label, index))}</b> ${plain(label.text)}</li>`
+          : `<li${node(label)}>${plain(label.text)}</li>`;
       const legend =
         block.legend === false
           ? ""
@@ -119,9 +135,17 @@ function renderBlock(block: MaterialBlock<Text>, context: MaterialContext): stri
       const caption = block.caption === undefined ? "" : markdown(block.caption);
       const fill = context.sizeless?.(image) === true ? " block-labelled-fill" : "";
       // without a caption the figure has no name of its own (the credit used to be its figcaption): its alt text names it
+      const offer =
+        model === undefined
+          ? ""
+          : ` data-model="${escape(model.href)}" data-model-bytes="${model.bytes}" data-library-bytes="${escape(model.library)}"`;
+      const load =
+        model === undefined
+          ? ""
+          : `<button type="button" class="block-model-load" hidden>${escape(textsIn(BLOCK_MESSAGES, lang).modelLoad)}</button>`;
       return [
-        `<figure class="block-figure block-labelled"${caption === "" ? ` aria-label="${plain(block.alt)}"` : ""}>`,
-        `<div class="block-labelled-image${fill}"><img src="${escape(context.href(image))}" alt="${plain(block.alt)}" loading="lazy" decoding="async">${markers}${renderCredit(block, lang)}</div>`,
+        `<figure class="block-figure block-labelled"${offer}${caption === "" ? ` aria-label="${plain(block.alt)}"` : ""}>`,
+        `<div class="block-labelled-image${fill}"><img src="${escape(context.href(image))}" alt="${plain(block.alt)}" loading="lazy" decoding="async">${markers}${renderCredit(block, lang)}${load}</div>`,
         legend,
         caption === "" ? "" : `<figcaption>${caption}</figcaption>`,
         `</figure>`,

@@ -1,0 +1,9 @@
+# The credit of models/zelle.glb, which the media overview lists (dec-labelled-figure-3d).
+title:
+  de: Tierische Zelle
+  en: Animal cell
+source:
+  de: aus Grundformen erzeugt mit scripts/cell-model.ts in lernapps/app-templates
+  en: made from basic shapes with scripts/cell-model.ts in lernapps/app-templates
+author: lernapps.net
+licence: CC0-1.0

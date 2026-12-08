@@ -43,7 +43,12 @@ export type LabelledFigure<T extends Text = string> = {
   caption?: T;
   /** Whether the figure lists the texts of the labels next to the image; without it, alt names every marker. */
   legend?: boolean;
-  labels: readonly { marker?: string; x: number; y: number; text: T }[];
+  /**
+   * A 3D model of what the image shows (models/<name>.glb), which the learner may load in place of the image: the
+   * image is its poster. Each label then names the node of the model it stands for (dec-labelled-figure-3d).
+   */
+  model?: string;
+  labels: readonly { marker?: string; x: number; y: number; text: T; node?: string }[];
 } & Credit<T>;
 
 /** The marker of the label at `index`: the one it names, else its number. */
@@ -120,11 +125,13 @@ export function materialIn(blocks: readonly MaterialBlock<Text>[], lang: string)
           alt: t(block.alt),
           ...(block.caption === undefined ? {} : { caption: t(block.caption) }),
           ...(block.legend === undefined ? {} : { legend: block.legend }),
+          ...(block.model === undefined ? {} : { model: block.model }),
           labels: block.labels.map((label) => ({
             ...(label.marker === undefined ? {} : { marker: label.marker }),
             x: label.x,
             y: label.y,
             text: t(label.text),
+            ...(label.node === undefined ? {} : { node: label.node }),
           })),
           ...credit(block),
         };
@@ -167,4 +174,11 @@ export const imagePaths = (image: Text): string[] =>
 /** The bundled images `blocks` use, in every language, each once, as paths from src/. */
 export const materialImages = (blocks: readonly MaterialBlock<Text>[]): string[] => [
   ...new Set(blocks.flatMap((block) => ("image" in block && block.image !== undefined ? imagePaths(block.image) : []))),
+];
+
+/** The 3D models `blocks` use (models/<name>.glb), each once. */
+export const materialModels = (blocks: readonly MaterialBlock<Text>[]): string[] => [
+  ...new Set(
+    blocks.flatMap((block) => (block.type === "labelled-figure" && block.model !== undefined ? [block.model] : [])),
+  ),
 ];
