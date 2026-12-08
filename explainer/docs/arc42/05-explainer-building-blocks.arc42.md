@@ -71,7 +71,7 @@ flowchart TB
         bb-runtime-texts["Runtime texts"]
         bb-sql-engine["SQL engine"]
         bb-spreadsheet["Spreadsheet"]
-        bb-model-3d["3D model"]
+        bb-model-viewer["3D model viewer"]
     end
     bb-explainer-content["Content"]
     bb-explainer-data["Data files"]
@@ -104,7 +104,7 @@ flowchart TB
     bb-tutor-handoff -->|"if-exercise-logic"| bb-explainer-components
     bb-tutor-handoff -->|"if-task-numbers"| bb-task-numbers
     bb-video -->|"if-runtime-texts"| bb-runtime-texts
-    bb-model-3d -->|"if-archetype-content"| bb-explainer-content
+    bb-model-viewer -->|"if-archetype-content"| bb-explainer-content
     bb-video -->|"if-device-storage"| bb-tooling
     bb-shell -->|"if-feedback-mode"| bb-feedback-mode
     bb-build -->|"if-diff-mode"| bb-diff-mode
@@ -308,17 +308,15 @@ requires: if-vue-component
 :::
 ```
 
-### 3D model
+### 3D model viewer
 
-Built. Only in an app whose labelled figure names a 3D model (`dec-labelled-figure-3d`). At build it reads the models of
-`src/models/` with their credits, checks them and the nodes the labels name, and builds the offer to load and the
-viewer, which only the click loads, within its budget. In the browser it shows the model in place of the image, with
-the markers on their parts and an eye per part in the legend.
+Built. Only in an app whose labelled figure names a 3D model (`dec-labelled-figure-3d`): it checks the models and the
+parts the labels name at build, and shows a model in place of its figure's image after the learner's click.
 
 ```arc42
 :::building-block
-id: bb-model-3d
-title: 3D model
+id: bb-model-viewer
+title: 3D model viewer
 parent: bb-archetype-runtime
 path: runtime/explainer/model
 technology: three.js
