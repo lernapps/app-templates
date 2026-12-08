@@ -18,7 +18,7 @@ Drei Funde aus den Biologie-Erklär-Apps (Epic lernapps/apps#417), für alle App
   falschen Option ihren Hinweis, die übrigen waren damit als richtig verraten.
 - Fund 1, single-choice: kein Leck (eine Wahl, ihr Hinweis sagt nur, dass sie falsch ist). matching/ordering: markiert die
   falschen Paare und zählt die richtigen (bewusste frühere Entscheidung); verrät, welche eigenen Paare stimmen, aber nicht die
-  Lösung. Bleibt unverändert, wird dem Orchestrator als offene Frage gemeldet.
+  Lösung. Bleibt unverändert: Der Orchestrator hat bestätigt, dass das eine Lernhilfe ist und bewusst so bleibt.
 - Fund 2: Schatten am Rand der Tabelle (nur CSS, wirkt auch ohne JavaScript), dazu ein kurzer Text über der Tabelle,
   der nur erscheint, wenn sie breiter ist als ihr Platz (Browser-Code für Erklär-App und Quiz). Zellen trennen Wörter
   (`hyphens: auto`). Bereich bleibt per Tab erreichbar (`tabindex=0`, `role=region`).
@@ -83,7 +83,8 @@ Drei Funde aus den Biologie-Erklär-Apps (Epic lernapps/apps#417), für alle App
 ### Tasks
 - [x] `vp check`, `check:vue`, `vp test run` (828 Tests), `scripts/arc42.ts`
 - [x] Playwright lokal: explainer-biology (48 bestanden), explainer-all-blocks (144 bestanden), quiz-material (38 bestanden)
-- [ ] CI des PR
+- [x] Biologie-Fixture: Bild `images/mitochondrium.svg` mit CC-BY-4.0 ohne `author` löst den Build-Hinweis aus (Wunsch des Orchestrators); Test in explainer-media.test.ts; Playwright 56 bestanden
+- [ ] CI des PR #284
 
 ### Completed
 *None yet*

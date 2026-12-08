@@ -7,6 +7,17 @@ blocks:
     text:
       de: Der Zellkern enthält die Erbinformation. Die Mitochondrien gewinnen Energie aus der Nahrung. Der Golgi-Apparat verpackt Stoffe, die die Zelle abgibt.
       en: The nucleus holds the genetic information. The mitochondria gain energy from food. The Golgi apparatus packs substances the cell gives off.
+  # licensed CC BY without author, as biology apps had it: the build notes it as a hint (lernapps/apps#417)
+  - type: figure
+    image: images/mitochondrium.svg
+    alt:
+      de: Ein Mitochondrium im Schnitt, eine Bohne mit gefalteter Innenhaut.
+      en: A mitochondrion in section, a bean with a folded inner membrane.
+    caption:
+      de: Ein Mitochondrium
+      en: A mitochondrion
+    source: https://example.org/mitochondrium.svg
+    licence: CC-BY-4.0
   - type: single-choice
     id: energie
     text:
