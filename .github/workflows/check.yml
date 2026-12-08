@@ -171,7 +171,9 @@ jobs:
   # data file, and a component, a figure whose levels the learner labels, with its logic module and its test); and an
   # app with the vetted SQL engine (test/fixtures/explainer-sql, dec-vetted-engine: an SQL exercise on a database and a
   # hidden one); and an app with the spreadsheet building block (test/fixtures/explainer-spreadsheet, dec-spreadsheet:
-  # a sheet, an exercise with copying, $ and hidden sheets, a data flow). The build, the checks of the built app, the
+  # a sheet, an exercise with copying, $ and hidden sheets, a data flow); and a biology app whose labelled figure has a
+  # 3D model (test/fixtures/explainer-biology, dec-labelled-figure-3d: the cell on a page and as the material of a
+  # matching exercise, its model made by scripts/cell-model.ts). The build, the checks of the built app, the
   # unit tests and the end-to-end tests of every explainer pass on each.
   explainer-fixtures:
     needs: changes
@@ -179,7 +181,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        fixture: [explainer-all-blocks, explainer-history, explainer-sql, explainer-spreadsheet]
+        fixture: [explainer-all-blocks, explainer-history, explainer-sql, explainer-spreadsheet, explainer-biology]
     name: ${{ matrix.fixture }}
     runs-on: ubuntu-latest
     steps:
@@ -196,6 +198,11 @@ jobs:
       # the SQL fixture declares engines: [sql], which needs the engine in the version vetted (dec-vetted-engine)
       - if: matrix.fixture == 'explainer-sql'
         run: npm install --save-dev --save-exact --no-audit --no-fund @duckdb/duckdb-wasm@1.32.0
+        working-directory: explainer
+      # the biology fixture's labelled figure has a 3D model, which needs the library in the version vetted
+      # (dec-labelled-figure-3d)
+      - if: matrix.fixture == 'explainer-biology'
+        run: npm install --save-dev --save-exact --no-audit --no-fund three@0.187.0
         working-directory: explainer
       - run: npx lernapps check --pre-push
         working-directory: explainer

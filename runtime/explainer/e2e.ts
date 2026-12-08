@@ -58,6 +58,7 @@
 // help was seen, so that it does not open on the help again.
 // No page stores anything on the device before a choice of the learner. The tests run in parallel, with reduced motion; the preset runs
 // them at desktop width and at 360 px; `lernapps check` adds axe and the width on the pages it visits.
+import { modelTexts } from "./model/texts.ts";
 import { expect, test, type APIRequestContext, type Locator, type Page } from "playwright/test";
 import {
   missesRight,
@@ -623,6 +624,66 @@ async function checkSpeakingWithoutMicrophone(
  * and stores nothing; "Videos immer direkt laden" is kept on the device, loads every player without the click from
  * then on, and goes when the learner unticks it.
  */
+/**
+ * The 3D models of a page (dec-labelled-figure-3d): before the click the figure is its image and nothing of the model or
+ * its library loads; the button says the size; the click shows the model, which turns with the keys and the buttons,
+ * hides a part with its eye (its marker goes), and "Zurücksetzen" brings back the first view and every part.
+ */
+async function checkModels(page: Page, item: PageOutline): Promise<void> {
+  const requested: string[] = [];
+  page.on("request", (request) => requested.push(new URL(request.url()).pathname));
+  await page.goto(`./${item.url}`);
+  await showAllSections(page);
+  const figures = page.locator("main figure[data-model]:not(.question-material *)");
+  await expect(figures, `${item.url}: one offer per model`).toHaveCount(item.models.length);
+  const figure = figures.first();
+  const load = figure.locator(".block-model-load");
+  await expect(load, "the offer to load shows").toBeVisible();
+  await expect(load, "it says the size the click loads").toContainText(/\d+(,\d)? (kB|MB)/);
+  await page.waitForLoadState("networkidle");
+  expect(
+    requested.filter((path) => path.endsWith(".glb")),
+    `${item.url}: no model before a click`,
+  ).toEqual([]);
+  await expect(figure.locator("canvas"), "no model before a click").toHaveCount(0);
+  await load.click();
+  await expect(figure, "the model shows after the click").toHaveAttribute("data-model-state", /live|no-webgl/);
+  if ((await figure.getAttribute("data-model-state")) === "no-webgl") {
+    await expect(figure.locator(".block-model-note"), "without WebGL the figure says so").toBeVisible();
+    await expect(figure.locator("img"), "and keeps its image").toBeVisible();
+    return;
+  }
+  expect(
+    requested.filter((path) => path.endsWith(".glb")),
+    "the model, from the app's own origin",
+  ).toHaveLength(1);
+  const canvas = figure.locator("canvas");
+  await expect(canvas, "the model takes the focus").toBeFocused();
+  await expect(figure.locator("img"), "in place of the image").toBeHidden();
+  const first = await figure.getAttribute("data-view");
+  await page.keyboard.press("ArrowRight");
+  await expect(figure, "an arrow key turns it").not.toHaveAttribute("data-view", first ?? "");
+  await page.keyboard.press("+");
+  const turned = await figure.getAttribute("data-view");
+  await figure.getByRole("button", { name: modelTexts("de").modelLeft }).click();
+  await expect(figure, "a button turns it").not.toHaveAttribute("data-view", turned ?? "");
+  // a part hidden: its eye pressed off, its marker gone
+  const [node] = item.models[0]?.nodes ?? [];
+  if (node !== undefined) {
+    const eye = figure.locator(`.block-legend li[data-node="${node}"] .block-model-eye`);
+    if ((await eye.count()) > 0) {
+      await expect(eye).toHaveAttribute("aria-pressed", "true");
+      await eye.click();
+      await expect(eye, "the eye hides its part").toHaveAttribute("aria-pressed", "false");
+      await expect(figure.locator(`.block-marker[data-node="${node}"]`), "its marker goes").toBeHidden();
+    }
+  }
+  await figure.getByRole("button", { name: modelTexts("de").modelReset }).click();
+  await expect(figure, "Zurücksetzen: the first view").toHaveAttribute("data-view", first ?? "");
+  await expect(figure.locator('.block-model-eye[aria-pressed="false"]'), "and every part again").toHaveCount(0);
+  await expect(figure.locator(".block-marker-off")).toHaveCount(0);
+}
+
 async function checkVideos(page: Page, item: PageOutline, origin: string): Promise<void> {
   const requested: string[] = [];
   await page.route(
@@ -1814,6 +1875,13 @@ function explainerSuite(root: string, part: "content" | "runtime"): void {
             baseURL,
           }) => {
             await checkVideos(page, item, new URL(baseURL ?? page.url()).origin);
+          });
+        }
+      if (!content)
+        for (const item of app.pages["de"] ?? []) {
+          if (item.models.length === 0) continue;
+          test(`${item.url}: a 3D model loads only on the click, turns, hides a part, and resets`, async ({ page }) => {
+            await checkModels(page, item);
           });
         }
       if (!content)
