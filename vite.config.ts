@@ -67,6 +67,9 @@ export default defineConfig({
       "explainer-spreadsheet": "runtime/explainer/components/spreadsheet.ts",
       "explainer-spreadsheet-logic": "runtime/explainer/components/spreadsheet-logic.ts",
       "explainer-spreadsheet-formula": "runtime/explainer/components/spreadsheet-formula.ts",
+      // the 3D model of a labelled figure (dec-labelled-figure-3d): the offer to load it, which each page with one
+      // loads; its viewer is a chunk of its own that only the click imports, with three.js from the app
+      "explainer-model-3d": "runtime/explainer/model/client.ts",
       interactive: "runtime/interactive/interactive.ts",
       "interactive-plugin": "runtime/interactive/plugin.ts",
       "interactive-e2e": "runtime/interactive/e2e.ts",
@@ -74,7 +77,7 @@ export default defineConfig({
     format: "esm",
     platform: "node",
     dts: false,
-    external: [/^virtual:lernapps\//],
+    external: [/^virtual:lernapps\//, /^three(\/|$)/],
   },
   staged: {
     // The pre-commit hook (.vite-hooks/pre-commit) formats and fixes the staged files of the runtime package and checks

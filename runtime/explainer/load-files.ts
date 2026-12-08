@@ -20,6 +20,7 @@ import {
 import { allBlocks } from "./routes.ts";
 import { ASSESSMENT, drawsTasks, exerciseOf, parseRef } from "./assessment.ts";
 import { formatOf, validate, type Format } from "./schema.ts";
+import { modelNames, readModels } from "./model/files.ts";
 import { readAudio } from "../shared/audio.ts";
 import { isObject, Problems, readYamlFrom, Texts, type Path, type YamlFile } from "../shared/content-core.ts";
 import type { FileSource } from "../shared/files.ts";
@@ -29,11 +30,13 @@ export { SCHEMA_ID, SCHEMA_ID_V2, type Format } from "./schema.ts";
 export const RULE_URL = "https://lernapps.net/tooling/rules/#explainer-content-valid";
 
 /** What src/ may hold besides the chapter folders. */
-const SRC = "src/ holds only app.yaml, the chapter folders, data/, images/, audio/, components/, datasets/ and main.ts";
+const SRC =
+  "src/ holds only app.yaml, the chapter folders, data/, images/, models/, audio/, components/, datasets/ and main.ts";
 /** Chapter ids that would collide with other addresses: data files, images, the glossary, the scope, language trees. */
 const RESERVED = new Set([
   "data",
   "images",
+  "models",
   "audio",
   "glossar",
   "medien",
@@ -215,6 +218,7 @@ export function checkFiles(
   const chapterIds: string[] = [];
   const dataFiles = new Map<string, YamlFile>();
   const audio = new Map<string, AudioFile>();
+  let modelList: string[] = [];
   for (const name of files.entries("src")) {
     const path = `src/${name}`;
     if (name === "app.yaml" || name === "main.ts") continue;
@@ -231,6 +235,8 @@ export function checkFiles(
           );
         }
       }
+    } else if (name === "models") {
+      modelList = modelNames(files, problems);
     } else if (name === "audio") {
       for (const sound of files.entries(path)) {
         const file = `src/audio/${sound}`;
@@ -266,7 +272,7 @@ export function checkFiles(
     } else if (RESERVED.has(name) || /^[a-z]{2}$/.test(name)) {
       problems.file(
         `src/${name}/`,
-        `${name} is reserved for the app's addresses (data, images, glossar, components, datasets, assets, ${ASSESSMENT} and two-letter language codes); rename the chapter`,
+        `${name} is reserved for the app's addresses (data, images, models, glossar, components, datasets, assets, ${ASSESSMENT} and two-letter language codes); rename the chapter`,
       );
     } else chapterIds.push(name);
   }
@@ -300,6 +306,10 @@ export function checkFiles(
   texts.check(appYaml, ["intro"], "markdown");
   texts.check(appYaml, ["tutor", "rules"], "markdown");
   app.sources?.forEach((_source, index) => texts.check(appYaml, ["sources", index, "title"], "plain"));
+  // the 3D models with their credits (dec-labelled-figure-3d)
+  const models = readModels(files, modelList, texts, problems, assetPath);
+  const modelsUsed = new Set<string>();
+  const brokenModels = new Set(modelList.map((name) => `models/${name}.glb`).filter((model) => !models.has(model)));
   // a text by language anywhere in a record, also in the lists and records of a record: a map of strings with a
   // language among its keys; a record whose fields are all texts ({ name: Geige, familie: Streicher }) is no text
   const checkDataTexts = (yaml: YamlFile, path: (string | number)[], value: unknown): void => {
@@ -448,6 +458,9 @@ export function checkFiles(
           dataFiles,
           terms,
           images,
+          models,
+          brokenModels,
+          modelsUsed,
           audio,
           anchors: pageAnchors,
           exercises,
@@ -562,6 +575,17 @@ export function checkFiles(
     }
   }
 
+  // every model is shown by a figure; one that no page reads is not shipped
+  if (complete) {
+    for (const model of modelList.map((name) => `models/${name}.glb`)) {
+      if (models.has(model) && !modelsUsed.has(model)) {
+        problems.file(
+          `src/${model}`,
+          "no labelled figure shows this model; name it with model: on a figure, or remove it",
+        );
+      }
+    }
+  }
   if (problems.lines.length > 0) return { problems: problems.lines, format };
   const data: Record<string, DataRecord[]> = {};
   for (const [id, yaml] of dataFiles) data[id] = yaml.value as DataRecord[];
@@ -571,6 +595,7 @@ export function checkFiles(
       chapters,
       data,
       images,
+      models,
       audio,
       components: uses,
       storage: options.storage ?? "explainer",

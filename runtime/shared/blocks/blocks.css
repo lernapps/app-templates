@@ -178,6 +178,145 @@ figcaption p {
   text-align: center;
 }
 
+/* the 3D model of a labelled figure (dec-labelled-figure-3d): the offer to load it on the image, then the model in its
+   place, the full width of the column, with the markers on its parts and its buttons under it */
+.block-model-load {
+  position: absolute;
+  left: 50%;
+  bottom: 0.75rem;
+  transform: translateX(-50%);
+  max-width: calc(100% - 1rem);
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--page-accent);
+  color: var(--page-on-accent);
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+}
+
+.block-model-load small {
+  font-size: 0.85em;
+}
+
+.block-model-live {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--page-border-soft);
+  border-radius: 0.5rem;
+  background: var(--page-surface);
+}
+
+.block-model-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.block-model-canvas:active {
+  cursor: grabbing;
+}
+
+.block-model-canvas:focus-visible {
+  outline: 3px solid var(--page-accent);
+  outline-offset: -3px;
+}
+
+.block-model-live .block-marker {
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+/* a marker another part hides is pale; one of a hidden part is gone; one of a part pointed at is lit */
+.block-marker-hidden {
+  opacity: 0.35;
+}
+
+.block-marker-off {
+  display: none;
+}
+
+.block-marker-lit {
+  background: var(--page-accent);
+  color: var(--page-on-accent);
+}
+
+.block-model-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.block-model-bar button,
+.block-model-eye {
+  min-width: 2.75rem;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--page-border);
+  border-radius: 0.5rem;
+  background: var(--page-background);
+  color: var(--page-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.block-model-bar button:focus-visible,
+.block-model-eye:focus-visible,
+.block-model-load:focus-visible {
+  outline: 3px solid var(--page-accent);
+  outline-offset: 2px;
+}
+
+.block-model-keys {
+  margin-left: auto;
+  color: var(--page-muted);
+  font-size: 0.8125rem;
+}
+
+.block-legend li[data-node] {
+  min-height: 2.5rem;
+}
+
+.block-model-eye {
+  display: inline-grid;
+  place-items: center;
+  margin-left: 0.5rem;
+  padding: 0;
+  border-color: transparent;
+  background: none;
+  color: var(--page-muted);
+  vertical-align: middle;
+}
+
+.block-model-eye:hover {
+  border-color: var(--page-border);
+  color: var(--page-text);
+}
+
+.block-model-eye .block-model-slash {
+  display: none;
+}
+
+.block-model-eye[aria-pressed="false"] .block-model-slash {
+  display: inline;
+}
+
+.block-legend-off {
+  color: var(--page-muted);
+}
+
+.block-model-note {
+  color: var(--page-muted);
+  font-size: 0.875rem;
+}
+
 /* a formula wider than the page scrolls on its own; vertically, MathML may overhang its box by a pixel */
 .block-formula {
   margin: 1rem 0;

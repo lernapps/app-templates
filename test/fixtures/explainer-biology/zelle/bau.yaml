@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v1.schema.json
+title:
+  de: Der Bau der Zelle
+  en: How a cell is built
+blocks:
+  - type: text
+    text:
+      de: Jede tierische Zelle ist von einer Zellmembran umgeben. In ihrem Inneren liegen Organellen, kleine Teile mit eigenen Aufgaben. Lade das 3D-Modell, dreh die Zelle und blende ihre Teile einzeln aus.
+      en: Every animal cell is surrounded by a cell membrane. Inside it lie organelles, small parts with tasks of their own. Load the 3D model, turn the cell and hide its parts one by one.
+  - type: labelled-figure
+    image: images/zelle.svg
+    alt:
+      de: Eine tierische Zelle von vorn, mit Zellmembran, Zellkern, Mitochondrien, Golgi-Apparat und endoplasmatischem Retikulum.
+      en: An animal cell from the front, with cell membrane, nucleus, mitochondria, Golgi apparatus and endoplasmic reticulum.
+    caption:
+      de: Der Bau einer tierischen Zelle
+      en: How an animal cell is built
+    source:
+      de: eigene Zeichnung
+      en: own drawing
+    licence: CC0-1.0
+    model: models/zelle.glb
+    labels:
+      - { x: 88, y: 62, node: Zellmembran, text: { de: Zellmembran, en: cell membrane } }
+      - { x: 44, y: 46, node: Zellkern, text: { de: Zellkern, en: nucleus } }
+      - { x: 72, y: 34, node: Mitochondrium, text: { de: Mitochondrium, en: mitochondrion } }
+      - { x: 64, y: 70, node: Golgi-Apparat, text: { de: Golgi-Apparat, en: Golgi apparatus } }
+      - {
+          x: 28,
+          y: 66,
+          node: Endoplasmatisches-Retikulum,
+          text: { de: Endoplasmatisches Retikulum, en: endoplasmic reticulum },
+        }
+  - type: matching
+    id: teile-der-zelle
+    text:
+      de: Welcher Teil der Zelle trägt welche Nummer?
+      en: Which part of the cell has which number?
+    material:
+      - type: labelled-figure
+        image: images/zelle.svg
+        alt:
+          de: Eine tierische Zelle von vorn. 1 die Hülle außen, 2 die große Kugel in der Mitte, 3 ein bohnenförmiges Teil oben rechts, 4 gebogene Stapel unten rechts, 5 gewundene Bänder links.
+          en: An animal cell from the front. 1 the outer cover, 2 the large ball in the middle, 3 a bean-shaped part at the top right, 4 curved stacks at the bottom right, 5 winding bands on the left.
+        caption:
+          de: Die Teile der Zelle, nummeriert
+          en: The parts of the cell, numbered
+        source:
+          de: eigene Zeichnung
+          en: own drawing
+        licence: CC0-1.0
+        legend: false
+        model: models/zelle.glb
+        labels:
+          - { x: 88, y: 62, node: Zellmembran, text: { de: Zellmembran, en: cell membrane } }
+          - { x: 44, y: 46, node: Zellkern, text: { de: Zellkern, en: nucleus } }
+          - { x: 72, y: 34, node: Mitochondrium, text: { de: Mitochondrium, en: mitochondrion } }
+          - { x: 64, y: 70, node: Golgi-Apparat, text: { de: Golgi-Apparat, en: Golgi apparatus } }
+          - {
+              x: 28,
+              y: 66,
+              node: Endoplasmatisches-Retikulum,
+              text: { de: Endoplasmatisches Retikulum, en: endoplasmic reticulum },
+            }
+    pairsFrom: material
+    explanation:
+      de: Die Zellmembran umgibt die Zelle. Der Zellkern ist das größte Organell. Mitochondrien sind bohnenförmig, der Golgi-Apparat besteht aus gebogenen Stapeln, das endoplasmatische Retikulum aus Bändern um den Zellkern.
+      en: The cell membrane surrounds the cell. The nucleus is the largest organelle. Mitochondria are bean-shaped, the Golgi apparatus is made of curved stacks, the endoplasmic reticulum of bands around the nucleus.

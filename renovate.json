@@ -6,6 +6,11 @@
       "description": "The vetted SQL engine (dec-vetted-engine) moves only with a new decision: its version is pinned in runtime/explainer/engines/sql-build.ts, the peer dependency and the CI job of the SQL fixture.",
       "matchPackageNames": ["@duckdb/duckdb-wasm"],
       "enabled": false
+    },
+    {
+      "description": "The vetted 3D library (dec-labelled-figure-3d) moves only with a new decision: its version is pinned in runtime/explainer/model/library.ts, the peer and dev dependencies (with @types/three) and the CI job of the biology fixture.",
+      "matchPackageNames": ["three", "@types/three"],
+      "enabled": false
     }
   ]
 }

@@ -92,6 +92,8 @@ export function renderSingleHtml(
   const rendered: RenderedPage[] = renderSite(site, new Map(), new Map(), undefined, {
     assetUrl: (asset) => assetUrls.get(asset),
     isSizelessSvg: (image) => sizelessSvgs.has(image),
+    // no viewer comes with the bundle: a figure with a 3D model shows its image (dec-labelled-figure-3d)
+    models: false,
   });
 
   const pages: Record<string, BundledPage> = {};

@@ -93,6 +93,10 @@
       "types": "./runtime/explainer/components/spreadsheet-formula.ts",
       "default": "./dist/explainer-spreadsheet-formula.mjs"
     },
+    "./explainer/model-3d": {
+      "types": "./runtime/explainer/model/client.ts",
+      "default": "./dist/explainer-model-3d.mjs"
+    },
     "./interactive": {
       "types": "./runtime/interactive/interactive.ts",
       "default": "./dist/interactive.mjs"
@@ -133,6 +137,8 @@
     "@doctc/arc42": "0.38.0",
     "@duckdb/duckdb-wasm": "1.32.0",
     "@types/node": "26.6.11",
+    "@types/three": "0.187.0",
+    "three": "0.187.0",
     "typescript": "6.0.3",
     "vite-plus": "1.4.0",
     "vue-tsc": "3.3.14"
@@ -141,6 +147,7 @@
     "@duckdb/duckdb-wasm": "1.32.0",
     "@lernapps/tooling": "*",
     "playwright": "*",
+    "three": "0.187.0",
     "vite-plus": "1.4.0"
   },
   "peerDependenciesMeta": {
@@ -151,6 +158,9 @@
       "optional": true
     },
     "playwright": {
+      "optional": true
+    },
+    "three": {
       "optional": true
     },
     "vite-plus": {

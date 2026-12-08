@@ -2,7 +2,7 @@
 // pages use (an image given by language with each language's file), with where they come from and under which licence. For speech a model made, it names the model and the
 // voice and says that it is AI-generated, as the file's own marking does (shared/audio.ts), so that anyone can check
 // the quality and the credits in one place. Pure and without Node: the build writes the page from it.
-import { allBlocks, type Block, type Chapter, type Page, type Site, type Text } from "./content.ts";
+import { allBlocks, type Block, type Chapter, type ModelFile, type Page, type Site, type Text } from "./content.ts";
 import type { AudioMeta } from "../shared/audio.ts";
 import { imagePaths } from "../shared/blocks/block.ts";
 
@@ -14,6 +14,7 @@ export interface PageRef {
 
 export type MediaItem =
   | { kind: "image"; name: string; alt: Text; source?: Text; licence?: string; uses: PageRef[] }
+  | { kind: "model"; name: string; model: ModelFile; uses: PageRef[] }
   | { kind: "audio"; name: string; meta: AudioMeta; uses: PageRef[] }
   | { kind: "video"; youtube: string; title: string; channel: string; uses: PageRef[] };
 
@@ -57,7 +58,14 @@ export function mediaOf(site: Site): MediaItem[] {
                 at,
               );
             }
-          } else if (block.type === "video") {
+          }
+          // a 3D model of a labelled figure, with its own credit (dec-labelled-figure-3d)
+          const model = block.type === "labelled-figure" ? block.model : undefined;
+          const file = model === undefined ? undefined : site.models?.get(model);
+          if (model !== undefined && file !== undefined) {
+            use(model, () => ({ kind: "model", name: model, model: file, uses: [] }), at);
+          }
+          if (block.type === "video") {
             const { youtube, title, channel } = block;
             use(`video:${youtube}`, () => ({ kind: "video", youtube, title, channel, uses: [] }), at);
           }

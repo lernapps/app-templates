@@ -732,6 +732,40 @@ addresses: con-component-rules, qg-checkable, qg-accessibility, qg-explainer-rea
 :::
 ```
 
+## A Labelled Figure May Show a 3D Model, Loaded on a Click
+
+Where space is the content, a learner understands more by turning a model than by reading a drawing. A labelled
+figure already has what a model needs: an image, markers at its parts, a legend, and the use as material of a matching
+exercise. So the model is an option of the labelled figure: its image is the poster, each label names its part of the
+model. The model only shows; an exercise stays a matching. Without JavaScript, before the click and where no viewer
+comes with the page, the figure is its image, so every page stays complete.
+
+The model is a file of the app with its credit, as an image is. The build checks that it holds everything it shows,
+stays within a size a school tablet on a mobile network can load and draw, and has each part a label names. The library
+is the exception to the budget of a component (the human's decision): it loads only on the learner's click, from the
+app's own origin, within a budget of its own that the build measures; the button says the size before. The learner
+turns and zooms with pointer, keyboard or buttons, hides parts, and resets the view; nothing moves by itself.
+
+Alternatives:
+
+- A block of its own beside the labelled figure: a second way to say the same, and an exercise of its own.
+- A ready-made web component for 3D models: little code to write, but hiding single parts is not what it is made for,
+  and it may load decoders from elsewhere.
+- Pre-rendered views from several sides: small and simple, but no free turning and no hidden parts.
+- The library with every page, or from a CDN: every reader would load it, or a request would leave before a click.
+
+Next: an exercise "Zeige auf …" on a labelled figure (lernapps/app-templates#278).
+
+```arc42
+:::decision
+id: dec-labelled-figure-3d
+title: A labelled figure may show a 3D model, its library loaded on a click within its own budget
+status: accepted
+date: 2026-12-08
+addresses: con-component-rules, con-no-request-before-click, con-frontend-only, qg-explainer-readable-without-js, qg-accessibility, qg-checkable, risk-explainer-3d-on-tablets
+:::
+```
+
 ## Source Code as a Prop, Shown as Text
 
 An explainer on HTML or CSS shows the code it explains: a component gets the markup `<h1>Hallo</h1>` as a prop and
