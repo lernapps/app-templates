@@ -1,5 +1,7 @@
 {
   "credit": "Source: {source}. Licence: {licence}.",
+  "creditAuthor": "Author: {author}. Source: {source}. Licence: {licence}.",
+  "tableMore": "The table goes on: swipe sideways →",
   "code": "Code in {language}",
   "modelLoad": "Load 3D model",
   "modelSize": "≈ {size}",

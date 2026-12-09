@@ -3,7 +3,8 @@
 // the most specific reason of a wrong answer; then the solution shows: the background of every option with the right
 // ones and the learner's choice marked, the explanation and further reading. A question can also be tried again
 // (retry), as an exercise is; a wrong matching or ordering then marks its wrong pairs or places and says how many are right, without the
-// right entries. The question's own texts are in the page's language (the option `lang`, German by
+// right entries, and a wrong multiple choice gives the background of one wrong option chosen at most, so that it tells
+// no option as right. The question's own texts are in the page's language (the option `lang`, German by
 // default). The browser imports only this module of the questions (@lernapps/app-templates/questions/engine), which
 // has no build-time code: its types and the id of a question. Used on the element that renderQuestion rendered:
 //
@@ -20,6 +21,7 @@ import {
   missesRight,
   optionLabel,
   placeTwice,
+  retryReasons,
   shuffled,
   wrongReasons,
   type Answer,
@@ -246,11 +248,17 @@ export function startQuestion(item: HTMLElement, question: Question, options: St
       const reasons =
         diagnosis !== undefined
           ? [{ text: diagnosis }]
-          : wrongReasons(question, answer).filter((reason) => options.retry === true || reason.option === undefined);
+          : options.retry === true
+            ? retryReasons(question, answer)
+            : wrongReasons(question, answer).filter((reason) => reason.option === undefined);
       for (const reason of reasons) line(reason.text, reason.option);
-      const missing = missesRight(question, answer);
+      // a multiple choice that may be tried again says neither which chosen options are right nor that one is missing
+      // (missingRight would tell the chosen ones as right): only that each needs another look (lernapps/apps#417)
+      const choices = options.retry === true && question.type === "multiple-choice";
+      const missing = !choices && missesRight(question, answer);
       if (diagnosis === undefined && missing) line(t("missingRight"));
-      if (options.retry === true && reasons.length === 0 && !missing) {
+      if (choices) line(t("checkEachChoice"));
+      else if (options.retry === true && reasons.length === 0 && !missing) {
         line(t(question.type === "true-false" ? "lookAgainStatement" : "lookAgain"));
       }
       // a matching or ordering question that may be tried again: how many pairs or places are right, and the wrong ones

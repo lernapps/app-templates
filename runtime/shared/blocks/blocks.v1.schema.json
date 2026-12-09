@@ -5,7 +5,7 @@
   "description": "The blocks the quiz shows with a question and the explainer shows on a page alike: prose, a formula, a figure (drawn from data or a bundled image), a labelled figure (a bundled image with numbered labels), a table, a quotation and program code, with the credit of an image or a quotation. An image is a file in src/images/ of the app.",
   "$defs": {
     "credit": {
-      "description": "Where a bundled image or a quote comes from: the source (a URL or a citation) and its licence (an SPDX identifier such as CC-BY-SA-4.0, or \"gemeinfrei\").",
+      "description": "Where a bundled image or a quote comes from: the source (a URL or a citation), who made it (author) and its licence (an SPDX identifier such as CC-BY-SA-4.0, or \"gemeinfrei\"). The media overview of an explainer lists all three for each image.",
       "type": "object",
       "properties": {
         "source": {
@@ -30,8 +30,30 @@
             }
           ]
         },
+        "author": {
+          "description": "Who made it, as the source names them: a person, several, or an organisation. A licence with attribution (CC-BY-4.0, CC-BY-SA-4.0, …) asks to name them; the build notes an image without. A name is the same in every language: a string, or a map by language where it differs. Not the licence: that is licence.",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "pattern": "^[a-z]{2}$"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          ]
+        },
         "licence": {
-          "description": "Its licence: an SPDX identifier (CC-BY-SA-4.0, CC0-1.0, …), or gemeinfrei for a work in the public domain.",
+          "description": "Its licence: an SPDX identifier (CC-BY-SA-4.0, CC0-1.0, …), or gemeinfrei for a work in the public domain. Only the licence: the author goes in author, where it comes from in source.",
           "type": "string",
           "minLength": 1,
           "pattern": "\\S"

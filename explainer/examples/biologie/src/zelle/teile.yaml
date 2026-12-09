@@ -7,6 +7,16 @@ blocks:
     text:
       de: Der Zellkern enthält die Erbinformation. Die Mitochondrien gewinnen Energie aus der Nahrung. Der Golgi-Apparat verpackt Stoffe, die die Zelle abgibt.
       en: The nucleus holds the genetic information. The mitochondria gain energy from food. The Golgi apparatus packs substances the cell gives off.
+  - type: figure
+    image: images/mitochondrium.svg
+    alt:
+      de: Ein Mitochondrium im Schnitt, eine Bohne mit gefalteter Innenhaut.
+      en: A mitochondrion in section, a bean with a folded inner membrane.
+    caption:
+      de: Ein Mitochondrium
+      en: A mitochondrion
+    source: { de: eigene Zeichnung, en: own drawing }
+    licence: CC0-1.0
   - type: single-choice
     id: energie
     text:
@@ -53,3 +63,35 @@ blocks:
           node: Endoplasmatisches-Retikulum,
           text: { de: Endoplasmatisches Retikulum, en: endoplasmic reticulum },
         }
+  - type: table
+    caption: { de: Die Organellen im Vergleich, en: The organelles compared }
+    header:
+      [
+        { de: Organell, en: Organelle },
+        { de: Aufbau, en: Structure },
+        { de: Aufgabe, en: Task },
+        { de: Tierzelle, en: Animal cell },
+        { de: Pflanzenzelle, en: Plant cell },
+        { de: Größe, en: Size },
+        { de: Besonderheit, en: Special feature },
+      ]
+    rowHeaders: true
+    rows:
+      - [
+          { de: Endoplasmatisches Retikulum, en: endoplasmic reticulum },
+          { de: Membransystem aus Kanälen und Bläschen, en: a system of membranes with channels and vesicles },
+          { de: Proteinbiosynthese und Stofftransport, en: protein biosynthesis and transport },
+          { de: vorhanden, en: present },
+          { de: vorhanden, en: present },
+          { de: unterschiedlich, en: varies },
+          { de: rau oder glatt, en: rough or smooth },
+        ]
+      - [
+          { de: Mitochondrium, en: mitochondrion },
+          { de: Doppelmembran mit Einstülpungen, en: double membrane with folds },
+          { de: Zellatmung, en: cellular respiration },
+          { de: vorhanden, en: present },
+          { de: vorhanden, en: present },
+          { de: 1 bis 10 Mikrometer, en: 1 to 10 micrometres },
+          { de: eigene Erbinformation, en: genetic information of its own },
+        ]

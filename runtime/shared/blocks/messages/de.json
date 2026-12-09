@@ -1,5 +1,7 @@
 {
   "credit": "Quelle: {source}. Lizenz: {licence}.",
+  "creditAuthor": "Urheber: {author}. Quelle: {source}. Lizenz: {licence}.",
+  "tableMore": "Die Tabelle geht weiter: seitlich wischen →",
   "code": "Code in {language}",
   "modelLoad": "3D-Modell laden",
   "modelSize": "≈ {size}",

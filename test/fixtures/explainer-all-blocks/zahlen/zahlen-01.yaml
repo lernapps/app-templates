@@ -113,6 +113,7 @@ blocks:
               }
             caption: { de: "Drei Formen.", en: "Three shapes." }
             source: { de: "eigene Zeichnung", en: "own drawing" }
+            author: lernapps.net
             licence: CC0-1.0
           - type: labelled-figure
             image: images/raster.svg

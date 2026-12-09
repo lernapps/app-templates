@@ -50,6 +50,8 @@ import { type Load, VUE_OPTIONS, vueAlias, withServer } from "../shared/vue.ts";
 import { allBlocks, contentPages, routes } from "./routes.ts";
 import { anchorsOf, linkProblems, tutorPageOf } from "./tutor.ts";
 import { assessments, stepHint } from "./assessment.ts";
+import { wideTableHint } from "./wide-tables.ts";
+import { creditHint } from "./media.ts";
 import { SCOPE_PAGE, scopeDocument, scopeFiles } from "./scope.ts";
 import { assessmentTutorDocument, assessmentTutorMarkdown, assessmentTutorOf } from "./assessment-page.ts";
 import {
@@ -336,6 +338,9 @@ export function explainer(): Plugin[] {
         }
         if (command === "build") modelChunk = this.emitFile({ type: "chunk", id: MODEL_MODULE, name: "model-3d" });
       }
+      // a table wider than a phone, and the credit of an image that the media overview cannot show in full: hints
+      // (lernapps/apps#417)
+      for (const hint of [wideTableHint(content), creditHint(content)]) if (hint !== undefined) this.info(hint);
       if (command !== "build" || content.components.length === 0) return;
       const rendered = await withServer(root, (loader) => renderComponents(content, loader, true, results), [sql]);
       if (rendered.problems.length > 0) {
