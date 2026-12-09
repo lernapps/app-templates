@@ -18,6 +18,9 @@ export interface OrderingOptions {
 
 /** Shows the controls of the ordering list `list` and makes them work; `status` is its live region. */
 export function startOrdering(list: HTMLElement, status: HTMLElement, options: OrderingOptions): void {
+  // once: a page that starts the same list again (a new run) must not move an entry twice per click
+  if (list.dataset["live"] !== undefined) return;
+  list.dataset["live"] = "";
   const reduced = list.ownerDocument.defaultView?.matchMedia("(prefers-reduced-motion: reduce)").matches === true;
   const entries = () => [...list.querySelectorAll<HTMLElement>(":scope > li")];
   const name = (entry: HTMLElement) => entry.querySelector(".question-order-text")?.textContent ?? "";
@@ -174,4 +177,32 @@ export function startOrdering(list: HTMLElement, status: HTMLElement, options: O
   list.addEventListener("pointercancel", drop);
 
   refresh();
+}
+
+/**
+ * A new start of an ordering: its entries in a new mixed order, never the right one, and unanswered again, as the
+ * page showed it first. For a page that asks the same list in several runs.
+ */
+export function resetOrdering(list: HTMLElement, random: () => number = Math.random): void {
+  const entries = [...list.querySelectorAll<HTMLElement>(":scope > li")];
+  delete list.dataset["arranged"];
+  for (const entry of entries) {
+    entry.classList.remove("question-pair-wrong");
+    entry.querySelector(".question-order-wrong")?.remove();
+  }
+  if (entries.length < 2) return;
+  let order: number[];
+  do {
+    order = entries.map((_entry, index) => index).sort(() => random() - 0.5);
+  } while (order.every((value, index) => Number(entries[value]?.dataset["item"]) === index));
+  for (const index of order) {
+    const entry = entries[index];
+    if (entry) list.append(entry);
+  }
+  for (const [place, entry] of [...list.querySelectorAll<HTMLElement>(":scope > li")].entries()) {
+    const up = entry.querySelector<HTMLButtonElement>('[data-move="-1"]');
+    const down = entry.querySelector<HTMLButtonElement>('[data-move="1"]');
+    if (up) up.disabled = place === 0;
+    if (down) down.disabled = place === entries.length - 1;
+  }
 }

@@ -11,7 +11,7 @@
 import { moveFocus } from "@lernapps/tooling/a11y";
 import { translator } from "@lernapps/tooling/i18n";
 import { textsIn } from "../languages.ts";
-import { startOrdering } from "./order.ts";
+import { resetOrdering, startOrdering } from "./order.ts";
 import { INCOMPLETE_MESSAGE, QUESTION_MESSAGES } from "./render.ts";
 import {
   hash,
@@ -95,6 +95,26 @@ export interface StartQuestionOptions {
 }
 
 /**
+ * Makes the ordering list of a rendered question live (handle and buttons) and, with `again`, mixes it anew and
+ * unanswers it first, for a page that asks the same question in several runs (the self-assessment). Does nothing for
+ * another type of question. A wrong entry's mark goes when the learner moves it.
+ */
+export function startOrderingIn(item: HTMLElement, lang?: string, again = false): void {
+  const list = item.querySelector<HTMLElement>(".question-order");
+  const status = item.querySelector<HTMLElement>(".question-order-status");
+  if (!list || !status) return;
+  const t = translator(textsIn(QUESTION_MESSAGES, lang ?? "de"));
+  if (again) resetOrdering(list);
+  startOrdering(list, status, {
+    announce: (name, place, total) => t("orderPlace", { item: name, place, total }),
+    onMove: (entry) => {
+      entry.classList.remove("question-pair-wrong");
+      entry.querySelector(".question-order-wrong")?.remove();
+    },
+  });
+}
+
+/**
  * Makes one rendered question (`item`, the element of renderQuestion) live: the button to check it shows; a complete
  * answer gets its feedback, with a wrong one the most specific reason the question gives (the diagnosis, the
  * background of each wrong option chosen, a number's typical mistake, else its hint). Then the solution shows: the
@@ -159,19 +179,12 @@ export function startQuestion(item: HTMLElement, question: Question, options: St
   let last: Answer | undefined;
 
   // an ordering: the learner arranges the list, which always gives each place once
-  const order = form.querySelector<HTMLElement>(".question-order");
-  const orderStatus = form.querySelector<HTMLElement>(".question-order-status");
+  startOrderingIn(item, options.lang);
   /** Unmarks an entry of an ordering that was marked wrong, e.g. after the learner moved it. */
   const unmarkPlace = (entry: HTMLElement) => {
     entry.classList.remove("question-pair-wrong");
     entry.querySelector(".question-order-wrong")?.remove();
   };
-  if (order && orderStatus) {
-    startOrdering(order, orderStatus, {
-      announce: (item, place, total) => t("orderPlace", { item, place, total }),
-      onMove: unmarkPlace,
-    });
-  }
   /**
    * Marks the pairs of a matching answer, or the items of an ordering, that are wrong and says how many are right;
    * unmarks one on a change.
