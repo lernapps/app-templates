@@ -52,7 +52,7 @@ export type LabelledFigure<T extends Text = string> = {
    * image is its poster. Each label then names the node of the model it stands for (dec-labelled-figure-3d).
    */
   model?: string;
-  labels: readonly { marker?: string; x: number; y: number; text: T; node?: string }[];
+  labels: readonly { marker?: string; x: number; y: number; text: T; node?: string; at?: string }[];
 } & Credit<T>;
 
 /** The marker of the label at `index`: the one it names, else its number. */
@@ -137,6 +137,7 @@ export function materialIn(blocks: readonly MaterialBlock<Text>[], lang: string)
             y: label.y,
             text: t(label.text),
             ...(label.node === undefined ? {} : { node: label.node }),
+            ...(label.at === undefined ? {} : { at: label.at }),
           })),
           ...credit(block),
         };

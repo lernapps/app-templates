@@ -266,9 +266,18 @@ describe("the credit of each image in the media overview (lernapps/apps#417)", (
     );
   });
 
-  test("the biology fixture: an image under CC BY without author is noted, the build goes on", () => {
+  test("the biology example with an image under CC BY without author, as biology apps had it: noted, the build goes on", () => {
     const root = mkdtempSync(join(tmpdir(), "explainer-media-"));
-    cpSync(join(fixtures, "explainer-biology"), join(root, "src"), { recursive: true });
+    cpSync(join(import.meta.dirname, "../explainer/examples/biologie/src"), join(root, "src"), { recursive: true });
+    const page = join(root, "src/zelle/teile.yaml");
+    const credit = "    source: { de: eigene Zeichnung, en: own drawing }\n    licence: CC0-1.0\n";
+    const text = readFileSync(page, "utf8");
+    if (!text.includes(`mitochondrium.svg`) || !text.includes(credit))
+      throw new Error("the example's figure has changed");
+    writeFileSync(
+      page,
+      text.replace(credit, "    source: https://example.org/mitochondrium.svg\n    licence: CC-BY-4.0\n"),
+    );
     expect(creditHint(loadSite(root, 0))).toBe(
       "lernapps explainer: 1 image has a credit to complete, which the media overview shows: src/zelle/teile.yaml images/mitochondrium.svg: CC-BY-4.0 asks for the author's name; give author",
     );

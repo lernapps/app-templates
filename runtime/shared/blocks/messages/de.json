@@ -24,5 +24,9 @@
   "modelHide": "{part} ausblenden",
   "modelShowAgain": "{part} einblenden",
   "modelShown": "{part} eingeblendet.",
-  "modelHidden": "{part} ausgeblendet."
+  "modelHidden": "{part} ausgeblendet.",
+  "modelShowDrawing": "Zeichnung zeigen",
+  "modelShowModel": "3D-Modell zeigen",
+  "modelDrawingShown": "Zeichnung gezeigt.",
+  "modelModelShown": "3D-Modell gezeigt."
 }

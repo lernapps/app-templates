@@ -1,5 +1,5 @@
-// Writes the sample 3D model of an animal cell (test/fixtures/explainer-biology/src/models/zelle.glb): a binary glTF
-// 2.0 file built from the basic shapes of three.js, one named node per part, so that the fixture and the tests need no
+// Writes the sample 3D model of an animal cell (explainer/examples/biologie/src/models/zelle.glb): a binary glTF
+// 2.0 file built from the basic shapes of three.js, one named node per part, so that the example and the tests need no
 // model of someone else (own work, CC0-1.0). Run it again after a change: `node scripts/cell-model.ts [file]`.
 import { writeFileSync } from "node:fs";
 import {
@@ -170,8 +170,12 @@ export function cellModel(): Uint8Array {
   const json = {
     asset: { version: "2.0", generator: "lernapps app-templates scripts/cell-model.ts", copyright: "CC0-1.0" },
     scene: 0,
-    scenes: [{ name: "Zelle", nodes: parts.map((_part, index) => index) }],
-    nodes: parts.map((part, index) => ({ name: part.name, mesh: index })),
+    scenes: [{ name: "Zelle", nodes: [...parts.map((_part, index) => index), parts.length] }],
+    nodes: [
+      ...parts.map((part, index) => ({ name: part.name, mesh: index })),
+      // an empty on the membrane, where its marker sits (a label's at)
+      { name: "Zellmembran-Punkt", translation: [1.2, -0.5, 0.727] },
+    ],
     meshes,
     materials: parts.map((part) => ({
       name: part.name,
@@ -206,7 +210,7 @@ export function cellModel(): Uint8Array {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const file = process.argv[2] ?? "test/fixtures/explainer-biology/src/models/zelle.glb";
+  const file = process.argv[2] ?? "explainer/examples/biologie/src/models/zelle.glb";
   const bytes = cellModel();
   writeFileSync(file, bytes);
   console.log(`${file}: ${(bytes.length / 1000).toFixed(0)} kB`);

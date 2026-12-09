@@ -45,7 +45,7 @@ describe("the build's hint on wide tables", () => {
   });
 
   test("names a table with many columns or long words by its file and caption", () => {
-    const hint = wideTableHint(site("explainer-biology"));
+    const hint = wideTableHint(site("../../explainer/examples/biologie/src"));
     expect(hint).toBe(
       "lernapps explainer: 1 table is wider than a phone (360 px) and scrolls sideways there: src/zelle/teile.yaml „Die Organellen im Vergleich“ (7 columns); fewer columns, shorter words or a list read better",
     );

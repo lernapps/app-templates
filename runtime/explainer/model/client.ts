@@ -35,8 +35,10 @@ function note(figure: HTMLElement, text: string): void {
 
 /** Offers the model of one figure: its button with the size, and on the click the viewer. */
 function offer(figure: HTMLElement, lang: string): void {
-  const button = figure.querySelector<HTMLButtonElement>(".block-model-load");
-  if (button === null || figure.dataset["modelState"] !== undefined) return;
+  const offer = figure.querySelector<HTMLElement>(".block-model-offer");
+  const button = offer?.querySelector<HTMLButtonElement>(".block-model-load");
+  if (offer === null || offer === undefined || button === null || button === undefined) return;
+  if (figure.dataset["modelState"] !== undefined) return;
   const texts = modelTexts(lang);
   const model = Number(figure.dataset["modelBytes"]);
   const library = Number(figure.dataset["libraryBytes"]);
@@ -48,11 +50,11 @@ function offer(figure: HTMLElement, lang: string): void {
     button.append(small);
   }
   figure.dataset["modelState"] = "offered";
-  button.hidden = false;
+  offer.hidden = false;
   button.addEventListener("click", () => {
     if (!canDraw(figure.ownerDocument)) {
       figure.dataset["modelState"] = "no-webgl";
-      button.remove();
+      offer.remove();
       note(figure, texts.modelNoWebgl);
       return;
     }
@@ -63,7 +65,7 @@ function offer(figure: HTMLElement, lang: string): void {
       .then(({ showModel }) => showModel(figure, texts))
       .catch(() => {
         figure.dataset["modelState"] = "failed";
-        button.remove();
+        offer.remove();
         note(figure, texts.modelFailed);
       });
   });
