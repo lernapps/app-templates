@@ -353,19 +353,24 @@ figure[data-model] > figcaption {
   font-size: 0.8125rem;
 }
 
+/* the eye before the part's name, all eyes in one column; a long name wraps beside it, never the eye alone */
 .block-legend li[data-node] {
-  min-height: 2.5rem;
+  min-height: 2.25rem;
 }
 
 .block-model-eye {
   display: inline-grid;
+  float: left;
   place-items: center;
-  margin-left: 0.5rem;
+  width: 2.25rem;
+  min-width: 0;
+  height: 2.25rem;
+  min-height: 0;
+  margin: -0.375rem 0.5rem 0 0;
   padding: 0;
   border-color: transparent;
   background: none;
   color: var(--page-muted);
-  vertical-align: middle;
 }
 
 .block-model-eye:hover {

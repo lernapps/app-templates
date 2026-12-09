@@ -311,7 +311,7 @@ export async function showModel(figure: HTMLElement, texts: ModelTexts): Promise
     eye.className = "block-model-eye";
     eye.setAttribute("aria-label", fillIn(texts.modelShow, { part: text }));
     eye.innerHTML = EYE;
-    line.append(eye);
+    line.prepend(eye);
     const entry = { node, eye, line, text };
     eyes.push(entry);
     showPart(entry, true);
