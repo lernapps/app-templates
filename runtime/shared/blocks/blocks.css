@@ -302,6 +302,44 @@ figure[data-model] > figcaption {
   cursor: pointer;
 }
 
+/* the buttons of the model in one line, also at 360 px: symbols of 2.25 rem; the switch first, the reset last */
+.block-model-controls {
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+}
+
+.block-model-controls button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  min-width: 0;
+  height: 2.25rem;
+  min-height: 0;
+  padding: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.block-model-controls [data-action="toggle"] {
+  margin-right: 0.375rem;
+}
+
+/* the hint on dragging and keys from 480 px on; below it the model's name says it */
+.block-model-controls .block-model-keys {
+  display: none;
+}
+
+@media (min-width: 480px) {
+  .block-model-controls {
+    flex-wrap: wrap;
+  }
+
+  .block-model-controls .block-model-keys:not([hidden]) {
+    display: inline;
+  }
+}
+
 .block-model-bar button:focus-visible,
 .block-model-eye:focus-visible,
 .block-model-load:focus-visible {

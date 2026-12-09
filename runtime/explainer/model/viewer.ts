@@ -37,6 +37,19 @@ const EYE =
   `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">` +
   `<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="block-model-slash" d="M3 3l18 18"/></svg>`;
 
+/** The symbols of the buttons under the model, drawn in the colour of the text. */
+const icon = (paths: string) =>
+  `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+const ICONS = {
+  left: icon(`<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>`),
+  right: icon(`<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>`),
+  up: icon(`<path d="M6 15l6-6 6 6"/>`),
+  down: icon(`<path d="M6 9l6 6 6-6"/>`),
+  zoomIn: icon(`<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M8 11h6M11 8v6"/>`),
+  zoomOut: icon(`<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M8 11h6"/>`),
+  reset: icon(`<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>`),
+};
+
 /** A view of the model: turned (yaw), tilted (pitch) and at a distance from its centre. */
 interface View {
   yaw: number;
@@ -372,46 +385,42 @@ export async function showModel(figure: HTMLElement, texts: ModelTexts): Promise
     action();
   });
 
-  // the buttons under the model, for those who neither drag nor use keys
+  // the buttons under the model, for those who neither drag nor use keys: in one line, symbols named for the screen
+  // reader and as a tooltip; the switch to the drawing first, the reset last
   const bar = doc.createElement("div");
-  bar.className = "block-model-bar";
+  bar.className = "block-model-bar block-model-controls";
   bar.setAttribute("role", "group");
   bar.setAttribute("aria-label", texts.modelControls);
-  const buttons: [string, string, () => void, boolean][] = [
-    ["⟲", texts.modelLeft, () => turn(-STEP, 0), true],
-    ["⟳", texts.modelRight, () => turn(STEP, 0), true],
-    ["↑", texts.modelUp, () => turn(0, STEP), true],
-    ["↓", texts.modelDown, () => turn(0, -STEP), true],
-    ["+", texts.modelZoomIn, () => zoom(1 / ZOOM), true],
-    ["−", texts.modelZoomOut, () => zoom(ZOOM), true],
-    [texts.modelReset, texts.modelReset, reset, false],
+  const button = (icon: string, name: string, action: () => void, kind?: string) => {
+    const element = doc.createElement("button");
+    element.type = "button";
+    element.innerHTML = icon;
+    element.setAttribute("aria-label", name);
+    element.title = name;
+    if (kind !== undefined) element.dataset["action"] = kind;
+    element.addEventListener("click", action);
+    return element;
+  };
+  const moves = [
+    button(ICONS.left, texts.modelLeft, () => turn(-STEP, 0)),
+    button(ICONS.right, texts.modelRight, () => turn(STEP, 0)),
+    button(ICONS.up, texts.modelUp, () => turn(0, STEP)),
+    button(ICONS.down, texts.modelDown, () => turn(0, -STEP)),
+    button(ICONS.zoomIn, texts.modelZoomIn, () => zoom(1 / ZOOM)),
+    button(ICONS.zoomOut, texts.modelZoomOut, () => zoom(ZOOM)),
+    button(ICONS.reset, texts.modelReset, reset, "reset"),
   ];
-  for (const [shown, name, action, symbol] of buttons) {
-    const button = doc.createElement("button");
-    button.type = "button";
-    button.textContent = shown;
-    if (symbol) {
-      button.setAttribute("aria-label", name);
-      button.title = name;
-    } else button.dataset["action"] = "reset";
-    button.addEventListener("click", action);
-    bar.append(button);
-  }
   const hint = doc.createElement("span");
   hint.className = "block-model-keys";
   hint.textContent = texts.modelKeys;
-  bar.append(hint);
   // back to the drawing and to the model again, without loading it again: the view and the hidden parts stay
-  const moves = [...bar.children] as HTMLElement[];
-  const toggle = doc.createElement("button");
-  toggle.type = "button";
-  toggle.dataset["action"] = "toggle";
-  toggle.textContent = texts.modelShowDrawing;
+  const toggle = button("2D", texts.modelShowDrawing, () => undefined, "toggle");
+  bar.append(toggle, ...moves, hint);
   const showDrawing = (drawing: boolean) => {
     canvas.hidden = drawing;
     image.hidden = !drawing;
     stage.classList.toggle("block-model-drawing", drawing);
-    for (const element of moves) element.hidden = drawing;
+    for (const element of [...moves, hint]) element.hidden = drawing;
     for (const entry of eyes) entry.eye.hidden = drawing;
     for (const marker of markers) {
       if (drawing) {
@@ -421,13 +430,15 @@ export async function showModel(figure: HTMLElement, texts: ModelTexts): Promise
         marker.classList.remove("block-marker-off", "block-marker-hidden", "block-marker-lit");
       }
     }
-    toggle.textContent = drawing ? texts.modelShowModel : texts.modelShowDrawing;
+    const name = drawing ? texts.modelShowModel : texts.modelShowDrawing;
+    toggle.textContent = drawing ? "3D" : "2D";
+    toggle.setAttribute("aria-label", name);
+    toggle.title = name;
     figure.dataset["modelState"] = drawing ? "drawing" : "live";
     if (!drawing) draw();
     announce(drawing ? texts.modelDrawingShown : texts.modelModelShown);
   };
   toggle.addEventListener("click", () => showDrawing(!canvas.hidden));
-  bar.prepend(toggle);
   stage.after(bar);
 
   draw();
