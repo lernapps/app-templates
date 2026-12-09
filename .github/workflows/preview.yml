@@ -2,7 +2,8 @@ name: Preview
 
 # On main, the same bundle is published for good with the app publish action of lernapps/tooling (actions/app-publish):
 # at the repo's address, https://lernapps.net/app-templates/, with quiz/, explainer/, explainer-franzoesisch/ (the
-# explainer's example for a foreign language) and interactive/ below it, so that
+# explainer's example for a foreign language), explainer-biologie/ (its example with a 3D model) and interactive/ below
+# it, so that
 # the example apps of the templates stay to be seen after a merge. The previews below pr-preview/ stay.
 
 # A preview of the templates for every pull request, published like the preview of an app: the app preview action of
@@ -61,6 +62,10 @@ jobs:
               mkdir base-franzoesisch
               cp -r base/explainer/examples/franzoesisch/src base-franzoesisch/src
             fi
+            if [ -d base/explainer/examples/biologie/src ]; then
+              mkdir base-biologie
+              cp -r base/explainer/examples/biologie/src base-biologie/src
+            fi
           fi
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -87,12 +92,20 @@ jobs:
           if [ -d "$GITHUB_WORKSPACE/base-franzoesisch/src" ]; then base="$GITHUB_WORKSPACE/base-franzoesisch"; fi
           (cd explainer && rm -r src/app.yaml src/prozent src/components src/images && cp -r examples/franzoesisch/src/. src/ &&
             EXPLAINER_BASE="$base" npx vp build --outDir "$GITHUB_WORKSPACE/preview/explainer-franzoesisch")
+          # the explainer's example with a 3D model (explainer/examples/biologie), with its library, in place of the
+          # French example
+          base=""
+          if [ -d "$GITHUB_WORKSPACE/base-biologie/src" ]; then base="$GITHUB_WORKSPACE/base-biologie"; fi
+          (cd explainer && npm install --no-save --no-audit --no-fund three@0.187.0 &&
+            find src -mindepth 1 -maxdepth 1 ! -name main.ts -exec rm -r {} + && cp -r examples/biologie/src/. src/ &&
+            EXPLAINER_BASE="$base" npx vp build --outDir "$GITHUB_WORKSPACE/preview/explainer-biologie")
           {
             echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Templates</title></head><body><h1>Templates</h1><ul>'
             for template in quiz explainer interactive; do echo "<li><a href=\"$template/\">$template</a></li>"; done
             echo '<li><a href="explainer-franzoesisch/">explainer: example for a foreign language (French)</a></li>'
+            echo '<li><a href="explainer-biologie/">explainer: example with a 3D model (biology)</a></li>'
             # on a pull request: where the explainers list what it changes against its base
-            for built in explainer explainer-franzoesisch; do
+            for built in explainer explainer-franzoesisch explainer-biologie; do
               if [ -d "preview/$built/aenderungen" ]; then echo "<li><a href=\"$built/aenderungen/\">$built: changes of this pull request</a></li>"; fi
             done
             echo '</ul></body></html>'

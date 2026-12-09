@@ -1,5 +1,5 @@
-// Writes the sample 3D model of an animal cell (test/fixtures/explainer-biology/src/models/zelle.glb): a binary glTF
-// 2.0 file built from the basic shapes of three.js, one named node per part, so that the fixture and the tests need no
+// Writes the sample 3D model of an animal cell (explainer/examples/biologie/src/models/zelle.glb): a binary glTF
+// 2.0 file built from the basic shapes of three.js, one named node per part, so that the example and the tests need no
 // model of someone else (own work, CC0-1.0). Run it again after a change: `node scripts/cell-model.ts [file]`.
 import { writeFileSync } from "node:fs";
 import {
@@ -210,7 +210,7 @@ export function cellModel(): Uint8Array {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const file = process.argv[2] ?? "test/fixtures/explainer-biology/src/models/zelle.glb";
+  const file = process.argv[2] ?? "explainer/examples/biologie/src/models/zelle.glb";
   const bytes = cellModel();
   writeFileSync(file, bytes);
   console.log(`${file}: ${(bytes.length / 1000).toFixed(0)} kB`);

@@ -27,7 +27,7 @@ import { renderSite } from "../runtime/explainer/render.ts";
 import { bundleSingleHtml } from "../runtime/explainer/browser.ts";
 import { explainer } from "../runtime/explainer/plugin.ts";
 
-const fixture = join(import.meta.dirname, "fixtures/explainer-biology");
+const fixture = join(import.meta.dirname, "../explainer/examples/biologie/src");
 const repository = join(import.meta.dirname, "..");
 
 /** A GLB file of the JSON `json` and the binary chunk `bin`. */

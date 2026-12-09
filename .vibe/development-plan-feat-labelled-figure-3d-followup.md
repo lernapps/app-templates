@@ -48,6 +48,7 @@ Plan vom Orchestrator freigegeben (2026-12-08):
 - [x] Umschalten Zeichnung ↔ 3D (`data-model-state` drawing/live), Ansicht und ausgeblendete Teile bleiben, aria-live
 - [x] Tests: 30 Einheitstests; e2e (Knopf unter dem Bild, Höhe, Abstand der Marker, Umschalten ohne Neuladen); `lernapps check --pre-push` der Fixture grün
 - [x] arc42 dec-labelled-figure-3d ergänzt
+- [x] Beispiel statt Fixture (Mensch, 2026-12-09): `explainer/examples/biologie/src` (vorher test/fixtures/explainer-biology), eigener CI-Job `explainer-example-biologie`, in der Vorschau unter explainer-biologie/
 
 ### Completed
 *None yet*
