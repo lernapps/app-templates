@@ -41,9 +41,16 @@ If the address of this page names `bedarf=`, each section it names holds, severa
 
 The nucleus holds the genetic information. The mitochondria gain energy from food. The Golgi apparatus packs substances the cell gives off.
 
+Picture: A mitochondrion in section, a bean with a folded inner membrane. Caption: A mitochondrion
+
 - Exercise `energie` (below)
 
 Picture: An animal cell, upright, with cell membrane, nucleus, mitochondria, Golgi apparatus and endoplasmic reticulum. Caption: A tall image with a model; its legend stands beside it where there is room. Labels: 1 cell membrane, 2 nucleus, 3 mitochondrion, 4 Golgi apparatus, 5 endoplasmic reticulum
+
+The organelles compared:
+- Organelle | Structure | Task | Animal cell | Plant cell | Size | Special feature
+- endoplasmic reticulum | a system of membranes with channels and vesicles | protein biosynthesis and transport | present | present | varies | rough or smooth
+- mitochondrion | double membrane with folds | cellular respiration | present | present | 1 to 10 micrometres | genetic information of its own
 
 ### Exercise energie
 

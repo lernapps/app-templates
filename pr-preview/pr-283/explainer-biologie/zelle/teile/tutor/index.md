@@ -41,9 +41,16 @@ Nennt die Adresse dieser Seite `bedarf=`, gilt jeder Abschnitt, den sie nennt, m
 
 Der Zellkern enthält die Erbinformation. Die Mitochondrien gewinnen Energie aus der Nahrung. Der Golgi-Apparat verpackt Stoffe, die die Zelle abgibt.
 
+Bild: Ein Mitochondrium im Schnitt, eine Bohne mit gefalteter Innenhaut. Bildunterschrift: Ein Mitochondrium
+
 - Aufgabe `energie` (unten)
 
 Bild: Eine tierische Zelle, hochkant, mit Zellmembran, Zellkern, Mitochondrien, Golgi-Apparat und endoplasmatischem Retikulum. Bildunterschrift: Ein hohes Bild mit Modell; seine Legende steht daneben, wo Platz ist. Beschriftungen: 1 Zellmembran, 2 Zellkern, 3 Mitochondrium, 4 Golgi-Apparat, 5 Endoplasmatisches Retikulum
+
+Die Organellen im Vergleich:
+- Organell | Aufbau | Aufgabe | Tierzelle | Pflanzenzelle | Größe | Besonderheit
+- Endoplasmatisches Retikulum | Membransystem aus Kanälen und Bläschen | Proteinbiosynthese und Stofftransport | vorhanden | vorhanden | unterschiedlich | rau oder glatt
+- Mitochondrium | Doppelmembran mit Einstülpungen | Zellatmung | vorhanden | vorhanden | 1 bis 10 Mikrometer | eigene Erbinformation
 
 ### Aufgabe energie
 
