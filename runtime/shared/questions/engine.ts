@@ -12,6 +12,7 @@
 import { moveFocus } from "@lernapps/tooling/a11y";
 import { translator } from "@lernapps/tooling/i18n";
 import { textsIn } from "../languages.ts";
+import { resetOrdering, startOrdering } from "./order.ts";
 import { INCOMPLETE_MESSAGE, QUESTION_MESSAGES } from "./render.ts";
 import {
   hash,
@@ -40,12 +41,20 @@ export function readAnswer(question: Question, form: HTMLFormElement): Answer | 
       return checked[0] === undefined ? undefined : checked[0] === "true";
     case "number":
       return form.querySelector<HTMLInputElement>("input")?.value ?? "";
-    case "ordering":
-    case "matching": {
-      const key = question.type === "ordering" ? "item" : "left";
+    case "ordering": {
+      // the place of each entry is its place in the list the learner arranged; a list left as it was shown is no answer
+      const list = form.querySelector<HTMLElement>(".question-order");
+      if (list && list.dataset["arranged"] === undefined) return undefined;
       const answer: number[] = [];
-      for (const select of form.querySelectorAll<HTMLSelectElement>(`select[data-${key}]`)) {
-        answer[Number(select.dataset[key])] = select.value === "" ? -1 : Number(select.value);
+      form.querySelectorAll<HTMLElement>(".question-order > li[data-item]").forEach((entry, place) => {
+        answer[Number(entry.dataset["item"])] = place;
+      });
+      return answer;
+    }
+    case "matching": {
+      const answer: number[] = [];
+      for (const select of form.querySelectorAll<HTMLSelectElement>("select[data-left]")) {
+        answer[Number(select.dataset["left"])] = select.value === "" ? -1 : Number(select.value);
       }
       return answer;
     }
@@ -85,6 +94,26 @@ export interface StartQuestionOptions {
   onReveal?: () => void;
   /** How a text of the question that the feedback quotes becomes HTML (its formulas); plain text without it. */
   format?: (text: string) => string;
+}
+
+/**
+ * Makes the ordering list of a rendered question live (handle and buttons) and, with `again`, mixes it anew and
+ * unanswers it first, for a page that asks the same question in several runs (the self-assessment). Does nothing for
+ * another type of question. A wrong entry's mark goes when the learner moves it.
+ */
+export function startOrderingIn(item: HTMLElement, lang?: string, again = false): void {
+  const list = item.querySelector<HTMLElement>(".question-order");
+  const status = item.querySelector<HTMLElement>(".question-order-status");
+  if (!list || !status) return;
+  const t = translator(textsIn(QUESTION_MESSAGES, lang ?? "de"));
+  if (again) resetOrdering(list);
+  startOrdering(list, status, {
+    announce: (name, place, total) => t("orderPlace", { item: name, place, total }),
+    onMove: (entry) => {
+      entry.classList.remove("question-pair-wrong");
+      entry.querySelector(".question-order-wrong")?.remove();
+    },
+  });
 }
 
 /**
@@ -151,8 +180,13 @@ export function startQuestion(item: HTMLElement, question: Question, options: St
   let answered = false;
   let last: Answer | undefined;
 
-  // the choice of each entry: a pair's right entry, an item's place
-  const key = question.type === "ordering" ? "item" : "left";
+  // an ordering: the learner arranges the list, which always gives each place once
+  startOrderingIn(item, options.lang);
+  /** Unmarks an entry of an ordering that was marked wrong, e.g. after the learner moved it. */
+  const unmarkPlace = (entry: HTMLElement) => {
+    entry.classList.remove("question-pair-wrong");
+    entry.querySelector(".question-order-wrong")?.remove();
+  };
   /**
    * Marks the pairs of a matching answer, or the items of an ordering, that are wrong and says how many are right;
    * unmarks one on a change.
@@ -160,11 +194,21 @@ export function startQuestion(item: HTMLElement, question: Question, options: St
   const markPairs = (answer: Answer) => {
     const matched = matchedPairs(question, answer);
     if (matched.length === 0) return;
-    for (const select of form.querySelectorAll<HTMLSelectElement>(`select[data-${key}]`)) {
-      const wrong = matched[Number(select.dataset[key])] === false;
+    for (const select of form.querySelectorAll<HTMLSelectElement>("select[data-left]")) {
+      const wrong = matched[Number(select.dataset["left"])] === false;
       select.closest("li")?.classList.toggle("question-pair-wrong", wrong);
       if (wrong) select.setAttribute("aria-invalid", "true");
       else select.removeAttribute("aria-invalid");
+    }
+    for (const entry of form.querySelectorAll<HTMLElement>(".question-order > li[data-item]")) {
+      unmarkPlace(entry);
+      if (matched[Number(entry.dataset["item"])] !== false) continue;
+      // a mark for a screen reader, beside the ✗ that the stylesheet draws
+      const mark = doc.createElement("span");
+      mark.className = "question-order-wrong question-sr";
+      mark.textContent = ` (${t("placedWrong")})`;
+      entry.classList.add("question-pair-wrong");
+      entry.append(mark);
     }
     const right = matched.filter(Boolean).length;
     line(
@@ -175,7 +219,7 @@ export function startQuestion(item: HTMLElement, question: Question, options: St
   };
   form.addEventListener("change", (event) => {
     const select = event.target;
-    if (!(select instanceof HTMLSelectElement) || select.dataset[key] === undefined) return;
+    if (!(select instanceof HTMLSelectElement) || select.dataset["left"] === undefined) return;
     select.closest("li")?.classList.remove("question-pair-wrong");
     select.removeAttribute("aria-invalid");
   });
@@ -208,7 +252,9 @@ export function startQuestion(item: HTMLElement, question: Question, options: St
     const row = feedback.parentElement;
     row?.querySelector(".question-more-early")?.remove();
     if (more && row?.classList.contains("question-feedback-row") && feedback.textContent !== "") row.append(more);
-    for (const control of form.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select")) {
+    for (const control of form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement>(
+      "input, select, .question-order button",
+    )) {
       control.disabled = true;
     }
     check.hidden = true;

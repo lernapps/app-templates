@@ -47,7 +47,7 @@ test.describe("with JavaScript", () => {
       }
       await expect(exercise(page, item).getByRole("button", { name: messages.check })).toBeHidden();
       await expect(exercise(page, item).locator(".question-next")).toHaveCount(0);
-      for (const control of await exercise(page, item).locator("input, select").all()) {
+      for (const control of await exercise(page, item).locator("input, select, .question-order button").all()) {
         await expect(control).toBeDisabled();
       }
     });
@@ -95,7 +95,7 @@ test.describe("without JavaScript", () => {
     test(`${item.id} (${item.type}): the question reads, its solution opens`, async ({ page }) => {
       await page.goto("./");
       await expect(exercise(page, item).locator("legend")).toHaveText(item.text);
-      await expect(exercise(page, item).locator("input, select").first()).toBeVisible();
+      await expect(exercise(page, item).locator("input, select, .question-order > li").first()).toBeVisible();
       await expect(exercise(page, item).getByRole("button", { name: messages.check })).toBeHidden();
       await expect(exercise(page, item).locator(".question-reveal")).toBeHidden();
       const details = solution(page, item);

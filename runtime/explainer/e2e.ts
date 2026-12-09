@@ -1251,7 +1251,7 @@ async function wrongThenSolution(page: Page, exercise: string, question: Questio
     .toBe(squash(reason));
   await expectFeedbackInView(page, question);
   await expect(item.locator(".question-reveal"), `${exercise}: no solution after a wrong answer`).toBeHidden();
-  await expect(item.locator("input, select").first(), `${exercise}: another try`).toBeEnabled();
+  await expect(item.locator("input, select, .question-order button").first(), `${exercise}: another try`).toBeEnabled();
   await item.getByRole("button", { name: questionMessagesIn("de").showSolution }).click();
   await expect(item.locator(".question-reveal"), `${exercise}: the solution on Lösung zeigen`).toBeVisible();
   await expect(item.locator(".question-reveal")).toBeFocused();
