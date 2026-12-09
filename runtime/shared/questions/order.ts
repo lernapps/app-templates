@@ -61,6 +61,12 @@ export function startOrdering(list: HTMLElement, status: HTMLElement, options: O
     entry.classList.add("question-order-moved");
   };
 
+  /** The list counts as answered once the learner moved an entry: the order shown first is never the right one. */
+  const arranged = (entry: HTMLElement) => {
+    list.dataset["arranged"] = "";
+    options.onMove?.(entry);
+  };
+
   /** Moves `entry` to the place `to` (from 0), by any of the controls. */
   const move = (entry: HTMLElement, to: number) => {
     const all = entries();
@@ -72,7 +78,7 @@ export function startOrdering(list: HTMLElement, status: HTMLElement, options: O
     refresh();
     tell(entry);
     flash(entry);
-    options.onMove?.(entry);
+    arranged(entry);
   };
 
   list.addEventListener("click", (event) => {
@@ -148,7 +154,7 @@ export function startOrdering(list: HTMLElement, status: HTMLElement, options: O
     }
     if (moved) {
       refresh();
-      options.onMove?.(dragged);
+      arranged(dragged);
     }
   });
 

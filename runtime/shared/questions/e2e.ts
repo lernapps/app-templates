@@ -36,7 +36,12 @@ export async function giveAnswer(page: Page, item: Question, answer: Answer): Pr
       break;
     case "ordering": {
       if (typeof answer !== "object") throw new Error(`${item.id}: an ordering answer is a list`);
-      // arranges the list as a learner does, with the buttons: each entry up to its place, the first place first
+      // arranges the list as a learner does, with the buttons: each entry up to its place, the first place first; a list
+      // left as shown is no answer, so an arrangement that is the shown order takes one move down and up
+      const shown = await form.locator(".question-order > li").first().getAttribute("data-item");
+      const wiggle = form.locator(`.question-order > li[data-item="${shown}"]`);
+      await wiggle.locator('[data-move="1"]').click();
+      await wiggle.locator('[data-move="-1"]').click();
       for (let place = 0; place < answer.length; place++) {
         const entry = form.locator(`.question-order > li[data-item="${answer.indexOf(place)}"]`);
         const up = entry.locator('[data-move="-1"]');

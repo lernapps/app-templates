@@ -40,7 +40,9 @@ export function readAnswer(question: Question, form: HTMLFormElement): Answer | 
     case "number":
       return form.querySelector<HTMLInputElement>("input")?.value ?? "";
     case "ordering": {
-      // the place of each entry is its place in the list the learner arranged
+      // the place of each entry is its place in the list the learner arranged; a list left as it was shown is no answer
+      const list = form.querySelector<HTMLElement>(".question-order");
+      if (list && list.dataset["arranged"] === undefined) return undefined;
       const answer: number[] = [];
       form.querySelectorAll<HTMLElement>(".question-order > li[data-item]").forEach((entry, place) => {
         answer[Number(entry.dataset["item"])] = place;
