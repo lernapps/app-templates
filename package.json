@@ -140,7 +140,7 @@
     "@types/three": "0.187.0",
     "three": "0.187.0",
     "typescript": "6.0.3",
-    "vite-plus": "1.4.0",
+    "vite-plus": "1.5.1",
     "vue-tsc": "3.3.14"
   },
   "peerDependencies": {
@@ -148,7 +148,7 @@
     "@lernapps/tooling": "*",
     "playwright": "*",
     "three": "0.187.0",
-    "vite-plus": "1.4.0"
+    "vite-plus": "1.5.1"
   },
   "peerDependenciesMeta": {
     "@duckdb/duckdb-wasm": {
