@@ -151,6 +151,14 @@ Die Kerntypen hat E01 vorgeschlagen und der Orchestrator bestätigt:
   am Verb.
 - **Absurde Sätze:** Jedes Verb nennt im Lexikon die Sachgruppen seines Subjekts. Ein Subjekt außerhalb davon ergibt
   einen absurden Satz, mit der Rate `absurd` (Standard 0,15), am Satz markiert. Heikle Sachgruppen gibt es nicht.
+- **Wortlisten sind Daten, nicht Code:** je Liste `src/data/<name>.yaml` (`nomen`, `verben`, `adjektive`, `adverbien`,
+  `praepositionen`, `konjunktionen`), dazu `bauplaene.yaml` und `meldungen.yaml` (Texte und `reason`-Vorlagen als
+  `{ id, text }` mit Platzhaltern). Die Blöcke reichen sie als Props durch (`nomen: { data: nomen }`), dazu
+  `auswahl: [<ids der Baupläne>]`. Grund: Props zählen nicht zum 20-kB-Budget, und Nutzer ergänzen Wörter in YAML.
+- **API mit Lexikon als Argument:** `baue(bauplan, seed, lexikon)`, `formen(wort, lexikon)`,
+  `falsch(satz, merkmal, seed, lexikon)`; `Lexikon = { nomen, verben, adjektive, adverbien, praepositionen,
+  konjunktionen }`. Im Code bleibt nur Logik: Regeln für Formen und Kongruenz, Tabellen von Artikel, Adjektivendung
+  und Pronomen, Zufallsgenerator.
 - **Formen werden berechnet.** Ein Eintrag speichert nur Ausnahmen (Plural, Genitivendung, n-Deklination, Umlaut,
   unregelmäßige Steigerung).
 
