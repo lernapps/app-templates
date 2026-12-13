@@ -911,8 +911,8 @@ exercise components already have.
 The text is a prop of the block, a learner text like every other, so it has a language and the build checks it: one
 text line for each line of the edition, a blank line between stanzas or paragraphs. Line numbers count those lines,
 every n-th shown (5 by default), so "Z. 12" is the same on every screen; a long line wraps with a hanging indent and keeps
-its number. Without JavaScript the page shows the text as paragraphs with line breaks. A text as a file with its own
-credit is later work. A mark is a run of words, snapped to word boundaries, of one category that the content names,
+its number. Without JavaScript the page shows the text as paragraphs with line breaks. A longer text may be a file
+(`dec-annotated-text-file`). A mark is a run of words, snapped to word boundaries, of one category that the content names,
 shown by its colour, its underline and a short label (`qg-accessibility`). The learner selects with the pointer, a
 finger or the keyboard (arrow keys, Shift to extend, a number key to mark). The controls sit in a bar at the bottom of
 the screen, so that nobody scrolls back to the top to mark.
@@ -945,6 +945,33 @@ title: A general annotated text building block in the runtime, with a marking ex
 status: accepted
 date: 2026-12-13
 addresses: con-component-rules, con-storage-quota, con-no-request-before-click, qg-privacy, qg-checkable, qg-accessibility, qg-explainer-readable-without-js
+:::
+```
+
+## A Long Text May Be a Markdown File with Its Credit in the Front Matter
+
+A poem or a story in a block's YAML is hard to read and edit, and a text that a reader and its exercises both show would
+stand there twice. The credit of a text (author, source, licence) belongs to the text, as an image's belongs to the image
+(`dec-image-credit-author`), and a text that someone else wrote needs it. So a text may be a file `src/texts/<name>.md`:
+YAML front matter with `source` and `licence` (as SPDX writes it, or gemeinfrei, with the author when the licence asks for
+it) and optional `title`, `author` and `year`, then the text. A block names it where a text goes, `{ file: <name> }`, and the
+build replaces the reference by what it gives, before the props are checked against the component: the text, the text with
+its line breaks as Markdown (`as: markdown`, the default of `nojs`), or the credit as one line in each language of the app
+(`as: credit`). The component needs to know nothing of files; the annotated text shows a credit it is given below the text.
+
+The build fails for a reference to a file that does not exist, a front matter without source or licence, a licence that is no
+SPDX identifier or asks for an author that is missing, an empty text and a file that no block names, as for a data file
+(`explainer-unused-data`). A file with problems stands in with no text, so that only its own problems are reported. Rejected:
+a prop that takes a path (it would need a loader in every component, and the build could not check it); the credit in the
+block next to the text (it would not travel with the text to the other blocks that use it); a front matter per page.
+
+```arc42
+:::decision
+id: dec-annotated-text-file
+title: A long text may be a Markdown file in src/texts/ with its credit in the front matter
+status: accepted
+date: 2026-12-13
+addresses: con-component-rules, qg-checkable, qg-understandable
 :::
 ```
 

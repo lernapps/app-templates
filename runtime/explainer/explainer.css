@@ -4699,6 +4699,7 @@ dialog.explainer-read-aloud-dialog::backdrop {
   --at-look-4-bg: #e2dcf7;
   --at-look-4-fg: #4b3a9e;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
 }
 @media (prefers-color-scheme: dark) {
@@ -4823,9 +4824,11 @@ dialog.explainer-read-aloud-dialog::backdrop {
   left: -9999px;
   user-select: none;
 }
+.annotated-text .at-credit,
 .annotated-text .at-hint,
 .annotated-text .at-count,
 .annotated-text .at-info {
+  overflow-wrap: anywhere;
   margin: 0;
   color: var(--page-muted);
   font-size: 0.85rem;

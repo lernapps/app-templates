@@ -25,11 +25,21 @@ defineProps<{
   }[];
   /** A line number stands at every n-th line, 5 when not given. */
   numberEvery?: number;
+  /** Where the text comes from and its licence, one line below the text. */
+  credit?: string;
   /** The page's language, which the explainer gives. */
   lang: string;
 }>();
 </script>
 
 <template>
-  <AnnotatedText :id="id" :name="name" :text="text" :categories="categories" :number-every="numberEvery" :lang="lang" />
+  <AnnotatedText
+    :id="id"
+    :name="name"
+    :text="text"
+    :categories="categories"
+    :number-every="numberEvery"
+    :credit="credit"
+    :lang="lang"
+  />
 </template>
