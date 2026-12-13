@@ -84,7 +84,7 @@ Lösung.
 
 ## Daten und Generator
 
-- Wortliste `wortschatz.ts`. Jeder Eintrag: das Wort, bei Nomen der Artikel, seine Bedeutungen (je eine kurze
+- Wortliste `Wortschatz.ts`. Jeder Eintrag: das Wort, bei Nomen der Artikel, seine Bedeutungen (je eine kurze
   Erklärung und Beispielsätze mit Lücke) und zu jeder Bedeutung Synonyme, Gegenwörter, Oberbegriff und Unterbegriffe.
   Optional die Wortfamilie und der Steckbrief.
 - Die Einträge sind kuratiert. Der Generator erfindet keine Beziehung. Er wählt nur aus.
@@ -94,13 +94,13 @@ Lösung.
 - Beziehungen sind symmetrisch gespeichert oder werden beim Laden gespiegelt: Ist A Synonym von B, ist B Synonym von A.
 - Ein Steckbrieffeld kommt nur in die Liste, wenn es belegt ist. Wörter mit umstrittener Herkunft bleiben draußen.
 - Beispielsätze sind meist alltagsnah, ab und zu absurd. Keine abwertenden Wörter gegen echte Gruppen.
-- E06 zieht Wortfamilien aus `wortfamilien.ts` (Stämme, Ableitungen, Zusammensetzungen). Siehe „Offene Punkte“.
+- E06 zieht Wortfamilien aus `Wortfamilien.ts` (Stämme, Ableitungen, Zusammensetzungen). Siehe „Offene Punkte“.
 
 ## Dateien
 
 - `src/components/Wortnetz.vue` mit `Wortnetz.test.ts`.
 - `src/components/Wortnetz.ts`: `generate`, `check`, `solution`, `wrong`, `reason`, `unanswered`, `describe`, `about`.
-  Das Issue E07 nennt das Modul `wortnetz.ts`; die Runtime verlangt den Namen der Komponente, also `Wortnetz.ts`.
+  Das Issue E07 nennt das Modul `Wortnetz.ts`; die Runtime verlangt den Namen der Komponente, also `Wortnetz.ts`.
 - `src/components/wortschatz.ts`: die Wortliste. Ein Explainer ergänzt Einträge und Felder, er ändert keine
   bestehenden.
 
@@ -113,9 +113,9 @@ Kernmodi bleiben. Ändert sich das Konzept, ändert man diese Beschreibung.
 
 ## Offene Punkte
 
-1. **Zwei Wortlisten (E06).** E06 legt Wortfamilien in `wortfamilien.ts`, der Kern in `wortschatz.ts` (Feld
-   Wortfamilie). Die Verbindung `wortfamilie` braucht eine Quelle. Vorschlag: `wortschatz.ts` verweist auf den Stamm,
-   `wortfamilien.ts` hält die Familie. Zu klären vor dem Bau von E06.
+1. **Zwei Wortlisten (E06).** E06 legt Wortfamilien in `Wortfamilien.ts`, der Kern in `Wortschatz.ts` (Feld
+   Wortfamilie). Die Verbindung `wortfamilie` braucht eine Quelle. Vorschlag: `Wortschatz.ts` verweist auf den Stamm,
+   `Wortfamilien.ts` hält die Familie. Zu klären vor dem Bau von E06.
 2. **Modus `bauen` passt schlecht ins Netz.** Er steckt Bausteine zusammen und hat kein Kernwort mit Kandidaten.
    Vielleicht gehört er in eine eigene Komponente von E06. Er ist als Erweiterung angemeldet; er darf den Kern nicht
    ändern.

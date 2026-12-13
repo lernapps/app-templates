@@ -132,7 +132,7 @@ Daten-Erweiterungen ohne neuen Modus: Figuren aus Märchen und Fabel (E15), aus 
   bis drei falschen Angeboten, Figuren mit `haupt` oder `neben`.
 - **Bauplan einer Figur:** Name, Haupt- oder Nebenfigur, Textstellen mit `feld`. Stellen zum Erschließen tragen eine
   Liste passender Eigenschaftswörter. Urteile tragen die Liste der Stellen, die sie belegen.
-- **`geschichtenbaukasten.ts`** (E14, eigenes Modul, kein gemeinsames Konzept): Wortlisten für Figuren (Tiere, Dinge,
+- **`Geschichtenbaukasten.ts`** (E14, eigenes Modul, kein gemeinsames Konzept): Wortlisten für Figuren (Tiere, Dinge,
   Kinder mit erfundenen Namen), Orte, Zeiten, Wünsche, Hindernisse, Lösungen. `baue(bauplan, seed)` liefert eine kurze
   Geschichte mit allen Lösungsangaben.
 - Regeln:
@@ -178,7 +178,7 @@ umbauen. Ändert sich das Konzept, ändert man diese Beschreibung.
 6. **`absicht`:** E09 nennt keine Auswahl von Absichten, E31 fünf. Eine gemeinsame Liste festlegen, die beide tragen.
 7. **Höhepunkt in Kurzgeschichten.** Eine Kurzgeschichte hat oft einen Wendepunkt und ein offenes Ende, keinen klaren
    Höhepunkt. E22 und E31 sollten „Höhepunkt markieren“ dort ausschalten. Fachlich prüfen.
-8. **Generator und feste Texte.** `generate` braucht einen Bauplan. In E14 liefert ihn `geschichtenbaukasten.ts`, in den
+8. **Generator und feste Texte.** `generate` braucht einen Bauplan. In E14 liefert ihn `Geschichtenbaukasten.ts`, in den
    übrigen Apps die festen Daten. Festlegen, dass die Komponente beide Quellen über dieselbe Form des Bauplans annimmt.
 9. **Größe.** Die Runtime erlaubt höchstens 20 kB gzip je Komponente. Prüfen, ob ein großer Vorrat im Code das sprengt;
    sonst den Vorrat als Props im Block geben.

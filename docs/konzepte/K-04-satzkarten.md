@@ -132,9 +132,9 @@ Die Aufgabe entsteht in `generate(seed, props)` aus einem Bauplan des Satzbaukas
 
 - `src/components/SatzKarten.vue` mit `SatzKarten.test.ts`.
 - `src/components/SatzKarten.ts`: `generate`, `check`, `solution`, `wrong`, `reason`, `unanswered`, `describe`,
-  `about`. Verteilt nach `modus`. Vorschlag: je Modus ein Hilfsmodul `satzkarten-<modus>.ts`, damit E04, E17 und E18
+  `about`. Verteilt nach `modus`. Vorschlag: je Modus ein Hilfsmodul `SatzKarten<Modus>.ts`, damit E04, E17 und E18
   einen Modus ergänzen, ohne den Kern zu ändern.
-- Braucht `src/components/satzbaukasten.ts` (K-15).
+- Braucht `src/components/Satzbaukasten.ts` (K-15).
 - Die Wortproben von K-03 sind eine eigene Komponente: `WortProbe`.
 
 ## Bauen und Kopieren

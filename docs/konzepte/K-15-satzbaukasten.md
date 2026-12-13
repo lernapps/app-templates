@@ -95,7 +95,7 @@ Das Modul hat keine Modi. Es hat Teile. Kern ist, was E01 baut; Erweiterungen si
 | E02 | drei Satzarten; Objekte und Adverbiale; Adjektiv-, Genitiv-, Präpositionalattribut; Satzreihe, Satzgefüge, Relativsatz direkt nach dem Nomen | je Bauplan: erlaubte Stellungen der Karten (für umstellen und erweitern) |
 | E03 | Zeitform mit Zeitangabe; Perfekt, Plusquamperfekt, Futur I und II; Satzgefüge mit nachdem, als, während, bevor und festem Zeitverhältnis; Fehlertexte im Präteritum mit Sprung ins Präsens | Zeitangaben mit Platz auf dem Zeitstrahl (K-12); Verben mit schwankendem Hilfsverb (liegen, sitzen, stehen) markiert und ausgelassen |
 | E04 | Satzarten; wörtliche Rede mit Redeverb und Begleitsatz vorn, hinten, in der Mitte; Aufzählung mit und ohne „und“, „oder“; Satzreihe; Satzgefüge mit Nebensatz vorn, hinten, in der Mitte; Fehlertexte | Lücken: Zeichen muss, darf, keins |
-| E06 | Nominalisierung nach Artikel; „das“ als Artikel, Demonstrativ- und Relativpronomen; „dass“ nach Verben des Sagens und Denkens; Satz in Kleinbuchstaben für die Großschreibung; Fehlertexte mit Fehlern bekannter Art | Lücke für ein Wort aus `wortfamilien.ts` |
+| E06 | Nominalisierung nach Artikel; „das“ als Artikel, Demonstrativ- und Relativpronomen; „dass“ nach Verben des Sagens und Denkens; Satz in Kleinbuchstaben für die Großschreibung; Fehlertexte mit Fehlern bekannter Art | Lücke für ein Wort aus `Wortfamilien.ts` |
 | E17 | Adverbialsätze, Subjekt- und Objektsätze, Infinitiv- und Partizipgruppen, Passiv, Modalverben, Konjunktiv II, indirekte Rede | Feld je Karte (`vorfeld`, `linkeKlammer`, `mittelfeld`, `rechteKlammer`, `nachfeld`), auch im Nebensatz; Konjunktiv I und II in den Verblisten; alle richtigen Fassungen eines Umbaus |
 | E18 | Apposition und nachgestellte Erläuterung (gleicher Fall wie das Bezugswort, das liefert der Kern); Infinitiv- und Partizipgruppen mit Pflicht- oder Kann-Komma; Nominalisierungen mit Signalwörtern; Wortverbindungen in verschiedenen Verbformen | Einschub-Bezug je Karte; je Wort Schreibung muss oder darf (groß/klein, getrennt/zusammen) |
 
@@ -118,12 +118,12 @@ Das Modul hat keine Modi. Es hat Teile. Kern ist, was E01 baut; Erweiterungen si
 
 ## Dateien
 
-- `src/components/satzbaukasten.ts`: Kernlogik (`baue`, `formen`, `falsch`, Zufallsgenerator, Typen `Bauplan`,
+- `src/components/Satzbaukasten.ts`: Kernlogik (`baue`, `formen`, `falsch`, Zufallsgenerator, Typen `Bauplan`,
   `Satz`, `Karte`, `Wort`). Es liegt unter `src/components/`, weil Komponenten nur von dort importieren dürfen.
 - `src/components/satzbaukasten.test.ts`: der Test mit 1000 Seeds je Bauplan.
-- Wortlisten und Baupläne in eigenen Dateien neben dem Kern (Vorschlag: `satzbaukasten-woerter.ts`,
-  `satzbaukasten-plaene-<explainer>.ts`), damit ein Nutzer ergänzt, ohne die Kerndatei anzufassen.
-- Verwandte, aber getrennte Module der Nutzer: `wortfamilien.ts` (E06), `schreibfaelle.ts` (E18), `stil.ts` (E26).
+- Wortlisten und Baupläne in eigenen Dateien neben dem Kern (Vorschlag: `SatzbaukastenWoerter.ts`,
+  `SatzbaukastenPlaene<Explainer>.ts`), damit ein Nutzer ergänzt, ohne die Kerndatei anzufassen.
+- Verwandte, aber getrennte Module der Nutzer: `Wortfamilien.ts` (E06), `Schreibfaelle.ts` (E18), `Stil.ts` (E26).
 
 ## Bauen und Kopieren
 

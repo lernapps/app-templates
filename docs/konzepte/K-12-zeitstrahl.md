@@ -112,7 +112,7 @@ Die feste Tabelle in `check`:
 - `src/components/Zeitstrahl.vue` mit `Zeitstrahl.test.ts`.
 - `src/components/Zeitstrahl.ts`: `generate`, `check`, `solution`, `wrong`, `reason`, `unanswered`, `describe`,
   `about`, dazu die Tabelle der Plätze.
-- Braucht `src/components/satzbaukasten.ts` (K-15). Die `Verbtabelle` in E03 ist eine eigene Komponente, kein Teil
+- Braucht `src/components/Satzbaukasten.ts` (K-15). Die `Verbtabelle` in E03 ist eine eigene Komponente, kein Teil
   des Konzepts.
 
 ## Bauen und Kopieren

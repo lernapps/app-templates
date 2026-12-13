@@ -76,7 +76,7 @@ Alle Erweiterungen sind Daten. Keine baut die Komponente um.
 
 ## Daten und Generator
 
-Datei `schreibformen.ts` (Vorschlag für den Namen). Je Schreibform:
+Datei `Schreibformen.ts` (Vorschlag für den Namen). Je Schreibform:
 
 - `id`, Name, Checkliste (Fragen wie bei K-02: Kennung, Text, Kapitel, Hinweis).
 - Aufträge: Anlass, Adressat, Ziel (informieren, anleiten, um etwas bitten, unterhalten, überzeugen), Schreibform. Optional `beschriftung` je Station und `planWerkzeug` (siehe Offene Punkte).

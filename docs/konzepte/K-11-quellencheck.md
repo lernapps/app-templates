@@ -70,7 +70,7 @@ Props: welche Fragen aktiv sind (für die wachsende Checkliste), welche Quellent
 
 ## Daten und Generator
 
-Modul `quellenbaukasten.ts`, gehört zum Konzept. `baue(bauplan, seed)` liefert eine Quelle mit allen Lösungsangaben.
+Modul `Quellenbaukasten.ts`, gehört zum Konzept. `baue(bauplan, seed)` liefert eine Quelle mit allen Lösungsangaben.
 
 - **Bauplan:** `{ typ, thema, zeitkritisch, wer, wann, wozu, belege }`.
 - **Wortlisten:** erfundene Anbieter, Personen mit und ohne Fachbezug, Themen mit Zeitbezug, Werbesätze, Belege, Zweck-Signale (Kaufknopf, Meinungssätze, Witz).

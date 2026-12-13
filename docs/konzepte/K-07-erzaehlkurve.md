@@ -81,7 +81,7 @@ Eine Geschichte ist: `{ id, titel, abschnitte, folgen?, fehlt?, wendepunkt?, bau
 - `bauform`: Standard die vier Grundzonen. Eine Bauform darf Beschriftungen ergänzen und eine Zone in Teile unterteilen (Drama).
 - `zonen`-Prop: Standard die vier Zonen; Nutzer ergänzen Beschriftungen.
 
-Generiert werden kurze Geschichten aus einem Bauplan (in E11 das eigene Modul `erzaehlbaukasten.ts`): Figur, Ort, Zeit (Einleitung), Problem, zwei bis drei Steigerungen (Spannungsaufbau), Entscheidung (Höhepunkt), Lösung (Schluss). Jedes Glied liefert einen Abschnitt im Präteritum und kennt seine Zone. So weiß der Generator die Lösung, bevor er mischt. Fest sind Geschichten, die als Ganzes stimmen müssen: Spannungsmittel in echten Texten, Kurzgeschichten, Novellen, Dramen.
+Generiert werden kurze Geschichten aus einem Bauplan (in E11 das eigene Modul `Erzaehlbaukasten.ts`): Figur, Ort, Zeit (Einleitung), Problem, zwei bis drei Steigerungen (Spannungsaufbau), Entscheidung (Höhepunkt), Lösung (Schluss). Jedes Glied liefert einen Abschnitt im Präteritum und kennt seine Zone. So weiß der Generator die Lösung, bevor er mischt. Fest sind Geschichten, die als Ganzes stimmen müssen: Spannungsmittel in echten Texten, Kurzgeschichten, Novellen, Dramen.
 
 Regeln der Daten:
 

@@ -66,7 +66,7 @@ Mockup: [mockups/K-10-argumentbaukasten.html](mockups/K-10-argumentbaukasten.htm
 
 ## Daten und Generator
 
-Datei `streitfragen.ts`:
+Datei `Streitfragen.ts`:
 
 - **Streitfrage:** `{ id, frage, these: { pro, contra }, bausteine }`.
 - **Baustein:** `{ id, text, typ, seite, argumentId, art?, gewicht?, quelle? }`.
@@ -107,5 +107,5 @@ Wer den Argumentationsbaukasten zuerst braucht, baut ihn nach dieser Beschreibun
 4. **Andere Beschriftung der Waage.** E08 legt im Kapitel zu Konflikten die Anliegen zweier Menschen auf die Waage, E09 „hat gefallen“ und „weniger“. Vorschlag: Prop `seiten` beschriftet die Schalen; die Werte bleiben `pro` und `contra`. Zu entscheiden, ob die Konfliktwaage den Baukasten überhaupt nutzt; laut E08 sind Konflikte feste Aufgaben.
 5. **Zirkel als Fehler.** E23 übt Begründungen, die nur die These wiederholen („Hausaufgaben sind schlecht, weil sie nicht gut sind“). Vorschlag: Störer-Art `zirkel`, oder `behauptung-ohne-grund` nutzen. Zu entscheiden.
 6. **`dialektik` braucht die eigene Seite.** Sanduhr und Reißverschluss hängen davon ab, welche Seite das Kind vertritt. Die Aufgabe muss `eigeneSeite` tragen. Offen ist, ob der Reißverschluss mit Pro oder Contra beginnt; Vorschlag: mit der Gegenseite, damit die eigene Seite zuletzt steht.
-7. **Name des Logikmoduls.** Der alte Vertrag schreibt `argumentbaukasten.ts`, die Runtime verlangt `Argumentbaukasten.ts`. Vorschlag: Runtime-Name.
+7. **Name des Logikmoduls.** Der alte Vertrag schreibt `Argumentbaukasten.ts`, die Runtime verlangt `Argumentbaukasten.ts`. Vorschlag: Runtime-Name.
 8. **Plan-Werkzeug im Schreibfahrplan.** E08 und E29 lassen den Baukasten an Station 2 „sich öffnen“. Das gehört zu K-01, Offener Punkt 2.

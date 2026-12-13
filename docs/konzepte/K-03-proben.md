@@ -12,7 +12,7 @@ Konjugationsprobe, Steigerungsprobe, Verlängern und ihre Erweiterungen) fragen 
 
 ## Wer es nutzt
 
-- **E02 Sätze bauen** (`lernapps/apps#1478`), baut zuerst: die vier Satzproben in `SatzKarten`, dazu `WortProbe`
+- **E02 Sätze bauen** (`lernapps/apps#1478`): die vier Satzproben in `SatzKarten` (baut sie zuerst), dazu `WortProbe` (Kopie aus E01, das sie zuerst baut)
   mit der Konjugationsprobe, um das Prädikat zu finden.
 - **E01 Wortarten** (`lernapps/apps#1477`): Artikel-, Konjugations- und Steigerungsprobe für die Wortarten; ergänzt
   die Beugeprobe und die Frageprobe nach dem Fall.
@@ -55,7 +55,7 @@ Modus. Die Aufgabe ist immer: ein Wort in seinem Satz und die Probe, die es befr
 | `verlaengern` | Kern (E02) | ein Wort mit Lücke am Ende (b/p, d/t, g/k) | die verlängerte Form; Schluss: der Buchstabe | verlängerte Form und Buchstabe aus der Wortliste | „‚Hunde‘: Jetzt hörst du das d. Also ‚Hund‘.“ |
 | `beugen` | Erweiterung E01 | ein Wort im Satz (Adjektiv oder Adverb) | das Wort gebeugt zwischen Artikel und Nomen, oder „geht nicht“; Schluss: Adjektiv oder Adverb | gebeugte Form aus `formen(wort)` | „‚Heute‘ lässt sich nicht zwischen ‚der‘ und ‚Tag‘ stellen und beugen. Es ist ein Adverb.“ |
 | `fall` | Erweiterung E01 | eine Nominalgruppe im Satz | die Frage („Wer oder was?“, „Wessen?“, „Wem?“, „Wen oder was?“) mit der Antwort aus dem Satz; Schluss: der Fall | Kasus aus dem Satz | „Frag: Wem schenkt der Pinguin etwas? Dem Kaktus. Das ist der Dativ.“ |
-| `ableiten` | Erweiterung E06 | ein Wort mit Lücke an ä/e oder äu/eu | ein verwandtes Wort mit a oder au, oder „keins“; Schluss: der Buchstabe | verwandte Form aus `wortfamilien.ts` | „‚Bäume‘ kommt von ‚Baum‘. Also äu.“ |
+| `ableiten` | Erweiterung E06 | ein Wort mit Lücke an ä/e oder äu/eu | ein verwandtes Wort mit a oder au, oder „keins“; Schluss: der Buchstabe | verwandte Form aus `Wortfamilien.ts` | „‚Bäume‘ kommt von ‚Baum‘. Also äu.“ |
 | `ersetzen-das` | Erweiterung E06 | ein Satz mit Lücke bei „das“ oder „dass“ | ob „dieses“ oder „welches“ passt; Schluss: „das“ oder „dass“ | aus dem Bauplan (Artikel, Pronomen oder Konjunktion) | „‚Ich weiß, dieses Sofa …‘ passt nicht. Also ‚dass‘.“ |
 
 Hinweise zu den Modi:
@@ -88,7 +88,7 @@ Wörter bilden ein Satzglied), `ersetzen` (welche Rolle hat die Karte), `weglass
 - `artikel`, `konjugation`, `steigerung`, `beugen`, `fall` lesen alles aus dem `Satz` und aus `formen(wort)`.
   Ablenker liefert `falsch(satz, merkmal, seed)`.
 - `verlaengern` und `ableiten` brauchen echte Wörter mit ihrer verwandten Form. Sie lassen sich nicht frei bilden.
-  Die Quelle ist eine kuratierte Liste (bei E06 `wortfamilien.ts`): Wort, Stelle der Lücke, Buchstabe, verwandte
+  Die Quelle ist eine kuratierte Liste (bei E06 `Wortfamilien.ts`): Wort, Stelle der Lücke, Buchstabe, verwandte
   Form. Jedes Wort ist am Amtlichen Wörterverzeichnis geprüft.
 - `ersetzen-das` braucht Baupläne, in denen „das“ als Artikel, Demonstrativpronomen oder Relativpronomen steht, und
   Baupläne mit „dass“ nach Verben des Sagens und Denkens (E06).
@@ -101,9 +101,9 @@ Wörter bilden ein Satzglied), `ersetzen` (welche Rolle hat die Karte), `weglass
 
 - `src/components/WortProbe.vue` mit `WortProbe.test.ts`.
 - `src/components/WortProbe.ts`: `generate`, `check`, `solution`, `wrong`, `reason`, `unanswered`, `describe`,
-  `about`. Eine Funktion je Probe; neue Proben kommen als neue Funktion dazu (Vorschlag: `wortprobe-<probe>.ts`
+  `about`. Eine Funktion je Probe; neue Proben kommen als neue Funktion dazu (Vorschlag: `WortProbe<Probe>.ts`
   neben dem Logikmodul, damit Erweiterungen keine Zeile des Kerns ändern).
-- Braucht `src/components/satzbaukasten.ts` (K-15). E06 bringt `src/components/wortfamilien.ts` mit.
+- Braucht `src/components/Satzbaukasten.ts` (K-15). E06 bringt `src/components/wortfamilien.ts` mit.
 - Die Satzproben stecken in `src/components/SatzKarten.vue` und `SatzKarten.ts` (K-04).
 
 ## Bauen und Kopieren
@@ -116,7 +116,7 @@ und die vier Kernproben bleiben, wie sie hier stehen. Ändert sich das Konzept, 
 ## Offene Punkte
 
 1. **Quelle für `check`.** Der Kern sagt: `check` vergleicht mit `formen(wort)` aus dem Satzbaukasten. `verlaengern`
-   und `ableiten` brauchen aber Wörter aus einer kuratierten Liste (E06: `wortfamilien.ts`), die der Satzbaukasten
+   und `ableiten` brauchen aber Wörter aus einer kuratierten Liste (E06: `Wortfamilien.ts`), die der Satzbaukasten
    nicht kennt. Vorschlag: `check` liest je Probe aus der Quelle, die die Aufgabe trägt; die Lösung steckt immer in
    der Aufgabe. Zu klären, bevor E06 baut.
 2. **Schluss jenseits der Wortart.** Der Kern kennt als Schluss „Wortart oder Schreibung“. `fall` schließt auf den

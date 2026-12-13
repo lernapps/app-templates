@@ -99,8 +99,8 @@ Mitte, also gerader Stufenzahl mit zwei Seiten, 0).
 
 - `src/components/Regler.vue` mit `Regler.test.ts`.
 - `src/components/Regler.ts`: `generate`, `check`, `solution`, `wrong`, `reason`, `unanswered`, `describe`, `about`.
-  Das Issue E07 nennt das Modul `regler.ts`; die Runtime verlangt den Namen der Komponente, also `Regler.ts`.
-- `src/components/regler-<polpaar>.ts`: je Polpaar eine Datendatei, zum Beispiel `regler-gesprochen-geschrieben.ts`
+  Das Issue E07 nennt das Modul `Regler.ts`; die Runtime verlangt den Namen der Komponente, also `Regler.ts`.
+- `src/components/regler-<polpaar>.ts`: je Polpaar eine Datendatei, zum Beispiel `ReglerGesprochenGeschrieben.ts`
   (Name ein Vorschlag).
 
 ## Bauen und Kopieren
@@ -121,7 +121,7 @@ Schalter bleiben. Ändert sich das Konzept, ändert man diese Beschreibung.
    E19.
 4. **Toleranz.** E25 sagt „Stufe und Nachbarstufe“, das ist ±1. Der Kern sagt „bei zwei Polen ohne Mitte 0“. Gemeint
    ist vermutlich ein Regler mit nur zwei Stufen. Beim Bau festlegen.
-5. **Wortfeld auf dem Regler (E07).** Die Wörter eines Wortfelds stehen auch im Wortnetz (K-14, `wortschatz.ts`).
+5. **Wortfeld auf dem Regler (E07).** Die Wörter eines Wortfelds stehen auch im Wortnetz (K-14, `Wortschatz.ts`).
    Ihre Stufe gehört in eine der beiden Dateien, nicht in beide.
 6. **Fachlich prüfen:** Das Modell „Nähe – Distanz“ mit getrenntem Medium folgt Koch und Oesterreicher; die
    Inhaltsleitfäden nennen die Quelle. „Alltagssprache – Bildungssprache“ vereinfacht: Bildungssprache ist auch
