@@ -170,8 +170,12 @@ Die Kerntypen hat E01 vorgeschlagen und der Orchestrator bestätigt:
   trennbaren Verben (Feld `trennbar`), `mitZeitangabe`, `gefuege`, `fehlertext`, `verbformen`; Daten `verben.yaml` mit
   `praet`, `partizip2`, `hilfsverb`, `klasse`, dazu `zeitangaben.yaml`. E02, E17 und E20 kopieren es.
 - **Fehlertexte:** eigene Komponente `Fehlertext` (Wort antippen, richtige Form schreiben; was falsch ist, kommt aus der
-  Aufgabe), Logik `fehlertext(...)` im Modul von E03. Zuerst gebaut in `lernapps/deutsch-zeitformen`, in Arbeit.
-  Löst den offenen Punkt zu Fehlertexten. E04 und E18 kopieren sie.
+  Aufgabe). Zuerst gebaut in `lernapps/deutsch-zeitformen` (E03), Commit `e76c7f9` auf `work`: `Fehlertext.vue/.ts/.test.ts`,
+  Texte in `meldungen.yaml` unter `fehlertext.*`. Aufgabe `{ auftrag, woerter: {text, zeichen, satz, antippbar}[],
+  stellen: {wort, richtig[], satz, grund}[], werte }`; Antwort `{wort, text}[]`; `check`: genau die Stellen angetippt,
+  jede Form in `richtig` (Groß-/Kleinschreibung und Leerzeichen zählen nicht). Neue Fehlerarten kommen als eigene
+  `quelle` in `generate` (bisher `zeitform`); `check`, `reason` und Vue bleiben. **Offen:** Für Fehler der
+  Großschreibung (E06, E18) braucht `check` einen Schalter, der Groß- und Kleinschreibung zählt. E04 und E18 kopieren.
 - **Kern-Erweiterungen aus E02** (`lernapps/deutsch-saetze-bauen`, in Arbeit; gelten als Kern, spätere Apps nehmen
   diese Fassung): Verberststellung (`verbstellung: erst`) für Entscheidungsfrage und Aufforderung, Imperativ,
   Fragewörter (Ergänzungsfrage), Nebensatz vorn (`verbunden` mit Reihenfolge), trennbare Verben (Prädikatsrest am Ende),
