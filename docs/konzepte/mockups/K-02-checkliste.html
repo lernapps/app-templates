@@ -88,28 +88,29 @@
 
   <h2>Erweiterung: Prüfgegenstand „beschriebener Vortrag“ (E09)</h2>
   <section class="uebung" aria-labelledby="u3">
-    <header id="u3">Ben stellt sein Lieblingsbuch vor. Prüfe ihn mit dem Feedback-Bogen.</header>
+    <header id="u3">Stell dir vor: Ben hat sein Lieblingsbuch vorgestellt. Du hast dir dabei diese Notizen gemacht. Prüfe den Vortrag mit dem Feedback-Bogen.</header>
     <div class="inhalt">
-      <ul class="beob" aria-label="Beobachtungen">
-        <li><button class="stelle" aria-pressed="true"><span class="snr">B1</span>Ben spricht so leise, dass die letzte Reihe nachfragt.</button></li>
-        <li><button class="stelle"><span class="snr">B2</span>Bei der Leseprobe macht er an jedem Punkt eine kurze Pause.</button></li>
-        <li><button class="stelle"><span class="snr">B3</span>Er schaut nur kurz auf seinen Stichwortzettel und erzählt frei.</button></li>
+      <ul class="beob" aria-label="Deine Notizen zu Bens Vortrag">
+        <li><button class="stelle" aria-pressed="true"><span class="snr">N1</span>zu leise – hinten fragt jemand nach</button></li>
+        <li><button class="stelle"><span class="snr">N2</span>Leseprobe: kurze Pause an jedem Punkt</button></li>
+        <li><button class="stelle"><span class="snr">N3</span>schaut kaum auf den Zettel, erzählt frei</button></li>
       </ul>
       <ol class="fragen">
         <li><fieldset><legend><b>1</b>Spricht er laut, langsam und deutlich genug, und schaut er die Zuhörer an?</legend>
           <div class="urteile"><label><input type="radio" name="b1">erfüllt</label><label><input type="radio" name="b1" checked>nicht erfüllt</label>
-          <span class="ort">Stelle: B1</span></div></fieldset></li>
+          <span class="ort">Stelle: N1</span></div></fieldset></li>
         <li><fieldset><legend><b>2</b>Betont er so, dass man den Sinn hört, mit Pausen an den richtigen Stellen?</legend>
           <div class="urteile"><label><input type="radio" name="b2" checked>erfüllt</label><label><input type="radio" name="b2">nicht erfüllt</label></div></fieldset></li>
         <li><fieldset><legend><b>3</b>Spricht er frei mit Stichwortzettel?</legend>
           <div class="urteile"><label><input type="radio" name="b3" checked>erfüllt</label><label><input type="radio" name="b3">nicht erfüllt</label></div></fieldset></li>
       </ol>
-      <p class="mini">Jede Beobachtung ist eine Stelle. Der Generator wählt sie aus einem Katalog guter und mangelhafter
-        Beobachtungen je Frage. Ab Kapitel 4 steht der Bogen für andere: „Spricht er …?“ statt „Spreche ich …?“ (offener Punkt).
+      <p class="mini">Einen Vortrag kann das Kind am Bildschirm nicht hören. Deshalb bekommt es Notizen in Stichpunkten,
+        so wie es sie selbst beim Zuhören machen würde. Jede Notiz ist eine Stelle. Der Generator wählt sie aus einem Katalog
+        guter und mangelhafter Notizen je Frage. Ab Kapitel 4 steht der Bogen für andere: „Spricht er …?“ statt „Spreche ich …?“ (offener Punkt).
         Die Fragen sind hier gekürzt.</p>
     </div>
     <footer><button class="primaer" onclick="document.getElementById('r3').hidden=false">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
-    <div class="rueck richtig" id="r3" role="status" hidden>Richtig. B1 zeigt den Mangel zu Frage 1: Wer hinten sitzt, versteht Ben nicht.</div>
+    <div class="rueck richtig" id="r3" role="status" hidden>Richtig. Notiz N1 zeigt den Mangel zu Frage 1: Wer hinten sitzt, versteht Ben nicht.</div>
   </section>
 
   <h2>Erweiterung: fortgesetzte Liste (E18 setzt E04 fort)</h2>

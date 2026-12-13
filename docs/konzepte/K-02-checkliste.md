@@ -9,7 +9,7 @@ Jede Frage ist so gebaut, dass man sie mit „ja“ oder „nein“ beantworten 
 - **E10 Schreiben planen, beschreiben, berichten** (lernapps/apps#1485): die Schreib-Checkliste mit sieben Fragen, eine pro Kapitel. Fragen 1 bis 4 gelten für jeden Text, 5 bis 7 gehören zu Beschreiben, Anleiten, Berichten.
 - **E04 Satzzeichen** (lernapps/apps#1476): die Komma-Checkliste mit vier Fragen; geprüft werden Fehlertexte aus generierten Sätzen.
 - **E18 Schwierige Fälle: Komma und Rechtschreibung** (lernapps/apps#1493): setzt die Komma-Checkliste aus E04 fort, mit den Fragen nach Einschub und Infinitivgruppe.
-- **E09 Vortragen und Szenen spielen** (lernapps/apps#1484): der Feedback-Bogen mit sechs Fragen; geprüft wird ein beschriebener Vortrag aus Beobachtungen.
+- **E09 Vortragen und Szenen spielen** (lernapps/apps#1484): der Feedback-Bogen mit sechs Fragen; geprüft wird ein Vortrag über Notizen in Stichpunkten, die das Kind „sich gemacht hat“.
 - **E13 Medien entdecken** (lernapps/apps#1488): der Quellen-Check als Liste mit fünf Fragen, die innerhalb eines Kapitels um eine Frage pro Seite wächst; `QuellenCheck` (K-11) zeigt die Liste mit dieser Komponente.
 - **E20 Sachlich schreiben** (lernapps/apps#1495): die Checkliste der Sachlichkeit mit fünf Fragen; sie setzt die Schreib-Checkliste aus E10 fort.
 - Außerdem zeigt der **Schreibfahrplan** (K-01) an Station 4 die Checkliste der Schreibform.
@@ -19,7 +19,7 @@ Jede Frage ist so gebaut, dass man sie mit „ja“ oder „nein“ beantworten 
 Mockup: [mockups/K-02-checkliste.html](mockups/K-02-checkliste.html)
 
 - **Anzeigen:** eine nummerierte Liste der Fragen bis zum aktuellen Kapitel. Fragen des aktuellen Kapitels tragen das Etikett „neu“ und einen dicken Rahmen. Der Hinweis einer Frage lässt sich aufklappen.
-- **Prüfen:** Oben steht der Prüfgegenstand, in Stellen geteilt (Sätze oder Absätze, beim Vortrag Beobachtungen). Jede Stelle trägt sichtbar ihre Nummer („Satz 3“). Darunter steht je Frage eine Zeile mit zwei Knöpfen „erfüllt“ und „nicht erfüllt“. Wählt das Kind „nicht erfüllt“, tippt es danach die Stelle an. Die Zeile zeigt dann „Stelle: Satz 3“ als Text.
+- **Prüfen:** Oben steht der Prüfgegenstand, in Stellen geteilt (Sätze oder Absätze, beim Vortrag Notizen). Jede Stelle trägt sichtbar ihre Nummer („Satz 3“). Darunter steht je Frage eine Zeile mit zwei Knöpfen „erfüllt“ und „nicht erfüllt“. Wählt das Kind „nicht erfüllt“, tippt es danach die Stelle an. Die Zeile zeigt dann „Stelle: Satz 3“ als Text.
 - Tastatur: Tab erreicht Urteilsknöpfe und Stellen. Die beiden Urteile einer Frage sind eine Gruppe mit Pfeiltasten. Nach „nicht erfüllt“ erreicht Tab die Stellen; Enter setzt die Stelle für diese Frage.
 - Screenreader: Jede Frage ist eine `radiogroup` mit dem Fragetext als Namen. Die Stellen sind Knöpfe mit `aria-pressed` und dem Namen „Satz 3: …“. Die gewählte Stelle steht als Text in der Fragezeile.
 - Nie nur Farbe: „neu“ ist ein Wort, das Urteil ein beschrifteter Knopf, die Stelle eine Nummer.
@@ -49,7 +49,7 @@ Keine Antwort. Zeigt die Fragen mit `kapitel <= bisKapitel`, die mit `kapitel ==
 | Erweiterung | Von | Kern berührt? |
 |---|---|---|
 | Eigene Fragen und eigener Mängelkatalog | alle Nutzer | nein, Daten |
-| Prüfgegenstand „beschriebener Vortrag“: Der Generator wählt zu jeder Frage passende oder mangelhafte Beobachtungen aus einem Katalog und reiht sie zu einem Vortrag. Jede Beobachtung ist eine Stelle. Kein Mustertext. | E09 (#1484) | neue Art des Generators, Antwort und `check` bleiben |
+| Prüfgegenstand „Notizen zu einem Vortrag“: Einen Vortrag kann das Kind am Bildschirm nicht hören. Die Aufgabe beginnt deshalb mit „Stell dir vor, du hast dir beim Zuhören folgende Notizen gemacht:“ und zeigt Stichpunkte, so wie ein Kind sie beim Mitschreiben notiert. Der Generator wählt zu jeder Frage passende oder mangelhafte Notizen aus einem Katalog. Jede Notiz ist eine Stelle. Kein Mustertext, keine Beschreibung in ganzen Sätzen. | E09 (#1484) | neue Art des Generators, Antwort und `check` bleiben |
 | Prüfgegenstand „simulierte Quelle“: Stellen sind Kopf, Impressum, Datumszeile, Werbebanner, Fußnoten. Die Mängel sind fehlende oder verdächtige Angaben. | E13 (#1488), mit K-11 | wie oben |
 | Generierter statt fester Mustertext: mehrere Sätze aus dem Satzbaukasten (K-15) werden zu einem Fehlertext, Zeichen werden weggelassen oder falsch gesetzt | E04 (#1476), E18 (#1493) | wie oben |
 | Fragen aus einer früheren App gelten weiter (Komma-Checkliste aus E04 in E18, Schreib-Checkliste aus E10 in E20) | E18, E20 | Feld `herkunft`, siehe Offene Punkte |
@@ -89,4 +89,4 @@ Wer die Checkliste zuerst braucht, baut sie nach dieser Beschreibung. Jede spät
 2. **Wachsen pro Seite.** E13 lässt die Liste innerhalb eines Kapitels pro Seite wachsen. `bisKapitel` passt dem Namen nach nicht. Vorschlag: Die Zahl in `kapitel` ist nur eine steigende Stufe der App; der Name bleibt, die Doku sagt es.
 3. **Eine Stelle oder alle?** Der Vertrag verlangt bei „nicht erfüllt“ eine Stelle. Hat eine Frage zwei Mängel, reicht eine. Fachlich prüfen, ob das Kind alle finden soll; das würde die Antwort umbauen.
 4. **Ich-Form oder Du-Form.** E09 nutzt die Liste ab Kapitel 4 als Feedback-Bogen für andere („Spricht sie …?“ statt „Spreche ich …?“). Vorschlag: ein optionales Feld `textFremd` je Frage. Zu entscheiden.
-5. **Beobachtungen ohne Mustertext.** Beim Vortrag (E09) gibt es keinen fehlerfreien Text, sondern einen Katalog guter und mangelhafter Beobachtungen je Frage. Prüfen, dass jede Aufgabe zu jeder Frage mindestens eine Beobachtung enthält, sonst ist „erfüllt“ nicht zu begründen.
+5. **Notizen ohne Mustertext.** Beim Vortrag (E09) gibt es keinen fehlerfreien Text, sondern einen Katalog guter und mangelhafter Notizen in Stichpunkten je Frage. Prüfen, dass jede Aufgabe zu jeder Frage mindestens eine Notiz enthält, sonst ist „erfüllt“ nicht zu begründen.
