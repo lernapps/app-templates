@@ -3,6 +3,8 @@
 Ein Wort steht als Knoten in der Mitte, Kandidaten liegen im Kreis darum, und das Kind benennt jede Verbindung:
 Synonym, Gegenwort, Ober- oder Unterbegriff, andere Bedeutung, Wortfamilie oder keine.
 
+Zuerst gebaut in: noch keine App.
+
 Jede Verbindung hat einen Namen, und jeder Name hat eine Probe. Ein Synonym ersetzt das Wort im Satz, ohne dass sich
 der Sinn ändert. Ein Gegenwort dreht den Sinn um. Beim Ober- und Unterbegriff gilt der Satz „Ein X ist ein Y“. Eine
 andere Bedeutung zeigt sich, wenn dasselbe Wort in zwei Sätzen Verschiedenes meint. Die Wortfamilie teilt den

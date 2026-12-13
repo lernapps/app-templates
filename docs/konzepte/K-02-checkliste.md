@@ -2,6 +2,8 @@
 
 Eine Liste aus Ja-Nein-Fragen wächst von Kapitel zu Kapitel um eine Frage und bleibt am Ende als Werkzeug; als Übung prüft das Kind etwas mit Mängeln und zeigt je Frage Urteil und Stelle.
 
+Zuerst gebaut in: noch keine App.
+
 Jede Frage ist so gebaut, dass man sie mit „ja“ oder „nein“ beantworten und die Stelle zeigen kann.
 
 ## Wer es nutzt

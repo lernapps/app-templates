@@ -3,7 +3,7 @@
 Eine Karte hält die Merkmale einer Gattung als Fragen fest; Kinder legen Textstellen darauf und grenzen die Gattung von
 ihrer Nachbarin ab.
 
-Bisheriger Besitzer: E15 Märchen, Fabeln, Sagen (lernapps/apps#1490). Mockup:
+Zuerst gebaut in: `lernapps/deutsch-maerchen-fabeln-sagen` (E15, #1490), in Arbeit. Mockup:
 [mockups/K-06-steckbrief.html](mockups/K-06-steckbrief.html).
 
 ## Wer es nutzt

@@ -2,6 +2,8 @@
 
 These, Begründung und Beispiel oder Beleg sind Bausteine, die das Kind zu einem Argument zusammensteckt, und Pro und Contra liegen auf einer Waage.
 
+Zuerst gebaut in: noch keine App.
+
 - Die **These** sagt, was ich meine.
 - Die **Begründung** sagt, warum.
 - Das **Beispiel** oder der **Beleg** zeigt, dass es stimmt: Ein Beispiel erzählt einen Fall, ein Beleg nennt eine Tatsache, eine Zahl oder eine Fachperson.

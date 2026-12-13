@@ -3,6 +3,8 @@
 Ein langer Text zum genauen Lesen: Das Kind markiert Wörter in Kategorien, hängt Notizen an und sucht in Markierübungen
 festgelegte Stellen.
 
+Zuerst gebaut in: Plattform: `@lernapps/app-templates` ab 0.42.0.
+
 **Komponente der Plattform.** `AnnotatedText` und `AnnotatedTextExercise` mit dem Logikmodul `markingExercise` gibt es in
 `@lernapps/app-templates` ab 0.42.0. Der Vertrag steht im README der Runtime, Abschnitt „Annotated text“
 (`explainer/README.md`), und im Code unter `runtime/explainer/components/annotated-text*.ts`. Diese Beschreibung erfindet

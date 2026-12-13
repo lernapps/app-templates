@@ -3,6 +3,8 @@
 Ein TypeScript-Modul ohne Oberfläche: Aus kuratierten Wortlisten mit grammatischen Merkmalen und aus Bauplänen setzt
 es beliebig viele grammatisch richtige Sätze zusammen und kennt dabei jede Lösung, weil es den Satz selbst gebaut hat.
 
+Zuerst gebaut in: `lernapps/deutsch-wortarten` (E01, #1477), in Arbeit.
+
 Es weiß, welches Wort welche Wortart hat, welches Satzglied welche Rolle, welches Verb welche Zeitform, wo ein Zeichen
 stehen muss. Es rät nie aus einem fertigen Satz. Die meisten Sätze sind alltagsnah. Ab und zu ist zur Auflockerung
 ein absurder Satz dabei, der grammatisch stimmt. Gibt es mehrere richtige Lösungen, nimmt `check` alle an.

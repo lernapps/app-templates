@@ -2,6 +2,8 @@
 
 Vier Fragen an jede Quelle – Wer? Wann? Wozu? Belege? – zeigen je auf eine Stelle der Quelle, und aus den vier Antworten folgt ein Urteil in drei Stufen.
 
+Zuerst gebaut in: noch keine App.
+
 | Frage | fragt nach | Werte im Kern |
 |---|---|---|
 | Wer? | Person oder Einrichtung hinter der Quelle, und ob sie sich mit dem Thema auskennt | Name mit Fachbezug, Name ohne Fachbezug, unbekannt (kein Name, kein Impressum) |

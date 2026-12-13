@@ -3,6 +3,8 @@
 Das Kind schiebt Äußerungen auf einem Regler mit Stufen zwischen zwei Polen hin und her (gesprochen – geschrieben,
 Nähe – Distanz, informieren – beeinflussen) und begründet den Platz mit Merkmalen, die es an der Äußerung zeigen kann.
 
+Zuerst gebaut in: noch keine App.
+
 Der Regler hat Stufen, keine zwei Fächer. Die meisten Äußerungen liegen irgendwo dazwischen. Den Platz bestimmen
 Merkmale, zum Beispiel „äh“, ein abgebrochener Satz oder ein langes Satzgefüge.
 

@@ -4,7 +4,7 @@ Der Erzähler ist eine Kamera mit Reglern; das Kind stellt sie ein und sieht, wi
 
 Die Kamera steht in der erzählten Welt. Wer sie gebaut hat, die Autorin oder der Autor, steht draußen.
 
-Bisheriger Besitzer: E22 Erzähler, Kurzgeschichte, Ballade (lernapps/apps#1497). Mockup:
+Zuerst gebaut in: noch keine App. Mockup:
 [mockups/K-08-erzaehlerkamera.html](mockups/K-08-erzaehlerkamera.html).
 
 ## Wer es nutzt

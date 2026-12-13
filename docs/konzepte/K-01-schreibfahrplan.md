@@ -2,6 +2,8 @@
 
 Schreiben ist ein Weg mit vier Stationen, und der Fahrplan bleibt in jeder Schreibform derselbe: Nur Auftrag, Karten und Checkliste wechseln.
 
+Zuerst gebaut in: `lernapps/deutsch-maerchen-fabeln-sagen` (E15, #1490), in Arbeit.
+
 Die vier Stationen, ihre Namen und ihre Reihenfolge stehen fest:
 
 | Nr. | Station | Leitfrage |

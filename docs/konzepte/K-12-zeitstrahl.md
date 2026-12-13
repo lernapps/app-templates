@@ -3,6 +3,8 @@
 Jede Zeitform bekommt einen Platz auf einem waagrechten Strahl: Ein Pfeil zeigt das Jetzt, ein zweiter Pfeil („dann“)
 einen Bezugspunkt, und das Kind legt Sätze auf den Strahl oder wählt die Zeitform, die zu einem Platz passt.
 
+Zuerst gebaut in: noch keine App.
+
 Präsens liegt beim Jetzt; mit einer Zeitangabe wie „morgen“ kann es auch in der Zukunft liegen. Präteritum und Perfekt
 liegen vor dem Jetzt. Sie unterscheiden sich nicht im Platz, sondern im Gebrauch: Präteritum vor allem im
 schriftlichen Erzählen und Berichten, Perfekt vor allem im Gespräch. Plusquamperfekt liegt vor einem Bezugspunkt in

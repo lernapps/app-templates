@@ -6,7 +6,7 @@ Eine Beobachtung sagt, was im Text steht und wie es erzählt ist. Der Beleg zeig
 Deutung sagt, was die Stelle bedeutet. Die Hypothese sagt, worum es im ganzen Text geht. Sie ist vorläufig: Belege
 stützen sie, widersprechen ihr oder sagen nichts zu ihr. Widerspricht ein Beleg, wird sie geändert oder verworfen.
 
-Bisheriger Besitzer: E30 Erzähltexte deuten (lernapps/apps#1505). Mockup:
+Zuerst gebaut in: noch keine App. Mockup:
 [mockups/K-09-deutungstreppe.html](mockups/K-09-deutungstreppe.html).
 
 ## Wer es nutzt

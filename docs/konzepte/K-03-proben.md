@@ -3,6 +3,8 @@
 Das Kind verändert ein Wort oder einen Satz und beobachtet, was passiert: Eine Probe beantwortet eine Frage an die
 Sprache.
 
+Zuerst gebaut in: `lernapps/deutsch-wortarten` (E01, #1477), in Arbeit (`WortProbe`); Satzproben als Modi von `SatzKarten` (K-04).
+
 Es gibt zwei Familien. **Satzproben** (umstellen, ersetzen, weglassen, erweitern) fragen den Satz. Sie sind Modi der
 Komponente `SatzKarten` und stehen im Vertrag von [K-04](K-04-satzkarten.md). **Wortproben** (Artikelprobe,
 Konjugationsprobe, Steigerungsprobe, Verlängern und ihre Erweiterungen) fragen ein Wort. Sie sind die Komponente

@@ -2,6 +2,8 @@
 
 Einleitung, Spannungsaufbau, Höhepunkt und Schluss liegen als Kurve auf dem Bildschirm, und das Kind legt Textstücke darauf, prüft Geschichten und plant eigene.
 
+Zuerst gebaut in: `lernapps/deutsch-maerchen-fabeln-sagen` (E15, #1490), in Arbeit.
+
 Die vier Grundzonen und ihre Reihenfolge stehen fest:
 
 | Zone | Was dort geschieht | Kurve |

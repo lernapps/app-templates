@@ -2,7 +2,7 @@
 
 Jede Figur bekommt eine Karte mit vier Feldern, und die Handlung steigt als Treppe aus Schritten bis zum Höhepunkt.
 
-Bisheriger Besitzer: E14 Geschichten verstehen (lernapps/apps#1489). Mockup:
+Zuerst gebaut in: `lernapps/deutsch-maerchen-fabeln-sagen` (E15, #1490), in Arbeit. Mockup:
 [mockups/K-05-figurenkarte.html](mockups/K-05-figurenkarte.html).
 
 ## Wer es nutzt
