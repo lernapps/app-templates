@@ -2,7 +2,7 @@
 
 Einleitung, Spannungsaufbau, Höhepunkt und Schluss liegen als Kurve auf dem Bildschirm, und das Kind legt Textstücke darauf, prüft Geschichten und plant eigene.
 
-Zuerst gebaut in: `lernapps/deutsch-maerchen-fabeln-sagen` (E15, #1490), Branch `work`: `Erzaehlkurve.vue/.ts` (Modi `legen` mit `folgen`, `planen`; `pruefen` noch nicht gebaut). Entschieden: Einleitung und Schluss müssen erst ab vier Stichworten belegt sein.
+Zuerst gebaut in: `lernapps/deutsch-maerchen-fabeln-sagen` (E15, #1490), Branch `work`: `Erzaehlkurve.vue/.ts` (Modi `legen` mit `folgen`, `planen`; `pruefen` noch nicht gebaut). Entschieden: Einleitung und Schluss müssen erst ab vier Stichworten belegt sein. Platzhalter für `reason`: `{gewaehlt}`. Die alten Platzhalter bleiben.
 
 Die vier Grundzonen und ihre Reihenfolge stehen fest:
 
