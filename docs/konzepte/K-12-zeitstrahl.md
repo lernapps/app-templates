@@ -3,7 +3,7 @@
 Jede Zeitform bekommt einen Platz auf einem waagrechten Strahl: Ein Pfeil zeigt das Jetzt, ein zweiter Pfeil („dann“)
 einen Bezugspunkt, und das Kind legt Sätze auf den Strahl oder wählt die Zeitform, die zu einem Platz passt.
 
-Zuerst gebaut in: noch keine App.
+Zuerst gebaut in: `lernapps/deutsch-zeitformen` (E03, #1479), in Arbeit.
 
 Präsens liegt beim Jetzt; mit einer Zeitangabe wie „morgen“ kann es auch in der Zukunft liegen. Präteritum und Perfekt
 liegen vor dem Jetzt. Sie unterscheiden sich nicht im Platz, sondern im Gebrauch: Präteritum vor allem im
@@ -121,6 +121,13 @@ Wer es zuerst braucht, baut es nach dieser Beschreibung. Alle späteren Apps kop
 zuerst gebaut hat, und nennen die Herkunft im Dateikopf (Repo und Pfad). Sie dürfen erweitern: neue Modi, mehr
 Ereignisse, neue Baupläne. Sie bauen nicht um: Props `plaetze`, `bezug`, `modus`, die fünf Plätze und die Tabelle
 bleiben. Ändert sich das Konzept, ändert man diese Beschreibung.
+
+## Entschieden (2026-12-13, mit E03)
+
+- **Platz `immer`:** optionaler sechster Platz, nur wenn `plaetze` ihn nennt; als Band über den ganzen Strahl
+  gezeichnet; nur für Präsens ohne Zeitangabe mit allgemeingültigem Inhalt.
+- **Futur als Vermutung:** Futur I mit „wohl“ oder „sicher“ liegt auf `jetzt`, Futur II mit „wohl“ auf `vergangen`;
+  `reason` nennt das Signalwort.
 
 ## Offene Punkte
 

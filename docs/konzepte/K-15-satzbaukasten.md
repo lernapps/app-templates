@@ -162,6 +162,17 @@ Die Kerntypen hat E01 vorgeschlagen und der Orchestrator bestätigt:
 - **Formen werden berechnet.** Ein Eintrag speichert nur Ausnahmen (Plural, Genitivendung, n-Deklination, Umlaut,
   unregelmäßige Steigerung).
 
+## Erweiterungen der Nutzer (gemeldet)
+
+- **Zeitformen:** `SatzbaukastenZeitformen.ts` setzt einen gebauten `Satz` in eine Zeitform (finites Verb tauschen,
+  Partizip II oder Infinitiv als zweite Prädikatskarte, `Karte.zeit` setzen). Der Kern bleibt Präsens. Zuerst gebaut
+  in `lernapps/deutsch-zeitformen` (E03, #1479), in Arbeit. E17 und E20 kopieren es.
+- **Fehlertexte:** eigene Komponente `Fehlertext` (Wort antippen, richtige Form schreiben; was falsch ist, kommt aus der
+  Aufgabe), Logik `fehlertext(...)` im Modul von E03. Zuerst gebaut in `lernapps/deutsch-zeitformen`, in Arbeit.
+  Löst den offenen Punkt zu Fehlertexten. E04 und E18 kopieren sie.
+- **Offen: Nebensatz vorn.** Der Kern stellt den Nebensatz immer hinter den Hauptsatz. Wer den vorangestellten
+  Nebensatz zuerst braucht (vermutlich E04), baut ihn im Kern und meldet es.
+
 ## Offene Punkte
 
 1. **Neue Felder ändern die Typen.** Erlaubte Stellungen (E02), Zeitangabe mit Platz (E03), Feld je Karte (E17),
