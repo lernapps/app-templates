@@ -3,7 +3,7 @@
 Jede Zeitform bekommt einen Platz auf einem waagrechten Strahl: Ein Pfeil zeigt das Jetzt, ein zweiter Pfeil („dann“)
 einen Bezugspunkt, und das Kind legt Sätze auf den Strahl oder wählt die Zeitform, die zu einem Platz passt.
 
-Zuerst gebaut in: `lernapps/deutsch-zeitformen` (E03, #1479), in Arbeit.
+Zuerst gebaut in: `lernapps/deutsch-zeitformen` (E03, #1479), Branch `work`: `Zeitstrahl.vue/.ts/.test.ts`, Modi `platz`, `zeitform` (Eingabe `zeitform`, `form`, `tippen`; dazu `textsorte`, `gefuege`), `reihenfolge`; Props `plaetze`, `bezug`, `modus`, `zeitformen`, `eingabe`, `textsorte`, `vermutung`, `gefuege`, `zeitangaben` und die Data-Props von K-15. Größe samt Satzbaukasten 11,7 kB gzip.
 
 Präsens liegt beim Jetzt; mit einer Zeitangabe wie „morgen“ kann es auch in der Zukunft liegen. Präteritum und Perfekt
 liegen vor dem Jetzt. Sie unterscheiden sich nicht im Platz, sondern im Gebrauch: Präteritum vor allem im
@@ -128,6 +128,11 @@ bleiben. Ändert sich das Konzept, ändert man diese Beschreibung.
   gezeichnet; nur für Präsens ohne Zeitangabe mit allgemeingültigem Inhalt.
 - **Futur als Vermutung:** Futur I mit „wohl“ oder „sicher“ liegt auf `jetzt`, Futur II mit „wohl“ auf `vergangen`;
   `reason` nennt das Signalwort.
+
+- **Auswahl ohne Häkchen:** Der gewählte Platz bekommt einen Rahmen oder „➜“, nie „✓“. Kinder lesen ein Häkchen vor
+  „Prüfen“ als „richtig“.
+- **`reason` ohne Lösung:** `reason` sagt, worauf das Kind achten soll (Zeitangabe, Verbform, Hilfsverb) und was an
+  seiner Wahl nicht passt, aber nicht den richtigen Platz. Den zeigt „Lösung zeigen“ (Regel `quiz-feedback-explains`).
 
 ## Offene Punkte
 

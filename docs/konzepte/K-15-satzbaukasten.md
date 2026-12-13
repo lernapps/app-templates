@@ -166,7 +166,9 @@ Die Kerntypen hat E01 vorgeschlagen und der Orchestrator bestätigt:
 
 - **Zeitformen:** `SatzbaukastenZeitformen.ts` setzt einen gebauten `Satz` in eine Zeitform (finites Verb tauschen,
   Partizip II oder Infinitiv als zweite Prädikatskarte, `Karte.zeit` setzen). Der Kern bleibt Präsens. Zuerst gebaut
-  in `lernapps/deutsch-zeitformen` (E03, #1479), in Arbeit. E17 und E20 kopieren es.
+  in `lernapps/deutsch-zeitformen` (E03, #1479), Branch `work`: `inZeitform(satz, zeitform | zeitform[], lex)` mit
+  trennbaren Verben (Feld `trennbar`), `mitZeitangabe`, `gefuege`, `fehlertext`, `verbformen`; Daten `verben.yaml` mit
+  `praet`, `partizip2`, `hilfsverb`, `klasse`, dazu `zeitangaben.yaml`. E02, E17 und E20 kopieren es.
 - **Fehlertexte:** eigene Komponente `Fehlertext` (Wort antippen, richtige Form schreiben; was falsch ist, kommt aus der
   Aufgabe), Logik `fehlertext(...)` im Modul von E03. Zuerst gebaut in `lernapps/deutsch-zeitformen`, in Arbeit.
   Löst den offenen Punkt zu Fehlertexten. E04 und E18 kopieren sie.

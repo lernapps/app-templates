@@ -35,6 +35,10 @@ hier, an einer Stelle.
 - **Anzeige ist eine eigene Komponente.** Eine Komponente, die `answer` meldet, behandelt der Explainer immer als Übung
   (mit „Prüfen“ und Beispielen). Eine reine Anzeige (Steckbrief, Treppe, Fahrplan zum Ansehen) ist deshalb eine eigene
   Komponente `<Name>Anzeige.vue` mit denselben Daten, kein Modus `anzeigen`.
+- **Auswahl nie mit „✓“ markieren.** Kinder lesen ein Häkchen vor „Prüfen“ als „richtig“. Gewählt heißt: Rahmen oder
+  „➜“.
+- **`reason` verrät die Lösung nicht** (Regel `quiz-feedback-explains`). Es nennt Probe, Signal oder Frage und was an
+  der Wahl nicht passt. Die Lösung zeigt „Lösung zeigen“ (`solution`).
 - **Die Aufgabe trägt ihre Lösung.** `check(task, answer)` bekommt keine Props. Was `check` zum Urteilen braucht (zum
   Beispiel `richtig` je Karte), legt `generate` in die Aufgabe.
 - **Texte für Kinder kommen über Props,** auch die Meldungen von `reason` als Vorlagen mit Platzhaltern.
