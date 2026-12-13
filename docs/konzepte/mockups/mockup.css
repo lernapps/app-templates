@@ -1,0 +1,89 @@
+/* Gemeinsames Aussehen der Mockups (Branch konzepte/deutsch, nie gemergt). Farben wie runtime/shared/page.css und
+   runtime/explainer/explainer.css, damit die Mockups so ruhig wirken wie ein Arbeitsblatt der Runtime. */
+:root {
+  --page-text: #0f172a;
+  --page-muted: #475569;
+  --page-background: #ffffff;
+  --page-surface: #f8fafc;
+  --page-border: #64748b;
+  --page-border-soft: #e2e8f0;
+  --page-accent: #1d4ed8;
+  --page-on-accent: #ffffff;
+  --page-right: #065f46;
+  --page-right-background: #ecfdf5;
+  --page-wrong: #7f1d1d;
+  --page-wrong-background: #fee2e2;
+  --workspace: #f1f5f9;
+  --exercise-bg: #f8fbff;
+  --exercise-border: #93c5fd;
+  --exercise-head-bg: #dbeafe;
+  --exercise-head-fg: #1e3a8a;
+  /* Rollen (Satzglieder, Kategorien): je Farbe und Muster, nie nur Farbe */
+  --rolle-1: #1d4ed8; --rolle-1-bg: #dbeafe;
+  --rolle-2: #b45309; --rolle-2-bg: #fef3c7;
+  --rolle-3: #047857; --rolle-3-bg: #d1fae5;
+  --rolle-4: #7e22ce; --rolle-4-bg: #f3e8ff;
+  --rolle-5: #be123c; --rolle-5-bg: #ffe4e6;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-text: #f8fafc; --page-muted: #94a3b8; --page-background: #0f172a; --page-surface: #1e293b;
+    --page-border: #94a3b8; --page-border-soft: #1f2937; --page-accent: #60a5fa; --page-on-accent: #0b1120;
+    --page-right: #a7f3d0; --page-right-background: #064e3b; --page-wrong: #fecaca; --page-wrong-background: #3f1515;
+    --workspace: #0b1120; --exercise-bg: #132038; --exercise-border: #2563eb; --exercise-head-bg: #1e3a8a;
+    --exercise-head-fg: #dbeafe;
+    --rolle-1: #93c5fd; --rolle-1-bg: #1e3a8a; --rolle-2: #fcd34d; --rolle-2-bg: #451a03;
+    --rolle-3: #6ee7b7; --rolle-3-bg: #064e3b; --rolle-4: #d8b4fe; --rolle-4-bg: #3b0764;
+    --rolle-5: #fda4af; --rolle-5-bg: #4c0519;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--workspace); color: var(--page-text);
+  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+.blatt { background: var(--page-background); border-radius: .5rem; padding: 1.25rem 1.5rem; box-shadow: 0 1px 3px rgb(15 23 42 / .06); }
+h1 { font-size: 1.5rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.15rem; margin: 1.5rem 0 .5rem; }
+.kennung { color: var(--page-muted); font-size: .9rem; margin: 0 0 1rem; }
+.hinweis { color: var(--page-muted); font-size: .9rem; border-left: 3px solid var(--page-border-soft); padding-left: .75rem; }
+a { color: var(--page-accent); }
+
+/* Der Kasten einer Übung, wie die Runtime ihn zeichnet ("Prüfen" kommt vom Explainer, nicht von der Komponente) */
+.uebung { background: var(--exercise-bg); border: 1px solid var(--exercise-border); border-radius: .5rem; margin: 1rem 0; overflow: hidden; }
+.uebung > header { background: var(--exercise-head-bg); color: var(--exercise-head-fg); padding: .4rem .9rem; font-weight: 600; font-size: .95rem; }
+.uebung > .inhalt { padding: .9rem; }
+.uebung > footer { display: flex; gap: .5rem; padding: 0 .9rem .9rem; flex-wrap: wrap; }
+.runtime { font-size: .75rem; color: var(--page-muted); align-self: center; }
+
+button, .knopf {
+  font: inherit; font-size: .95rem; border: 2px solid var(--page-accent); color: var(--page-accent);
+  background: var(--page-background); border-radius: .4rem; padding: .3rem .8rem; cursor: pointer;
+}
+button.primaer { background: var(--page-accent); color: var(--page-on-accent); }
+button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--page-text); outline-offset: 2px; }
+
+.rueck { border-radius: .4rem; padding: .6rem .8rem; margin-top: .75rem; }
+.rueck.richtig { background: var(--page-right-background); color: var(--page-right); }
+.rueck.falsch { background: var(--page-wrong-background); color: var(--page-wrong); }
+
+/* Karten: Wörter oder Satzglieder als verschiebbare Kärtchen */
+.karten { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.karte {
+  border: 2px solid var(--page-border); background: var(--page-background); border-radius: .4rem;
+  padding: .25rem .6rem; cursor: grab; user-select: none; min-height: 2.25rem; display: inline-flex; align-items: center;
+}
+.karte.r1 { border-color: var(--rolle-1); background: var(--rolle-1-bg); }
+.karte.r2 { border-color: var(--rolle-2); background: var(--rolle-2-bg); border-style: dashed; }
+.karte.r3 { border-color: var(--rolle-3); background: var(--rolle-3-bg); border-style: dotted; border-width: 3px; }
+.karte.r4 { border-color: var(--rolle-4); background: var(--rolle-4-bg); border-style: double; border-width: 4px; }
+.karte.r5 { border-color: var(--rolle-5); background: var(--rolle-5-bg); }
+.karte .etikett { font-size: .7rem; text-transform: uppercase; letter-spacing: .04em; margin-left: .4rem; opacity: .8; }
+.pfosten { border-width: 3px; border-color: var(--page-text); font-weight: 700; }
+
+.legende { display: flex; flex-wrap: wrap; gap: .75rem; font-size: .85rem; margin: .5rem 0; }
+.zeile { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.mini { font-size: .85rem; color: var(--page-muted); }
+@media (max-width: 30rem) { main { padding: 1rem .5rem 3rem; } .blatt { padding: 1rem; } }

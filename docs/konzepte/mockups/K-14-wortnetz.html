@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-14 Wortnetz – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .netz { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; align-items: center; margin: .25rem 0 .75rem;
+    list-style: none; padding: 0; }
+  .netz .kern { grid-column: 2; grid-row: 2; text-align: center; font-weight: 700; font-size: 1.15rem; border: 3px solid var(--page-text);
+    border-radius: 999px; padding: .6rem .4rem; background: var(--page-background); }
+  .netz li:nth-child(2) { grid-column: 1; grid-row: 1; } .netz li:nth-child(3) { grid-column: 3; grid-row: 1; }
+  .netz li:nth-child(4) { grid-column: 1; grid-row: 3; } .netz li:nth-child(5) { grid-column: 3; grid-row: 3; }
+  .netz li:nth-child(6) { grid-column: 2; grid-row: 1; } .netz li:nth-child(7) { grid-column: 2; grid-row: 3; }
+  .kandidat { width: 100%; text-align: center; padding: .35rem .3rem; border-color: var(--page-border); color: var(--page-text); }
+  .kandidat[aria-pressed="true"] { outline: 3px solid var(--page-accent); outline-offset: 2px; }
+  .kandidat .verb { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--page-muted); min-height: 1em; }
+  .kandidat[data-wahl="synonym"] { border-style: solid; border-color: var(--rolle-1); background: var(--rolle-1-bg); }
+  .kandidat[data-wahl="gegenwort"] { border-style: dashed; border-color: var(--rolle-2); background: var(--rolle-2-bg); }
+  .kandidat[data-wahl="wortfamilie"] { border-style: dotted; border-width: 3px; border-color: var(--rolle-3); background: var(--rolle-3-bg); }
+  .kandidat[data-wahl="oberbegriff"] { border-style: double; border-width: 4px; border-color: var(--rolle-4); background: var(--rolle-4-bg); }
+  .kandidat[data-wahl="keine"] { opacity: .75; text-decoration: line-through; }
+  @media (max-width: 30rem) {
+    .netz { grid-template-columns: 1fr; }
+    .netz li { grid-column: 1 !important; grid-row: auto !important; }
+    .netz .kern { order: -1; }
+  }
+  .stamm { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .affix { font-style: italic; }
+  .wahl { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .wahl [role="radio"][aria-checked="true"], .wahl [aria-pressed="true"] { background: var(--page-accent); color: var(--page-on-accent); }
+  .wahl [role="radio"][aria-checked="true"]::before, .wahl [aria-pressed="true"]::before { content: "✓ "; }
+  .satzwahl { display: grid; gap: .6rem; }
+  .satzwahl p { margin: 0 0 .25rem; }
+  .steckbrief { border: 2px solid var(--page-border); border-radius: .5rem; padding: .5rem .7rem; background: var(--page-background); margin-bottom: .6rem; }
+  .steckbrief h3 { margin: 0 0 .3rem; font-size: 1rem; }
+  .steckbrief dl { display: grid; grid-template-columns: auto 1fr; gap: .15rem .6rem; margin: 0; font-size: .9rem; }
+  .steckbrief dt { font-weight: 700; color: var(--page-muted); }
+  .steckbrief dd { margin: 0; }
+  .zeitleiste { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; margin: .4rem 0 0; font-size: .9rem; }
+  .zeitleiste span { border: 2px solid var(--page-border); border-radius: .3rem; padding: .1rem .4rem; }
+  .herkunft { font-size: .8rem; color: var(--page-muted); font-weight: 400; }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · K-14 · Komponente <code>Wortnetz</code> · nutzen E07, E06, E19, E26</p>
+  <h1>Wortnetz</h1>
+  <p class="hinweis">Das Kernwort steht in der Mitte, die Kandidaten darum. Das Kind wählt einen Kandidaten und dann die
+    Verbindung. Jede Verbindung hat ein Wort und ein eigenes Rahmenmuster, nie nur Farbe. Bei schmalem Bildschirm wird
+    das Netz eine Liste. „Prüfen“, Rückmeldung und „Lösung zeigen“ zeichnet die Runtime, nicht die Komponente.</p>
+
+  <h2>Modus <code>verbinden</code> <span class="herkunft">· Kern, E07</span></h2>
+  <section class="uebung netzuebung" aria-labelledby="u1" data-ok="Richtig. „rasch“ und „flink“ ersetzen „schnell“, ohne dass sich der Sinn ändert. „langsam“ dreht ihn um. „Schnelligkeit“ teilt den Stamm. „Banane“ hat keine Verbindung." data-no="Mach die Probe im Satz: „Der Hase läuft langsam.“ Der Sinn dreht sich um. Das ist ein Gegenwort, kein Synonym.">
+    <header id="u1">Welche Verbindung hat jedes Wort zu „schnell“? Wähl ein Wort, dann die Verbindung.</header>
+    <div class="inhalt">
+      <ul class="netz" aria-label="Wörter um schnell">
+        <li class="kern" aria-label="Kernwort: schnell">schnell</li>
+        <li><button class="kandidat" aria-pressed="false" data-richtig="synonym" data-wahl="synonym" aria-label="rasch: Synonym">rasch<span class="verb">Synonym</span></button></li>
+        <li><button class="kandidat" aria-pressed="false" data-richtig="gegenwort" data-wahl="gegenwort" aria-label="langsam: Gegenwort">langsam<span class="verb">Gegenwort</span></button></li>
+        <li><button class="kandidat" aria-pressed="false" data-richtig="wortfamilie">Schnelligkeit<span class="verb"></span></button></li>
+        <li><button class="kandidat" aria-pressed="false" data-richtig="keine">Banane<span class="verb"></span></button></li>
+        <li><button class="kandidat" aria-pressed="false" data-richtig="synonym">flink<span class="verb"></span></button></li>
+      </ul>
+      <div class="wahl verbindungen" role="radiogroup" aria-label="Verbindung zum gewählten Wort">
+        <button role="radio" aria-checked="false" data-wert="synonym">Synonym</button>
+        <button role="radio" aria-checked="false" data-wert="gegenwort">Gegenwort</button>
+        <button role="radio" aria-checked="false" data-wert="oberbegriff">Ober-/Unterbegriff</button>
+        <button role="radio" aria-checked="false" data-wert="wortfamilie">Wortfamilie</button>
+        <button role="radio" aria-checked="false" data-wert="keine">keine</button>
+      </div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>bedeutung</code> <span class="herkunft">· Kern, E07</span></h2>
+  <section class="uebung" aria-labelledby="u2" data-ok="Richtig. „im Park“ zeigt den Sitz. „Taschengeld“ zeigt das Geldinstitut." data-no="Such das Wort, das die Bedeutung festlegt. „im Park“: Dort steht eine Bank zum Sitzen. „Taschengeld“: Das bringt man zur Bank, dem Geldinstitut.">
+    <header id="u2">Was bedeutet „Bank“ in jedem Satz?</header>
+    <div class="inhalt satzwahl">
+      <div><p id="s1">Der Pinguin wärmt seine Füße auf der <strong>Bank</strong> im Park.</p>
+        <div class="wahl" role="radiogroup" aria-labelledby="s1" data-richtig="Sitzmöbel">
+          <button role="radio" aria-checked="false">Sitzmöbel</button><button role="radio" aria-checked="false">Geldinstitut</button></div></div>
+      <div><p id="s2">Ich bringe mein Taschengeld zur <strong>Bank</strong>.</p>
+        <div class="wahl" role="radiogroup" aria-labelledby="s2" data-richtig="Geldinstitut">
+          <button role="radio" aria-checked="false">Sitzmöbel</button><button role="radio" aria-checked="false">Geldinstitut</button></div></div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>einsetzen</code> <span class="herkunft">· Kern, E07</span></h2>
+  <section class="uebung" aria-labelledby="u3" data-ok="Richtig. „rast“ und „rennt“ passen zu „Höchstgeschwindigkeit“. Beide gelten." data-no="„mit Höchstgeschwindigkeit“ legt fest: schnell. „schleicht“ und „schlendert“ sind langsam. Mit ihnen ändert sich der Sinn.">
+    <header id="u3">Welche Wörter passen in die Lücke? Oft passen mehrere.</header>
+    <div class="inhalt">
+      <p id="s3">Die Schnecke ___ mit Höchstgeschwindigkeit über den Frühstückstisch.</p>
+      <div class="wahl mehrfach" role="group" aria-labelledby="s3" data-richtig="rast|rennt">
+        <button aria-pressed="false">rast</button><button aria-pressed="false">schleicht</button>
+        <button aria-pressed="false">rennt</button><button aria-pressed="false">schlendert</button>
+      </div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Wortfamilie <span class="herkunft">· Erweiterung von E06, im Modus <code>verbinden</code></span></h2>
+  <section class="uebung netzuebung" aria-labelledby="u4" data-ok="Richtig. „Fahrt“, „Fähre“ und „Gefährt“ haben den Stamm „fahr“, auch mit ä. „Farbe“ klingt ähnlich, hat aber einen anderen Stamm." data-no="Such den Stamm. „Fahrt“ und „Fähre“ haben den Stamm „fahr“. „Farbe“ nicht: Es klingt nur ähnlich.">
+    <header id="u4">Welche Wörter gehören zur Familie von „fahren“? Der Stamm ist unterstrichen.</header>
+    <div class="inhalt">
+      <ul class="netz" aria-label="Wörter um fahren">
+        <li class="kern" aria-label="Kernwort: fahren, Stamm fahr"><span class="stamm">fahr</span><span class="affix">en</span></li>
+        <li><button class="kandidat" aria-pressed="false" data-richtig="wortfamilie" aria-label="Fahrt"><span class="stamm">Fahr</span><span class="affix">t</span><span class="verb"></span></button></li>
+        <li><button class="kandidat" aria-pressed="false" data-richtig="keine" aria-label="Farbe">Farbe<span class="verb"></span></button></li>
+        <li><button class="kandidat" aria-pressed="false" data-richtig="wortfamilie" aria-label="Fähre"><span class="stamm">Fähr</span><span class="affix">e</span><span class="verb"></span></button></li>
+        <li><button class="kandidat" aria-pressed="false" data-richtig="wortfamilie" aria-label="Gefährt"><span class="affix">Ge</span><span class="stamm">fähr</span><span class="affix">t</span><span class="verb"></span></button></li>
+      </ul>
+      <div class="wahl verbindungen" role="radiogroup" aria-label="Verbindung zum gewählten Wort">
+        <button role="radio" aria-checked="false" data-wert="wortfamilie">Wortfamilie</button>
+        <button role="radio" aria-checked="false" data-wert="keine">keine</button>
+      </div>
+      <p class="mini">Stamm fett und unterstrichen, Vorsilbe und Nachsilbe kursiv. Nie nur Farbe.</p>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>steckbrief</code>, Feld <code>wandel</code> <span class="herkunft">· Erweiterung von E19</span></h2>
+  <section class="uebung" aria-labelledby="u5" data-ok="Richtig. Früher war jedes hohe Fest eine „Hochzeit“. Heute nur noch die Eheschließung. Die Bedeutung ist enger geworden: Verengung." data-no="Vergleich früher und heute: Früher meinte „Hochzeit“ viele Feste, heute nur eins. Wenn ein Wort weniger meint als früher, ist das eine Verengung.">
+    <header id="u5">Lies den Steckbrief. Wie hat sich die Bedeutung von „Hochzeit“ verändert?</header>
+    <div class="inhalt">
+      <div class="steckbrief">
+        <h3>Steckbrief: die Hochzeit</h3>
+        <dl><dt>Herkunft</dt><dd>Erbwort (aus dem Mittelhochdeutschen: „hōchzīt“)</dd></dl>
+        <div class="zeitleiste" aria-label="Bedeutung früher und heute">
+          <span>früher: jedes hohe Fest</span><span aria-hidden="true">→</span><span>heute: die Eheschließung</span>
+        </div>
+      </div>
+      <div class="wahl" role="radiogroup" aria-label="Art des Wandels" data-richtig="Verengung">
+        <button role="radio" aria-checked="false">Erweiterung</button><button role="radio" aria-checked="false">Verengung</button>
+        <button role="radio" aria-checked="false">Verbesserung</button><button role="radio" aria-checked="false">Verschlechterung</button>
+        <button role="radio" aria-checked="false">Übertragung</button>
+      </div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>steckbrief</code>, Feld <code>herkunft</code> <span class="herkunft">· Erweiterung von E19</span></h2>
+  <section class="uebung" aria-labelledby="u6" data-ok="Richtig. „Restaurant“: Endung und Aussprache sind französisch geblieben. Das ist ein Fremdwort." data-no="Sprich „Restaurant“ laut. Das Ende klingt französisch, und man schreibt es auch so. Ein Wort, das fremd geblieben ist, ist ein Fremdwort.">
+    <header id="u6">Erbwort, Lehnwort oder Fremdwort?</header>
+    <div class="inhalt">
+      <p id="s6">Im Fenster des <strong>Restaurants</strong> sitzt ein Hund vor dem Computer.</p>
+      <div class="wahl" role="radiogroup" aria-labelledby="s6" data-richtig="Fremdwort">
+        <button role="radio" aria-checked="false">Erbwort</button><button role="radio" aria-checked="false">Lehnwort</button>
+        <button role="radio" aria-checked="false">Fremdwort</button>
+      </div>
+      <p class="mini">Im selben Satz: „Hund“ ist ein Erbwort, „Fenster“ ein Lehnwort (lateinisch „fenestra“), „Computer“ ein Fremdwort.</p>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>steckbrief</code>, Feld <code>wertung</code> <span class="herkunft">· Erweiterung von E26</span></h2>
+  <section class="uebung" aria-labelledby="u7" data-ok="Richtig. Alle drei meinen dasselbe Tier. „Ross“ klingt edel, „Pferd“ neutral, „Gaul“ abwertend." data-no="Alle drei Wörter meinen dasselbe Tier. Sie werten verschieden: „Ross“ klingt edel, „Gaul“ klingt nach einem alten, müden Tier.">
+    <header id="u7">Drei Synonyme, drei Wertungen. Wie wertet jedes Wort?</header>
+    <div class="inhalt satzwahl">
+      <div><p id="w1"><strong>das Pferd</strong></p><div class="wahl" role="radiogroup" aria-labelledby="w1" data-richtig="neutral">
+        <button role="radio" aria-checked="false">aufwertend</button><button role="radio" aria-checked="false">neutral</button><button role="radio" aria-checked="false">abwertend</button></div></div>
+      <div><p id="w2"><strong>der Gaul</strong></p><div class="wahl" role="radiogroup" aria-labelledby="w2" data-richtig="abwertend">
+        <button role="radio" aria-checked="false">aufwertend</button><button role="radio" aria-checked="false">neutral</button><button role="radio" aria-checked="false">abwertend</button></div></div>
+      <div><p id="w3"><strong>das Ross</strong></p><div class="wahl" role="radiogroup" aria-labelledby="w3" data-richtig="aufwertend">
+        <button role="radio" aria-checked="false">aufwertend</button><button role="radio" aria-checked="false">neutral</button><button role="radio" aria-checked="false">abwertend</button></div></div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+</div>
+</main>
+<script>
+  document.querySelectorAll('[role="radiogroup"]').forEach(g => {
+    const r = [...g.querySelectorAll('[role="radio"]')];
+    const setze = b => { r.forEach(x => { x.setAttribute('aria-checked', x === b); x.tabIndex = x === b ? 0 : -1; });
+      g.dispatchEvent(new CustomEvent('gewaehlt', { detail: b })); };
+    r.forEach((b, i) => { b.tabIndex = i ? -1 : 0;
+      b.addEventListener('click', () => setze(b));
+      b.addEventListener('keydown', e => {
+        const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
+        e.preventDefault(); const n = r[(i + d + r.length) % r.length]; setze(n); n.focus(); });
+    });
+  });
+  document.querySelectorAll('.mehrfach').forEach(g => g.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (b) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+  }));
+  // Netz: Kandidat wählen, dann Verbindung
+  document.querySelectorAll('.netzuebung').forEach(u => {
+    let aktiv = null; const ks = [...u.querySelectorAll('.kandidat')];
+    ks.forEach(k => k.addEventListener('click', () => { aktiv = k; ks.forEach(x => x.setAttribute('aria-pressed', x === k)); }));
+    u.querySelector('.verbindungen').addEventListener('gewaehlt', e => {
+      if (!aktiv) return; const b = e.detail; aktiv.dataset.wahl = b.dataset.wert;
+      aktiv.querySelector('.verb').textContent = b.textContent;
+      aktiv.setAttribute('aria-label', (aktiv.getAttribute('aria-label') || aktiv.firstChild.textContent).split(':')[0] + ': ' + b.textContent);
+    });
+  });
+  document.querySelectorAll('.uebung').forEach(u => {
+    u.querySelector('.pruefen').addEventListener('click', () => {
+      let ok = true;
+      u.querySelectorAll('.kandidat').forEach(k => { if (k.dataset.wahl !== k.dataset.richtig) ok = false; });
+      u.querySelectorAll('[role="radiogroup"][data-richtig]').forEach(g => { const w = g.querySelector('[aria-checked="true"]');
+        if (!w || w.textContent.trim() !== g.dataset.richtig) ok = false; });
+      u.querySelectorAll('.mehrfach').forEach(g => { const an = [...g.querySelectorAll('[aria-pressed="true"]')].map(b => b.textContent).sort().join('|');
+        if (an !== g.dataset.richtig.split('|').sort().join('|')) ok = false; });
+      const r = u.querySelector('.rueck'); r.hidden = false;
+      r.className = 'rueck ' + (ok ? 'richtig' : 'falsch'); r.textContent = ok ? u.dataset.ok : u.dataset.no;
+    });
+  });
+</script>
+</body>
+</html>

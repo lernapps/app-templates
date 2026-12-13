@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-07 Erzählkurve – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .kurve { width: 100%; height: auto; display: block; color: var(--page-text); }
+  .kurve .linie { fill: none; stroke: var(--page-accent); stroke-width: 4; stroke-linecap: round; }
+  .kurve .grenze { stroke: var(--page-border); stroke-width: 1; stroke-dasharray: 4 4; }
+  .kurve .fehlt { fill: none; stroke: var(--page-border); stroke-width: 3; stroke-dasharray: 2 6; }
+  .kurve circle { fill: var(--page-background); stroke: var(--page-text); stroke-width: 2; }
+  .kurve text { fill: currentColor; font: 700 13px system-ui, sans-serif; text-anchor: middle; }
+  .kurve .klein { font-weight: 400; font-size: 11px; }
+  .zonen { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+  .zonen > li { display: flex; flex-direction: column; min-width: 0; border: 2px solid var(--page-border-soft); border-radius: .4rem;
+    background: var(--page-background); padding: .3rem; }
+  .zone { display: flex; flex-direction: column; align-items: flex-start; text-align: left; width: 100%; border: 0; padding: .1rem .2rem;
+    background: none; color: var(--page-text); }
+  .zone .name { font-weight: 700; font-size: .9rem; overflow-wrap: anywhere; }
+  .zone .name b { display: inline-block; min-width: 1.4rem; height: 1.4rem; border-radius: 50%; border: 2px solid var(--page-text);
+    text-align: center; line-height: 1.1rem; font-size: .8rem; margin-right: .25rem; }
+  .zone .frage { font-size: .75rem; color: var(--page-muted); line-height: 1.3; }
+  .ablage { list-style: none; padding: 0; margin: .3rem 0 0; display: flex; flex-direction: column; gap: .3rem; min-height: 1.5rem; }
+  .karte { color: var(--page-text); font-size: .85rem; line-height: 1.35; text-align: left; width: 100%; }
+  .karte[aria-pressed="true"] { outline: 3px solid var(--page-accent); outline-offset: 2px; }
+  .ablage li { display: flex; gap: .2rem; align-items: stretch; }
+  .ablage .schieb { display: flex; flex-direction: column; gap: .15rem; }
+  .ablage .schieb button { padding: 0 .35rem; font-size: .75rem; line-height: 1.2; }
+  .vorrat { display: flex; flex-direction: column; gap: .4rem; margin-top: .8rem; }
+  .zonen > li.fehlt-zone { border-style: dashed; border-color: var(--page-border); }
+  .marke { display: inline-block; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+    border: 2px solid var(--page-text); border-radius: .25rem; padding: 0 .3rem; margin-bottom: .2rem; }
+  .fehlt-wort { font-weight: 700; font-size: .8rem; }
+  .wahl { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+  .wahl button[aria-pressed="true"] { background: var(--page-accent); color: var(--page-on-accent); }
+  .reiz { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .drama { list-style: none; padding: 0; margin: .4rem 0 0; display: grid; grid-template-columns: 1fr 1fr 1fr 1.6fr; gap: .4rem; font-size: .8rem; }
+  .drama li { border: 2px solid var(--page-border-soft); border-radius: .4rem; padding: .3rem; min-width: 0; overflow-wrap: anywhere; }
+  .drama .teile { display: flex; gap: .3rem; flex-wrap: wrap; margin-top: .2rem; }
+  .drama .teile span { border: 1px dashed var(--page-border); border-radius: .25rem; padding: 0 .3rem; }
+  @media (max-width: 30rem) {
+    .zonen, .drama { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · K-07 · Komponente <code>Erzaehlkurve</code> · nutzen E11, E15, E22, E31</p>
+  <h1>Erzählkurve</h1>
+  <p class="hinweis">Einleitung, Spannungsaufbau, Höhepunkt und Schluss liegen als Kurve da. Die vier Zonen und ihre
+    Reihenfolge bleiben immer gleich; Nutzer dürfen beschriften, unterteilen und als „fehlt“ markieren. „Prüfen“,
+    Rückmeldung und „Lösung zeigen“ zeichnet der Explainer, nicht die Komponente.</p>
+
+  <h2>Modus <code>legen</code> (Kern, E11)</h2>
+  <section class="uebung" aria-labelledby="u1">
+    <header id="u1">Leg jeden Abschnitt auf die Kurve. Ordne den Spannungsaufbau.</header>
+    <div class="inhalt">
+      <svg class="kurve" viewBox="0 0 400 120" aria-hidden="true">
+        <line class="grenze" x1="100" y1="5" x2="100" y2="115"/><line class="grenze" x1="250" y1="5" x2="250" y2="115"/><line class="grenze" x1="300" y1="5" x2="300" y2="115"/>
+        <path class="linie" d="M10 100 L100 100 C160 100 200 40 275 22 C320 30 360 80 392 88"/>
+        <circle cx="50" cy="80" r="11"/><text x="50" y="85">1</text>
+        <circle cx="175" cy="88" r="11"/><text x="175" y="93">2</text>
+        <circle cx="275" cy="48" r="11"/><text x="275" y="53">3</text>
+        <circle cx="350" cy="40" r="11"/><text x="350" y="45">4</text>
+      </svg>
+      <ol class="zonen" id="zonen" aria-label="Zonen der Erzählkurve">
+        <li><button class="zone" data-z="1"><span class="name"><b>1</b>Einleitung</span><span class="frage">Stellt es jemanden vor?</span></button><ul class="ablage"></ul></li>
+        <li><button class="zone" data-z="2"><span class="name"><b>2</b>Spannungs&shy;aufbau</span><span class="frage">Wird das Problem größer?</span></button><ul class="ablage"></ul></li>
+        <li><button class="zone" data-z="3"><span class="name"><b>3</b>Höhepunkt</span><span class="frage">Entscheidet es sich hier?</span></button><ul class="ablage"></ul></li>
+        <li><button class="zone" data-z="4"><span class="name"><b>4</b>Schluss</span><span class="frage">Löst es sich?</span></button><ul class="ablage"></ul></li>
+      </ol>
+      <div class="vorrat" id="vorrat" aria-label="Abschnitte, noch nicht gelegt">
+        <button class="karte" data-z="2" data-r="3">Dann fing es an zu regnen, und Opa wollte schnell ins Trockene.</button>
+        <button class="karte" data-z="4" data-r="1">Lachend tauschten sie den Schlüssel gegen einen Hundekeks und tranken im Gartenhaus Kakao.</button>
+        <button class="karte" data-z="2" data-r="1">Plötzlich merkte Jonas, dass der Schlüssel für das Gartenhaus fehlte.</button>
+        <button class="karte" data-z="1" data-r="1">An einem Samstag im Herbst half Jonas seinem Opa im Kleingarten.</button>
+        <button class="karte" data-z="3" data-r="1">Da sah Jonas etwas glänzen: Der Schlüssel hing am Halsband des Nachbarhundes.</button>
+        <button class="karte" data-z="2" data-r="2">Er suchte unter den Beeten, im Kompost und sogar in der Gießkanne.</button>
+      </div>
+      <p class="mini">Abschnitt antippen, dann Zone antippen. Tastatur: Enter wählt, Ziffer 1 bis 4 legt ab, „hoch“ und
+        „runter“ ordnen in der Zone. Eine gelegte Karte antippen schickt sie zurück.</p>
+    </div>
+    <footer><button class="primaer" id="pruefen1">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" id="r1" role="status" hidden></div>
+  </section>
+
+  <h2>Modus <code>planen</code> (Kern, E11, Reizwörter)</h2>
+  <section class="uebung" aria-labelledby="u2">
+    <header id="u2">Plane eine Geschichte mit diesen Wörtern: Leuchtturm, Pfannkuchen, Gewitter.</header>
+    <div class="inhalt">
+      <ol class="zonen" aria-label="Zonen mit Stichworten">
+        <li><div class="zone"><span class="name"><b>1</b>Einleitung</span></div><ul class="ablage"><li><span class="karte">Leuchtturm</span></li></ul></li>
+        <li><div class="zone"><span class="name"><b>2</b>Spannungs&shy;aufbau</span></div><ul class="ablage"><li><span class="karte">Gewitter</span></li></ul></li>
+        <li><div class="zone"><span class="name"><b>3</b>Höhepunkt</span></div><ul class="ablage"><li><span class="karte">Pfannkuchen</span></li></ul></li>
+        <li class="fehlt-zone"><div class="zone"><span class="name"><b>4</b>Schluss</span></div><ul class="ablage"><li class="fehlt-wort">leer</li></ul></li>
+      </ol>
+      <p class="mini"><code>check</code> prüft nur: Jedes Wort hat einen Platz, genau ein Höhepunkt. Ob auch der Schluss belegt
+        sein muss, ist ein offener Punkt (drei Wörter, vier Zonen).</p>
+    </div>
+    <footer><button class="primaer" onclick="document.getElementById('r2').hidden=false">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck richtig" id="r2" role="status" hidden>Gut geplant. Jedes Wort hat einen Platz, und es gibt genau einen Höhepunkt. Den Schluss denkst du dir beim Schreiben aus.</div>
+  </section>
+
+  <h2>Modus <code>pruefen</code> (Vorschlag, E11)</h2>
+  <section class="uebung" aria-labelledby="u3">
+    <header id="u3">Welcher Teil fehlt dieser Geschichte?</header>
+    <div class="inhalt">
+      <ol class="zonen" aria-label="Gelegte Geschichte">
+        <li><div class="zone"><span class="name"><b>1</b>Einleitung</span></div><ul class="ablage"><li><span class="karte">Lea wartete am Montag an der Bushaltestelle vor der Schule.</span></li></ul></li>
+        <li><div class="zone"><span class="name"><b>2</b>Spannungs&shy;aufbau</span></div><ul class="ablage"><li><span class="karte">Der Bus kam nicht. Dann merkte sie, dass ihr Turnbeutel fehlte.</span></li></ul></li>
+        <li><div class="zone"><span class="name"><b>3</b>Höhepunkt</span></div><ul class="ablage"><li><span class="karte">Im letzten Moment entdeckte sie den Beutel am Zaun und sprang in den Bus.</span></li></ul></li>
+        <li><div class="zone"><span class="name"><b>4</b>Schluss</span></div><ul class="ablage"><li class="fehlt-wort">?</li></ul></li>
+      </ol>
+      <div class="wahl" role="group" aria-label="Fehlende Zone wählen">
+        <button aria-pressed="false">Einleitung</button><button aria-pressed="false">Spannungsaufbau</button>
+        <button aria-pressed="true">Höhepunkt</button><button aria-pressed="false">Schluss</button>
+      </div>
+    </div>
+    <footer><button class="primaer" onclick="document.getElementById('r3').hidden=false">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck falsch" id="r3" role="status" hidden>Der Höhepunkt ist da: Hier entscheidet sich, ob Lea den Bus schafft. Frag: Wie geht es danach aus? Die Geschichte endet am Höhepunkt. Es fehlt der Schluss.</div>
+  </section>
+
+  <h2>Erweiterung: „fehlt“ und Wendepunkt (E22, Kurzgeschichte)</h2>
+  <section class="uebung" aria-labelledby="u4">
+    <header id="u4">Leg die Abschnitte auf die Kurve. Markiere, was fehlt, und setze den Wendepunkt.</header>
+    <div class="inhalt">
+      <svg class="kurve" viewBox="0 0 400 120" aria-hidden="true">
+        <line class="grenze" x1="100" y1="5" x2="100" y2="115"/><line class="grenze" x1="250" y1="5" x2="250" y2="115"/><line class="grenze" x1="300" y1="5" x2="300" y2="115"/>
+        <path class="fehlt" d="M10 100 L100 100"/>
+        <path class="linie" d="M100 80 C170 70 220 40 275 22"/>
+        <path class="fehlt" d="M275 22 C320 30 360 80 392 88"/>
+        <text x="50" y="90" class="klein">fehlt</text><text x="350" y="40" class="klein">offen?</text>
+      </svg>
+      <ol class="zonen" aria-label="Zonen der Erzählkurve">
+        <li class="fehlt-zone"><div class="zone"><span class="name"><b>1</b>Einleitung</span></div><ul class="ablage"><li class="fehlt-wort">fehlt ✓</li></ul></li>
+        <li><div class="zone"><span class="name"><b>2</b>Spannungs&shy;aufbau</span></div><ul class="ablage">
+          <li><span class="karte">Sie stand schon wieder vor dem Automaten. Der Automat gab ihr schon wieder eine Gurke.</span></li>
+          <li><span class="karte">Sie drückte noch einmal auf B4. Wieder rollte eine Gurke ins Fach.</span></li></ul></li>
+        <li><div class="zone"><span class="name"><b>3</b>Höhepunkt</span></div><ul class="ablage">
+          <li><span class="karte" style="flex-direction:column;align-items:flex-start"><span class="marke">Wendepunkt</span>Da tippte ihr ein Junge auf die Schulter und hielt ihr einen Schokoriegel hin.</span></li></ul></li>
+        <li><div class="zone"><span class="name"><b>4</b>Schluss</span></div><ul class="ablage">
+          <li><span class="karte">Sie gab ihm die Gurke. Er biss hinein und lachte.</span></li></ul></li>
+      </ol>
+      <p class="mini">Die Kurzgeschichte beginnt mitten im Geschehen: Die Einleitung fehlt. Das Ende bleibt offen. Ob „offen“
+        ein eigener Zustand neben „fehlt“ wird, ist ein offener Punkt.</p>
+    </div>
+    <footer><button class="primaer" onclick="document.getElementById('r4').hidden=false">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck richtig" id="r4" role="status" hidden>Richtig. Niemand stellt vor, wer sie ist, wo und wann: Die Einleitung fehlt. Am Schokoriegel wendet sich die Geschichte.</div>
+  </section>
+
+  <h2>Erweiterung: Bauform Drama mit fünf Abschnitten (E31)</h2>
+  <section class="uebung" aria-labelledby="u5">
+    <header id="u5">Die Kurve des geschlossenen Dramas</header>
+    <div class="inhalt">
+      <svg class="kurve" viewBox="0 0 400 120" aria-hidden="true">
+        <path class="linie" d="M10 100 L70 100 C120 100 150 40 200 20 C240 35 260 60 285 70 C300 62 310 58 320 66 C350 85 370 100 392 104"/>
+        <text x="40" y="90" class="klein">I</text><text x="135" y="80" class="klein">II</text><text x="200" y="12" class="klein">III</text>
+        <text x="300" y="50" class="klein">IV</text><text x="370" y="90" class="klein">V</text>
+      </svg>
+      <ol class="drama" aria-label="Zonen mit Beschriftung des Dramas">
+        <li><b>1 Einleitung</b><div class="teile"><span>Exposition</span></div></li>
+        <li><b>2 Spannungsaufbau</b><div class="teile"><span>steigende Handlung</span></div></li>
+        <li><b>3 Höhepunkt</b><div class="teile"><span>Höhepunkt</span></div></li>
+        <li><b>4 Schluss</b><div class="teile"><span>fallende Handlung, retardierendes Moment</span><span>Katastrophe</span></div></li>
+      </ol>
+      <p class="mini">Die Grundzonen bleiben; die Bauform beschriftet sie und teilt den Schluss in zwei. Die Kurve hat ihre
+        eigene Form: Der Höhepunkt liegt in der Mitte, das retardierende Moment hebt sie kurz an.</p>
+    </div>
+  </section>
+</div>
+</main>
+<script>
+  const vorrat = document.getElementById('vorrat'), zonen = document.getElementById('zonen');
+  let gew = null;
+  function waehle(k) { if (gew) gew.removeAttribute('aria-pressed'); gew = (gew === k) ? null : k; if (gew) gew.setAttribute('aria-pressed', 'true'); }
+  function li(k) {
+    const l = document.createElement('li');
+    const s = document.createElement('span'); s.className = 'schieb';
+    const h = document.createElement('button'); h.textContent = '▲'; h.setAttribute('aria-label', 'hoch');
+    const r = document.createElement('button'); r.textContent = '▼'; r.setAttribute('aria-label', 'runter');
+    h.onclick = () => { if (l.previousElementSibling) l.parentElement.insertBefore(l, l.previousElementSibling); benenne(); };
+    r.onclick = () => { if (l.nextElementSibling) l.parentElement.insertBefore(l.nextElementSibling, l); benenne(); };
+    s.append(h, r); l.append(k, s); return l;
+  }
+  function lege(z) {
+    if (!gew) return; const k = gew; waehle(k);
+    zonen.querySelector('.zone[data-z="' + z + '"]').nextElementSibling.appendChild(li(k));
+    k.dataset.lage = z; benenne(); k.focus();
+  }
+  function benenne() {
+    zonen.querySelectorAll('.zone').forEach(z => {
+      const ab = z.nextElementSibling, n = ab.children.length;
+      z.setAttribute('aria-label', 'Zone ' + z.dataset.z + ', ' + z.querySelector('.name').textContent.slice(1).replace('­', '') + ', ' + n + (n === 1 ? ' Abschnitt' : ' Abschnitte'));
+      [...ab.children].forEach((l, i) => l.querySelector('.karte').setAttribute('aria-description', 'Platz ' + (i + 1) + ' von ' + n));
+    });
+  }
+  vorrat.querySelectorAll('.karte').forEach(k => k.addEventListener('click', () => {
+    if (k.dataset.lage) { const l = k.parentElement; delete k.dataset.lage; vorrat.appendChild(k); l.remove(); benenne(); return; }
+    waehle(k);
+  }));
+  zonen.addEventListener('click', e => { const z = e.target.closest('.zone'); if (z) lege(z.dataset.z); });
+  document.addEventListener('keydown', e => { if (!gew) return; if (['1','2','3','4'].includes(e.key)) { e.preventDefault(); lege(e.key); } if (e.key === 'Escape') waehle(gew); });
+  const merkmal = { 1: 'Dieser Abschnitt stellt Figur, Ort und Zeit vor. Das ist die Einleitung.', 2: 'Hier entscheidet sich noch nichts, das Problem wird nur größer. Das gehört zum Spannungsaufbau.', 3: 'Hier entscheidet sich, wie es ausgeht. Das ist der Höhepunkt.', 4: 'Hier löst sich die Spannung, die Geschichte rundet sich ab. Das ist der Schluss.' };
+  document.getElementById('pruefen1').addEventListener('click', () => {
+    const r = document.getElementById('r1'); r.hidden = false;
+    const karten = [...document.querySelectorAll('.karte[data-z]')];
+    if (karten.some(k => !k.dataset.lage)) { r.className = 'rueck falsch'; r.textContent = 'Leg jeden Abschnitt auf eine Zone.'; return; }
+    const f = karten.find(k => k.dataset.lage !== k.dataset.z);
+    if (f) { r.className = 'rueck falsch'; r.textContent = '„' + f.textContent.slice(0, 40) + '…“: ' + merkmal[f.dataset.z]; return; }
+    const folge = [...zonen.querySelector('.zone[data-z="2"]').nextElementSibling.querySelectorAll('.karte')].map(k => k.dataset.r);
+    if (folge.join() !== '1,2,3') { r.className = 'rueck falsch'; r.textContent = 'Die Zonen stimmen. Im Spannungsaufbau stimmt die Reihenfolge nicht: Erst fehlt der Schlüssel, dann wird gesucht, dann drängt der Regen.'; return; }
+    r.className = 'rueck richtig'; r.textContent = 'Richtig. Die Kurve steigt vom fehlenden Schlüssel bis zum Halsband und fällt beim Kakao.';
+  });
+  benenne();
+</script>
+</body>
+</html>

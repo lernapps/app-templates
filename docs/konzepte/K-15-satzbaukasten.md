@@ -1,0 +1,155 @@
+# K-15 Satzbaukasten
+
+Ein TypeScript-Modul ohne Oberfläche: Aus kuratierten Wortlisten mit grammatischen Merkmalen und aus Bauplänen setzt
+es beliebig viele grammatisch richtige Sätze zusammen und kennt dabei jede Lösung, weil es den Satz selbst gebaut hat.
+
+Es weiß, welches Wort welche Wortart hat, welches Satzglied welche Rolle, welches Verb welche Zeitform, wo ein Zeichen
+stehen muss. Es rät nie aus einem fertigen Satz. Die meisten Sätze sind alltagsnah. Ab und zu ist zur Auflockerung
+ein absurder Satz dabei, der grammatisch stimmt. Gibt es mehrere richtige Lösungen, nimmt `check` alle an.
+
+## Wer es nutzt
+
+- **E01 Wortarten** (`lernapps/apps#1477`), baut zuerst: Wortlisten, Kernlogik, die ersten Baupläne (einfache Sätze mit
+  Nominalgruppen in allen vier Fällen, Präpositionalgruppen, Adjektive, Adverbien, Pronomen, zwei Sätze mit
+  Konjunktion).
+- **E02 Sätze bauen** (`lernapps/apps#1478`): Satzarten, Objekte und Adverbiale, Attribute (Adjektiv-, Genitiv-,
+  Präpositionalattribut), Satzreihe, Satzgefüge, Relativsatz; je Bauplan Pflichtglieder und erlaubte Stellungen.
+- **E03 Zeitformen** (`lernapps/apps#1479`): Zeitform und Zeitangabe, mehrteilige Prädikate (Perfekt,
+  Plusquamperfekt, Futur I und II), Satzgefüge mit „nachdem“, „als“, „während“, „bevor“.
+- **E04 Satzzeichen** (`lernapps/apps#1476`): Satzarten, wörtliche Rede, Aufzählung, Satzreihe, Satzgefüge; je Lücke
+  das Zeichen, das stehen muss, das stehen darf, oder keins.
+- **E06 Verwandte Wörter, Großschreibung, Nachschlagen** (`lernapps/apps#1481`): Nominalisierungen nach Artikel,
+  „das“ als Artikel, Demonstrativ- und Relativpronomen, „dass“ nach Verben des Sagens und Denkens, Fehlertexte.
+- **E17 Satz und Verb** (`lernapps/apps#1492`): Feldangabe je Karte, Adverbialsätze, Subjekt- und Objektsätze,
+  Infinitiv- und Partizipgruppen, Passiv, Modalverben, Konjunktiv II, indirekte Rede; Konjunktiv I und II in den
+  Verblisten.
+- **E18 Schwierige Fälle: Komma und Rechtschreibung** (`lernapps/apps#1493`): Apposition, nachgestellte Erläuterung,
+  Infinitiv- und Partizipgruppen mit Pflicht- oder Kann-Komma, Nominalisierungen mit Signalwörtern, Wortverbindungen;
+  je Wort die Schreibung, die gelten muss oder darf.
+
+Komponenten, die ihn brauchen: `SatzKarten` (K-03, K-04), `WortProbe` (K-03), `Zeitstrahl` (K-12) und eigene
+Komponenten der Explainer (`WortartenRegal`, `Verbtabelle`, `Umbau`, `Schreibweise`).
+
+## Aussehen und Bedienung
+
+Keine. Das Kind sieht nur, was die Komponenten aus einem `Satz` machen. Das Mockup
+[mockups/K-15-satzbaukasten.html](mockups/K-15-satzbaukasten.html) zeigt, was der Generator liefert: einen Bauplan,
+mehrere Sätze aus ihm mit ihren Lösungsangaben als Tabelle, Ablenker aus `falsch` und wie ein Nutzer einen Bauplan
+ergänzt.
+
+Barrierefreiheit betrifft das Modul trotzdem: Jede Lösungsangabe muss sich als Text sagen lassen, damit `describe` und
+`reason` der Komponenten ohne Bild auskommen.
+
+## Modi
+
+Das Modul hat keine Modi. Es hat Teile. Kern ist, was E01 baut; Erweiterungen sind neue Baupläne, Wörter und Felder.
+
+### Kern (E01)
+
+- **Wortlisten** mit allen Merkmalen.
+  - Nomen: Grundform, Genus, Pluralform, Formen in allen vier Fällen und beiden Numeri, Sachgruppe (Tier, Ding, Essen,
+    Ort, Zeit), Form als Erstglied einer Zusammensetzung.
+  - Verben: Infinitiv, Präsensformen aller Personen, Präteritumformen, Partizip II, Hilfsverb im Perfekt (haben oder
+    sein), stark, schwach oder unregelmäßig, trennbarer Teil, Valenz (welche Ergänzungen in welchem Fall, Pflicht
+    oder frei).
+  - Adjektive: Positiv, Komparativ, Superlativ, steigerbar ja oder nein.
+  - Adverbien: Art (Zeit, Ort, Art und Weise, Grund).
+  - Präpositionen: verlangter Fall (Akkusativ, Dativ, Genitiv, Wechsel).
+  - Konjunktionen: nebenordnend oder unterordnend, Bedeutung.
+  - Pronomen und Artikel als Tabellen.
+- **Bauplan:** ein Objekt mit Satzart, Verbstellung, Zeitform und einer Liste von Gliedern. Jedes Glied hat eine
+  Rolle (Subjekt, Prädikat, Objekt, Adverbiale, Attribut, Konjunktion, Nebensatz), eine Form (Nominalgruppe,
+  Pronomen, Präpositionalgruppe, Adverb, Nebensatz) und, wo nötig, einen Fall.
+- **`baue(bauplan, seed)`** liefert einen `Satz`: die Karten in ihrer Reihenfolge, den Text und alle Lösungsangaben.
+  - Jede Karte ist ein Satzglied und kennt Rolle, Pflicht oder frei und ihre Wörter.
+  - Jedes Wort kennt Grundform, Wortart und Merkmale (Genus, Numerus, Kasus, Person, Zeitform, finit oder infinit,
+    Steigerungsstufe).
+  - Zwischen den Karten liegen Lücken mit dem Zeichen, das stehen muss, und den Zeichen, die stehen dürfen.
+- **Regeln der Kernlogik:**
+  - Derselbe Seed liefert denselben Satz: eigener Zufallsgenerator mit Seed, nie `Math.random`.
+  - Subjekt und Prädikat stimmen in Person und Numerus überein.
+  - Artikel, Adjektiv und Nomen stimmen in Genus, Numerus und Kasus überein, mit starker, schwacher und gemischter
+    Beugung des Adjektivs.
+  - Das Verb bekommt genau die Ergänzungen seiner Valenz.
+  - Die Präposition bestimmt den Fall. Bei Wechselpräpositionen verlangt Lage (wo?) den Dativ, Richtung (wohin?) den
+    Akkusativ.
+  - Satzanfang und Nomen sind großgeschrieben.
+- **Hilfen für Übungen:** `formen(wort)` liefert die Tabellen (Konjugation, Deklination, Steigerung).
+  `falsch(satz, merkmal, seed)` liefert eine plausible falsche Form, zum Beispiel den falschen Fall oder die falsche
+  Person. So bekommen Auswahlaufgaben gute Ablenker.
+- **Dreiklang jeder Übung, die den Satzbaukasten nutzt:** `generate(seed)` ruft `baue` auf und wählt, was gefragt
+  wird. `check(aufgabe, antwort)` vergleicht mit den Lösungsangaben, nie mit einer zweiten Rechnung.
+  `reason(aufgabe, antwort)` nennt die Karte oder das Wort, das Merkmal und die Probe, die entscheidet. Dazu liefern
+  die Komponenten `solution`, `wrong`, `describe` und `about`, wie die Runtime sie verlangt; `wrong` nimmt seine
+  Antwort aus `falsch`.
+- **Test:** `satzbaukasten.test.ts` baut jeden Bauplan mit mindestens 1000 Seeds. Er prüft Übereinstimmung, Valenz,
+  Großschreibung, vollständige Lösungsangaben und dass `check` die Lösung annimmt und jede Antwort aus `falsch`
+  ablehnt.
+
+### Erweiterungen der Nutzer
+
+| Von | Baupläne | Neue Wörter oder Felder |
+|---|---|---|
+| E02 | drei Satzarten; Objekte und Adverbiale; Adjektiv-, Genitiv-, Präpositionalattribut; Satzreihe, Satzgefüge, Relativsatz direkt nach dem Nomen | je Bauplan: erlaubte Stellungen der Karten (für umstellen und erweitern) |
+| E03 | Zeitform mit Zeitangabe; Perfekt, Plusquamperfekt, Futur I und II; Satzgefüge mit nachdem, als, während, bevor und festem Zeitverhältnis; Fehlertexte im Präteritum mit Sprung ins Präsens | Zeitangaben mit Platz auf dem Zeitstrahl (K-12); Verben mit schwankendem Hilfsverb (liegen, sitzen, stehen) markiert und ausgelassen |
+| E04 | Satzarten; wörtliche Rede mit Redeverb und Begleitsatz vorn, hinten, in der Mitte; Aufzählung mit und ohne „und“, „oder“; Satzreihe; Satzgefüge mit Nebensatz vorn, hinten, in der Mitte; Fehlertexte | Lücken: Zeichen muss, darf, keins |
+| E06 | Nominalisierung nach Artikel; „das“ als Artikel, Demonstrativ- und Relativpronomen; „dass“ nach Verben des Sagens und Denkens; Satz in Kleinbuchstaben für die Großschreibung; Fehlertexte mit Fehlern bekannter Art | Lücke für ein Wort aus `wortfamilien.ts` |
+| E17 | Adverbialsätze, Subjekt- und Objektsätze, Infinitiv- und Partizipgruppen, Passiv, Modalverben, Konjunktiv II, indirekte Rede | Feld je Karte (`vorfeld`, `linkeKlammer`, `mittelfeld`, `rechteKlammer`, `nachfeld`), auch im Nebensatz; Konjunktiv I und II in den Verblisten; alle richtigen Fassungen eines Umbaus |
+| E18 | Apposition und nachgestellte Erläuterung (gleicher Fall wie das Bezugswort, das liefert der Kern); Infinitiv- und Partizipgruppen mit Pflicht- oder Kann-Komma; Nominalisierungen mit Signalwörtern; Wortverbindungen in verschiedenen Verbformen | Einschub-Bezug je Karte; je Wort Schreibung muss oder darf (groß/klein, getrennt/zusammen) |
+
+## Daten und Generator
+
+- Die Wortlisten sind kuratiert und kindgerecht. Grenzen: keine Gewalt, keine Beleidigung, keine echten Personen,
+  nichts, was eine Gruppe herabsetzt.
+- Jedes Wort trägt alle Merkmale, die der Kern verlangt. Ein Wort mit Lücke im Merkmal darf nicht in die Liste.
+  Unsichere Fälle (schwankendes Hilfsverb, schwankender Plural, schwankendes Genus) bleiben draußen oder sind markiert
+  und werden von Bauplänen gemieden.
+- Ein Bauplan legt fest, was gefragt werden kann. Er meidet mehrdeutige Fälle (Präpositionalgruppe als Attribut oder
+  Adverbiale; Genitivobjekt nur mit wenigen Verben wie gedenken, bedürfen).
+- Absurde Sätze entstehen aus Sachgruppen: Ein Bauplan darf ein Ding als Subjekt eines Tierverbs nehmen („Am Montag
+  schenkt der Pinguin dem Kaktus einen Wollschal.“), aber nie gegen die Grenzen oben.
+- Ein Nutzer ergänzt einen Bauplan so: neue Datei oder neuer Abschnitt mit Bauplänen, neue Wörter mit allen
+  Merkmalen, und jeder neue Bauplan in die Liste, die der Test durchläuft. Der Test läuft grün, bevor der Bauplan in
+  eine Aufgabe geht.
+- Derselbe Seed liefert in allen Apps denselben Satz, solange Wortlisten und Bauplan gleich sind. Wer Wörter ergänzt,
+  ändert die Sätze späterer Seeds; das ist erlaubt.
+
+## Dateien
+
+- `src/components/satzbaukasten.ts`: Kernlogik (`baue`, `formen`, `falsch`, Zufallsgenerator, Typen `Bauplan`,
+  `Satz`, `Karte`, `Wort`). Es liegt unter `src/components/`, weil Komponenten nur von dort importieren dürfen.
+- `src/components/satzbaukasten.test.ts`: der Test mit 1000 Seeds je Bauplan.
+- Wortlisten und Baupläne in eigenen Dateien neben dem Kern (Vorschlag: `satzbaukasten-woerter.ts`,
+  `satzbaukasten-plaene-<explainer>.ts`), damit ein Nutzer ergänzt, ohne die Kerndatei anzufassen.
+- Verwandte, aber getrennte Module der Nutzer: `wortfamilien.ts` (E06), `schreibfaelle.ts` (E18), `stil.ts` (E26).
+
+## Bauen und Kopieren
+
+Wer es zuerst braucht, baut es nach dieser Beschreibung. Alle späteren Apps kopieren die Dateien von der App, die es
+zuerst gebaut hat, und nennen die Herkunft im Dateikopf (Repo und Pfad). Sie dürfen erweitern: neue Baupläne, neue
+Wörter, neue Felder. Sie bauen die Kernlogik nicht um. Einen Fehler in der Kernlogik meldet man in dieser
+Beschreibung als offenen Punkt; korrigiert wird er an einer Stelle und dann in alle Kopien übernommen. Ändert sich das
+Konzept, ändert man diese Beschreibung.
+
+## Offene Punkte
+
+1. **Neue Felder ändern die Typen.** Erlaubte Stellungen (E02), Zeitangabe mit Platz (E03), Feld je Karte (E17),
+   Einschub-Bezug und Schreibung je Wort (E18), Konjunktivformen (E17) sind neue Felder an `Karte`, `Wort` oder
+   Verbeintrag. Der Kern verbietet Umbau. Vorschlag: Die Typen haben von Anfang an optionale Felder für diese Angaben,
+   oder ein freies Feld `extra` je Explainer. Zu klären, bevor E01 baut. Sonst muss jeder Nutzer den Kern ändern.
+2. **Konjunktiv in `formen(wort)` (E17).** `formen` liefert Konjugationstabellen. Für Konjunktiv I und II muss `formen`
+   neue Zeilen liefern. Das berührt eine Hilfsfunktion des Kerns.
+3. **Mehrere richtige Fassungen (E17 `Umbau`, E04 Kann-Komma).** Lücken kennen „muss“ und „darf“. Ganze Umbauten
+   (Passiv, Gliedsatz, indirekte Rede) haben mehrere richtige Sätze. Der `Satz` kennt nur einen Text. Vorschlag: Der
+   Bauplan liefert eine Liste von Fassungen.
+4. **Fehlertexte.** E03, E04 und E06 verbinden Sätze zu einem Text und setzen Fehler bekannter Art. Jeder baut das
+   selbst. Vorschlag: eine Hilfe `fehlertext(saetze, fehlerarten, seed)` als Erweiterung neben dem Kern.
+5. **Kuratierte Wortlisten außerhalb.** Verlängern, Ableiten, Wortfamilien (E06) und Getrennt- und Zusammenschreibung
+   (E18) hängen an einzelnen echten Wörtern und liegen in eigenen Modulen. Sätze mit diesen Wörtern brauchen eine
+   Brücke: ein Bauplan mit einer Lücke, die ein Wort von außen nimmt.
+6. **Größe.** Die Runtime erlaubt höchstens 20 kB gzip je Komponente. Wortlisten mit allen Formen sind groß. Klären,
+   ob das Modul mitzählt und ob Formen berechnet statt gespeichert werden.
+7. **Fachlich prüfen:** Jedes Verb mit Valenz und Hilfsverb am Wörterbuch prüfen. Adjektivbeugung (stark, schwach,
+   gemischt) mit Tabelle im Test. Apposition im gleichen Fall („dem Igel, einem guten Tänzer,“). Wechselpräpositionen
+   nur mit klaren Verben der Lage (liegen, stehen; aber diese nicht im Perfekt, siehe E03) oder der Richtung (legen,
+   stellen). Die Konjunktiv-II-Formen starker Verben, die kaum noch gebraucht werden („hülfe“), meiden.

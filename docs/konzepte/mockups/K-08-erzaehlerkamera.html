@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-08 Erzähler-Kamera – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .kamera-feld { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: .8rem; align-items: start; }
+  .szene { background: var(--page-background); border: 1px solid var(--page-border-soft); border-radius: .4rem; padding: .5rem .7rem; margin: 0; }
+  .szene .z { display: grid; grid-template-columns: 1.8rem 1fr; }
+  .szene .zn { color: var(--page-muted); font-size: .8rem; padding-top: .2rem; font-variant-numeric: tabular-nums; }
+  .kamera { border: 2px solid var(--page-text); border-radius: .6rem; padding: .5rem .6rem; background: var(--page-surface); }
+  .kamera > strong { display: block; margin-bottom: .3rem; }
+  .kamera > strong::before { content: "🎥 "; }
+  .regler { margin: .35rem 0; }
+  .regler .name { font-size: .85rem; font-weight: 600; display: block; }
+  .stufen { display: flex; flex-wrap: wrap; gap: .25rem; }
+  .stufen [role=radio] { font-size: .85rem; padding: .15rem .5rem; }
+  .stufen [role=radio][aria-checked="true"] { background: var(--page-accent); color: var(--page-on-accent); }
+  .stufen [role=radio][aria-checked="true"]::before { content: "✓ "; }
+  .stufen [role=radio][aria-disabled="true"] { opacity: .75; cursor: default; }
+  .offen { font-size: .75rem; color: var(--page-muted); }
+  .fassungen label { display: block; border: 2px solid var(--page-border-soft); border-radius: .4rem; padding: .4rem .6rem; margin: .4rem 0; background: var(--page-background); cursor: pointer; }
+  .fassungen label:has(input:checked) { border-color: var(--page-accent); }
+  .fassungen .buchst { font-weight: 700; margin-right: .3rem; }
+  .bild { width: 100%; height: auto; display: block; border: 1px solid var(--page-border-soft); border-radius: .4rem; background: #e0f2fe; }
+  .nicht-da { color: var(--page-muted); font-style: italic; }
+  @media (max-width: 30rem) { .kamera-feld { grid-template-columns: 1fr; } }
+  .szene .z > span:last-child { padding-left: 1em; text-indent: -1em; }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · K-08 · Komponente <code>ErzaehlerKamera</code> · Besitzer E22 · nutzen E25, E30</p>
+  <h1>Erzähler-Kamera</h1>
+  <p class="hinweis">Links die Szene mit Zeilennummern, rechts die Kamera. Jeder Regler ist eine Gruppe von Knöpfen mit
+    Wörtern (Pfeiltasten wechseln die Stufe, Tab springt zum nächsten Regler). Die gewählte Stufe ist gefüllt und trägt
+    ein Häkchen. „Prüfen“, Rückmeldung und „Lösung zeigen“ zeichnet der Explainer.</p>
+
+  <h2>Modus <code>bestimmen</code>: Einstellung bestimmen (Kern, E22)</h2>
+  <section class="uebung" aria-labelledby="u1">
+    <header id="u1">Wo steht die Kamera? Stell die Regler ein.</header>
+    <div class="inhalt kamera-feld">
+      <div class="szene" role="group" aria-label="Szene mit Zeilennummern">
+        <div class="z"><span class="zn">1</span><span>„Ich spring gleich!“, ruft Mia nach unten.</span></div>
+        <div class="z"><span class="zn">2</span><span>Unter ihren Zehen ist das Brett rau und warm.</span></div>
+        <div class="z"><span class="zn">3</span><span>Ihr Herz hämmert. Warum hat sie bloß Ja gesagt?</span></div>
+      </div>
+      <div class="kamera">
+        <strong>Kamera</strong>
+        <div class="regler"><span class="name" id="a1">Form</span><div class="stufen" role="radiogroup" aria-labelledby="a1">
+          <button role="radio" aria-checked="true">Ich</button><button role="radio" aria-checked="false" tabindex="-1">Er/Sie</button></div></div>
+        <div class="regler"><span class="name" id="a2">Sicht</span><div class="stufen" role="radiogroup" aria-labelledby="a2">
+          <button role="radio" aria-checked="true">innen</button><button role="radio" aria-checked="false" tabindex="-1">außen</button></div></div>
+        <div class="regler"><span class="name" id="a3">Abstand</span><div class="stufen" role="radiogroup" aria-labelledby="a3">
+          <button role="radio" aria-checked="true">nah</button><button role="radio" aria-checked="false" tabindex="-1">fern</button></div></div>
+      </div>
+    </div>
+    <footer><button class="primaer" onclick="zeige('r1')">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck falsch" id="r1" hidden>Form stimmt nicht. „Ich“ steht in Z. 1 nur in der wörtlichen Rede: Das sagt Mia, nicht der Erzähler. Ein „ich“ in wörtlicher Rede macht keinen Ich-Erzähler. Sicht und Abstand stimmen.</div>
+  </section>
+
+  <h2>Modus <code>waehlen</code>: Fassung wählen (Kern, E22)</h2>
+  <section class="uebung" aria-labelledby="u2">
+    <header id="u2">Die Kamera steht fest: Er/Sie, außen, nah. Welche Fassung passt?</header>
+    <div class="inhalt">
+      <div class="kamera" aria-label="Kamera, fest eingestellt">
+        <strong>Kamera (fest)</strong>
+        <div class="stufen"><span class="karte">Er/Sie</span><span class="karte">außen</span><span class="karte">nah</span></div>
+      </div>
+      <div class="fassungen" role="radiogroup" aria-label="Fassungen">
+        <label><input type="radio" name="f"> <span class="buchst">A</span>Mia steht ganz vorn auf dem Brett. Ihr Herz hämmert. Warum hat sie bloß Ja gesagt?</label>
+        <label><input type="radio" name="f"> <span class="buchst">B</span>Mia steht ganz vorn auf dem Brett. Ihre Zehen krallen sich um die Kante. Sie atmet hörbar aus.</label>
+        <label><input type="radio" name="f"> <span class="buchst">C</span>Das Freibad ist voll. Kinder kreischen, der Bademeister pfeift. Oben auf dem Turm steht ein Mädchen und rührt sich nicht.</label>
+      </div>
+      <p class="mini">A unterscheidet sich von B nur in der Sicht, C nur im Abstand: genau ein Regler je falscher Fassung.</p>
+    </div>
+    <footer><button class="primaer" onclick="zeige('r2')">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck falsch" id="r2" hidden>A schaut innen: „Warum hat sie bloß Ja gesagt?“ sind Mias Gedanken. Außen zeigt nur, was man sehen und hören kann.</div>
+  </section>
+
+  <h2>Modus <code>verschieben</code>: Kamera verschieben (Kern, E22)</h2>
+  <section class="uebung" aria-labelledby="u3">
+    <header id="u3">Verschieb die Kamera. Was ändert sich am Text?</header>
+    <div class="inhalt kamera-feld">
+      <div class="szene" id="vtext" aria-live="polite" aria-label="Szene, wechselt mit der Kamera"></div>
+      <div class="kamera" id="vkamera">
+        <strong>Kamera</strong>
+        <div class="regler"><span class="name" id="b1">Form</span><div class="stufen" role="radiogroup" aria-labelledby="b1" data-r="form">
+          <button role="radio" aria-checked="true" data-v="ich">Ich</button><button role="radio" aria-checked="false" tabindex="-1" data-v="er">Er/Sie</button></div></div>
+        <div class="regler"><span class="name" id="b2">Sicht</span><div class="stufen" role="radiogroup" aria-labelledby="b2" data-r="sicht">
+          <button role="radio" aria-checked="true" data-v="innen">innen</button><button role="radio" aria-checked="false" tabindex="-1" data-v="aussen">außen</button></div></div>
+        <div class="regler"><span class="name" id="b3">Abstand</span><div class="stufen" role="radiogroup" aria-labelledby="b3" data-r="abstand">
+          <button role="radio" aria-checked="true" data-v="nah">nah</button><button role="radio" aria-checked="false" tabindex="-1" data-v="fern">fern</button></div></div>
+      </div>
+    </div>
+    <footer><span class="runtime">Kein „Prüfen“: Dieser Modus erkundet nur und gibt keine Antwort aus.</span></footer>
+  </section>
+
+  <h2>Regler <code>verhalten</code> und <code>tempo</code> (Erweiterung, E30)</h2>
+  <section class="uebung" aria-labelledby="u4">
+    <header id="u4">Wie erzählt der Erzähler? Stell die Regler ein.</header>
+    <div class="inhalt kamera-feld">
+      <div class="szene" role="group" aria-label="Szene mit Zeilennummern">
+        <div class="z"><span class="zn">1</span><span>Drei Sommer lang hatte Mia sich nicht auf den Turm getraut.</span></div>
+        <div class="z"><span class="zn">2</span><span>Sie ahnte nicht, dass sich das an diesem Samstag ändern würde.</span></div>
+        <div class="z"><span class="zn">3</span><span>So ist es oft mit großen Tagen: Sie beginnen ganz gewöhnlich.</span></div>
+      </div>
+      <div class="kamera">
+        <strong>Kamera</strong>
+        <div class="regler"><span class="name" id="c1">Form</span><div class="stufen" role="radiogroup" aria-labelledby="c1">
+          <button role="radio" aria-checked="false">Ich</button><button role="radio" aria-checked="true">Er/Sie</button></div></div>
+        <div class="regler"><span class="name" id="c2">Verhalten</span><div class="stufen" role="radiogroup" aria-labelledby="c2">
+          <button role="radio" aria-checked="false" tabindex="-1">auktorial</button><button role="radio" aria-checked="true">personal</button><button role="radio" aria-checked="false" tabindex="-1">neutral</button></div></div>
+        <div class="regler"><span class="name" id="c3">Tempo</span><div class="stufen" role="radiogroup" aria-labelledby="c3">
+          <button role="radio" aria-checked="false" tabindex="-1">dehnen</button><button role="radio" aria-checked="false" tabindex="-1">decken</button><button role="radio" aria-checked="true">raffen</button></div></div>
+        <p class="offen">Sicht und Abstand stehen hier auf <code>offen</code> und sind ausgeblendet (siehe Offene Punkte 3).</p>
+      </div>
+    </div>
+    <footer><button class="primaer" onclick="zeige('r4')">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck falsch" id="r4" hidden>Verhalten stimmt nicht. Der Erzähler weiß hier, was später geschieht (Z. 2), und er kommentiert (Z. 3). Das kann nur ein auktorialer Erzähler.</div>
+  </section>
+
+  <h2>Filmkamera (Erweiterung, E25)</h2>
+  <section class="uebung" aria-labelledby="u5">
+    <header id="u5">Welche Einstellungsgröße zeigt das Bild?</header>
+    <div class="inhalt kamera-feld">
+      <svg class="bild" viewBox="74 62 52 20" role="img" aria-labelledby="bildtext">
+        <title id="bildtext">Zwei weit aufgerissene Augen, sonst nichts.</title>
+        <rect x="0" y="0" width="200" height="300" fill="#e0f2fe"/>
+        <path d="M70 55 Q100 20 130 55 Z" fill="#dc2626"/>
+        <ellipse cx="100" cy="85" rx="32" ry="38" fill="#fcd9b6"/>
+        <ellipse cx="88" cy="72" rx="8" ry="6" fill="#fff" stroke="#0f172a"/><circle cx="88" cy="72" r="3" fill="#0f172a"/>
+        <ellipse cx="112" cy="72" rx="8" ry="6" fill="#fff" stroke="#0f172a"/><circle cx="112" cy="72" r="3" fill="#0f172a"/>
+        <path d="M90 100 Q100 94 110 100" stroke="#0f172a" fill="none" stroke-width="2"/>
+      </svg>
+      <div class="kamera">
+        <strong>Filmkamera</strong>
+        <div class="regler"><span class="name" id="d1">Einstellungsgröße</span><div class="stufen" role="radiogroup" aria-labelledby="d1">
+          <button role="radio" aria-checked="false">Weit</button><button role="radio" aria-checked="false" tabindex="-1">Totale</button><button role="radio" aria-checked="false" tabindex="-1">Halbtotale</button><button role="radio" aria-checked="false" tabindex="-1">Amerikanisch</button><button role="radio" aria-checked="false" tabindex="-1">Halbnah</button><button role="radio" aria-checked="false" tabindex="-1">Nah</button><button role="radio" aria-checked="true" tabindex="-1">Groß</button><button role="radio" aria-checked="false" tabindex="-1">Detail</button></div></div>
+        <div class="regler"><span class="name" id="d2">Perspektive</span><div class="stufen" role="radiogroup" aria-labelledby="d2">
+          <button role="radio" aria-checked="false">Vogel</button><button role="radio" aria-checked="false" tabindex="-1">Aufsicht</button><button role="radio" aria-checked="true" tabindex="-1">Normalsicht</button><button role="radio" aria-checked="false" tabindex="-1">Untersicht</button><button role="radio" aria-checked="false" tabindex="-1">Frosch</button></div></div>
+      </div>
+    </div>
+    <p class="mini" style="padding:0 .9rem">Das Bild ist ein Ausschnitt einer großen Zeichnung (Mia auf dem Turm). Die Beschreibung für den Screenreader sagt, was zu sehen ist, nicht die Lösung.</p>
+    <footer><button class="primaer" onclick="zeige('r5')">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck falsch" id="r5" hidden>Du siehst nur die Augen der Figur. Das ist eine Detailaufnahme, keine Großaufnahme: Bei „Groß“ siehst du das ganze Gesicht.</div>
+  </section>
+</div>
+</main>
+<script>
+  function zeige(id){ document.getElementById(id).hidden = false; }
+  // Regler: Klick oder Pfeiltasten wählen die Stufe (Muster radiogroup)
+  function waehle(gruppe, knopf) {
+    gruppe.querySelectorAll('[role=radio]').forEach(b => { const an = b === knopf; b.setAttribute('aria-checked', an); b.tabIndex = an ? 0 : -1; });
+    knopf.focus(); gruppe.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  document.querySelectorAll('.stufen[role=radiogroup]').forEach(g => {
+    const ks = [...g.querySelectorAll('[role=radio]')];
+    const an = ks.find(k => k.getAttribute('aria-checked') === 'true') || ks[0];
+    ks.forEach(k => { k.tabIndex = k === an ? 0 : -1; });
+    g.addEventListener('click', e => { const k = e.target.closest('[role=radio]'); if (k) waehle(g, k); });
+    g.addEventListener('keydown', e => {
+      const i = ks.indexOf(document.activeElement); if (i < 0) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); waehle(g, ks[(i + 1) % ks.length]); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); waehle(g, ks[(i - 1 + ks.length) % ks.length]); }
+    });
+  });
+  // Modus verschieben: Fassungen der Szene, je Einstellung von Hand geschrieben
+  const fassungen = {
+    'ich innen nah': ['Ich stehe ganz vorn auf dem Zehnmeterbrett.', 'Unter meinen Zehen ist das Brett rau und warm.', 'Mein Herz hämmert. Warum habe ich bloß Ja gesagt?'],
+    'er innen nah': ['Mia steht ganz vorn auf dem Zehnmeterbrett.', 'Unter ihren Zehen ist das Brett rau und warm.', 'Ihr Herz hämmert. Warum hat sie bloß Ja gesagt?'],
+    'er aussen nah': ['Mia steht ganz vorn auf dem Zehnmeterbrett.', 'Ihre Zehen krallen sich um die Kante.', 'Sie atmet hörbar aus.'],
+    'er aussen fern': ['Das Freibad ist voll.', 'Kinder kreischen, der Bademeister pfeift.', 'Oben auf dem Turm steht ein Mädchen und rührt sich nicht.'],
+    'ich innen fern': ['Das Freibad war voll an diesem Samstag.', 'Von oben sah ich die Köpfe im Becken, klein wie Erbsen in der Suppe.', 'Und alle, so kam es mir vor, warteten nur auf mich.']
+  };
+  const kam = document.getElementById('vkamera'), text = document.getElementById('vtext');
+  function zeichne() {
+    const s = r => kam.querySelector('[data-r=' + r + '] [aria-checked=true]').dataset.v;
+    const f = fassungen[[s('form'), s('sicht'), s('abstand')].join(' ')];
+    text.innerHTML = '';
+    if (!f) { const p = document.createElement('p'); p.className = 'nicht-da'; p.textContent = 'Diese Einstellung hat die Szene nicht. Eine Ich-Kamera, die nur von außen schaut, gibt es hier nicht.'; text.appendChild(p); return; }
+    f.forEach((satz, i) => { const z = document.createElement('div'); z.className = 'z';
+      const n = document.createElement('span'); n.className = 'zn'; n.textContent = i + 1;
+      const t = document.createElement('span'); t.textContent = satz; z.append(n, t); text.appendChild(z); });
+  }
+  kam.addEventListener('change', zeichne); zeichne();
+</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-09 Deutungstreppe – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .karte[aria-pressed="true"] { outline: 3px solid var(--page-accent); outline-offset: 2px; }
+  .karte.klein { font-size: .88rem; }
+  .vorrat { min-height: 2.6rem; padding: .4rem; border: 2px dashed var(--page-border-soft); border-radius: .4rem; margin-bottom: .6rem; }
+  .ablage { min-height: 2.6rem; border: 2px dashed var(--page-border); border-radius: .4rem; padding: .3rem; background: var(--page-surface);
+    display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; cursor: pointer; }
+  .ablage:focus-visible { outline: 3px solid var(--page-text); outline-offset: 2px; }
+  .leer { color: var(--page-muted); font-size: .85rem; }
+  .feld2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .8rem; align-items: start; }
+  .text { background: var(--page-background); border: 1px solid var(--page-border-soft); border-radius: .4rem; padding: .5rem .6rem; margin: 0; font-size: .95rem; }
+  .text .z { display: grid; grid-template-columns: 1.6rem 1fr; }
+  .text .zn { color: var(--page-muted); font-size: .75rem; padding-top: .2rem; font-variant-numeric: tabular-nums; }
+  .quelle { font-size: .75rem; color: var(--page-muted); margin: .3rem 0 0; }
+  .treppe { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column-reverse; gap: .35rem; }
+  .stufe { margin-left: calc(var(--n) * 1rem); border-bottom: 3px solid var(--page-text); padding-bottom: .25rem; }
+  .stufe h4 { margin: 0; font-size: .9rem; }
+  .stufe .frage { font-weight: 400; color: var(--page-muted); font-size: .8rem; }
+  .stufe.s1 .ablage { border-color: var(--rolle-1); }
+  .stufe.s2 .ablage { border-color: var(--rolle-2); border-style: dotted; }
+  .stufe.s3 .ablage { border-color: var(--rolle-3); border-style: solid; }
+  .stufe.s4 .ablage { border-color: var(--rolle-4); border-style: double; border-width: 4px; }
+  .passt-nicht { margin-top: .6rem; }
+  .passt-nicht h4 { margin: 0; font-size: .9rem; }
+  .passt-nicht h4::before { content: "✗ "; }
+  .hypo { border: 2px solid var(--rolle-4); border-radius: .5rem; padding: .5rem .7rem; background: var(--rolle-4-bg); color: var(--page-text); margin-bottom: .6rem; }
+  .beleg { border: 1px solid var(--page-border-soft); border-radius: .4rem; padding: .4rem .6rem; margin: .4rem 0; background: var(--page-background); }
+  .beleg p { margin: 0 0 .3rem; }
+  .seg { display: flex; flex-wrap: wrap; gap: .25rem; }
+  .seg [role=radio] { font-size: .85rem; padding: .15rem .5rem; }
+  .seg [role=radio][aria-checked="true"] { background: var(--page-accent); color: var(--page-on-accent); }
+  .seg [role=radio][aria-checked="true"]::before { content: "✓ "; }
+  .static .karte { cursor: default; }
+  @media (max-width: 30rem) { .feld2 { grid-template-columns: 1fr; } .stufe { margin-left: calc(var(--n) * .5rem); } }
+  .text .z > span:last-child { padding-left: 1em; text-indent: -1em; }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · K-09 · Komponente <code>Deutungstreppe</code> · Besitzer E30 · nutzen E21, E31</p>
+  <h1>Deutungstreppe</h1>
+  <p class="hinweis">Links der Text mit Zeilennummern (wie K-16: Zeilen der Ausgabe, Nummer alle 5 Zeilen), rechts die
+    Treppe: Beobachtung, Beleg, Deutung, Hypothese, von unten nach oben. Daneben „passt nicht“. Bedienung: Baustein
+    antippen, dann Stufe antippen (oder Tab, dann Enter). Jede Stufe hat Name, Frage und Rahmenmuster. „Prüfen“,
+    Rückmeldung und „Lösung zeigen“ zeichnet der Explainer.</p>
+
+  <h2>Modus <code>bauen</code>: Treppe bauen (Kern, E30)</h2>
+  <section class="uebung" aria-labelledby="u1">
+    <header id="u1">Leg jeden Baustein auf seine Stufe. Was nicht passt, kommt auf „passt nicht“.</header>
+    <div class="inhalt">
+      <div class="feld2">
+        <div>
+          <div class="text" role="group" aria-label="Text: Gibs auf!, mit Zeilennummern">
+            <div class="z"><span class="zn"></span><span>Es war sehr früh am Morgen, die Straßen rein und leer, ich ging</span></div>
+            <div class="z"><span class="zn"></span><span>zum Bahnhof. Als ich eine Turmuhr mit meiner Uhr verglich, sah ich,</span></div>
+            <div class="z"><span class="zn"></span><span>daß es schon viel später war, als ich geglaubt hatte, ich mußte mich</span></div>
+            <div class="z"><span class="zn"></span><span>sehr beeilen, der Schrecken über diese Entdeckung ließ mich im Weg</span></div>
+            <div class="z"><span class="zn">5</span><span>unsicher werden, ich kannte mich in dieser Stadt noch nicht sehr gut</span></div>
+            <div class="z"><span class="zn"></span><span>aus, glücklicherweise war ein Schutzmann in der Nähe, ich lief zu ihm</span></div>
+            <div class="z"><span class="zn"></span><span>und fragte ihn atemlos nach dem Weg. Er lächelte und sagte: »Von mir</span></div>
+            <div class="z"><span class="zn"></span><span>willst du den Weg erfahren?« »Ja«, sagte ich, »da ich ihn selbst nicht</span></div>
+            <div class="z"><span class="zn"></span><span>finden kann.« »Gibs auf, gibs auf«, sagte er und wandte sich mit einem</span></div>
+            <div class="z"><span class="zn">10</span><span>großen Schwunge ab, so wie Leute, die mit ihrem Lachen allein sein wollen.</span></div>
+          </div>
+          <p class="quelle">Franz Kafka: Gibs auf! (entstanden 1922, gedruckt 1936). Gemeinfrei.</p>
+        </div>
+        <div>
+          <div class="vorrat karten" data-vorrat aria-label="Bausteine, noch nicht verteilt">
+            <span class="karte klein" tabindex="0" role="button" aria-pressed="false">Der Schutzmann rät dem Erzähler aufzugeben, statt ihm den Weg zu zeigen.</span>
+            <span class="karte klein" tabindex="0" role="button" aria-pressed="false">„Gibs auf, gibs auf“ (Z. 9)</span>
+            <span class="karte klein" tabindex="0" role="button" aria-pressed="false">Ausgerechnet der, der helfen soll, verweigert die Hilfe.</span>
+            <span class="karte klein" tabindex="0" role="button" aria-pressed="false">Der Text zeigt einen Menschen, der in einer fremden Welt Halt sucht und keinen findet.</span>
+            <span class="karte klein" tabindex="0" role="button" aria-pressed="false">Der Schutzmann ist an diesem Morgen schlecht gelaunt.</span>
+            <span class="karte klein" tabindex="0" role="button" aria-pressed="false">Der Erzähler geht zum Bahnhof und fragt einen Schutzmann.</span>
+          </div>
+          <ol class="treppe" aria-label="Deutungstreppe, von unten nach oben">
+            <li class="stufe s1" style="--n:0"><h4>1 Beobachtung <span class="frage">Was steht da, wie ist es erzählt?</span></h4><div class="ablage" tabindex="0" role="button" aria-label="Stufe Beobachtung, leer"><span class="leer">hier ablegen</span></div></li>
+            <li class="stufe s2" style="--n:1"><h4>2 Beleg <span class="frage">Wo steht es?</span></h4><div class="ablage" tabindex="0" role="button" aria-label="Stufe Beleg, leer"><span class="leer">hier ablegen</span></div></li>
+            <li class="stufe s3" style="--n:2"><h4>3 Deutung <span class="frage">Was bedeutet es?</span></h4><div class="ablage" tabindex="0" role="button" aria-label="Stufe Deutung, leer"><span class="leer">hier ablegen</span></div></li>
+            <li class="stufe s4" style="--n:3"><h4>4 Hypothese <span class="frage">Worum geht es im ganzen Text?</span></h4><div class="ablage" tabindex="0" role="button" aria-label="Stufe Hypothese, leer"><span class="leer">hier ablegen</span></div></li>
+          </ol>
+          <div class="passt-nicht"><h4>passt nicht</h4><div class="ablage" tabindex="0" role="button" aria-label="passt nicht, leer"><span class="leer">hier ablegen</span></div></div>
+          <p class="mini" aria-live="polite" data-status></p>
+        </div>
+      </div>
+    </div>
+    <footer><button class="primaer" onclick="zeige('r1')">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck falsch" id="r1" hidden>„Der Erzähler geht zum Bahnhof und fragt einen Schutzmann“ erzählt nach, was passiert. Eine Deutung sagt, was es bedeutet. Das kommt auf „passt nicht“.</div>
+  </section>
+  <p class="mini">E21 (Erweiterung): Prop <code>stufen: 2</code> oder <code>3</code> blendet die oberen Stufen aus; <code>generate</code> wählt dann keine Hypothesen.</p>
+
+  <h2>Modus <code>pruefen</code>: Hypothese prüfen (Kern, E30)</h2>
+  <section class="uebung" aria-labelledby="u2">
+    <header id="u2">Was sagen die Belege zur Hypothese? Entscheide dann.</header>
+    <div class="inhalt">
+      <div class="hypo"><strong>Hypothese:</strong> Der Text erzählt von einem Menschen, der in einer fremden Stadt Hilfe findet.</div>
+      <div class="beleg"><p>„glücklicherweise war ein Schutzmann in der Nähe“ (Z. 6)</p>
+        <div class="seg" role="radiogroup" aria-label="Beleg Zeile 6"><button role="radio" aria-checked="true">stützt</button><button role="radio" aria-checked="false">widerspricht</button><button role="radio" aria-checked="false">sagt nichts dazu</button></div></div>
+      <div class="beleg"><p>„Gibs auf, gibs auf“, sagte er und wandte sich […] ab (Z.&nbsp;9–10)</p>
+        <div class="seg" role="radiogroup" aria-label="Beleg Zeilen 9 bis 10"><button role="radio" aria-checked="false">stützt</button><button role="radio" aria-checked="true">widerspricht</button><button role="radio" aria-checked="false">sagt nichts dazu</button></div></div>
+      <div class="beleg"><p>„Es war sehr früh am Morgen“ (Z. 1)</p>
+        <div class="seg" role="radiogroup" aria-label="Beleg Zeile 1"><button role="radio" aria-checked="false">stützt</button><button role="radio" aria-checked="false">widerspricht</button><button role="radio" aria-checked="true">sagt nichts dazu</button></div></div>
+      <p><strong>Entscheidung</strong></p>
+      <div class="seg" role="radiogroup" aria-label="Entscheidung"><button role="radio" aria-checked="true">halten</button><button role="radio" aria-checked="false">ändern</button><button role="radio" aria-checked="false">verwerfen</button></div>
+    </div>
+    <footer><button class="primaer" onclick="zeige('r2')">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck falsch" id="r2" hidden>Deine Urteile stimmen. Aber Z. 9–10 widerspricht deiner Hypothese: Der Schutzmann hilft nicht. So kann sie nicht bleiben.</div>
+  </section>
+
+  <h2>Form, Klang, Bild und Verse (Erweiterung, E31)</h2>
+  <div class="feld2 static">
+    <div>
+      <div class="text" role="group" aria-label="Gedichtanfang mit Versnummern">
+        <div class="z"><span class="zn">1</span><span>Es war, als hätt’ der Himmel</span></div>
+        <div class="z"><span class="zn">2</span><span>Die Erde still geküßt,</span></div>
+        <div class="z"><span class="zn">3</span><span>Daß sie im Blütenschimmer</span></div>
+        <div class="z"><span class="zn">4</span><span>Von ihm nun träumen müßt’.</span></div>
+      </div>
+      <p class="quelle">Joseph von Eichendorff: Mondnacht (1837), erste Strophe. Gemeinfrei.</p>
+    </div>
+    <ol class="treppe" aria-label="Treppe zum Gedicht, gefüllt">
+      <li class="stufe s1" style="--n:0"><h4>1 Beobachtung <span class="frage">Form</span></h4><div class="ablage"><span class="karte klein">Der Konjunktiv „als hätt’“ macht den Kuss zu einem Eindruck, nicht zu einer Tatsache.</span></div></li>
+      <li class="stufe s2" style="--n:1"><h4>2 Beleg</h4><div class="ablage"><span class="karte klein">„Es war, als hätt’ der Himmel / Die Erde still geküßt“ (V. 1–2)</span></div></li>
+      <li class="stufe s3" style="--n:2"><h4>3 Deutung</h4><div class="ablage"><span class="karte klein">Himmel und Erde scheinen sich zu vereinen, aber nur wie im Traum.</span></div></li>
+    </ol>
+  </div>
+  <p class="mini">Belegstelle in Versen („V.“), Beobachtung mit der Art „Form“. Im Gedichtvergleich stehen zwei solche Treppen
+    untereinander (Vorschlag, siehe Offene Punkte 4).</p>
+</div>
+</main>
+<script>
+  function zeige(id){ document.getElementById(id).hidden = false; }
+  document.querySelectorAll('.uebung').forEach(box => {
+    let gewaehlt = null; const status = box.querySelector('[data-status]');
+    box.addEventListener('click', e => {
+      const r = e.target.closest('[role=radio]');
+      if (r) { r.parentElement.querySelectorAll('[role=radio]').forEach(b => b.setAttribute('aria-checked', b === r)); return; }
+      const k = e.target.closest('.karte[role=button]'); const ab = e.target.closest('.ablage[role=button], [data-vorrat]');
+      if (k) { if (gewaehlt) gewaehlt.setAttribute('aria-pressed','false'); gewaehlt = (gewaehlt === k) ? null : k;
+        if (gewaehlt) gewaehlt.setAttribute('aria-pressed','true'); return; }
+      if (ab && gewaehlt) { const leer = ab.querySelector('.leer'); if (leer) leer.remove();
+        ab.appendChild(gewaehlt); gewaehlt.setAttribute('aria-pressed','false');
+        if (status) status.textContent = 'Baustein liegt jetzt bei ' + (ab.getAttribute('aria-label') || 'den Bausteinen').replace(', leer','') + '.';
+        gewaehlt = null; }
+    });
+    box.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button]')) { e.preventDefault(); e.target.click(); }
+    });
+  });
+</script>
+</body>
+</html>

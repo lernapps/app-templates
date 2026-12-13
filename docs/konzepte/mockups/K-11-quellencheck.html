@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-11 QuellenCheck – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .suchfrage { font-size: .9rem; margin: 0 0 .5rem; }
+  .quelle { border: 2px solid var(--page-border); border-radius: .4rem; background: var(--page-background); overflow: hidden; font-size: .9rem; }
+  .quelle .adresse { background: var(--page-surface); border-bottom: 1px solid var(--page-border-soft); padding: .2rem .6rem;
+    font-family: ui-monospace, monospace; font-size: .8rem; color: var(--page-muted); overflow-wrap: anywhere; }
+  .quelle .koerper { padding: .5rem .6rem; display: flex; flex-direction: column; gap: .35rem; }
+  .stelle { font: inherit; text-align: left; width: 100%; border: 2px solid var(--page-border-soft); border-radius: .3rem;
+    background: var(--page-background); color: var(--page-text); padding: .25rem .45rem; cursor: pointer; }
+  .stelle .sn { display: block; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--page-muted); }
+  .stelle[aria-pressed="true"] { border-color: var(--page-accent); border-width: 3px; }
+  .waehlt .stelle { border-style: dashed; border-color: var(--page-accent); }
+  .stelle.banner { background: var(--rolle-2-bg); border-color: var(--rolle-2); }
+  .stelle h3 { font-size: 1.05rem; margin: 0; }
+  .kaufen { display: inline-block; margin-top: .2rem; border: 2px solid currentColor; border-radius: .3rem; padding: 0 .4rem; font-weight: 700; font-size: .8rem; }
+  .karte-q { list-style: none; padding: 0; margin: .8rem 0 0; display: flex; flex-direction: column; gap: .5rem; }
+  .karte-q > li { border: 1px solid var(--page-border-soft); border-radius: .4rem; padding: .45rem .6rem; background: var(--page-background); }
+  .karte-q fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .karte-q legend { font-weight: 700; padding: 0; font-size: .92rem; }
+  .karte-q legend span { font-weight: 400; color: var(--page-muted); }
+  .werte { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .3rem; }
+  .werte label { display: inline-flex; align-items: center; gap: .3rem; border: 2px solid var(--page-border); border-radius: .4rem;
+    padding: .05rem .5rem; cursor: pointer; font-size: .85rem; }
+  .werte input { margin: 0; }
+  .werte label:has(input:checked) { border-color: var(--page-accent); background: var(--page-surface); font-weight: 600; }
+  .werte label:focus-within { outline: 3px solid var(--page-text); outline-offset: 2px; }
+  .ort { font-size: .82rem; color: var(--page-muted); margin-top: .25rem; }
+  .ort button { font-size: .78rem; padding: 0 .45rem; }
+  .urteil label { font-weight: 600; }
+  .info { border: 2px solid var(--page-border); border-radius: .4rem; background: var(--page-background); padding: .5rem .6rem; font-size: .88rem; }
+  .info h3 { font-size: 1rem; margin: 0 0 .4rem; }
+  .bar { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 2.6rem; gap: .4rem; align-items: center; margin: .2rem 0; }
+  .bar .b { height: 1rem; background: var(--page-accent); border-radius: .2rem; }
+  .bar .w { font-weight: 700; text-align: right; }
+  .quellzeile { font-size: .78rem; color: var(--page-muted); border-top: 1px solid var(--page-border-soft); margin-top: .4rem; padding-top: .25rem; }
+  .ausgefuellt { list-style: none; padding: 0; margin: .6rem 0 0; font-size: .88rem; display: flex; flex-direction: column; gap: .25rem; }
+  .ausgefuellt b { display: inline-block; min-width: 4.2rem; }
+  .post { border: 2px solid var(--page-border); border-radius: .6rem; background: var(--page-background); padding: .5rem .6rem; font-size: .9rem; }
+  .post .von { font-weight: 700; font-size: .85rem; }
+  .post .bild { margin: .4rem 0; border: 2px dashed var(--page-border); border-radius: .4rem; padding: .8rem; text-align: center; color: var(--page-muted); font-size: .85rem; }
+  .post .sicht { font-size: .78rem; color: var(--page-muted); }
+  .teile { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .teile button[disabled] { opacity: .45; cursor: default; }
+  .angabe { min-height: 2.6rem; border: 2px dashed var(--page-border); border-radius: .4rem; padding: .4rem .6rem; margin: .5rem 0;
+    background: var(--page-background); font-size: .95rem; overflow-wrap: anywhere; }
+  .zeichen { font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · K-11 · Komponente <code>QuellenCheck</code> mit <code>quellenbaukasten.ts</code> · nutzen E13, E24, E28</p>
+  <h1>Quellen-Check</h1>
+  <p class="hinweis">Vier Fragen an jede Quelle: Wer? Wann? Wozu? Belege? Jede Antwort zeigt auf eine Stelle der Quelle.
+    Daraus folgt ein Urteil: verlässlich, mit Vorsicht, nicht verlässlich. Alle Anbieter sind erfunden. „Prüfen“,
+    Rückmeldung und „Lösung zeigen“ zeichnet der Explainer, nicht die Komponente.</p>
+
+  <h2>Modus <code>pruefen</code> (Kern, E13)</h2>
+  <section class="uebung" aria-labelledby="u1">
+    <header id="u1">Prüfe die Seite mit den vier Fragen. Wähle einen Wert, dann tippe die Stelle an. Urteile zum Schluss.</header>
+    <div class="inhalt">
+      <p class="suchfrage">Deine Suchfrage: <b>Wie schnell kriecht eine Weinbergschnecke?</b></p>
+      <div class="quelle" id="quelle" aria-label="Simulierte Internetseite">
+        <div class="adresse">https://turbo-garten.example/schnecken</div>
+        <div class="koerper">
+          <button class="stelle" data-s="kopf"><span class="sn">Kopf</span><h3>Turbo-Garten: Alles für flinke Schnecken</h3></button>
+          <button class="stelle" data-s="datum"><span class="sn">Datumszeile</span>Stand: 14.05.2019</button>
+          <button class="stelle" data-s="text"><span class="sn">Text</span>Mit dem Schneckenturbo schafft jede Schnecke 100 Meter in einer Minute. Deine Schnecke wird die schnellste im ganzen Garten.</button>
+          <button class="stelle banner" data-s="banner"><span class="sn">Werbebanner</span>Riesenschnecken laufen jetzt Marathon. Kauf hier den Schneckenturbo!<br><span class="kaufen">In den Warenkorb</span></button>
+          <button class="stelle" data-s="fuss"><span class="sn">Fußzeile</span>© Turbo-Garten Versand · Impressum: Turbo-Garten Versand, Musterweg 4, Musterstadt</button>
+        </div>
+      </div>
+      <ol class="karte-q" id="karte"></ol>
+      <p class="mini">Tastatur: Pfeiltasten wechseln den Wert. „Stelle zeigen“, dann Tab zur Stelle und Enter. Die gewählte
+        Stelle steht als Wort bei der Frage, das Urteil trägt Wort und Zeichen.</p>
+    </div>
+    <footer><button class="primaer" id="p1">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" id="r1" role="status" hidden></div>
+  </section>
+
+  <h2>Erweiterung: Quellentyp Infografik (E24)</h2>
+  <section class="uebung" aria-labelledby="u2">
+    <header id="u2">Prüfe die Infografik mit dem Quellen-Check.</header>
+    <div class="inhalt">
+      <figure class="info" style="margin:0" aria-label="Infografik">
+        <h3>So kommen Kinder in Musterstadt zur Schule</h3>
+        <div class="bar"><span>Fahrrad</span><span class="b" style="width:68%"></span><span class="w">34 %</span></div>
+        <div class="bar"><span>zu Fuß</span><span class="b" style="width:56%"></span><span class="w">28 %</span></div>
+        <div class="bar"><span>Bus</span><span class="b" style="width:50%"></span><span class="w">25 %</span></div>
+        <div class="bar"><span>Auto</span><span class="b" style="width:26%"></span><span class="w">13 %</span></div>
+        <figcaption class="quellzeile">Quelle: Statistikamt Musterstadt, Befragung aller Schulen, Herbst 2025</figcaption>
+      </figure>
+      <ul class="ausgefuellt">
+        <li><b>Wer?</b> Name mit Fachbezug · Stelle: Quellenzeile (Statistikamt)</li>
+        <li><b>Wann?</b> aktuell · Stelle: Quellenzeile (Herbst 2025)</li>
+        <li><b>Wozu?</b> informieren · Stelle: Titel</li>
+        <li><b>Belege?</b> Quellen genannt · Stelle: Quellenzeile</li>
+        <li><b>Urteil:</b> ✓ verlässlich</li>
+      </ul>
+      <p class="mini">Bei der Infografik heißt Wer: Wer hat die Zahlen erhoben? Wann: Jahr der Erhebung. Belege: die Quellenzeile.</p>
+    </div>
+    <footer><button class="primaer" onclick="document.getElementById('r2').hidden=false">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck richtig" id="r2" role="status" hidden>Richtig. Ein Amt, das sich mit Zahlen auskennt, hat alle Schulen befragt, und die Quellenzeile sagt es. Die Zahlen sind aus dem letzten Jahr.</div>
+  </section>
+
+  <h2>Erweiterung: Modus <code>umgekehrt</code> (E24)</h2>
+  <section class="uebung" aria-labelledby="u3">
+    <header id="u3">Du willst diesen Beitrag posten. Prüfe ihn mit dem umgekehrten Quellen-Check.</header>
+    <div class="inhalt">
+      <div class="post" aria-label="Entwurf eines eigenen Beitrags">
+        <div class="von">Entwurf · Profil von Tom (erfunden)</div>
+        <div class="bild">Foto: Tom und Lina, beide gut zu erkennen, nass am Beckenrand</div>
+        Endlich Ferien! Lina und ich nach dem Sprung vom Dreier.
+        <div class="sicht">Sichtbar für: alle</div>
+      </div>
+      <ul class="ausgefuellt">
+        <li><b>Wer sieht ihn?</b> alle</li>
+        <li><b>Wie lange bleibt er?</b> kann gespeichert und weitergeleitet werden</li>
+        <li><b>Wozu teile ich ihn?</b> Freude über die Ferien</li>
+        <li><b>Wen zeigt er außer mir?</b> Lina, gut zu erkennen</li>
+      </ul>
+      <div class="werte urteil" role="radiogroup" aria-label="Urteil" style="margin-top:.5rem">
+        <label><input type="radio" name="um">✓ so teilen</label><label><input type="radio" name="um" checked>! ändern</label><label><input type="radio" name="um">✗ nicht teilen</label>
+      </div>
+      <p class="mini">Eigene Fragen und eigene Urteile: Das berührt den Kern. Die Regel für das Urteil fehlt noch (offener Punkt).</p>
+    </div>
+    <footer><button class="primaer" onclick="document.getElementById('r3').hidden=false">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck richtig" id="r3" role="status" hidden>Richtig: ändern. Lina ist gut zu erkennen. Frag sie, bevor du postest. Und zeig den Beitrag nur deiner Freundesliste.</div>
+  </section>
+
+  <h2>Erweiterung: Modus <code>quellenangabe</code> (E28)</h2>
+  <section class="uebung" aria-labelledby="u4">
+    <header id="u4">Bau die Quellenangabe für das Buch. Tippe die Teile in der richtigen Reihenfolge an.</header>
+    <div class="inhalt">
+      <p class="mini" style="margin-top:0">Form für Bücher: Name, Vorname: Titel. Ort: Verlag Jahr, Seite.</p>
+      <div class="teile" id="teile" role="group" aria-label="Teile der Quellenangabe">
+        <button data-n="5">2021,</button><button data-n="2">Die heimliche Sprache der Kühlschränke.</button>
+        <button data-n="6">S. 34.</button><button data-n="1">Lind, Mara:</button>
+        <button data-n="4">Wolkenverlag</button><button data-n="3">Musterstadt:</button>
+      </div>
+      <div class="angabe" id="angabe" aria-live="polite" aria-label="Deine Quellenangabe">…</div>
+      <button id="neu">Neu anfangen</button>
+    </div>
+    <footer><button class="primaer" id="p4">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" id="r4" role="status" hidden></div>
+  </section>
+</div>
+</main>
+<script>
+  // pruefen
+  const fragen = [
+    { id: 'wer', n: 'Wer?', h: 'Wer steht dahinter, und kennt er sich aus?', werte: ['Name mit Fachbezug', 'Name ohne Fachbezug', 'unbekannt'], ok: 'Name ohne Fachbezug', stellen: ['fuss', 'kopf'],
+      grund: 'Wer? Im Impressum steht ein Versand für Gartenzubehör. Ein Name steht da, aber kein Fachwissen über Schnecken.' },
+    { id: 'wann', n: 'Wann?', h: 'Ist es aktuell genug für das Thema?', werte: ['aktuell', 'alt', 'kein Datum'], ok: 'alt', stellen: ['datum'],
+      grund: 'Wann? Die Datumszeile sagt 2019. Das ist alt. Bei Schnecken ist das kein Mangel: Sie kriechen heute nicht schneller als damals.' },
+    { id: 'wozu', n: 'Wozu?', h: 'Informieren, unterhalten, verkaufen oder überzeugen?', werte: ['informieren', 'unterhalten', 'verkaufen', 'überzeugen'], ok: 'verkaufen', stellen: ['banner'],
+      grund: 'Wozu? Neben dem Text steht ein Kaufknopf für den Schneckenturbo. Die Seite will vor allem verkaufen.' },
+    { id: 'belege', n: 'Belege?', h: 'Sagt die Quelle, woher ihr Wissen kommt?', werte: ['Quellen genannt', 'nur „Fachleute sagen“', 'keine'], ok: 'keine', stellen: ['text', 'fuss'],
+      grund: 'Belege? Der Text nennt keine Messung und keine Quelle. Die Fußzeile auch nicht.' }
+  ];
+  const karte = document.getElementById('karte'), quelle = document.getElementById('quelle');
+  const antwort = {}; let aktiv = null;
+  const namen = { kopf: 'Kopf', datum: 'Datumszeile', text: 'Text', banner: 'Werbebanner', fuss: 'Fußzeile mit Impressum' };
+  fragen.forEach(f => {
+    const li = document.createElement('li');
+    li.innerHTML = '<fieldset><legend>' + f.n + ' <span>' + f.h + '</span></legend><div class="werte">' +
+      f.werte.map(w => '<label><input type="radio" name="' + f.id + '" value="' + w + '">' + w + '</label>').join('') +
+      '</div><div class="ort">Stelle: <span>noch keine</span> <button type="button">Stelle zeigen</button></div></fieldset>';
+    karte.appendChild(li);
+    li.querySelectorAll('input').forEach(i => i.addEventListener('change', () => { antwort[f.id] = Object.assign(antwort[f.id] || {}, { w: i.value }); if (!antwort[f.id].s) starte(f.id); }));
+    li.querySelector('.ort button').addEventListener('click', () => starte(f.id));
+  });
+  const ul = document.createElement('li');
+  ul.innerHTML = '<fieldset><legend>Urteil</legend><div class="werte urteil">' +
+    ['✓ verlässlich', '! mit Vorsicht', '✗ nicht verlässlich'].map(w => '<label><input type="radio" name="urteil" value="' + w + '">' + w + '</label>').join('') + '</div></fieldset>';
+  karte.appendChild(ul);
+  ul.querySelectorAll('input').forEach(i => i.addEventListener('change', () => antwort.urteil = i.value));
+  function starte(id) { aktiv = id; quelle.classList.toggle('waehlt', !!id); }
+  quelle.querySelectorAll('.stelle').forEach(s => s.addEventListener('click', () => {
+    if (!aktiv) return; antwort[aktiv] = Object.assign(antwort[aktiv] || {}, { s: s.dataset.s });
+    const i = fragen.findIndex(f => f.id === aktiv); karte.children[i].querySelector('.ort span').textContent = namen[s.dataset.s];
+    starte(null);
+    const belegt = new Set(fragen.map(f => antwort[f.id] && antwort[f.id].s));
+    quelle.querySelectorAll('.stelle').forEach(x => x.setAttribute('aria-pressed', belegt.has(x.dataset.s) ? 'true' : 'false'));
+  }));
+  document.getElementById('p1').addEventListener('click', () => {
+    const r = document.getElementById('r1'); r.hidden = false;
+    if (fragen.some(f => !antwort[f.id] || !antwort[f.id].w || !antwort[f.id].s) || !antwort.urteil) { r.className = 'rueck falsch'; r.textContent = 'Beantworte jede Frage und zeig die Stelle. Dann urteile.'; return; }
+    const f = fragen.find(f => antwort[f.id].w !== f.ok || !f.stellen.includes(antwort[f.id].s));
+    if (f) { r.className = 'rueck falsch'; r.textContent = f.grund; return; }
+    if (antwort.urteil !== '✗ nicht verlässlich') { r.className = 'rueck falsch'; r.textContent = 'Urteil: Die Seite will verkaufen und nennt keine Belege. Dann ist sie nicht verlässlich.'; return; }
+    r.className = 'rueck richtig'; r.textContent = 'Richtig: nicht verlässlich. Den Ausschlag gibt: verkaufen ohne Belege. Übrigens: 100 Meter in einer Minute schafft keine Schnecke.';
+  });
+  // quellenangabe
+  const angabe = document.getElementById('angabe'); let folge = [];
+  document.querySelectorAll('#teile button').forEach(b => b.addEventListener('click', () => {
+    folge.push(b); b.disabled = true; angabe.textContent = folge.map(x => x.textContent).join(' ');
+  }));
+  document.getElementById('neu').addEventListener('click', () => { folge.forEach(b => b.disabled = false); folge = []; angabe.textContent = '…'; document.getElementById('r4').hidden = true; });
+  document.getElementById('p4').addEventListener('click', () => {
+    const r = document.getElementById('r4'); r.hidden = false;
+    if (folge.length < 6) { r.className = 'rueck falsch'; r.textContent = 'Nimm alle Teile.'; return; }
+    const i = folge.findIndex((b, k) => +b.dataset.n !== k + 1);
+    const was = ['Name, Vorname', 'Titel', 'Ort', 'Verlag', 'Jahr', 'Seite'];
+    if (i >= 0) { r.className = 'rueck falsch'; r.textContent = 'An Stelle ' + (i + 1) + ' gehört ' + was[i] + '. Die Form ist: Name, Vorname: Titel. Ort: Verlag Jahr, Seite.'; return; }
+    r.className = 'rueck richtig'; r.textContent = 'Richtig. Lind, Mara: Die heimliche Sprache der Kühlschränke. Musterstadt: Wolkenverlag 2021, S. 34.';
+  });
+</script>
+</body>
+</html>

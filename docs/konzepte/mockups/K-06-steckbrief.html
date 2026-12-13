@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-06 Gattungs-Steckbrief – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .karte[aria-pressed="true"] { outline: 3px solid var(--page-accent); outline-offset: 2px; }
+  .vorrat { min-height: 2.6rem; padding: .4rem; border: 2px dashed var(--page-border-soft); border-radius: .4rem; margin-bottom: .75rem; }
+  .ablage { min-height: 2.6rem; border: 2px dashed var(--page-border); border-radius: .4rem; padding: .3rem; background: var(--page-surface);
+    display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; cursor: pointer; }
+  .ablage:focus-visible { outline: 3px solid var(--page-text); outline-offset: 2px; }
+  .leer { color: var(--page-muted); font-size: .85rem; }
+  .sb { border: 2px solid var(--page-text); border-radius: .6rem; padding: .6rem; background: var(--page-background); }
+  .sb > h3 { margin: 0 0 .4rem; font-size: 1.05rem; display: flex; align-items: center; gap: .4rem; }
+  .sb.g1 { border-color: var(--rolle-1); } .sb.g1 > h3::before { content: "◆"; color: var(--rolle-1); }
+  .sb.g2 { border-color: var(--rolle-2); border-style: dashed; } .sb.g2 > h3::before { content: "▲"; color: var(--rolle-2); }
+  .sb.g3 { border-color: var(--rolle-3); border-style: dotted; border-width: 3px; } .sb.g3 > h3::before { content: "●"; color: var(--rolle-3); }
+  .merkmal { margin: .35rem 0; }
+  .merkmal .frage { font-size: .9rem; font-weight: 600; display: block; margin-bottom: .15rem; }
+  .merkmal .merksatz { font-size: .85rem; color: var(--page-muted); }
+  .vergleich { display: grid; grid-template-columns: 1fr 9rem 1fr; gap: .5rem; align-items: stretch; }
+  .beide { border: 3px double var(--page-text); border-radius: .6rem; padding: .5rem; background: var(--page-surface); }
+  .beide > h3 { margin: 0 0 .4rem; font-size: 1rem; text-align: center; }
+  .beide > h3 .z { font-size: .8rem; }
+  .vergleich .ablage { min-height: 6rem; align-content: flex-start; }
+  .karte.klein { font-size: .9rem; }
+  @media (max-width: 30rem) { .vergleich { grid-template-columns: 1fr; } .vergleich .ablage { min-height: 3rem; } }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · K-06 · Komponente <code>Steckbrief</code> · Besitzer E15 · nutzen E22, E25, E31</p>
+  <h1>Gattungs-Steckbrief</h1>
+  <p class="hinweis">Eine Karte mit den Merkmalen einer Gattung, jedes Merkmal als Frage. Im Vergleich liegen zwei
+    Steckbriefe nebeneinander, dazwischen das Feld „beide“. Bedienung: Karte antippen, dann das Feld antippen (oder Tab,
+    dann Enter). Jede Gattung hat Farbe, Rahmenmuster und Zeichen. „Prüfen“, Rückmeldung und „Lösung zeigen“ zeichnet der
+    Explainer.</p>
+
+  <h2>Modus <code>stelle-merkmal</code>: Textstelle → Merkmal (Kern, E15)</h2>
+  <section class="uebung" aria-labelledby="u1">
+    <header id="u1">Welches Merkmal des Märchens zeigt jede Stelle? Leg sie auf das Feld.</header>
+    <div class="inhalt">
+      <div class="vorrat karten" data-vorrat aria-label="Textstellen, noch nicht verteilt">
+        <span class="karte klein" tabindex="0" role="button" aria-pressed="false">„Spieglein, Spieglein an der Wand“</span>
+        <span class="karte klein" tabindex="0" role="button" aria-pressed="false">„Es war einmal“</span>
+        <span class="karte klein" tabindex="0" role="button" aria-pressed="false">„und wenn sie nicht gestorben sind, so leben sie noch heute“</span>
+        <span class="karte klein" tabindex="0" role="button" aria-pressed="false">„ein Frosch, der seinen dicken, hässlichen Kopf aus dem Wasser streckte“</span>
+      </div>
+      <div class="sb g1">
+        <h3>Märchen</h3>
+        <div class="merkmal"><span class="frage">Wann und wo spielt es?</span><div class="ablage" tabindex="0" role="button" aria-label="Feld Wann und wo spielt es?, leer"><span class="leer">hier ablegen</span></div></div>
+        <div class="merkmal"><span class="frage">Wer oder was ist wunderbar?</span><div class="ablage" tabindex="0" role="button" aria-label="Feld Wer oder was ist wunderbar?, leer"><span class="leer">hier ablegen</span></div></div>
+        <div class="merkmal"><span class="frage">Wie endet es?</span><div class="ablage" tabindex="0" role="button" aria-label="Feld Wie endet es?, leer"><span class="leer">hier ablegen</span></div></div>
+      </div>
+      <p class="mini" aria-live="polite" data-status></p>
+      <p class="mini">Der sprechende Spiegel und der sprechende Frosch zeigen beide „wunderbar“. Passt eine Karte zu mehreren
+        Feldern desselben Steckbriefs, nimmt <code>check</code> jedes davon.</p>
+    </div>
+    <footer><button class="primaer" onclick="zeige('r1')">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck falsch" id="r1" hidden>„Es war einmal“ nennt keine genaue Zeit und keinen Ort. Es gehört zu „Wann und wo spielt es?“, nicht zu „Wie endet es?“.</div>
+  </section>
+
+  <h2>Modus <code>merkmal-gattung</code>: Merkmal → Gattung (Kern, E15)</h2>
+  <section class="uebung" aria-labelledby="u2">
+    <header id="u2">Märchen oder Sage? Oder passt es zu beiden?</header>
+    <div class="inhalt">
+      <div class="vorrat karten" data-vorrat aria-label="Karten, noch nicht verteilt">
+        <span class="karte klein" tabindex="0" role="button" aria-pressed="false">„In einem fernen Königreich, vor langer Zeit“</span>
+        <span class="karte klein" tabindex="0" role="button" aria-pressed="false">Riesen oder Zwerge treten auf.</span>
+        <span class="karte klein" tabindex="0" role="button" aria-pressed="false">„Im Kyffhäuser in Thüringen schläft Kaiser Friedrich.“</span>
+        <span class="karte klein" tabindex="0" role="button" aria-pressed="false">Die Geschichte will als wahr gelten.</span>
+        <span class="karte klein" tabindex="0" role="button" aria-pressed="false">Am Ende wird das Gute belohnt.</span>
+      </div>
+      <div class="vergleich">
+        <div class="sb g1"><h3>Märchen</h3><div class="ablage" tabindex="0" role="button" aria-label="Märchen, leer"><span class="leer">hier ablegen</span></div></div>
+        <div class="beide"><h3><span class="z" aria-hidden="true">◆▲ </span>beide</h3><div class="ablage" tabindex="0" role="button" aria-label="beide, leer"><span class="leer">hier ablegen</span></div></div>
+        <div class="sb g2"><h3>Sage</h3><div class="ablage" tabindex="0" role="button" aria-label="Sage, leer"><span class="leer">hier ablegen</span></div></div>
+      </div>
+      <p class="mini" aria-live="polite" data-status></p>
+    </div>
+    <footer><button class="primaer" onclick="zeige('r2')">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck falsch" id="r2" hidden>„In einem fernen Königreich, vor langer Zeit“ nennt keinen echten Ort und keine genaue Zeit. Das ist typisch für das Märchen. Die Sage nennt oft einen Ort, den es wirklich gibt.</div>
+  </section>
+
+  <h2>Neue Gattungen sind nur Daten (Erweiterung, E31)</h2>
+  <section class="uebung" aria-labelledby="u3">
+    <header id="u3">Novelle oder Kurzgeschichte? Oder passt es zu beiden?</header>
+    <div class="inhalt">
+      <div class="vergleich">
+        <div class="sb g3"><h3>Novelle</h3><div class="ablage">
+          <span class="karte klein">Sie erzählt eine „unerhörte Begebenheit“.</span>
+          <span class="karte klein">Ein Ding kehrt wieder und trägt Bedeutung (Dingsymbol).</span></div></div>
+        <div class="beide"><h3><span class="z" aria-hidden="true">●▲ </span>beide</h3><div class="ablage"><span class="karte klein">Es gibt einen Wendepunkt.</span></div></div>
+        <div class="sb g2"><h3>Kurzgeschichte</h3><div class="ablage">
+          <span class="karte klein">Sie beginnt mitten im Geschehen.</span>
+          <span class="karte klein">Der Schluss bleibt offen.</span></div></div>
+      </div>
+      <p class="mini">Gleiche Komponente, gleiche Modi. E31 übernimmt den Steckbrief der Kurzgeschichte mit seinen Merkmal-<code>id</code>s aus E22.</p>
+    </div>
+    <footer><button class="primaer" onclick="zeige('r3')">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck richtig" id="r3" hidden>Richtig. Einen Wendepunkt haben beide. Das Dingsymbol, etwa der Falke bei Boccaccio, ist typisch für die Novelle.</div>
+  </section>
+
+  <h2>Anzeige: der Steckbrief als Werkzeug (Vorschlag, siehe Offene Punkte 5)</h2>
+  <div class="sb g2" aria-label="Steckbrief der Fabel, gefüllt">
+    <h3>Fabel</h3>
+    <div class="merkmal"><span class="frage">Wer handelt?</span><span class="merksatz">Tiere, die sprechen und denken wie Menschen. Jedes Tier steht für eine Eigenschaft: der Fuchs für List.</span></div>
+    <div class="merkmal"><span class="frage">Wie ist sie gebaut?</span><span class="merksatz">Kurz: Ausgangslage, Rede und Gegenrede, überraschendes Ende.</span></div>
+    <div class="merkmal"><span class="frage">Was will sie?</span><span class="merksatz">Sie lehrt etwas. Die Lehre steht oft am Ende.</span></div>
+  </div>
+  <p class="mini">Ohne Kärtchen und ohne „Prüfen“. Beim Schreiben einer eigenen Fabel ist das der Bauplan.</p>
+</div>
+</main>
+<script>
+  function zeige(id){ document.getElementById(id).hidden = false; }
+  document.querySelectorAll('.uebung').forEach(box => {
+    let gewaehlt = null; const status = box.querySelector('[data-status]');
+    box.addEventListener('click', e => {
+      const k = e.target.closest('.karte[role=button]'); const ab = e.target.closest('.ablage[role=button], [data-vorrat]');
+      if (k) { if (gewaehlt) gewaehlt.setAttribute('aria-pressed','false'); gewaehlt = (gewaehlt === k) ? null : k;
+        if (gewaehlt) gewaehlt.setAttribute('aria-pressed','true'); return; }
+      if (ab && gewaehlt) { const leer = ab.querySelector('.leer'); if (leer) leer.remove();
+        ab.appendChild(gewaehlt); gewaehlt.setAttribute('aria-pressed','false');
+        if (status) status.textContent = gewaehlt.textContent + ' liegt jetzt bei ' + (ab.getAttribute('aria-label') || 'den Karten').replace(', leer','') + '.';
+        gewaehlt = null; }
+    });
+    box.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button]')) { e.preventDefault(); e.target.click(); }
+    });
+  });
+</script>
+</body>
+</html>

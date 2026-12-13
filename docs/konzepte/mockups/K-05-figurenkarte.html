@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-05 Figurenkarte und Handlungstreppe – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .karte[aria-pressed="true"] { outline: 3px solid var(--page-accent); outline-offset: 2px; }
+  .vorrat { min-height: 2.6rem; padding: .4rem; border: 2px dashed var(--page-border-soft); border-radius: .4rem; margin-bottom: .75rem; }
+  .ablage { min-height: 2.6rem; border: 2px dashed var(--page-border); border-radius: .4rem; padding: .3rem; background: var(--page-surface);
+    display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; cursor: pointer; }
+  .ablage:focus-visible { outline: 3px solid var(--page-text); outline-offset: 2px; }
+  .ablage .leer { color: var(--page-muted); font-size: .85rem; }
+  /* Treppe: jede Stufe ein Stück weiter rechts, volle Breite für den Text */
+  .treppe { display: flex; flex-direction: column-reverse; gap: .3rem; margin: .5rem 0; padding: 0; list-style: none; }
+  .stufe { display: grid; grid-template-columns: 4.2rem 1fr auto; gap: .3rem; align-items: center;
+    margin-left: calc(var(--n) * 1.6rem); border-bottom: 3px solid var(--page-text); padding-bottom: .2rem; }
+  .stufe .nr { font-size: .8rem; color: var(--page-muted); }
+  .stufe .hp[aria-pressed="true"] { background: var(--rolle-5-bg); color: var(--rolle-5); border-color: var(--rolle-5); font-weight: 700; }
+  .stufe .hp[aria-pressed="true"]::before { content: "▲ "; }
+  .fuss { border: 2px solid var(--page-text); border-radius: .4rem; padding: .5rem .7rem; display: grid; gap: .4rem; }
+  .fuss label { font-size: .9rem; }
+  .fuss select { font: inherit; font-size: .95rem; max-width: 100%; }
+  .figurzeile { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  .seg { display: inline-flex; border: 2px solid var(--page-accent); border-radius: .4rem; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; padding: .15rem .6rem; }
+  .seg button[aria-pressed="true"] { background: var(--page-accent); color: var(--page-on-accent); }
+  .seg button[aria-pressed="true"]::before { content: "✓ "; }
+  /* Figurenkarte */
+  .fkarte { border: 2px solid var(--page-text); border-radius: .6rem; padding: .6rem; background: var(--page-background); }
+  .fkopf { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .3rem; margin-bottom: .4rem; }
+  .fkopf strong { font-size: 1.1rem; }
+  .schild { font-size: .75rem; border: 1px solid var(--page-border); border-radius: 1rem; padding: 0 .5rem; }
+  .felder4 { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+  .feld h4 { margin: 0 0 .2rem; font-size: .9rem; }
+  .feld .frage { font-size: .75rem; color: var(--page-muted); display: block; font-weight: 400; }
+  .feld.f1 .ablage { border-color: var(--rolle-1); }
+  .feld.f2 .ablage { border-color: var(--rolle-2); border-style: dotted; }
+  .feld.f3 .ablage { border-color: var(--rolle-3); border-style: solid; }
+  .feld.f4 .ablage { border-color: var(--rolle-4); border-style: double; border-width: 4px; }
+  fieldset { border: 1px solid var(--page-border-soft); border-radius: .4rem; margin: .5rem 0; padding: .4rem .7rem; }
+  legend { font-weight: 600; font-size: .95rem; }
+  .wahl label { display: block; padding: .15rem 0; }
+  .zitat { font-style: italic; }
+  .netz { width: 100%; max-width: 30rem; height: auto; display: block; margin: .3rem auto; }
+  .netz text { fill: var(--page-text); font: 14px system-ui, sans-serif; }
+  .netz .box { fill: var(--page-surface); stroke: var(--page-text); stroke-width: 2; }
+  .netz .pfeil { stroke: var(--page-text); stroke-width: 2; fill: none; }
+  .netz .pfeil.gestrichelt { stroke-dasharray: 6 4; }
+  .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .zwei ol { margin: .2rem 0; padding-left: 1.3rem; font-size: .9rem; }
+  .marke { font-size: .75rem; border: 1px solid currentColor; border-radius: .3rem; padding: 0 .3rem; margin-left: .2rem; white-space: nowrap; }
+  @media (max-width: 30rem) {
+    .felder4, .zwei { grid-template-columns: 1fr; }
+    .stufe { grid-template-columns: 1fr auto; margin-left: calc(var(--n) * .7rem); }
+    .stufe .nr { grid-row: 1; grid-column: 1; }
+    .stufe .hp, .stufe .marke { grid-row: 1; grid-column: 2; font-size: .8rem; }
+    .stufe > :nth-child(2) { grid-row: 2; grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · K-05 · Komponenten <code>Handlungstreppe</code>, <code>Figurenkarte</code> · Besitzer E14 · nutzen E09, E15, E21, E22, E25, E31</p>
+  <h1>Figurenkarte und Handlungstreppe</h1>
+  <p class="hinweis">Die Treppe zeigt die Handlung als Schritte bis zum Höhepunkt, unten der Fuß mit Ort, Zeit und Figuren.
+    Die Karte hält, wie eine Figur aussieht, wie sie ist, was sie will und zu wem sie steht. Bedienung überall gleich:
+    Kärtchen antippen, dann den Platz antippen (oder Tab, dann Enter). „Prüfen“, Rückmeldung und „Lösung zeigen“ zeichnet
+    der Explainer, nicht die Komponente.</p>
+
+  <h2>Handlungstreppe, Modus <code>ordnen</code> (Kern, E14)</h2>
+  <section class="uebung" aria-labelledby="u1">
+    <header id="u1">Bring die Schritte auf die Treppe. Markiere den Höhepunkt. Fülle den Fuß aus.</header>
+    <div class="inhalt">
+      <p class="mini">Geschichte: Berta findet an einem verregneten Samstag auf dem Dachboden eine verschlossene Kiste …</p>
+      <div class="vorrat karten" data-vorrat aria-label="Schritte, noch nicht verteilt">
+        <span class="karte" tabindex="0" role="button" aria-pressed="false">Kater Mops spielt unter dem Sofa mit etwas Glänzendem.</span>
+        <span class="karte" tabindex="0" role="button" aria-pressed="false">Berta findet auf dem Dachboden eine verschlossene Kiste.</span>
+        <span class="karte" tabindex="0" role="button" aria-pressed="false">In der Kiste liegt Opas alte Tuba.</span>
+        <span class="karte" tabindex="0" role="button" aria-pressed="false">Der Schlüssel klemmt. Berta dreht mit aller Kraft.</span>
+        <span class="karte" tabindex="0" role="button" aria-pressed="false">Berta sucht im ganzen Haus nach dem Schlüssel.</span>
+      </div>
+      <ol class="treppe" aria-label="Handlungstreppe, von unten nach oben">
+        <li class="stufe" style="--n:0"><span class="nr">Stufe 1</span><div class="ablage" tabindex="0" role="button" aria-label="Stufe 1, leer"><span class="leer">hier ablegen</span></div><button class="hp" aria-pressed="false" aria-label="Stufe 1 als Höhepunkt markieren">Höhepunkt</button></li>
+        <li class="stufe" style="--n:1"><span class="nr">Stufe 2</span><div class="ablage" tabindex="0" role="button" aria-label="Stufe 2, leer"><span class="leer">hier ablegen</span></div><button class="hp" aria-pressed="false" aria-label="Stufe 2 als Höhepunkt markieren">Höhepunkt</button></li>
+        <li class="stufe" style="--n:2"><span class="nr">Stufe 3</span><div class="ablage" tabindex="0" role="button" aria-label="Stufe 3, leer"><span class="leer">hier ablegen</span></div><button class="hp" aria-pressed="false" aria-label="Stufe 3 als Höhepunkt markieren">Höhepunkt</button></li>
+        <li class="stufe" style="--n:3"><span class="nr">Stufe 4</span><div class="ablage" tabindex="0" role="button" aria-label="Stufe 4, leer"><span class="leer">hier ablegen</span></div><button class="hp" aria-pressed="false" aria-label="Stufe 4 als Höhepunkt markieren">Höhepunkt</button></li>
+        <li class="stufe" style="--n:4"><span class="nr">Stufe 5</span><div class="ablage" tabindex="0" role="button" aria-label="Stufe 5, leer"><span class="leer">hier ablegen</span></div><button class="hp" aria-pressed="false" aria-label="Stufe 5 als Höhepunkt markieren">Höhepunkt</button></li>
+      </ol>
+      <div class="fuss" role="group" aria-label="Fuß der Treppe">
+        <strong>Fuß der Treppe</strong>
+        <label>Ort: <select><option>bitte wählen</option><option>auf dem Dachboden</option><option>im Schwimmbad</option><option>auf einem Schiff</option></select></label>
+        <label>Zeit: <select><option>bitte wählen</option><option>an einem verregneten Samstag</option><option>in der Nacht vor Weihnachten</option><option>vor langer, langer Zeit</option></select></label>
+        <div class="figurzeile">Berta <span class="seg" role="group" aria-label="Berta"><button aria-pressed="true">Haupt</button><button aria-pressed="false">Neben</button></span></div>
+        <div class="figurzeile">Kater Mops <span class="seg" role="group" aria-label="Kater Mops"><button aria-pressed="false">Haupt</button><button aria-pressed="false">Neben</button></span></div>
+      </div>
+      <p class="mini" aria-live="polite" data-status></p>
+    </div>
+    <footer><button class="primaer" onclick="zeige('r1')">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck falsch" id="r1" hidden>„Berta dreht mit aller Kraft“ kann nicht vor „Berta sucht nach dem Schlüssel“ stehen: Ohne Schlüssel gibt es nichts zu drehen.</div>
+  </section>
+  <p class="mini">Anzeige (Kern, E14): dieselbe Treppe ohne Kärtchen und ohne „Prüfen“, zum Beispiel im Lesetagebuch.
+    <code>rahmen</code> (Erweiterung, E31): zwei solche Treppen, Rahmen- und Binnenhandlung.</p>
+
+  <h2>Figurenkarte, Modus <code>felder</code> (Kern, E14, Stufe 1)</h2>
+  <section class="uebung" aria-labelledby="u2">
+    <header id="u2">In welches Feld gehört jede Textstelle?</header>
+    <div class="inhalt">
+      <div class="vorrat karten" data-vorrat aria-label="Textstellen, noch nicht verteilt">
+        <span class="karte" tabindex="0" role="button" aria-pressed="false">trägt eine gelbe Mütze</span>
+        <span class="karte" tabindex="0" role="button" aria-pressed="false">möchte endlich fliegen lernen</span>
+        <span class="karte" tabindex="0" role="button" aria-pressed="false">ist Opa Kurts Enkelin</span>
+        <span class="karte" tabindex="0" role="button" aria-pressed="false">hat Angst vor dem dunklen Keller</span>
+        <span class="karte" tabindex="0" role="button" aria-pressed="false">teilt ihr letztes Pausenbrot mit Mops</span>
+      </div>
+      <div class="fkarte">
+        <div class="fkopf"><strong>Berta</strong><span class="schild">Hauptfigur</span></div>
+        <div class="felder4">
+          <div class="feld f1"><h4>◼ Aussehen <span class="frage">Was kann man sehen oder hören?</span></h4><div class="ablage" tabindex="0" role="button" aria-label="Feld Aussehen, leer"><span class="leer">hier ablegen</span></div></div>
+          <div class="feld f2"><h4>● Eigenschaften <span class="frage">Wie ist die Figur?</span></h4><div class="ablage" tabindex="0" role="button" aria-label="Feld Eigenschaften, leer"><span class="leer">hier ablegen</span></div></div>
+          <div class="feld f3"><h4>★ Wünsche <span class="frage">Was will, hofft oder fürchtet sie?</span></h4><div class="ablage" tabindex="0" role="button" aria-label="Feld Wünsche, leer"><span class="leer">hier ablegen</span></div></div>
+          <div class="feld f4"><h4>⇄ Beziehungen <span class="frage">Zu wem steht sie wie?</span></h4><div class="ablage" tabindex="0" role="button" aria-label="Feld Beziehungen, leer"><span class="leer">hier ablegen</span></div></div>
+        </div>
+      </div>
+      <p class="mini" aria-live="polite" data-status></p>
+    </div>
+    <footer><button class="primaer" onclick="zeige('r2')">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck falsch" id="r2" hidden>„trägt eine gelbe Mütze“ kannst du sehen. Das ist Aussehen, keine Eigenschaft.</div>
+  </section>
+
+  <h2>Figurenkarte, Modus <code>eigenschaft</code> (Kern, E14, Stufe 2)</h2>
+  <section class="uebung" aria-labelledby="u3">
+    <header id="u3">Berta teilt ihr letztes Pausenbrot mit Mops. Was sagt das über sie?</header>
+    <div class="inhalt">
+      <fieldset class="wahl"><legend>Eigenschaft</legend>
+        <label><input type="radio" name="e"> großzügig</label>
+        <label><input type="radio" name="e"> hungrig</label>
+        <label><input type="radio" name="e"> selbstlos</label>
+        <label><input type="radio" name="e"> vergesslich</label>
+      </fieldset>
+      <p class="mini">„großzügig“ und „selbstlos“ stehen beide in der Liste des Bauplans. <code>check</code> nimmt jedes Wort daraus.</p>
+    </div>
+    <footer><button class="primaer" onclick="zeige('r3')">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck richtig" id="r3" hidden>Richtig. Wer sein letztes Brot hergibt, denkt zuerst an andere.</div>
+  </section>
+
+  <h2>Figurenkarte, Modus <code>urteil</code> (Kern, E14, Stufe 3)</h2>
+  <section class="uebung" aria-labelledby="u4">
+    <header id="u4">Wie findest du, was Berta tut? Wähl ein Urteil und die Stelle, die es belegt.</header>
+    <div class="inhalt">
+      <fieldset class="wahl"><legend>Dein Urteil</legend>
+        <label><input type="radio" name="u" checked> Berta ist mutig.</label>
+        <label><input type="radio" name="u"> Berta ist leichtsinnig.</label>
+      </fieldset>
+      <fieldset class="wahl"><legend>Dein Beleg</legend>
+        <label><input type="radio" name="b"> <span class="zitat">„trägt eine gelbe Mütze“</span></label>
+        <label><input type="radio" name="b"> <span class="zitat">„steigt trotz Angst allein auf den Dachboden“</span></label>
+        <label><input type="radio" name="b"> (noch keiner)</label>
+      </fieldset>
+    </div>
+    <footer><button class="primaer" onclick="zeige('r4')">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck falsch" id="r4" hidden>Deine Meinung darfst du haben. Zeig mir die Stelle, an der du sie festmachst.</div>
+  </section>
+
+  <h2>Treppe mit <code>lehre</code> (Erweiterung, E15)</h2>
+  <section class="uebung" aria-labelledby="u5">
+    <header id="u5">Welche Lehre passt zu dieser Fabel?</header>
+    <div class="inhalt">
+      <ol class="treppe" aria-label="Treppe der Fabel, gefüllt">
+        <li class="stufe" style="--n:0"><span class="nr">Stufe 1</span><span>Der Rabe sitzt mit einem Käse auf dem Ast.</span><span></span></li>
+        <li class="stufe" style="--n:1"><span class="nr">Stufe 2</span><span>Der Fuchs lobt seine schöne Stimme.</span><span></span></li>
+        <li class="stufe" style="--n:2"><span class="nr">Stufe 3</span><span>Der Rabe singt, der Käse fällt.</span><span class="marke">▲ Höhepunkt</span></li>
+      </ol>
+      <fieldset class="wahl"><legend>Stufe „Lehre“</legend>
+        <label><input type="radio" name="l"> Käse gehört nicht auf Bäume.</label>
+        <label><input type="radio" name="l"> Trau keinem, der dir nur schmeichelt.</label>
+        <label><input type="radio" name="l"> Wer singt, findet Freunde.</label>
+      </fieldset>
+    </div>
+    <footer><button class="primaer" onclick="zeige('r5')">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck falsch" id="r5" hidden>Der Fuchs lobt den Raben nur, um an den Käse zu kommen. Die Lehre warnt also vor Schmeichlern, nicht vor Käse auf Bäumen.</div>
+  </section>
+
+  <h2>Figurenkarte, Modus <code>absicht</code> (Erweiterung, E09 und E31)</h2>
+  <section class="uebung" aria-labelledby="u6">
+    <header id="u6">Was will Jonas in dieser Szene?</header>
+    <div class="inhalt">
+      <p><strong>JONAS</strong> <em>(versteckt die Hände hinter dem Rücken)</em>: Die Vase? Keine Ahnung. Die stand doch schon immer so schief.</p>
+      <fieldset class="wahl"><legend>Absicht</legend>
+        <label><input type="radio" name="a"> überzeugen</label>
+        <label><input type="radio" name="a"> drohen</label>
+        <label><input type="radio" name="a"> verbergen</label>
+        <label><input type="radio" name="a"> versöhnen</label>
+      </fieldset>
+    </div>
+    <footer><button class="primaer" onclick="zeige('r6')">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck richtig" id="r6" hidden>Richtig. Die Regieanweisung „versteckt die Hände“ zeigt: Jonas will etwas verbergen. So spielst du ihn auch.</div>
+  </section>
+
+  <h2>Rückseite „innere Welt“ (Erweiterung, E21)</h2>
+  <div class="fkarte" aria-label="Rückseite der Karte Berta">
+    <div class="fkopf"><strong>Berta · innere Welt</strong><button aria-label="Karte umdrehen zur Vorderseite">↻ Vorderseite</button></div>
+    <div class="felder4">
+      <div class="feld f1"><h4>Gedanken</h4><div class="ablage"><span class="karte">„Hoffentlich merkt Opa nichts.“</span></div></div>
+      <div class="feld f2"><h4>Gefühle</h4><div class="ablage"><span class="karte">Ihr Herz klopft bis zum Hals.</span></div></div>
+      <div class="feld f3"><h4>Ziele</h4><div class="ablage"><span class="leer">hier ablegen</span></div></div>
+    </div>
+  </div>
+  <p class="mini">Offen: „Ziele“ hinten und „Wünsche“ vorn überschneiden sich (siehe Beschreibung, Offene Punkte 3).</p>
+
+  <h2>Modus <code>konstellation</code> (Erweiterung, E21, auch E31)</h2>
+  <section class="uebung" aria-labelledby="u7">
+    <header id="u7">Wie stehen die Figuren zueinander? Setz die Pfeile.</header>
+    <div class="inhalt">
+      <svg class="netz" viewBox="0 0 420 210" role="img" aria-labelledby="netztitel">
+        <title id="netztitel">Schaubild: Lena, Tom und Frau Krull. Die Pfeile stehen auch als Liste darunter.</title>
+        <defs><marker id="spitze" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+        <rect class="box" x="10" y="20" width="110" height="40" rx="8"/><text x="65" y="45" text-anchor="middle">Lena</text>
+        <rect class="box" x="300" y="20" width="110" height="40" rx="8"/><text x="355" y="45" text-anchor="middle">Tom</text>
+        <rect class="box" x="155" y="150" width="110" height="40" rx="8"/><text x="210" y="175" text-anchor="middle">Frau Krull</text>
+        <line class="pfeil" x1="120" y1="40" x2="300" y2="40"/><text x="210" y="32" text-anchor="middle">befreundet</text>
+        <line class="pfeil gestrichelt" x1="350" y1="60" x2="250" y2="150" style="color:var(--page-text)" marker-end="url(#spitze)"/><text x="345" y="115" text-anchor="middle">abhängig →</text>
+      </svg>
+      <ul class="mini" aria-label="Pfeile als Liste">
+        <li>Lena – Tom: befreundet (beide Richtungen)</li>
+        <li>Tom → Frau Krull: abhängig (eine Richtung)</li>
+      </ul>
+      <div class="zeile">
+        <label>von <select><option>Lena</option><option>Tom</option><option>Frau Krull</option></select></label>
+        <label>zu <select><option>Frau Krull</option><option>Lena</option><option>Tom</option></select></label>
+        <label>Art <select><option>befreundet</option><option>verwandt</option><option>verfeindet</option><option>verliebt</option><option>abhängig</option><option>Rivalen</option></select></label>
+        <button>Pfeil setzen</button>
+      </div>
+    </div>
+    <footer><button class="primaer" onclick="zeige('r7')">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck falsch" id="r7" hidden>Zwischen Lena und Frau Krull fehlt ein Pfeil. Lies Z. 14: „Ihre Tante hatte Lena noch nie gemocht.“</div>
+  </section>
+
+  <h2>Modus <code>vergleich</code> (Erweiterung, E25)</h2>
+  <section class="uebung" aria-labelledby="u8">
+    <header id="u8">Buch und Film: Was ist gleich, was weggelassen, hinzugefügt oder verändert?</header>
+    <div class="inhalt">
+      <div class="zwei">
+        <div><strong>Buch</strong><ol>
+          <li>Emil fährt allein mit dem Zug nach Berlin. <span class="marke">= gleich</span></li>
+          <li>Er träumt im Zug einen wirren Traum. <span class="marke">− weggelassen</span></li>
+          <li>Das Geld ist weg. <span class="marke">≈ verändert</span></li>
+        </ol></div>
+        <div><strong>Film</strong><ol>
+          <li>Emil fährt allein mit dem Zug nach Berlin.</li>
+          <li>Das Geld ist weg, Emil sieht den Dieb noch aussteigen.</li>
+          <li>Emil ruft seine Mutter an. <span class="marke">+ hinzugefügt</span></li>
+        </ol></div>
+      </div>
+      <p class="mini">Beispiel erfunden nach „Emil und die Detektive“; die Filmfassung ist ausgedacht. Marken tragen Zeichen und Wort.</p>
+    </div>
+    <footer><button class="primaer" onclick="zeige('r8')">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck richtig" id="r8" hidden>Richtig. Im Buch merkt Emil den Diebstahl erst nach dem Aufwachen. Der Film zeigt den Dieb gleich: Das ist verändert.</div>
+  </section>
+</div>
+</main>
+<script>
+  function zeige(id){ document.getElementById(id).hidden = false; }
+  // Antippen, dann Platz antippen. Enter oder Leertaste wie Antippen.
+  document.querySelectorAll('.uebung').forEach(box => {
+    let gewaehlt = null; const status = box.querySelector('[data-status]');
+    box.addEventListener('click', e => {
+      const k = e.target.closest('.karte[role=button]'); const ab = e.target.closest('.ablage[role=button], [data-vorrat]');
+      if (k) { if (gewaehlt) gewaehlt.setAttribute('aria-pressed','false'); gewaehlt = (gewaehlt === k) ? null : k;
+        if (gewaehlt) gewaehlt.setAttribute('aria-pressed','true'); return; }
+      if (ab && gewaehlt) { const leer = ab.querySelector('.leer'); if (leer) leer.remove();
+        ab.appendChild(gewaehlt); gewaehlt.setAttribute('aria-pressed','false');
+        if (status) status.textContent = '„' + gewaehlt.textContent + '“ liegt jetzt bei ' + (ab.getAttribute('aria-label') || 'den Kärtchen').replace(', leer','') + '.';
+        gewaehlt = null; }
+      const hp = e.target.closest('.hp');
+      if (hp) { box.querySelectorAll('.hp').forEach(b => b.setAttribute('aria-pressed', b === hp ? 'true' : 'false')); }
+      const s = e.target.closest('.seg button');
+      if (s) { s.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === s ? 'true' : 'false')); }
+    });
+    box.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button]')) { e.preventDefault(); e.target.click(); }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-03 WortProbe – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .satz { font-size: 1.15rem; margin: 0 0 .75rem; overflow-wrap: anywhere; }
+  .befragt { background: transparent; color: inherit; font-weight: 700; border: 2px solid var(--page-accent);
+    border-radius: .3rem; padding: 0 .25rem; }
+  .schritte { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  @media (max-width: 30rem) { .schritte { grid-template-columns: 1fr; } }
+  fieldset { border: 1px solid var(--page-border-soft); border-radius: .4rem; margin: 0; padding: .5rem .7rem .7rem;
+    background: var(--page-background); min-width: 0; }
+  legend { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--page-muted); padding: 0 .3rem; }
+  .frage { margin: 0 0 .4rem; }
+  .wahl { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .wahl [role="radio"][aria-checked="true"] { background: var(--page-accent); color: var(--page-on-accent); }
+  .wahl [role="radio"][aria-checked="true"]::before { content: "✓ "; }
+  input[type="text"] { font: inherit; width: 9rem; max-width: 100%; padding: .2rem .4rem; border: 2px solid var(--page-border);
+    border-radius: .3rem; background: var(--page-background); color: var(--page-text); }
+  input[type="text"]:focus-visible { outline: 3px solid var(--page-text); outline-offset: 2px; }
+  .herkunft { font-size: .8rem; color: var(--page-muted); font-weight: 400; }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · K-03 · Komponente <code>WortProbe</code> · nutzen E01, E02, E06, E17 (Satzproben siehe
+    <a href="K-04-satzkarten.html">K-04 <code>SatzKarten</code></a>)</p>
+  <h1>Wortproben</h1>
+  <p class="hinweis">Ein Wort in seinem Satz wird befragt. Erst macht das Kind die Probe (es bildet eine Form), dann
+    zieht es den Schluss. Jede Probe ist ein Modus derselben Komponente. „Prüfen“, Rückmeldung und „Lösung zeigen“
+    zeichnet die Runtime, nicht die Komponente. Hier sind alle Antworten schon wählbar; die Rückmeldung hängt von der
+    Wahl ab.</p>
+
+  <h2>Modus <code>konjugation</code> <span class="herkunft">· Kern, E02</span></h2>
+  <section class="uebung" aria-labelledby="u1" data-ok="Richtig. „ich schenke, du schenkst“: „schenkt“ lässt sich konjugieren. Es ist ein Verb." data-no="Setz „ich“ davor: „ich schenke“. Das Wort lässt sich konjugieren. Welche Wortart kann das?">
+    <header id="u1">Mach die Konjugationsprobe. Welche Wortart ist das markierte Wort?</header>
+    <div class="inhalt">
+      <p class="satz">Am Montag <mark class="befragt" aria-label="befragtes Wort: schenkt">schenkt</mark> der Pinguin dem Kaktus einen Wollschal.</p>
+      <div class="schritte">
+        <fieldset><legend>1 · Probe</legend>
+          <p class="frage" id="f1">Setz „ich“ davor:</p>
+          <label>ich <input type="text" aria-labelledby="f1" data-richtig="schenke" autocomplete="off" spellcheck="false"></label>
+        </fieldset>
+        <fieldset><legend>2 · Schluss</legend>
+          <div class="wahl" role="radiogroup" aria-label="Wortart" data-richtig="Verb">
+            <button role="radio" aria-checked="false">Nomen</button><button role="radio" aria-checked="false">Verb</button>
+            <button role="radio" aria-checked="false">Adjektiv</button>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>artikel</code> <span class="herkunft">· Kern, E01 und E06</span></h2>
+  <section class="uebung" aria-labelledby="u2" data-ok="Richtig. Vor „Klavier“ passt „das“. Es ist ein Nomen, und Nomen schreibt man groß." data-no="Vor „Klavier“ passt „das“: „das Klavier“. Ein Wort, vor das ein Artikel passt, ist ein Nomen.">
+    <header id="u2">Mach die Artikelprobe. Welche Wortart ist das markierte Wort?</header>
+    <div class="inhalt">
+      <p class="satz">Meine Schwester übt jeden Abend <mark class="befragt" aria-label="befragtes Wort: Klavier">Klavier</mark>.</p>
+      <div class="schritte">
+        <fieldset><legend>1 · Probe</legend>
+          <p class="frage">Welcher Artikel passt? ___ Klavier</p>
+          <div class="wahl" role="radiogroup" aria-label="Artikel" data-richtig="das">
+            <button role="radio" aria-checked="false">der</button><button role="radio" aria-checked="false">die</button>
+            <button role="radio" aria-checked="false">das</button><button role="radio" aria-checked="false">keiner</button>
+          </div>
+        </fieldset>
+        <fieldset><legend>2 · Schluss</legend>
+          <div class="wahl" role="radiogroup" aria-label="Wortart" data-richtig="Nomen">
+            <button role="radio" aria-checked="false">Nomen</button><button role="radio" aria-checked="false">Verb</button>
+            <button role="radio" aria-checked="false">Adverb</button>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>steigerung</code> <span class="herkunft">· Kern, E01</span></h2>
+  <section class="uebung" aria-labelledby="u3" data-ok="Richtig. „heiß, heißer, am heißesten“: Das Wort lässt sich steigern. Es ist ein Adjektiv." data-no="„heiß, heißer, am heißesten“ geht. Das Wort lässt sich steigern. Welche Wortart kann das?">
+    <header id="u3">Mach die Steigerungsprobe. Welche Wortart ist das markierte Wort?</header>
+    <div class="inhalt">
+      <p class="satz">Vorsicht, der Kakao ist noch <mark class="befragt" aria-label="befragtes Wort: heiß">heiß</mark>!</p>
+      <div class="schritte">
+        <fieldset><legend>1 · Probe</legend>
+          <p class="frage">Lässt es sich steigern?</p>
+          <div class="wahl" role="radiogroup" aria-label="Steigerung" data-richtig="heißer, am heißesten">
+            <button role="radio" aria-checked="false">heißer, am heißesten</button>
+            <button role="radio" aria-checked="false">heißiger, am heißigsten</button>
+            <button role="radio" aria-checked="false">geht nicht</button>
+          </div>
+        </fieldset>
+        <fieldset><legend>2 · Schluss</legend>
+          <div class="wahl" role="radiogroup" aria-label="Wortart" data-richtig="Adjektiv">
+            <button role="radio" aria-checked="false">Nomen</button><button role="radio" aria-checked="false">Adjektiv</button>
+            <button role="radio" aria-checked="false">Adverb</button>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>beugen</code> <span class="herkunft">· Erweiterung von E01</span></h2>
+  <section class="uebung" aria-labelledby="u4" data-ok="Richtig. „die gerne Katze“ geht nicht. „gern“ lässt sich nicht zwischen Artikel und Nomen stellen und beugen. Es ist ein Adverb." data-no="Probier es aus: „die gerne Katze“ geht nicht. Ein Adjektiv ließe sich dort beugen („die müde Katze“). „gern“ kann das nicht: Es ist ein Adverb.">
+    <header id="u4">Mach die Beugeprobe. Adjektiv oder Adverb?</header>
+    <div class="inhalt">
+      <p class="satz">Die Katze schläft <mark class="befragt" aria-label="befragtes Wort: gern">gern</mark> auf der Heizung.</p>
+      <div class="schritte">
+        <fieldset><legend>1 · Probe</legend>
+          <p class="frage">Passt es gebeugt zwischen „die“ und „Katze“?</p>
+          <div class="wahl" role="radiogroup" aria-label="Beugeprobe" data-richtig="geht nicht">
+            <button role="radio" aria-checked="false">die gerne Katze</button>
+            <button role="radio" aria-checked="false">geht nicht</button>
+          </div>
+        </fieldset>
+        <fieldset><legend>2 · Schluss</legend>
+          <div class="wahl" role="radiogroup" aria-label="Wortart" data-richtig="Adverb">
+            <button role="radio" aria-checked="false">Adjektiv</button><button role="radio" aria-checked="false">Adverb</button>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>fall</code> (Frageprobe) <span class="herkunft">· Erweiterung von E01</span></h2>
+  <section class="uebung" aria-labelledby="u5" data-ok="Richtig. Frag: Wem schenkt der Pinguin etwas? Dem Kaktus. Das ist der Dativ." data-no="Frag mit dem Verb: Wem schenkt der Pinguin etwas? Dem Kaktus. Nach „Wem?“ steht der Dativ.">
+    <header id="u5">Frag nach der markierten Wortgruppe. In welchem Fall steht sie?</header>
+    <div class="inhalt">
+      <p class="satz">Wegen des Regens schenkt der Pinguin <mark class="befragt" aria-label="befragte Wortgruppe: dem Kaktus">dem Kaktus</mark> einen Regenschirm.</p>
+      <div class="schritte">
+        <fieldset><legend>1 · Probe</legend>
+          <p class="frage">Welche Frage führt zu „dem Kaktus“?</p>
+          <div class="wahl" role="radiogroup" aria-label="Frage" data-richtig="Wem?">
+            <button role="radio" aria-checked="false">Wer oder was?</button><button role="radio" aria-checked="false">Wessen?</button>
+            <button role="radio" aria-checked="false">Wem?</button><button role="radio" aria-checked="false">Wen oder was?</button>
+          </div>
+        </fieldset>
+        <fieldset><legend>2 · Schluss</legend>
+          <div class="wahl" role="radiogroup" aria-label="Fall" data-richtig="Dativ">
+            <button role="radio" aria-checked="false">Nominativ</button><button role="radio" aria-checked="false">Genitiv</button>
+            <button role="radio" aria-checked="false">Dativ</button><button role="radio" aria-checked="false">Akkusativ</button>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>verlaengern</code> <span class="herkunft">· Kern, E06</span></h2>
+  <section class="uebung" aria-labelledby="u6" data-ok="Richtig. „die Zwerge“: Jetzt hörst du das g. Also „Zwerg“." data-no="Verlängere das Wort: ein Zwer…, zwei Zwerge. In „Zwerge“ hörst du das g deutlich. Also „Zwerg“.">
+    <header id="u6">Verlängere das Wort. Welcher Buchstabe fehlt?</header>
+    <div class="inhalt">
+      <p class="satz">Der <mark class="befragt" aria-label="befragtes Wort: Zwer, Lücke am Ende">Zwer_</mark> putzt die Fenster.</p>
+      <div class="schritte">
+        <fieldset><legend>1 · Probe</legend>
+          <p class="frage" id="f6">Bilde die Mehrzahl:</p>
+          <label>zwei <input type="text" aria-labelledby="f6" data-richtig="Zwerge" autocomplete="off" spellcheck="false"></label>
+        </fieldset>
+        <fieldset><legend>2 · Schluss</legend>
+          <div class="wahl" role="radiogroup" aria-label="Buchstabe" data-richtig="g">
+            <button role="radio" aria-checked="false">g</button><button role="radio" aria-checked="false">k</button>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>ersetzen-das</code> <span class="herkunft">· Erweiterung von E06</span></h2>
+  <section class="uebung" aria-labelledby="u7" data-ok="Richtig. „Die Kuh glaubt, dieses Sofa …“ passt nicht. Also „dass“." data-no="Setz „dieses“ oder „welches“ ein: „Die Kuh glaubt, dieses Sofa …“. Das passt nicht. Dann schreibt man „dass“.">
+    <header id="u7">„das“ oder „dass“? Mach die Ersatzprobe.</header>
+    <div class="inhalt">
+      <p class="satz">Die Kuh glaubt, <mark class="befragt" aria-label="Lücke: das oder dass">___</mark> das Sofa heimlich Klavier spielt.</p>
+      <div class="schritte">
+        <fieldset><legend>1 · Probe</legend>
+          <p class="frage">Passt „dieses“ oder „welches“ in die Lücke?</p>
+          <div class="wahl" role="radiogroup" aria-label="Ersatzprobe" data-richtig="passt nicht">
+            <button role="radio" aria-checked="false">passt</button><button role="radio" aria-checked="false">passt nicht</button>
+          </div>
+        </fieldset>
+        <fieldset><legend>2 · Schluss</legend>
+          <div class="wahl" role="radiogroup" aria-label="Schreibung" data-richtig="dass">
+            <button role="radio" aria-checked="false">das</button><button role="radio" aria-checked="false">dass</button>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <p class="mini">Die Satzproben (umstellen, ersetzen, weglassen, erweitern) sind Modi von <code>SatzKarten</code>: siehe
+    <a href="K-04-satzkarten.html">Mockup K-04</a>. Der Modus <code>ableiten</code> (E06) sieht aus wie
+    <code>verlaengern</code>: Probe „verwandtes Wort mit a oder au“, Schluss „ä oder e“, „äu oder eu“.</p>
+</div>
+</main>
+<script>
+  // Radiogruppen: Klick wählt, Pfeiltasten wandern und wählen
+  document.querySelectorAll('[role="radiogroup"]').forEach(g => {
+    const r = [...g.querySelectorAll('[role="radio"]')];
+    const setze = b => { r.forEach(x => { x.setAttribute('aria-checked', x === b); x.tabIndex = x === b ? 0 : -1; }); };
+    r.forEach((b, i) => { b.tabIndex = i ? -1 : 0;
+      b.addEventListener('click', () => setze(b));
+      b.addEventListener('keydown', e => {
+        const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
+        e.preventDefault(); const n = r[(i + d + r.length) % r.length]; setze(n); n.focus(); });
+    });
+  });
+  // Prüfen: vergleicht jede Wahl und jedes Feld mit data-richtig
+  document.querySelectorAll('.uebung').forEach(u => {
+    u.querySelector('.pruefen').addEventListener('click', () => {
+      const ok = [...u.querySelectorAll('[data-richtig]')].every(el => {
+        if (el.tagName === 'INPUT') return el.value.trim() === el.dataset.richtig;
+        const w = el.querySelector('[aria-checked="true"]'); return w && w.textContent.trim() === el.dataset.richtig;
+      });
+      const r = u.querySelector('.rueck'); r.hidden = false;
+      r.className = 'rueck ' + (ok ? 'richtig' : 'falsch'); r.textContent = ok ? u.dataset.ok : u.dataset.no;
+    });
+  });
+</script>
+</body>
+</html>

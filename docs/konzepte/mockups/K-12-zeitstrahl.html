@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-12 Zeitstrahl – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .satz { font-size: 1.1rem; margin: 0 0 .75rem; }
+  .signal { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .strahl { margin: .5rem 0 .25rem; }
+  .reihe { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: .25rem; text-align: center; }
+  .pfeile { font-size: .8rem; font-weight: 700; min-height: 2.6rem; align-items: end; }
+  .pfeil { display: inline-block; line-height: 1.1; }
+  .pfeil::after { content: "▼"; display: block; }
+  .pfeil.dann { color: var(--page-muted); }
+  .linie { position: relative; padding: .35rem 0; }
+  .linie::before { content: ""; position: absolute; left: 0; right: .6rem; top: 50%; border-top: 3px solid var(--page-text); }
+  .linie::after { content: ""; position: absolute; right: 0; top: calc(50% - .45rem); border: .45rem solid transparent;
+    border-left: .65rem solid var(--page-text); border-right: 0; }
+  .platz { position: relative; z-index: 1; font-size: .78rem; line-height: 1.2; padding: .35rem .15rem; min-height: 3rem;
+    overflow-wrap: anywhere; hyphens: auto; }
+  .platz[aria-checked="true"] { background: var(--page-accent); color: var(--page-on-accent); border-width: 3px; }
+  .platz[aria-checked="true"]::before { content: "✓ "; }
+  .platz.zu { visibility: hidden; }
+  .platz.fest { background: var(--page-accent); color: var(--page-on-accent); cursor: default; }
+  .enden { display: flex; justify-content: space-between; font-size: .75rem; color: var(--page-muted); }
+  .wahl { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem; }
+  .wahl [role="radio"][aria-checked="true"] { background: var(--page-accent); color: var(--page-on-accent); }
+  .wahl [role="radio"][aria-checked="true"]::before { content: "✓ "; }
+  ol.ereignisse { list-style: none; padding: 0; margin: .5rem 0; display: grid; gap: .35rem; }
+  ol.ereignisse li { display: flex; gap: .4rem; align-items: center; border: 2px solid var(--page-border); border-radius: .4rem;
+    padding: .3rem .5rem; background: var(--page-background); }
+  ol.ereignisse li .nr { font-weight: 700; min-width: 1.4rem; }
+  ol.ereignisse li .text { flex: 1; min-width: 0; }
+  ol.ereignisse li button { padding: .1rem .5rem; }
+  .spuren { display: grid; grid-template-columns: 5.5rem repeat(4, minmax(0, 1fr)); gap: .3rem; font-size: .8rem; align-items: stretch; }
+  .spuren .kopf { font-weight: 700; color: var(--page-muted); align-self: center; }
+  .ereignis { border: 2px solid var(--page-border); border-radius: .4rem; padding: .3rem; background: var(--page-background);
+    position: relative; overflow-wrap: anywhere; hyphens: auto; }
+  .ereignis .folge { display: inline-block; font-weight: 700; border: 2px solid var(--page-text); border-radius: 999px;
+    min-width: 1.5rem; text-align: center; margin-bottom: .2rem; }
+  .balken { background: var(--rolle-2-bg); border: 2px dashed var(--rolle-2); border-radius: .3rem; height: 1.6rem;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  @media (max-width: 30rem) {
+    .spuren { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .spuren .kopf { grid-column: 1 / -1; }
+    .reihe { gap: .12rem; }
+    .platz { font-size: .7rem; padding: .3rem .05rem; overflow-wrap: normal; hyphens: manual; }
+  }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · K-12 · Komponente <code>Zeitstrahl</code> · nutzen E03, E10, E30</p>
+  <h1>Zeitstrahl</h1>
+  <p class="hinweis">Ein waagrechter Strahl mit festen Plätzen. Der Pfeil „jetzt“ steht fest, der Pfeil „dann“ nur,
+    wenn die Aufgabe ihn zeigt. Offen sind nur die Plätze des Kapitels. „Prüfen“, Rückmeldung und „Lösung zeigen“
+    zeichnet die Runtime, nicht die Komponente.</p>
+
+  <h2>Modus <code>platz</code> (E03, ohne „dann“)</h2>
+  <section class="uebung" aria-labelledby="u1" data-ok="Richtig. „gestern“ und „sang“ zeigen: Das liegt vor dem Jetzt." data-no="Schau auf „gestern“ und „sang“. Beide zeigen: Das ist schon vorbei. Es liegt vor dem Jetzt.">
+    <header id="u1">Wo liegt das Geschehen? Wähl den Platz auf dem Strahl.</header>
+    <div class="inhalt">
+      <p class="satz"><span class="signal">Gestern</span> <span class="signal">sang</span> der Toaster in der Badewanne.</p>
+      <div class="strahl" style="--n:3">
+        <div class="reihe pfeile" aria-hidden="true"><span></span><span class="pfeil">jetzt</span><span></span></div>
+        <div class="reihe linie" role="radiogroup" aria-label="Zeitstrahl" data-richtig="vergangen">
+          <button class="platz" role="radio" aria-checked="false" data-wert="vergangen">vor dem Jetzt</button>
+          <button class="platz" role="radio" aria-checked="false" data-wert="jetzt" aria-label="jetzt, hier steht der Pfeil jetzt">jetzt</button>
+          <button class="platz" role="radio" aria-checked="false" data-wert="zukunft">nach dem Jetzt</button>
+        </div>
+        <div class="enden" aria-hidden="true"><span>früher</span><span>später</span></div>
+      </div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>platz</code> (E03, mit „dann“ in der Zukunft)</h2>
+  <section class="uebung" aria-labelledby="u2" data-ok="Richtig. „wird gegossen haben“ ist Futur II. Es liegt vor dem „dann“ in der Zukunft: Am Freitag ist es schon geschehen." data-no="„wird … gegossen haben“ ist Futur II. „Bis Freitag“ setzt den Pfeil „dann“. Das Gießen ist vorher fertig: zwischen jetzt und dann.">
+    <header id="u2">Wo liegt das Geschehen? Der Pfeil „dann“ zeigt auf Freitag.</header>
+    <div class="inhalt">
+      <p class="satz"><span class="signal">Bis Freitag</span> <span class="signal">wird</span> die Ente das Klavier <span class="signal">gegossen haben</span>.</p>
+      <div class="strahl">
+        <div class="reihe pfeile" aria-hidden="true"><span></span><span></span><span class="pfeil">jetzt</span><span></span><span class="pfeil dann">dann<br>(Freitag)</span></div>
+        <div class="reihe linie" role="radiogroup" aria-label="Zeitstrahl" data-richtig="vorzukunft">
+          <button class="platz" role="radio" aria-checked="false" data-wert="vorvergangen">vor dem Dann (vorbei)</button>
+          <button class="platz" role="radio" aria-checked="false" data-wert="vergangen">vor dem Jetzt</button>
+          <button class="platz" role="radio" aria-checked="false" data-wert="jetzt">jetzt</button>
+          <button class="platz" role="radio" aria-checked="false" data-wert="vorzukunft">vor dem Dann (später)</button>
+          <button class="platz" role="radio" aria-checked="false" data-wert="zukunft" aria-label="nach dem Jetzt, hier steht der Pfeil dann">nach dem Jetzt</button>
+        </div>
+        <div class="enden" aria-hidden="true"><span>früher</span><span>später</span></div>
+      </div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>zeitform</code> (E03)</h2>
+  <section class="uebung" aria-labelledby="u3" data-ok="Richtig. „hatte gesungen“ ist Plusquamperfekt. Es liegt vor dem anderen Geschehen in der Vergangenheit." data-no="Der Platz liegt vor dem „dann“, und „applaudierten“ steht im Präteritum. Was davor geschah, steht im Plusquamperfekt: „hatte“ und das Partizip II.">
+    <header id="u3">Der Platz ist markiert. Welche Form von „singen“ passt in die Lücke?</header>
+    <div class="inhalt">
+      <p class="satz">Nachdem der Kühlschrank ___ (singen), applaudierten die Tomaten.</p>
+      <div class="strahl">
+        <div class="reihe pfeile" aria-hidden="true"><span></span><span class="pfeil dann">dann<br>(Applaus)</span><span class="pfeil">jetzt</span><span></span><span></span></div>
+        <div class="reihe linie" aria-label="Zeitstrahl, vorgegebener Platz: vor dem Dann in der Vergangenheit" role="img">
+          <span class="knopf platz fest">vor dem Dann (vorbei)</span>
+          <span class="knopf platz zu"></span><span class="knopf platz zu"></span><span class="knopf platz zu"></span><span class="knopf platz zu"></span>
+        </div>
+        <div class="enden" aria-hidden="true"><span>früher</span><span>später</span></div>
+      </div>
+      <div class="wahl" role="radiogroup" aria-label="Verbform" data-richtig="hatte gesungen">
+        <button role="radio" aria-checked="false">sang</button><button role="radio" aria-checked="false">hat gesungen</button>
+        <button role="radio" aria-checked="false">hatte gesungen</button><button role="radio" aria-checked="false">wird singen</button>
+      </div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>reihenfolge</code> (E03)</h2>
+  <section class="uebung" aria-labelledby="u4" data-ok="Richtig. „Bevor“ zeigt: Das Füttern kam zuerst, der Schulweg danach." data-no="Lies „Bevor Mia zur Schule ging“: Der Schulweg kam später. Das Füttern geschah also vorher.">
+    <header id="u4">Wann fütterte Mia den Hamster, verglichen mit dem Schulweg?</header>
+    <div class="inhalt">
+      <p class="satz"><span class="signal">Bevor</span> Mia zur Schule ging, fütterte sie den Hamster.</p>
+      <div class="wahl" role="radiogroup" aria-label="Zeitverhältnis" data-richtig="vorher">
+        <button role="radio" aria-checked="false">vorher</button><button role="radio" aria-checked="false">gleichzeitig</button>
+        <button role="radio" aria-checked="false">nachher</button>
+      </div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Erweiterung Bericht (E10, Modus <code>reihenfolge</code> mit mehr Ereignissen)</h2>
+  <section class="uebung" aria-labelledby="u5" data-ok="Richtig. „Zuerst“, dann der Ball, „danach“ der Hausmeister. Alles liegt vor dem Jetzt, deshalb steht der Bericht im Präteritum." data-no="Such die Zeitwörter: „Zuerst“ steht ganz vorn. „Danach“ kommt nach dem Ball. Ordne nach ihnen.">
+    <header id="u5">Leg die Ereignisse des Berichts in die richtige Reihenfolge. Das früheste steht oben.</header>
+    <div class="inhalt">
+      <p class="mini">Alle Ereignisse liegen vor dem Jetzt. Mit „nach oben“ und „nach unten“ verschieben.</p>
+      <ol class="ereignisse" id="bericht" aria-label="Ereignisse, früheste zuerst">
+        <li data-id="b"><span class="nr" aria-hidden="true"></span><span class="text">Der Ball flog gegen das Kellerfenster.</span>
+          <button aria-label="nach oben">↑</button><button aria-label="nach unten">↓</button></li>
+        <li data-id="c"><span class="nr" aria-hidden="true"></span><span class="text">Danach holte der Hausmeister Besen und Schaufel.</span>
+          <button aria-label="nach oben">↑</button><button aria-label="nach unten">↓</button></li>
+        <li data-id="a"><span class="nr" aria-hidden="true"></span><span class="text">Zuerst spielten drei Kinder im Hof Fußball.</span>
+          <button aria-label="nach oben">↑</button><button aria-label="nach unten">↓</button></li>
+      </ol>
+      <p class="mini" aria-live="polite" id="bericht-ansage"></p>
+    </div>
+    <footer><button class="primaer pruefen" data-folge="a,b,c">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Erweiterung Erzählung (E30, Vorschlag Modus <code>erzaehlung</code>)</h2>
+  <section class="uebung" aria-labelledby="u6" data-ok="Richtig. „hatte gekauft“ geschah zuerst, wird aber als Zweites erzählt. Das ist eine Rückblende." data-no="Vergleich die Nummern mit der Lage auf dem Strahl: Das Ereignis ganz links wird erst als Zweites erzählt. Es springt zurück: eine Rückblende.">
+    <header id="u6">Die Ereignisse liegen in zeitlicher Folge. Die Nummer sagt, wann der Text sie erzählt. Welches wird außer der Reihe erzählt?</header>
+    <div class="inhalt">
+      <div class="spuren">
+        <span class="kopf">erzählte Zeit →</span>
+        <div class="ereignis"><span class="folge" aria-label="erzählt als zweites">2</span><br>Sie hatte im Frühling Samen gekauft.</div>
+        <div class="ereignis"><span class="folge" aria-label="erzählt als erstes">1</span><br>Sie hob den Spaten.</div>
+        <div class="ereignis"><span class="folge" aria-label="erzählt als drittes">3</span><br>Unter der Erde knackte es.</div>
+        <div class="ereignis"><span class="folge" aria-label="erzählt als viertes">4</span><br>Sie zog ein Radieschen so groß wie ein Kürbis heraus.</div>
+        <span class="kopf">Erzählzeit</span>
+        <div class="balken" style="width:25%" aria-label="1 Zeile Text">1</div>
+        <div class="balken" style="width:100%" aria-label="6 Zeilen Text">6 Z.</div>
+        <div class="balken" style="width:55%" aria-label="3 Zeilen Text">3</div>
+        <div class="balken" style="width:40%" aria-label="2 Zeilen Text">2</div>
+      </div>
+      <p class="mini">Erzählzeit = Zeilen Text. Balkenlänge <em>und</em> Zahl. „Sie hob den Spaten“ dauert eine Sekunde und bekommt sechs Zeilen: Der Text dehnt.</p>
+      <div class="wahl" role="radiogroup" aria-label="Ereignis außer der Reihe" data-richtig="Samen gekauft">
+        <button role="radio" aria-checked="false">Samen gekauft</button><button role="radio" aria-checked="false">Spaten gehoben</button>
+        <button role="radio" aria-checked="false">Knacken</button><button role="radio" aria-checked="false">Radieschen gezogen</button>
+      </div>
+      <div class="wahl" role="radiogroup" aria-label="Art" data-richtig="Rückblende">
+        <button role="radio" aria-checked="false">Rückblende</button><button role="radio" aria-checked="false">Vorausdeutung</button>
+      </div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+</div>
+</main>
+<script>
+  document.querySelectorAll('[role="radiogroup"]').forEach(g => {
+    const r = [...g.querySelectorAll('[role="radio"]')];
+    const setze = b => r.forEach(x => { x.setAttribute('aria-checked', x === b); x.tabIndex = x === b ? 0 : -1; });
+    r.forEach((b, i) => { b.tabIndex = i ? -1 : 0;
+      b.addEventListener('click', () => setze(b));
+      b.addEventListener('keydown', e => {
+        const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
+        e.preventDefault(); const n = r[(i + d + r.length) % r.length]; setze(n); n.focus(); });
+    });
+  });
+  // Bericht: nach oben / nach unten
+  const liste = document.getElementById('bericht');
+  const nummern = () => [...liste.children].forEach((li, i) => li.querySelector('.nr').textContent = (i + 1) + '.');
+  nummern();
+  liste.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const li = b.closest('li');
+    if (b.textContent === '↑' && li.previousElementSibling) liste.insertBefore(li, li.previousElementSibling);
+    if (b.textContent === '↓' && li.nextElementSibling) liste.insertBefore(li.nextElementSibling, li);
+    nummern(); b.focus();
+    document.getElementById('bericht-ansage').textContent = 'Neue Reihenfolge: ' + [...liste.querySelectorAll('.text')].map(t => t.textContent).join(' – ');
+  });
+  document.querySelectorAll('.uebung').forEach(u => {
+    u.querySelector('.pruefen').addEventListener('click', e => {
+      let ok;
+      if (e.target.dataset.folge) ok = [...u.querySelectorAll('li')].map(li => li.dataset.id).join(',') === e.target.dataset.folge;
+      else ok = [...u.querySelectorAll('[data-richtig]')].every(g => {
+        const w = g.querySelector('[aria-checked="true"]'); return w && (w.dataset.wert || w.textContent.trim()) === g.dataset.richtig; });
+      const r = u.querySelector('.rueck'); r.hidden = false;
+      r.className = 'rueck ' + (ok ? 'richtig' : 'falsch'); r.textContent = ok ? u.dataset.ok : u.dataset.no;
+    });
+  });
+</script>
+</body>
+</html>

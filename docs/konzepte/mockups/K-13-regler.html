@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-13 Regler – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .pole { display: flex; justify-content: space-between; gap: 1rem; font-weight: 700; font-size: .9rem; margin: 0 0 .5rem; }
+  .pole span:last-child { text-align: right; }
+  .pole small { display: block; font-weight: 400; color: var(--page-muted); font-size: .75rem; }
+  .aeusserung { border: 2px solid var(--page-border); border-radius: .4rem; background: var(--page-background);
+    padding: .5rem .6rem; margin: 0 0 .6rem; }
+  .aeusserung q { display: block; margin-bottom: .4rem; quotes: "„" "“"; }
+  .leiste { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: .25rem; position: relative; }
+  .leiste::before { content: ""; position: absolute; left: .5rem; right: .5rem; top: 50%; border-top: 3px solid var(--page-border-soft); }
+  .leiste button { position: relative; padding: .25rem 0; font-weight: 700; }
+  .leiste [aria-checked="true"] { background: var(--page-accent); color: var(--page-on-accent); }
+  .leiste [aria-checked="true"]::before { content: "✓"; margin-right: .15rem; }
+  .enden { display: flex; justify-content: space-between; font-size: .72rem; color: var(--page-muted); margin-top: .15rem; }
+  .wahl { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .wahl [role="radio"][aria-checked="true"], .schalter [aria-pressed="true"] { background: var(--page-accent); color: var(--page-on-accent); }
+  .wahl [role="radio"][aria-checked="true"]::before, .schalter [aria-pressed="true"]::before { content: "✓ "; }
+  .fassungen { display: grid; gap: .35rem; }
+  .fassungen button { text-align: left; }
+  .vorgabe { display: inline-block; font-weight: 700; border: 2px solid var(--page-text); border-radius: .3rem; padding: 0 .4rem; }
+  .schalter { display: flex; gap: .3rem; margin: 0 0 .4rem; align-items: center; flex-wrap: wrap; font-size: .85rem; }
+  ol.reihe { list-style: none; padding: 0; margin: .25rem 0; display: grid; gap: .3rem; }
+  ol.reihe li { display: flex; align-items: center; gap: .4rem; border: 2px solid var(--page-border); border-radius: .4rem;
+    padding: .25rem .5rem; background: var(--page-background); }
+  ol.reihe .nr { font-weight: 700; min-width: 1.4rem; }
+  ol.reihe .text { flex: 1; }
+  ol.reihe button { padding: .1rem .5rem; }
+  table.bauplan { border-collapse: collapse; width: 100%; font-size: .85rem; margin: .25rem 0 .6rem; }
+  table.bauplan th, table.bauplan td { border: 1px solid var(--page-border-soft); padding: .25rem .4rem; text-align: left; vertical-align: top; }
+  table.bauplan th { background: var(--page-surface); }
+  .sig { font-weight: 700; text-decoration: underline wavy; text-underline-offset: 3px; }
+  .herkunft { font-size: .8rem; color: var(--page-muted); font-weight: 400; }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · K-13 · Komponente <code>Regler</code> · nutzen E07, E19, E25, E26</p>
+  <h1>Regler zwischen zwei Polen</h1>
+  <p class="hinweis">Zwei Pole, dazwischen Stufen. Jede Äußerung bekommt eine Stufe; Merkmale begründen den Platz.
+    Die Stufen sind Knöpfe einer Radiogruppe (Pfeiltasten). „Prüfen“, Rückmeldung und „Lösung zeigen“ zeichnet die
+    Runtime, nicht die Komponente.</p>
+
+  <h2>Modus <code>einordnen</code> <span class="herkunft">· Kern, E07, Polpaar „gesprochen – geschrieben“</span></h2>
+  <section class="uebung" aria-labelledby="u1" data-ok="Richtig. „äh“, „halt“, „ne?“ und das doppelte Subjekt ziehen die erste Äußerung zu „gesprochen“. Die letzte ist ein vollständiger Satz mit genauem Verb: „geschrieben“." data-no="Schau auf die Merkmale. „Äh, das Känguru, das kommt halt später, ne?“ liegt näher an „gesprochen“: Füllwort „äh“, „ne“ am Ende, das Subjekt doppelt.">
+    <header id="u1">Schieb jede Äußerung auf die Stufe, die passt.</header>
+    <div class="inhalt">
+      <p class="pole" aria-hidden="true"><span>gesprochen<small>wie man redet</small></span><span>geschrieben<small>wie man schreibt</small></span></p>
+      <div class="aeusserung"><q id="a1">Äh, das Känguru, das kommt halt später, ne?</q>
+        <div class="leiste" role="radiogroup" aria-labelledby="a1" data-stufe="1" data-tol="1"></div></div>
+      <div class="aeusserung"><q id="a2">Das Känguru kommt später, glaub ich.</q>
+        <div class="leiste" role="radiogroup" aria-labelledby="a2" data-stufe="2" data-tol="1"></div></div>
+      <div class="aeusserung"><q id="a3">Das Känguru wird sich verspäten.</q>
+        <div class="leiste" role="radiogroup" aria-labelledby="a3" data-stufe="5" data-tol="1"></div></div>
+      <p class="mini">Toleranz ±1: Stufe 4 oder 5 gilt für die letzte Äußerung.</p>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>fassung</code> <span class="herkunft">· Kern, E07, Polpaar „Alltagssprache – Bildungssprache“</span></h2>
+  <section class="uebung" aria-labelledby="u2" data-ok="Richtig. „lehnt … entschieden ab“ ist genau und dicht. Das passt zu Stufe 5." data-no="„voll“ und „keinen Bock“ sind umgangssprachlich. „mag keinen“ ist Standardsprache, Stufe 3. Für Stufe 5 braucht es genaue, dichte Wörter.">
+    <header id="u2">Welche Fassung passt auf <span class="vorgabe">Stufe 5 von 5</span> (Bildungssprache)?</header>
+    <div class="inhalt">
+      <div class="wahl fassungen" role="radiogroup" aria-label="Fassungen" data-richtig="Der Drache lehnt Brokkoli entschieden ab.">
+        <button role="radio" aria-checked="false">Der Drache hat voll keinen Bock auf Brokkoli.</button>
+        <button role="radio" aria-checked="false">Der Drache lehnt Brokkoli entschieden ab.</button>
+        <button role="radio" aria-checked="false">Der Drache mag keinen Brokkoli.</button>
+      </div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>reihe</code> <span class="herkunft">· Kern, E07, Wortfeld auf „langsam – schnell“</span></h2>
+  <section class="uebung" aria-labelledby="u3" data-ok="Richtig. Von langsam nach schnell: schleichen, schlendern, gehen, laufen, rennen." data-no="„schlendern“ ist gemütlich und ohne Ziel, also langsamer als „gehen“. „rennen“ ist das schnellste Wort im Feld.">
+    <header id="u3">Ordne die Wörter von „langsam“ (oben) nach „schnell“ (unten).</header>
+    <div class="inhalt">
+      <ol class="reihe" id="reihe" aria-label="Wörter, langsam zuerst">
+        <li data-id="3"><span class="nr" aria-hidden="true"></span><span class="text">gehen</span><button aria-label="nach oben">↑</button><button aria-label="nach unten">↓</button></li>
+        <li data-id="5"><span class="nr" aria-hidden="true"></span><span class="text">rennen</span><button aria-label="nach oben">↑</button><button aria-label="nach unten">↓</button></li>
+        <li data-id="1"><span class="nr" aria-hidden="true"></span><span class="text">schleichen</span><button aria-label="nach oben">↑</button><button aria-label="nach unten">↓</button></li>
+        <li data-id="4"><span class="nr" aria-hidden="true"></span><span class="text">laufen</span><button aria-label="nach oben">↑</button><button aria-label="nach unten">↓</button></li>
+        <li data-id="2"><span class="nr" aria-hidden="true"></span><span class="text">schlendern</span><button aria-label="nach oben">↑</button><button aria-label="nach unten">↓</button></li>
+      </ol>
+      <p class="mini" id="reihe-ansage" aria-live="polite">Gleiche Stufen dürfen tauschen.</p>
+    </div>
+    <footer><button class="primaer pruefen" data-folge="1,2,3,4,5">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Mit <code>schalter</code> <span class="herkunft">· E19, Polpaar „Nähe – Distanz“, Schalter „Laut – Schrift“</span></h2>
+  <section class="uebung" aria-labelledby="u4" data-ok="Richtig. Beide sind geschrieben. Der Chat liegt trotzdem bei „Nähe“: Kleinschreibung, Emoji, Satz ohne Subjekt." data-no="Erst der Schalter: Beide Äußerungen sind geschrieben. Dann der Regler: Kleinschreibung, Emoji, Satz ohne Subjekt ziehen zur Nähe, obwohl es geschrieben ist.">
+    <header id="u4">Stell für jede Äußerung den Schalter und den Regler.</header>
+    <div class="inhalt">
+      <p class="pole" aria-hidden="true"><span>Nähe<small>vertraut, spontan</small></span><span>Distanz<small>fremd, geplant</small></span></p>
+      <div class="aeusserung"><q id="b1">hab grad keine zeit, meld mich später 👍</q>
+        <div class="schalter" role="group" aria-label="Medium" data-richtig="Schrift">Medium:
+          <button aria-pressed="false">Laut</button><button aria-pressed="false">Schrift</button></div>
+        <div class="leiste" role="radiogroup" aria-labelledby="b1" data-stufe="1" data-tol="1" data-pole="Nähe|Distanz"></div></div>
+      <div class="aeusserung"><q id="b2">Sehr geehrte Damen und Herren, hiermit melde ich mich zur Theater-AG an.</q>
+        <div class="schalter" role="group" aria-label="Medium" data-richtig="Schrift">Medium:
+          <button aria-pressed="false">Laut</button><button aria-pressed="false">Schrift</button></div>
+        <div class="leiste" role="radiogroup" aria-labelledby="b2" data-stufe="5" data-tol="1" data-pole="Nähe|Distanz"></div></div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Äußerung aus einem Bauplan <span class="herkunft">· Erweiterung von E25 (und E26), Polpaar „informieren – werten“</span></h2>
+  <section class="uebung" aria-labelledby="u5" data-ok="Richtig. „Endlich“ und „klug“ werten. Eine Nachricht würde nur sagen, was beschlossen wurde." data-no="„Endlich“ und „klug“ werten. Zwei Signale ziehen den Satz weit zu „werten“. Eine Nachricht würde nur sagen, was beschlossen wurde.">
+    <header id="u5">Wo liegt der Satz? Achte auf die Wörter, die werten.</header>
+    <div class="inhalt">
+      <table class="bauplan">
+        <caption class="mini" style="text-align:left">So baut <code>generate</code> den Satz (nur zur Erklärung, das Kind sieht die Tabelle nicht):</caption>
+        <tr><th scope="row">Sachaussage</th><td>Der Gemeinderat hat das neue Freibad beschlossen. (Stufe 1)</td></tr>
+        <tr><th scope="row">Signale</th><td>„endlich“ (+2), wertendes Adjektiv „klug“ (+1)</td></tr>
+        <tr><th scope="row">Lösung</th><td>Stufe 4, Toleranz ±1</td></tr>
+      </table>
+      <p class="pole" aria-hidden="true"><span>informieren</span><span>werten</span></p>
+      <div class="aeusserung"><q id="c1"><span class="sig">Endlich</span> hat der <span class="sig">kluge</span> Gemeinderat das neue Freibad beschlossen.</q>
+        <div class="leiste" role="radiogroup" aria-labelledby="c1" data-stufe="4" data-tol="1" data-pole="informieren|werten"></div></div>
+      <p class="mini">Signale hier zur Ansicht unterstrichen (Wellenlinie). In der Aufgabe sind sie unmarkiert; <code>reason</code> markiert sie.</p>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+</div>
+</main>
+<script>
+  // Leisten mit fünf Stufen bauen
+  document.querySelectorAll('.leiste').forEach(l => {
+    const [a, b] = (l.dataset.pole || 'gesprochen|geschrieben').split('|');
+    for (let i = 1; i <= 5; i++) {
+      const k = document.createElement('button'); k.setAttribute('role', 'radio'); k.setAttribute('aria-checked', 'false');
+      k.textContent = i; k.dataset.wert = i;
+      k.setAttribute('aria-label', 'Stufe ' + i + ' von 5' + (i < 3 ? ', näher an ' + a : i > 3 ? ', näher an ' + b : ', Mitte'));
+      l.appendChild(k);
+    }
+    const e = document.createElement('div'); e.className = 'enden'; e.setAttribute('aria-hidden', 'true');
+    e.innerHTML = '<span>' + a + '</span><span>' + b + '</span>'; l.after(e);
+  });
+  document.querySelectorAll('[role="radiogroup"]').forEach(g => {
+    const r = [...g.querySelectorAll('[role="radio"]')];
+    const setze = b => r.forEach(x => { x.setAttribute('aria-checked', x === b); x.tabIndex = x === b ? 0 : -1; });
+    r.forEach((b, i) => { b.tabIndex = i ? -1 : 0;
+      b.addEventListener('click', () => setze(b));
+      b.addEventListener('keydown', e => {
+        let n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: r.length - 1 }[e.key];
+        if (n === undefined) return; e.preventDefault(); n = Math.max(0, Math.min(r.length - 1, n)); setze(r[n]); r[n].focus(); });
+    });
+  });
+  document.querySelectorAll('.schalter').forEach(s => s.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    s.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  }));
+  const liste = document.getElementById('reihe');
+  const nummern = () => [...liste.children].forEach((li, i) => li.querySelector('.nr').textContent = (i + 1) + '.');
+  nummern();
+  liste.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const li = b.closest('li');
+    if (b.textContent === '↑' && li.previousElementSibling) liste.insertBefore(li, li.previousElementSibling);
+    if (b.textContent === '↓' && li.nextElementSibling) liste.insertBefore(li.nextElementSibling, li);
+    nummern(); b.focus();
+    document.getElementById('reihe-ansage').textContent = 'Neue Reihenfolge: ' + [...liste.querySelectorAll('.text')].map(t => t.textContent).join(', ');
+  });
+  document.querySelectorAll('.uebung').forEach(u => {
+    u.querySelector('.pruefen').addEventListener('click', e => {
+      let ok = true;
+      if (e.target.dataset.folge) ok = [...u.querySelectorAll('li')].map(li => li.dataset.id).join(',') === e.target.dataset.folge;
+      u.querySelectorAll('.leiste').forEach(l => { const w = l.querySelector('[aria-checked="true"]');
+        if (!w || Math.abs(w.dataset.wert - l.dataset.stufe) > +l.dataset.tol) ok = false; });
+      u.querySelectorAll('[data-richtig]').forEach(g => { const w = g.querySelector('[aria-checked="true"],[aria-pressed="true"]');
+        if (!w || w.textContent.trim() !== g.dataset.richtig) ok = false; });
+      const r = u.querySelector('.rueck'); r.hidden = false;
+      r.className = 'rueck ' + (ok ? 'richtig' : 'falsch'); r.textContent = ok ? u.dataset.ok : u.dataset.no;
+    });
+  });
+</script>
+</body>
+</html>

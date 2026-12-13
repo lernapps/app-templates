@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-16 Annotierter Text – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .lesetext { background: var(--page-background); border: 1px solid var(--page-border-soft); border-radius: .4rem; padding: .6rem .7rem; font-size: 1rem; }
+  .lesetext .z { display: grid; grid-template-columns: 1.8rem 1fr; }
+  .lesetext .z > span:last-child { padding-left: 1em; text-indent: -1em; }
+  .lesetext .zn { color: var(--page-muted); font-size: .75rem; padding-top: .25rem; font-variant-numeric: tabular-nums; }
+  .quelle { font-size: .75rem; color: var(--page-muted); margin: .3rem 0 0; }
+  /* Markierungen: Farbe, Unterstreichung und Kürzel, nie nur Farbe */
+  .m { padding: 0 .1rem; border-radius: .15rem; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-line: underline; }
+  .m.l1 { background: var(--rolle-1-bg); text-decoration-color: var(--rolle-1); text-decoration-style: solid; }
+  .m.l2 { background: var(--rolle-2-bg); text-decoration-color: var(--rolle-2); text-decoration-style: dashed; }
+  .m.l3 { background: var(--rolle-3-bg); text-decoration-color: var(--rolle-3); text-decoration-style: dotted; }
+  .m.l4 { background: var(--rolle-4-bg); text-decoration-color: var(--rolle-4); text-decoration-style: double; }
+  .kz { font-size: .65rem; font-weight: 700; vertical-align: super; margin-left: .1rem; text-indent: 0; }
+  .notiz { font-size: .7rem; vertical-align: super; }
+  .leiste { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; border-top: 2px solid var(--page-border-soft); padding-top: .5rem; margin-top: .6rem; }
+  .leiste .titel { font-size: .85rem; color: var(--page-muted); margin-right: .2rem; }
+  .leiste button[aria-pressed="true"] { background: var(--page-accent); color: var(--page-on-accent); }
+  .liste { font-size: .9rem; margin: .5rem 0 0; padding-left: 1.2rem; }
+  .liste .n { color: var(--page-muted); font-size: .8rem; }
+  .seite-text p { margin: .4rem 0; }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · K-16 · Plattform: <code>AnnotatedText</code>, <code>AnnotatedTextExercise</code>, <code>markingExercise</code> (@lernapps/app-templates ab 0.42.0) · Hüllen <code>TextReader</code>, <code>MarkingExercise</code> · nutzen E12, E14, E15, E16, E20, E21, E22, E24, E28, E30, E31</p>
+  <h1>Annotierter Text</h1>
+  <p class="hinweis">Dieses Mockup baut die Komponente nicht nach. Es zeigt, wie eine Seite eines Deutsch-Explainers sie
+    einsetzt: hier E15 Märchen, Fabeln, Sagen, Kapitel „Woran erkennst du ein Märchen?“. Aussehen und Bedienung im Detail
+    stehen im README der Runtime, Abschnitt „Annotated text“.</p>
+
+  <h2>Block <code>TextReader</code>: lesen und markieren (keine Übung)</h2>
+  <div class="seite-text">
+    <p>Lies den Anfang des Märchens. Markiere, wann und wo es spielt, wer vorkommt und was zauberhaft ist. Die Zeilennummern
+      helfen dir beim Zitieren: „Z. 5“ ist immer dieselbe Zeile. Deine Markierungen und Notizen bleiben auf diesem Gerät.</p>
+  </div>
+  <div class="lesetext" role="region" aria-label="Text mit Zeilennummern: Der Froschkönig, Anfang">
+    <div class="z"><span class="zn"></span><span><mark class="m l1" aria-label="Markierung Zeit und Ort">In den alten Zeiten, wo das Wünschen noch geholfen hat,<span class="kz">ZO</span></mark> lebte <mark class="m l2">ein</mark></span></div>
+    <div class="z"><span class="zn"></span><span><mark class="m l2" aria-label="Markierung Figur">König,<span class="kz">Fi</span></mark> dessen Töchter waren alle schön, aber die jüngste war so schön,</span></div>
+    <div class="z"><span class="zn"></span><span>daß <mark class="m l3" aria-label="Markierung Zauberhaftes, mit Notiz">die Sonne selber, die doch so vieles gesehen hat, sich verwunderte,<span class="kz">Za</span><span class="notiz" aria-hidden="true">✎</span></mark></span></div>
+    <div class="z"><span class="zn"></span><span>sooft sie ihr ins Gesicht schien. Nahe bei dem Schlosse des Königs lag</span></div>
+    <div class="z"><span class="zn">5</span><span>ein großer dunkler Wald, und in dem Walde <mark class="m l1">unter einer alten Linde war</mark></span></div>
+    <div class="z"><span class="zn"></span><span><mark class="m l1" aria-label="Markierung Zeit und Ort">ein Brunnen:<span class="kz">ZO</span></mark> wenn nun der Tag recht heiß war, so ging das Königskind</span></div>
+    <div class="z"><span class="zn"></span><span>hinaus in den Wald und setzte sich an den Rand des kühlen Brunnens,</span></div>
+    <div class="z"><span class="zn"></span><span>und wenn sie Langeweile hatte, so nahm sie eine goldene Kugel, warf</span></div>
+    <div class="z"><span class="zn"></span><span>sie in die Höhe und fing sie wieder; und das war ihr liebstes Spielwerk.</span></div>
+  </div>
+  <p class="quelle">Brüder Grimm: Der Froschkönig oder der eiserne Heinrich. Kinder- und Hausmärchen, Ausgabe letzter Hand
+    (1857), Anfang, Zeichensetzung behutsam angepasst. Gemeinfrei. (Zeile im Block: <code>credit: { file: froschkoenig, as: credit }</code>)</p>
+  <div class="leiste" role="toolbar" aria-label="Kategorien">
+    <span class="titel">Kategorie:</span>
+    <button aria-pressed="true">Zeit und Ort</button><button aria-pressed="false">Figur</button><button aria-pressed="false">Zauberhaftes</button>
+  </div>
+  <p class="mini">Mit der Tastatur: Pfeiltasten wählen ein Wort, Umschalt+Pfeil erweitert, eine Zahlentaste markiert, N öffnet die Notiz.</p>
+  <h3 style="font-size:1rem;margin:.8rem 0 .2rem">Meine Markierungen</h3>
+  <ul class="liste">
+    <li><span class="n">Z. 1</span> Zeit und Ort: „In den alten Zeiten, wo das Wünschen noch geholfen hat“</li>
+    <li><span class="n">Z. 1–2</span> Figur: „ein König“</li>
+    <li><span class="n">Z. 3</span> Zauberhaftes: „die Sonne selber … sich verwunderte“ · Notiz: <em>Die Sonne staunt wie ein Mensch.</em></li>
+    <li><span class="n">Z. 5–6</span> Zeit und Ort: „unter einer alten Linde war ein Brunnen“</li>
+  </ul>
+  <div class="zeile" style="margin-top:.5rem"><button>Markierungen kopieren</button><span class="mini">zum Beispiel für das Lesetagebuch. Notizen werden nie geprüft und nie gesendet.</span></div>
+
+  <h2>Block <code>MarkingExercise</code>: Markierübung (fest, <code>markingExercise</code>)</h2>
+  <section class="uebung" aria-labelledby="u1">
+    <header id="u1">Markiere die beiden Stellen, die sagen, wann und wo das Märchen spielt.</header>
+    <div class="inhalt">
+      <div class="lesetext" role="region" aria-label="Text mit Zeilennummern, Übung">
+        <div class="z"><span class="zn"></span><span><mark class="m l1">In den alten Zeiten, wo das Wünschen noch geholfen hat,<span class="kz">WW</span></mark> lebte ein</span></div>
+        <div class="z"><span class="zn"></span><span>König, dessen Töchter waren alle schön, aber die jüngste war so schön,</span></div>
+        <div class="z"><span class="zn"></span><span>daß die Sonne selber, die doch so vieles gesehen hat, sich verwunderte,</span></div>
+        <div class="z"><span class="zn"></span><span>sooft sie ihr ins Gesicht schien. Nahe bei dem Schlosse des Königs lag</span></div>
+        <div class="z"><span class="zn">5</span><span>ein großer dunkler Wald, und in dem Walde unter einer alten Linde war</span></div>
+        <div class="z"><span class="zn"></span><span>ein Brunnen: wenn nun der Tag recht heiß war, so ging das Königskind</span></div>
+      </div>
+      <div class="leiste"><button aria-pressed="true">Wann und wo?</button><span class="mini">Text auswählen, dann „Wann und wo?“ antippen.</span></div>
+      <p class="mini">Im Block: <code>passages: ["In den alten Zeiten, wo das Wünschen noch geholfen hat", "Nahe bei dem Schlosse des Königs lag ein großer dunkler Wald"]</code>.
+        Eine Markierung zählt, wenn sie mindestens 60 % der Wörter mit der Stelle teilt (<code>share</code>), und umgekehrt.</p>
+    </div>
+    <footer><button class="primaer" onclick="zeige('r1')">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck falsch" id="r1" hidden>1 von 2 Stellen gefunden. Eine Stelle fehlt noch in Z. 1–6.</div>
+  </section>
+  <p class="mini">Weitere Markierübungen der Deutsch-Explainer, gleiche Bauart: Sprachbilder eines Gedichts (E16), Belege für
+    eine Eigenschaft (E21), Wendepunkt einer Kurzgeschichte (E22), Belege für eine Deutungshypothese (E30). Bei Gedichten
+    zählen die Zeilen die Verse.</p>
+</div>
+</main>
+<script>
+  function zeige(id){ document.getElementById(id).hidden = false; }
+  document.querySelectorAll('.leiste[role=toolbar]').forEach(l => l.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    l.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  }));
+</script>
+</body>
+</html>

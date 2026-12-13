@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-10 Argumentbaukasten – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .frage { font-weight: 700; margin: 0 0 .6rem; }
+  .bau { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .8rem; }
+  .bau h3 { font-size: .85rem; margin: 0 0 .3rem; color: var(--page-muted); text-transform: uppercase; letter-spacing: .04em; }
+  .vorrat { display: flex; flex-direction: column; gap: .4rem; }
+  .karte { color: var(--page-text); font-size: .88rem; line-height: 1.35; text-align: left; width: 100%; }
+  .karte[aria-pressed="true"] { outline: 3px solid var(--page-accent); outline-offset: 2px; }
+  .slots { display: flex; flex-direction: column; gap: .5rem; }
+  .slot { display: flex; flex-direction: column; align-items: stretch; text-align: left; gap: .25rem; width: 100%;
+    border: 2px dashed var(--page-border); border-radius: .4rem; background: var(--page-surface); color: var(--page-text); padding: .35rem .5rem; }
+  .slot .kopf { font-size: .8rem; font-weight: 700; }
+  .slot .kopf span { font-weight: 400; color: var(--page-muted); }
+  .slot .inhalt-slot { font-size: .88rem; min-height: 1.4rem; }
+  .slot.belegt { border-style: solid; }
+  .slot.fehler { border-color: var(--page-wrong); border-width: 3px; }
+  .waage { margin-top: .4rem; }
+  .balken { position: relative; height: 70px; }
+  .balken .stange { position: absolute; left: 10%; right: 10%; top: 20px; height: 6px; border-radius: 3px; background: var(--page-text); transition: transform .3s; transform-origin: 50% 50%; }
+  .balken .fuss { position: absolute; left: calc(50% - 3px); top: 22px; width: 6px; height: 44px; background: var(--page-text); }
+  .balken .sockel { position: absolute; left: calc(50% - 30px); bottom: 0; width: 60px; height: 6px; border-radius: 3px; background: var(--page-text); }
+  .schalen { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .schale { border: 2px solid var(--page-border); border-radius: .4rem; padding: .35rem .5rem; background: var(--page-background); min-width: 0; }
+  .schale h4 { margin: 0 0 .2rem; font-size: .9rem; }
+  .schale ul { margin: 0; padding-left: 1.1rem; font-size: .85rem; }
+  .neigung { font-size: .85rem; font-weight: 600; margin: .4rem 0 0; }
+  .args { list-style: none; padding: 0; margin: 0 0 .6rem; display: flex; flex-direction: column; gap: .4rem; }
+  .args li { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; border: 1px solid var(--page-border-soft);
+    border-radius: .4rem; padding: .35rem .5rem; background: var(--page-background); }
+  .args li > span { flex: 1 1 12rem; min-width: 0; }
+  .seitenwahl { display: inline-flex; gap: .3rem; }
+  .seitenwahl button { font-size: .8rem; padding: .1rem .5rem; }
+  .seitenwahl button[aria-pressed="true"] { background: var(--page-accent); color: var(--page-on-accent); }
+  .ordnung li .pf { display: inline-flex; gap: .2rem; }
+  .ordnung li .pf button { padding: 0 .45rem; font-size: .8rem; }
+  .ordnung li b { min-width: 1.4rem; }
+  .gew { font-size: .8rem; color: var(--page-muted); white-space: nowrap; }
+  .zerlegen select { font: inherit; font-size: .85rem; border: 2px solid var(--page-border); border-radius: .35rem; padding: .1rem .3rem;
+    background: var(--page-background); color: var(--page-text); max-width: 100%; }
+  .muster { display: flex; flex-direction: column; gap: .25rem; font-size: .88rem; }
+  .muster div { border: 2px solid var(--page-border); border-radius: .35rem; padding: .2rem .5rem; background: var(--page-background); }
+  .muster .c { border-style: dashed; }
+  .muster .trenner { border: 0; background: none; text-align: center; font-size: .75rem; color: var(--page-muted); padding: 0; }
+  .wahl { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+  .wahl button[aria-pressed="true"] { background: var(--page-accent); color: var(--page-on-accent); }
+  @media (max-width: 30rem) { .bau { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · K-10 · Komponente <code>Argumentbaukasten</code> · nutzen E08, E09, E23, E29</p>
+  <h1>Argumentationsbaukasten</h1>
+  <p class="hinweis">These sagt, was ich meine. Begründung sagt, warum. Beispiel oder Beleg zeigt, dass es stimmt. Störer
+    klingen wie Gründe, sind aber Überredung und passen in keinen Slot. „Prüfen“, Rückmeldung und „Lösung zeigen“
+    zeichnet der Explainer, nicht die Komponente.</p>
+
+  <h2>Modus <code>stecken</code> (Kern, E08)</h2>
+  <section class="uebung" aria-labelledby="u1">
+    <header id="u1">Steck ein Argument für die These. Tippe einen Baustein an, dann den Slot.</header>
+    <div class="inhalt">
+      <p class="frage">Soll das Lehrerzimmer ein Trampolin bekommen?</p>
+      <div class="bau">
+        <div><h3>Vorrat</h3>
+          <div class="vorrat" id="vorrat" aria-label="Bausteine">
+            <button class="karte" data-id="stoer">Wenn wir kein Trampolin bekommen, spreche ich nie wieder mit dem Kopierer.</button>
+            <button class="karte" data-id="bsp">Nach zehn Sprüngen wusste Frau Dachs sofort, wo ihr Schlüssel lag.</button>
+            <button class="karte" data-id="these">Ja, das Lehrerzimmer braucht ein Trampolin.</button>
+            <button class="karte" data-id="cbegr">Im Lehrerzimmer ist kaum Platz für ein Trampolin.</button>
+            <button class="karte" data-id="begr">Bewegung macht müde Köpfe wach.</button>
+          </div></div>
+        <div><h3>Argument</h3>
+          <div class="slots" id="slots">
+            <button class="slot" data-slot="these"><span class="kopf">These <span>· Was meine ich?</span></span><span class="inhalt-slot">leer</span></button>
+            <button class="slot" data-slot="begr"><span class="kopf">Begründung <span>· Warum?</span></span><span class="inhalt-slot">leer</span></button>
+            <button class="slot" data-slot="bsp"><span class="kopf">Beispiel oder Beleg <span>· Woran sieht man das?</span></span><span class="inhalt-slot">leer</span></button>
+          </div></div>
+      </div>
+      <p class="mini">Tastatur: Tab zum Baustein, Enter wählt, Tab zum Slot, Enter legt ab. Einen Slot mit Inhalt antippen
+        leert ihn. Escape hebt die Wahl auf.</p>
+    </div>
+    <footer><button class="primaer" id="p1">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" id="r1" role="status" hidden></div>
+  </section>
+
+  <h2>Modus <code>waage</code> (Kern, E08)</h2>
+  <section class="uebung" aria-labelledby="u2">
+    <header id="u2">Soll die Schule einen Schulgarten bekommen? Leg jedes Argument auf eine Seite der Waage.</header>
+    <div class="inhalt">
+      <ul class="args" id="wargs">
+        <li data-ok="pro"><span>Kinder lernen, wo Gemüse herkommt.</span><span class="seitenwahl" role="group" aria-label="Seite"><button aria-pressed="false">Pro</button><button aria-pressed="false">Contra</button></span></li>
+        <li data-ok="contra"><span>In den Sommerferien muss jemand gießen.</span><span class="seitenwahl" role="group" aria-label="Seite"><button aria-pressed="false">Pro</button><button aria-pressed="false">Contra</button></span></li>
+        <li data-ok="pro"><span>Draußen zu lernen macht vielen Spaß.</span><span class="seitenwahl" role="group" aria-label="Seite"><button aria-pressed="false">Pro</button><button aria-pressed="false">Contra</button></span></li>
+        <li data-ok="contra"><span>Das Beet nimmt dem Fußballfeld Platz weg.</span><span class="seitenwahl" role="group" aria-label="Seite"><button aria-pressed="false">Pro</button><button aria-pressed="false">Contra</button></span></li>
+      </ul>
+      <div class="waage" aria-hidden="true"><div class="balken"><div class="stange" id="stange"></div><div class="fuss"></div><div class="sockel"></div></div></div>
+      <div class="schalen"><div class="schale"><h4>Pro</h4><ul id="spro"></ul></div><div class="schale"><h4>Contra</h4><ul id="scontra"></ul></div></div>
+      <p class="neigung" id="neigung" aria-live="polite">Die Waage ist noch leer.</p>
+    </div>
+    <footer><button class="primaer" id="p2">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" id="r2" role="status" hidden></div>
+  </section>
+
+  <h2>Modus <code>pruefen</code> (Kern, E08)</h2>
+  <section class="uebung" aria-labelledby="u3">
+    <header id="u3">In diesem Argument passt ein Baustein nicht. Welcher Slot ist es?</header>
+    <div class="inhalt">
+      <p class="frage">Soll jedes Klassenzimmer eine Hängematte bekommen?</p>
+      <div class="slots">
+        <div class="slot belegt"><span class="kopf">These</span><span class="inhalt-slot">Ja, jedes Klassenzimmer braucht eine Hängematte.</span></div>
+        <div class="slot belegt"><span class="kopf">Begründung</span><span class="inhalt-slot">In einer Hängematte ruht man sich in der Pause gut aus.</span></div>
+        <div class="slot belegt fehler"><span class="kopf">Beispiel oder Beleg · vom Kind gewählt</span><span class="inhalt-slot">Letzte Woche hat Ali in der Pause Fußball gespielt.</span></div>
+      </div>
+      <div class="wahl" role="group" aria-label="Slot mit Fehler"><button aria-pressed="false">These</button><button aria-pressed="false">Begründung</button><button aria-pressed="true">Beispiel oder Beleg</button></div>
+    </div>
+    <footer><button class="primaer" onclick="document.getElementById('r3').hidden=false">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck richtig" id="r3" role="status" hidden>Richtig. Das Beispiel zeigt etwas anderes als die Begründung: Fußball ist kein Ausruhen.</div>
+  </section>
+
+  <h2>Erweiterung: Modus <code>ordnen</code> mit Gewicht (E23)</h2>
+  <section class="uebung" aria-labelledby="u4">
+    <header id="u4">„Die Wolke soll Schulpflicht bekommen.“ Ordne die Argumente: Das stärkste kommt zuletzt.</header>
+    <div class="inhalt">
+      <ol class="args ordnung" id="ord">
+        <li data-g="3"><b>1</b><span>Sie lernt dort, wann Regen gebraucht wird.</span><span class="gew" hidden></span><span class="pf"><button aria-label="hoch">▲</button><button aria-label="runter">▼</button></span></li>
+        <li data-g="1"><b>2</b><span>Sie trifft andere Wolken.</span><span class="gew" hidden></span><span class="pf"><button aria-label="hoch">▲</button><button aria-label="runter">▼</button></span></li>
+        <li data-g="2"><b>3</b><span>Sie lernt lesen und versteht dann die Wetterkarte.</span><span class="gew" hidden></span><span class="pf"><button aria-label="hoch">▲</button><button aria-label="runter">▼</button></span></li>
+      </ol>
+      <p class="mini">Drei Fragen helfen: Wie viele betrifft es? Wie schwer wiegt die Folge? Ist es belegt? Die Gewichte
+        erscheinen erst nach dem Prüfen. Gleiche Gewichte dürfen tauschen.</p>
+    </div>
+    <footer><button class="primaer" id="p4">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" id="r4" role="status" hidden></div>
+  </section>
+
+  <h2>Erweiterung: Modus <code>zerlegen</code> (E29)</h2>
+  <section class="uebung zerlegen" aria-labelledby="u5">
+    <header id="u5">Welcher Typ ist jeder Satz dieses Leserbriefs?</header>
+    <div class="inhalt">
+      <ol class="args">
+        <li><span>Unsere Schule sollte jeden Freitag eine Lesestunde einführen.</span><select aria-label="Typ von Satz 1"><option>These</option><option>Begründung</option></select></li>
+        <li><span>Denn wer regelmäßig liest, versteht auch Sachtexte besser.</span><select aria-label="Typ von Satz 2"><option>Begründung</option></select></li>
+        <li><span>In einer Umfrage der Schülervertretung wünschten sich 64 von 100 Befragten mehr Zeit zum Lesen (Schülerzeitung, März).</span><select aria-label="Typ von Satz 3"><option>Beleg</option></select></li>
+        <li><span>Manche sagen, dafür fehle die Zeit für Mathe.</span><select aria-label="Typ von Satz 4"><option>Gegenargument</option></select></li>
+        <li><span>Doch eine Stunde pro Woche lässt sich im Stundenplan unterbringen.</span><select aria-label="Typ von Satz 5"><option>Entkräftung</option></select></li>
+        <li><span>Alle anderen Schulen machen das schon längst!</span><select aria-label="Typ von Satz 6"><option>Information</option><option>Überredung</option></select></li>
+      </ol>
+      <p class="mini">Auswahl je Satz: These, Begründung, Beispiel, Beleg, Gegenargument, Entkräftung, Überredung,
+        Information. Der Beleg trägt eine Quelle (Feld <code>quelle</code>). Der Text ist fest.</p>
+    </div>
+    <footer><button class="primaer" onclick="document.getElementById('r5').hidden=false">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck falsch" id="r5" role="status" hidden>Satz 6 informiert nicht. Er nennt keinen Grund, er macht Druck: „alle machen das“. Das ist Überredung.</div>
+  </section>
+
+  <h2>Erweiterung: Modus <code>dialektik</code> (E29, Muster Sanduhr)</h2>
+  <section class="uebung" aria-labelledby="u6">
+    <header id="u6">„Sollen Giraffen im Bus vorn sitzen dürfen?“ Du bist dafür. Ordne nach der Sanduhr.</header>
+    <div class="inhalt">
+      <div class="muster" aria-label="Reihenfolge nach Sanduhr">
+        <div class="c">Contra · Gewicht 3 · Sie versperren dem Fahrer die Sicht nach hinten.</div>
+        <div class="c">Contra · Gewicht 1 · Vorn ist es zugig.</div>
+        <div class="trenner">Wendung zur eigenen Seite: „Dem steht entgegen, dass …“</div>
+        <div>Pro · Gewicht 1 · Von vorn sehen sie die Haltestellen früher.</div>
+        <div>Pro · Gewicht 3 · Hinten passen ihre langen Beine nicht zwischen die Sitze.</div>
+      </div>
+      <p class="mini">Sanduhr: Gegenseite vom stärksten zum schwächsten, dann die eigene vom schwächsten zum stärksten.
+        Reißverschluss: Pro und Contra wechseln, das eigene stärkste Argument kommt zuletzt.</p>
+    </div>
+    <footer><button class="primaer" onclick="document.getElementById('r6').hidden=false">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck richtig" id="r6" role="status" hidden>Richtig. Erst wird die Gegenseite schwächer, dann wird deine Seite stärker. Dein stärkstes Argument steht zuletzt.</div>
+  </section>
+</div>
+</main>
+<script>
+  // stecken
+  let gew = null; const vorrat = document.getElementById('vorrat');
+  function waehle(k) { if (gew) gew.removeAttribute('aria-pressed'); gew = gew === k ? null : k; if (gew) gew.setAttribute('aria-pressed', 'true'); }
+  vorrat.querySelectorAll('.karte').forEach(k => k.addEventListener('click', () => waehle(k)));
+  function karte(id) { return vorrat.querySelector('.karte[data-id="' + id + '"]'); }
+  document.querySelectorAll('#slots .slot').forEach(s => s.addEventListener('click', () => {
+    const inh = s.querySelector('.inhalt-slot');
+    if (s.dataset.belegt) { karte(s.dataset.belegt).hidden = false; delete s.dataset.belegt; inh.textContent = 'leer'; s.classList.remove('belegt'); }
+    if (!gew) return;
+    const k = gew; waehle(k); k.hidden = true; s.dataset.belegt = k.dataset.id; inh.textContent = k.textContent; s.classList.add('belegt');
+  }));
+  const grund = {
+    stoer: 'Das ist Überreden: Der Satz droht, nennt aber keinen Grund. Er passt in keinen Slot.',
+    cbegr: 'Dieser Grund spricht gegen die These. Er gehört auf die andere Seite der Waage.',
+    bsp: 'Das ist ein Beispiel: Es erzählt einen Fall. Die Begründung muss sagen, warum. Frag: Beantwortet der Satz „Warum?“',
+    begr: 'Dieser Satz sagt, warum. Er gehört in den Slot Begründung.',
+    these: 'Dieser Satz sagt, was ich meine. Er ist die These.'
+  };
+  document.getElementById('p1').addEventListener('click', () => {
+    const r = document.getElementById('r1'); r.hidden = false;
+    const slots = [...document.querySelectorAll('#slots .slot')];
+    if (slots.some(s => !s.dataset.belegt)) { r.className = 'rueck falsch'; r.textContent = 'Füll jeden Slot mit einem Baustein.'; return; }
+    const f = slots.find(s => s.dataset.belegt !== s.dataset.slot);
+    if (f) { r.className = 'rueck falsch'; r.textContent = f.querySelector('.kopf').firstChild.textContent.trim() + ': ' + grund[f.dataset.belegt]; return; }
+    r.className = 'rueck richtig'; r.textContent = 'Richtig. These, Grund und ein Fall, der den Grund zeigt. Der Satz über den Kopierer droht nur.';
+  });
+  // waage
+  const wargs = document.getElementById('wargs');
+  function waage() {
+    const pro = [], con = [];
+    wargs.querySelectorAll('li').forEach(li => { const s = li.dataset.wahl; const t = li.firstElementChild.textContent; if (s === 'pro') pro.push(t); if (s === 'contra') con.push(t); });
+    document.getElementById('spro').innerHTML = ''; document.getElementById('scontra').innerHTML = '';
+    pro.forEach(t => { const l = document.createElement('li'); l.textContent = t; document.getElementById('spro').appendChild(l); });
+    con.forEach(t => { const l = document.createElement('li'); l.textContent = t; document.getElementById('scontra').appendChild(l); });
+    const d = pro.length - con.length;
+    document.getElementById('stange').style.transform = 'rotate(' + (-d * 6) + 'deg)';
+    document.getElementById('neigung').textContent = (pro.length + con.length === 0) ? 'Die Waage ist noch leer.' :
+      'Pro ' + pro.length + ', Contra ' + con.length + ': ' + (d > 0 ? 'Die Waage neigt sich zu Pro.' : d < 0 ? 'Die Waage neigt sich zu Contra.' : 'Die Waage ist im Gleichgewicht.');
+  }
+  wargs.querySelectorAll('li').forEach(li => li.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    li.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    li.dataset.wahl = b.textContent.toLowerCase(); waage();
+  })));
+  document.getElementById('p2').addEventListener('click', () => {
+    const r = document.getElementById('r2'); r.hidden = false; const lis = [...wargs.querySelectorAll('li')];
+    if (lis.some(l => !l.dataset.wahl)) { r.className = 'rueck falsch'; r.textContent = 'Leg jedes Argument auf eine Seite.'; return; }
+    const f = lis.find(l => l.dataset.wahl !== l.dataset.ok);
+    if (f) { r.className = 'rueck falsch'; r.textContent = '„' + f.firstElementChild.textContent + '“ spricht ' + (f.dataset.ok === 'pro' ? 'für' : 'gegen') + ' den Schulgarten. Er gehört auf die andere Seite der Waage.'; return; }
+    r.className = 'rueck richtig'; r.textContent = 'Richtig. Zwei Gründe dafür, zwei dagegen: Die Waage steht im Gleichgewicht.';
+  });
+  // ordnen
+  const ord = document.getElementById('ord');
+  function nummer() { [...ord.children].forEach((li, i) => li.querySelector('b').textContent = i + 1); }
+  ord.querySelectorAll('li').forEach(li => {
+    const [h, r] = li.querySelectorAll('.pf button');
+    h.onclick = () => { if (li.previousElementSibling) ord.insertBefore(li, li.previousElementSibling); nummer(); h.focus(); };
+    r.onclick = () => { if (li.nextElementSibling) ord.insertBefore(li.nextElementSibling, li); nummer(); r.focus(); };
+  });
+  document.getElementById('p4').addEventListener('click', () => {
+    const r = document.getElementById('r4'); r.hidden = false; const lis = [...ord.children];
+    lis.forEach(li => { const g = li.querySelector('.gew'); g.hidden = false; g.textContent = 'Gewicht ' + li.dataset.g + ' ' + '●'.repeat(li.dataset.g); });
+    const gs = lis.map(l => +l.dataset.g);
+    const i = gs.findIndex((g, k) => k > 0 && g < gs[k - 1]);
+    if (i > 0) { r.className = 'rueck falsch'; r.textContent = '„' + lis[i - 1].children[1].textContent + '“ wiegt schwerer als „' + lis[i].children[1].textContent + '“: Es geht darum, was die Wolke für alle tut. Das stärkste Argument kommt zuletzt.'; return; }
+    r.className = 'rueck richtig'; r.textContent = 'Richtig. Das Gewicht steigt, das stärkste Argument steht zuletzt.';
+  });
+</script>
+</body>
+</html>

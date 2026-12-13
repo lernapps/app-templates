@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-15 Satzbaukasten – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  pre { background: var(--page-surface); border: 1px solid var(--page-border-soft); border-radius: .4rem; padding: .6rem .7rem;
+    font-size: .8rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; margin: .25rem 0 .5rem; }
+  code { font-size: .9em; }
+  .seeds { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: .6rem; }
+  .seeds [aria-pressed="true"] { background: var(--page-accent); color: var(--page-on-accent); }
+  .seeds [aria-pressed="true"]::before { content: "✓ "; }
+  .satz { font-size: 1.1rem; margin: .25rem 0 .6rem; }
+  .satz .gr { border-bottom: 2px solid var(--page-border); padding-bottom: 1px; }
+  .satz .sep { color: var(--page-muted); margin: 0 .15rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+  th, td { border: 1px solid var(--page-border-soft); padding: .3rem .45rem; text-align: left; vertical-align: top; }
+  thead th { background: var(--page-surface); }
+  td ul { margin: 0; padding-left: 1rem; }
+  @media (max-width: 30rem) {
+    table, tbody, tr, td { display: block; width: 100%; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    tr { border: 1px solid var(--page-border); border-radius: .4rem; margin-bottom: .5rem; overflow: hidden; }
+    td { border: 0; border-top: 1px solid var(--page-border-soft); }
+    td:first-child { border-top: 0; font-weight: 700; background: var(--page-surface); }
+    td[data-k]::before { content: attr(data-k) ": "; font-weight: 700; color: var(--page-muted); }
+  }
+  .wahl { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .wahl [role="radio"][aria-checked="true"] { background: var(--page-accent); color: var(--page-on-accent); }
+  .wahl [role="radio"][aria-checked="true"]::before { content: "✓ "; }
+  .uebung.modul > header { background: var(--page-surface); color: var(--page-text); }
+  .herkunft { font-size: .8rem; color: var(--page-muted); font-weight: 400; }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · K-15 · Modul <code>satzbaukasten.ts</code> (keine Oberfläche) · nutzen E01, E02, E03, E04, E06, E17, E18</p>
+  <h1>Satzbaukasten</h1>
+  <p class="hinweis">Das Kind sieht den Satzbaukasten nie. Diese Seite zeigt, was er liefert: ein Bauplan, Sätze aus
+    ihm mit allen Lösungsangaben, Formen und Ablenker, und wie ein Explainer einen Bauplan ergänzt. Die Schreibweise der
+    Felder ist ein Beispiel; die Typen legt fest, wer den Kern zuerst baut.</p>
+
+  <h2>1 · Ein Bauplan <span class="herkunft">· Kern, E01</span></h2>
+  <section class="uebung modul" aria-labelledby="m1">
+    <header id="m1">Bauplan <code>zeit-dativ-akkusativ</code>: Aussagesatz, Verb an zweiter Stelle, Präsens</header>
+    <div class="inhalt">
+<pre><code>{
+  id: "zeit-dativ-akkusativ",
+  satzart: "aussage", verbstellung: "zweit", zeitform: "praesens",
+  glieder: [
+    { rolle: "adverbiale", art: "zeit", form: ["adverb", "praepositionalgruppe"] },
+    { rolle: "praedikat", verb: { valenz: ["nom", "dat", "akk"] } },
+    { rolle: "subjekt", form: "nominalgruppe", fall: "nom" },
+    { rolle: "objekt", form: "nominalgruppe", fall: "dat" },
+    { rolle: "objekt", form: "nominalgruppe", fall: "akk" },
+  ],
+}</code></pre>
+      <p class="mini">Welche Ergänzung Pflicht ist, steht am Verb (Valenz), nicht im Bauplan. Bei „schenken“ ist der Dativ frei, der Akkusativ Pflicht.</p>
+    </div>
+  </section>
+
+  <h2>2 · Sätze aus dem Bauplan <span class="herkunft">· <code>baue(bauplan, seed)</code></span></h2>
+  <section class="uebung modul" aria-labelledby="m2">
+    <header id="m2">Drei Seeds, drei Sätze. Derselbe Seed liefert immer denselben Satz.</header>
+    <div class="inhalt">
+      <div class="seeds" role="group" aria-label="Seed wählen">
+        <button aria-pressed="true" data-seed="0">Seed 4711</button>
+        <button aria-pressed="false" data-seed="1">Seed 4712</button>
+        <button aria-pressed="false" data-seed="2">Seed 4713 (absurd)</button>
+      </div>
+      <p class="satz" id="satz" aria-live="polite"></p>
+      <table>
+        <caption class="mini" style="text-align:left">Karten mit Lösungsangaben</caption>
+        <thead><tr><th scope="col">Karte</th><th scope="col">Rolle</th><th scope="col">Pflicht</th><th scope="col">Wörter: Wortart und Merkmale</th></tr></thead>
+        <tbody id="karten"></tbody>
+      </table>
+      <p class="mini" id="luecken"></p>
+    </div>
+  </section>
+
+  <h2>3 · Formen und Ablenker <span class="herkunft">· <code>formen(wort)</code>, <code>falsch(satz, merkmal, seed)</code></span></h2>
+  <section class="uebung modul" aria-labelledby="m3">
+    <header id="m3"><code>formen("schenken")</code> und zwei falsche Formen für Seed 4711</header>
+    <div class="inhalt">
+      <table>
+        <thead><tr><th scope="col">Merkmal</th><th scope="col">Formen</th></tr></thead>
+        <tbody>
+          <tr><td>Präsens</td><td data-k="Formen">ich schenke, du schenkst, er/sie/es schenkt, wir schenken, ihr schenkt, sie schenken</td></tr>
+          <tr><td>Präteritum</td><td data-k="Formen">ich schenkte, du schenktest, er/sie/es schenkte, wir schenkten, ihr schenktet, sie schenkten</td></tr>
+          <tr><td>Partizip II, Hilfsverb</td><td data-k="Formen">geschenkt, haben (schwaches Verb)</td></tr>
+          <tr><td><code>falsch(satz, "kasus")</code></td><td data-k="Ablenker">„dem Kaktus“ → „den Kaktus“ (Akkusativ statt Dativ)</td></tr>
+          <tr><td><code>falsch(satz, "person")</code></td><td data-k="Ablenker">„schenkt“ → „schenkst“ (2. statt 3. Person)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <h2>4 · So nutzt eine Übung die Lösungsangaben</h2>
+  <section class="uebung" aria-labelledby="u4" data-ok="Richtig. Frag: Wem schenkt der Pinguin einen Wollschal? Dem Kaktus. Nach „Wem?“ steht der Dativ." data-no="Frag: Wem schenkt der Pinguin einen Wollschal? Nach „Wem?“ steht der Dativ: „dem Kaktus“.">
+    <header id="u4">Welche Form passt in die Lücke?</header>
+    <div class="inhalt">
+      <p class="satz" id="s4">Am Montag schenkt der Pinguin ___ einen Wollschal.</p>
+      <div class="wahl" role="radiogroup" aria-labelledby="s4" data-richtig="dem Kaktus">
+        <button role="radio" aria-checked="false">den Kaktus</button><button role="radio" aria-checked="false">dem Kaktus</button>
+        <button role="radio" aria-checked="false">des Kaktus</button>
+      </div>
+      <p class="mini"><code>generate</code> ruft <code>baue</code> und nimmt die Ablenker aus <code>falsch</code>. <code>check</code>
+        vergleicht mit dem Kasus der Karte, nie mit einer zweiten Rechnung. <code>reason</code> nennt Karte, Merkmal und Probe.</p>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>5 · Ein Bauplan mit Zeichen und Zeitform <span class="herkunft">· Erweiterung von E03 und E04</span></h2>
+  <section class="uebung modul" aria-labelledby="m5">
+    <header id="m5">Satzgefüge mit „nachdem“: Nebensatz vorn</header>
+    <div class="inhalt">
+      <p class="satz">Nachdem der Kühlschrank gesungen hatte<strong>,</strong> applaudierten die Tomaten<strong>.</strong></p>
+      <table>
+        <thead><tr><th scope="col">Angabe</th><th scope="col">Wert</th></tr></thead>
+        <tbody>
+          <tr><td>Nebensatz</td><td data-k="Wert">„Nachdem der Kühlschrank gesungen hatte“: Plusquamperfekt, Pfosten „hatte“ am Ende</td></tr>
+          <tr><td>Hauptsatz</td><td data-k="Wert">„applaudierten die Tomaten“: Präteritum, Pfosten „applaudierten“ an erster Stelle nach dem Nebensatz</td></tr>
+          <tr><td>Zeitverhältnis</td><td data-k="Wert">Nebensatz vorher (K-12: <code>vorvergangen</code> vor dem „dann“)</td></tr>
+          <tr><td>Lücke nach „hatte“</td><td data-k="Wert">muss: „,“</td></tr>
+          <tr><td>Lücke am Ende</td><td data-k="Wert">muss: „.“</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <h2>6 · Ein Explainer ergänzt einen Bauplan</h2>
+  <section class="uebung modul" aria-labelledby="m6">
+    <header id="m6">Neue Datei neben dem Kern, Kerndatei unverändert</header>
+    <div class="inhalt">
+<pre><code>// src/components/satzbaukasten-plaene-e04.ts
+// Herkunft des Kerns: satzbaukasten.ts aus E01 Wortarten (lernapps/apps#1477)
+// Ergänzt: wörtliche Rede, Begleitsatz hinten (E04 Satzzeichen)
+export const plaene: Bauplan[] = [{
+  id: "rede-begleitsatz-hinten",
+  satzart: "aussage", zeitform: "praesens",
+  glieder: [
+    { rolle: "rede", form: "hauptsatz", satzart: ["aussage", "frage", "ausruf"] },
+    { rolle: "begleitsatz", verb: { gruppe: "redeverb" }, verbstellung: "erst" },
+  ],
+}];</code></pre>
+      <p>Ein Satz daraus: „Meine Socken sind heute grün“, flüstert der Igel.</p>
+      <ol class="mini">
+        <li>Fehlende Wörter mit allen Merkmalen in die Wortliste (hier Redeverben: sagen, fragen, rufen, flüstern).</li>
+        <li>Den Bauplan in die Liste des Tests eintragen. Der Test baut ihn mit 1000 Seeds.</li>
+        <li>Erst wenn der Test grün ist, nutzt eine Aufgabe den Bauplan.</li>
+      </ol>
+    </div>
+  </section>
+</div>
+</main>
+<script>
+  const saetze = [
+    { karten: [
+      ['Am Montag', 'Adverbiale der Zeit', 'frei', ['am: Präposition mit Artikel (an + dem), Dativ', 'Montag: Nomen, maskulin, Singular, Dativ']],
+      ['schenkt', 'Prädikat', 'Pflicht', ['schenkt: Verb, 3. Person Singular, Präsens, finit; Valenz Nom, Dat (frei), Akk (Pflicht)']],
+      ['der Pinguin', 'Subjekt', 'Pflicht', ['der: bestimmter Artikel, maskulin, Singular, Nominativ', 'Pinguin: Nomen, maskulin, Singular, Nominativ, Sachgruppe Tier']],
+      ['dem Kaktus', 'Dativobjekt', 'frei', ['dem: bestimmter Artikel, maskulin, Singular, Dativ', 'Kaktus: Nomen, maskulin, Singular, Dativ']],
+      ['einen Wollschal', 'Akkusativobjekt', 'Pflicht', ['einen: unbestimmter Artikel, maskulin, Singular, Akkusativ', 'Wollschal: Nomen, maskulin, Singular, Akkusativ, Sachgruppe Ding']] ] },
+    { karten: [
+      ['Heute', 'Adverbiale der Zeit', 'frei', ['Heute: Adverb (Zeit), großgeschrieben am Satzanfang']],
+      ['zeigt', 'Prädikat', 'Pflicht', ['zeigt: Verb, 3. Person Singular, Präsens, finit; Valenz Nom, Dat (frei), Akk (Pflicht)']],
+      ['die Lehrerin', 'Subjekt', 'Pflicht', ['die: bestimmter Artikel, feminin, Singular, Nominativ', 'Lehrerin: Nomen, feminin, Singular, Nominativ']],
+      ['den Kindern', 'Dativobjekt', 'frei', ['den: bestimmter Artikel, Plural, Dativ', 'Kindern: Nomen, neutral, Plural, Dativ (Dativ-n)']],
+      ['ein Fossil', 'Akkusativobjekt', 'Pflicht', ['ein: unbestimmter Artikel, neutral, Singular, Akkusativ', 'Fossil: Nomen, neutral, Singular, Akkusativ']] ] },
+    { karten: [
+      ['Morgen', 'Adverbiale der Zeit', 'frei', ['Morgen: Adverb (Zeit), großgeschrieben am Satzanfang']],
+      ['erklärt', 'Prädikat', 'Pflicht', ['erklärt: Verb, 3. Person Singular, Präsens, finit; Valenz Nom, Dat (frei), Akk (Pflicht)']],
+      ['die Ente', 'Subjekt', 'Pflicht', ['die: bestimmter Artikel, feminin, Singular, Nominativ', 'Ente: Nomen, feminin, Singular, Nominativ, Sachgruppe Tier']],
+      ['dem Mond', 'Dativobjekt', 'frei', ['dem: bestimmter Artikel, maskulin, Singular, Dativ', 'Mond: Nomen, maskulin, Singular, Dativ']],
+      ['die Bruchrechnung', 'Akkusativobjekt', 'Pflicht', ['die: bestimmter Artikel, feminin, Singular, Akkusativ', 'Bruchrechnung: Nomen, feminin, Singular, Akkusativ']] ] },
+  ];
+  const el = (t, txt, k) => { const e = document.createElement(t); if (txt) e.textContent = txt; if (k) e.dataset.k = k; return e; };
+  function zeige(i) {
+    const s = saetze[i], satz = document.getElementById('satz'); satz.textContent = '';
+    s.karten.forEach((k, j) => {
+      if (j) { const sep = el('span', '|'); sep.className = 'sep'; sep.setAttribute('aria-hidden', 'true'); satz.append(sep); }
+      const gr = el('span', k[0]); gr.className = 'gr'; satz.append(gr); });
+    satz.append('.');
+    const tb = document.getElementById('karten'); tb.textContent = '';
+    s.karten.forEach(k => { const tr = el('tr'); tr.append(el('td', k[0]), el('td', k[1], 'Rolle'), el('td', k[2], 'Pflicht'));
+      const td = el('td', null, 'Wörter'), ul = el('ul'); k[3].forEach(w => ul.append(el('li', w))); td.append(ul); tr.append(td); tb.append(tr); });
+    document.getElementById('luecken').textContent = 'Lücken: zwischen den Karten kein Zeichen; am Ende muss „.“ stehen.';
+  }
+  document.querySelectorAll('.seeds button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.seeds button').forEach(x => x.setAttribute('aria-pressed', x === b)); zeige(+b.dataset.seed); }));
+  zeige(0);
+  document.querySelectorAll('[role="radiogroup"]').forEach(g => {
+    const r = [...g.querySelectorAll('[role="radio"]')];
+    const setze = b => r.forEach(x => { x.setAttribute('aria-checked', x === b); x.tabIndex = x === b ? 0 : -1; });
+    r.forEach((b, i) => { b.tabIndex = i ? -1 : 0; b.addEventListener('click', () => setze(b));
+      b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
+        e.preventDefault(); const n = r[(i + d + r.length) % r.length]; setze(n); n.focus(); }); });
+  });
+  document.querySelectorAll('.pruefen').forEach(p => p.addEventListener('click', () => {
+    const u = p.closest('.uebung'), g = u.querySelector('[data-richtig]'), w = g.querySelector('[aria-checked="true"]');
+    const ok = w && w.textContent === g.dataset.richtig, r = u.querySelector('.rueck');
+    r.hidden = false; r.className = 'rueck ' + (ok ? 'richtig' : 'falsch'); r.textContent = ok ? u.dataset.ok : u.dataset.no;
+  }));
+</script>
+</body>
+</html>

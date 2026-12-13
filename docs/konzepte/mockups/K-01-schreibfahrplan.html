@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-01 Schreibfahrplan – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .auftrag { border: 2px solid var(--page-border); border-radius: .4rem; background: var(--page-background);
+    padding: .5rem .75rem; margin-bottom: .75rem; font-size: .95rem; }
+  .auftrag dl { display: grid; grid-template-columns: auto 1fr; gap: .1rem .6rem; margin: 0; }
+  .auftrag dt { font-weight: 600; color: var(--page-muted); }
+  .auftrag dd { margin: 0; }
+  .linie { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .4rem; position: relative; }
+  .linie::before { content: ""; position: absolute; left: 12%; right: 12%; top: 1.15rem; height: 4px;
+    background: var(--page-border); border-radius: 2px; }
+  .linie > li { position: relative; display: flex; flex-direction: column; min-width: 0; }
+  .halt { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .15rem; width: 100%;
+    border: 2px solid transparent; background: none; color: var(--page-text); padding: 0 .2rem .35rem; border-radius: .4rem; }
+  .halt .nr { width: 2.3rem; height: 2.3rem; border-radius: 50%; border: 3px solid var(--page-border);
+    background: var(--page-background); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+  .halt .name { font-weight: 700; font-size: .9rem; line-height: 1.25; overflow-wrap: anywhere; }
+  .halt .frage { font-size: .75rem; color: var(--page-muted); line-height: 1.3; }
+  .halt .zusatz { font-size: .75rem; font-weight: 600; color: var(--page-accent); }
+  .halt[aria-current="step"] { border-color: var(--page-accent); background: var(--page-surface); }
+  .halt[aria-current="step"] .nr { border-color: var(--page-accent); background: var(--page-accent); color: var(--page-on-accent); }
+  .hier { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--page-accent); }
+  .ablage { list-style: none; padding: 0; margin: .3rem 0 0; display: flex; flex-direction: column; gap: .3rem; }
+  .ablage .karte { font-size: .8rem; line-height: 1.3; cursor: pointer; }
+  .karte .snr { font-weight: 700; margin-right: .35rem; }
+  .vorrat .karte, .ablage .karte { color: var(--page-text); }
+  .vorrat { display: flex; flex-direction: column; gap: .4rem; margin-top: .9rem; }
+  .vorrat .karte, .ablage .karte { width: 100%; text-align: left; font-size: .9rem; }
+  .karte[aria-pressed="true"] { outline: 3px solid var(--page-accent); outline-offset: 2px; }
+  .checkliste { margin: .75rem 0 0; padding: .5rem .75rem .5rem 2rem; border-left: 4px solid var(--page-accent);
+    background: var(--page-surface); font-size: .9rem; }
+  .checkliste li { margin: .15rem 0; }
+  .planhinweis { margin-top: .5rem; font-size: .85rem; border: 2px dashed var(--page-accent); border-radius: .4rem; padding: .35rem .6rem; }
+  @media (max-width: 30rem) {
+    .linie { grid-template-columns: 1fr; gap: .2rem; }
+    .linie::before { left: 1.4rem; right: auto; top: 1rem; bottom: 1rem; width: 4px; height: auto; }
+    .halt { flex-direction: row; flex-wrap: wrap; align-items: center; text-align: left; column-gap: .5rem; }
+    .halt .nr { flex: none; }
+    .halt .text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+    .ablage { padding-left: 3rem; }
+  }
+  .halt .text { display: flex; flex-direction: column; }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · K-01 · Komponente <code>Schreibfahrplan</code> · nutzen E08, E09, E10, E11, E15, E16, E20, E21, E27, E28, E29, E30</p>
+  <h1>Schreibfahrplan</h1>
+  <p class="hinweis">Vier Stationen, immer dieselben: Ziel und Adressat, Plan, Schreiben, Überarbeiten. Nur Auftrag,
+    Karten und Checkliste wechseln mit der Schreibform. „Prüfen“, Rückmeldung und „Lösung zeigen“ zeichnet der
+    Explainer, nicht die Komponente.</p>
+
+  <h2>Modus <code>anzeigen</code> (E10, Bericht, Station 4)</h2>
+  <section class="uebung" aria-labelledby="u1">
+    <header id="u1">Dein Fahrplan für den Bericht</header>
+    <div class="inhalt">
+      <div class="auftrag"><dl>
+        <dt>Anlass</dt><dd>Am Dienstag rollte auf dem Schulhof ein Kürbis gegen den Fahrradständer.</dd>
+        <dt>Adressat</dt><dd>die Leserinnen und Leser der Schülerzeitung</dd>
+        <dt>Schreibform</dt><dd>Bericht</dd>
+      </dl></div>
+      <ol class="linie" aria-label="Schreibfahrplan">
+        <li><div class="halt"><span class="nr">1</span><span class="text"><span class="name">Ziel und Adressat</span><span class="frage">Für wen schreibe ich, und wozu?</span></span></div></li>
+        <li><div class="halt"><span class="nr">2</span><span class="text"><span class="name">Plan</span><span class="frage">Welche Ideen, in welcher Reihenfolge?</span></span></div></li>
+        <li><div class="halt"><span class="nr">3</span><span class="text"><span class="name">Schreiben</span><span class="frage">Wie sage ich meinen Plan in Sätzen?</span></span></div></li>
+        <li><div class="halt" aria-current="step"><span class="nr">4</span><span class="text"><span class="hier">Du bist hier</span><span class="name">Überarbeiten</span><span class="frage">Erfüllt mein Text jede Frage?</span></span></div></li>
+      </ol>
+      <ol class="checkliste" aria-label="Checkliste Bericht">
+        <li>Weiß ich, für wen und wozu ich schreibe, und passt jeder Satz dazu?</li>
+        <li>Folgt mein Text meinem Plan, mit Anfang, Mitte und Schluss?</li>
+        <li>Zeigen Überschrift und Absätze meinen Plan?</li>
+        <li>Ist jeder Satz verständlich, und klingt kein Wort zu oft?</li>
+        <li value="7">Beantwortet mein Bericht die W-Fragen, sachlich, in zeitlicher Reihenfolge und im Präteritum?</li>
+      </ol>
+      <p class="mini">Ohne Prüfen. Die Fragen 5 und 6 gehören zu Beschreiben und Anleiten und fehlen hier. Die Checkliste
+        ist die von K-02.</p>
+    </div>
+  </section>
+
+  <h2>Modus <code>zuordnen</code> (Kern, E10)</h2>
+  <section class="uebung" aria-labelledby="u2">
+    <header id="u2">An welche Station gehört jede Karte? Tippe eine Karte an, dann die Station.</header>
+    <div class="inhalt">
+      <div class="auftrag"><dl>
+        <dt>Anlass</dt><dd>Der Hamster der Klasse braucht über die Ferien ein Zuhause.</dd>
+        <dt>Adressat</dt><dd>die Eltern der Klasse 5b</dd>
+        <dt>Schreibform</dt><dd>Bitte (Brief)</dd>
+      </dl></div>
+      <ol class="linie" id="zlinie" aria-label="Schreibfahrplan, Stationen zum Ablegen">
+        <li><button class="halt" data-st="1"><span class="nr">1</span><span class="text"><span class="name">Ziel und Adressat</span><span class="frage">Für wen schreibe ich, und wozu?</span></span></button><ul class="ablage" aria-label="Karten an Station 1"></ul></li>
+        <li><button class="halt" data-st="2"><span class="nr">2</span><span class="text"><span class="name">Plan</span><span class="frage">Welche Ideen, in welcher Reihenfolge?</span></span></button><ul class="ablage" aria-label="Karten an Station 2"></ul></li>
+        <li><button class="halt" data-st="3"><span class="nr">3</span><span class="text"><span class="name">Schreiben</span><span class="frage">Wie sage ich meinen Plan in Sätzen?</span></span></button><ul class="ablage" aria-label="Karten an Station 3"></ul></li>
+        <li><button class="halt" data-st="4"><span class="nr">4</span><span class="text"><span class="name">Überarbeiten</span><span class="frage">Erfüllt mein Text jede Frage?</span></span></button><ul class="ablage" aria-label="Karten an Station 4"></ul></li>
+      </ol>
+      <div class="vorrat" id="zvorrat" role="list" aria-label="Karten, noch nicht gelegt">
+        <button class="karte" data-ok="1">Ich überlege, was die Eltern wissen müssen, bevor sie Ja sagen.</button>
+        <button class="karte" data-ok="2">Ich sammle Ideen in einer Mindmap: Futter, Käfig, wie lange.</button>
+        <button class="karte" data-ok="2">Ich lege fest: zuerst die Bitte, dann die Pflege, am Schluss der Dank.</button>
+        <button class="karte" data-ok="3">Ich schreibe die Bitte in ganzen Sätzen auf.</button>
+        <button class="karte" data-ok="4">Ich ersetze das dritte „dann“ durch „danach“.</button>
+        <button class="karte" data-ok="2 4">Ich lese den Text zur Probe laut vor.</button>
+      </div>
+      <p class="mini">Tastatur: Tab zur Karte, Enter wählt, dann Ziffer 1 bis 4 oder Tab zur Station und Enter. Escape hebt
+        die Wahl auf. Eine gelegte Karte antippen schickt sie zurück.</p>
+    </div>
+    <footer><button class="primaer" id="zpruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" id="zrueck" role="status" hidden></div>
+  </section>
+
+  <h2>Erweiterung: Zusatz-Beschriftung (E27) und Plan-Werkzeug (E11)</h2>
+  <section class="uebung" aria-labelledby="u3">
+    <header id="u3">Dein Fahrplan für das Vorstellungsgespräch</header>
+    <div class="inhalt">
+      <div class="auftrag"><dl>
+        <dt>Anlass</dt><dd>Juna stellt sich für ein Praktikum in einer Gärtnerei vor.</dd>
+        <dt>Adressat</dt><dd>die Chefin der Gärtnerei</dd>
+        <dt>Form</dt><dd>Vorstellungsgespräch (Sprechform)</dd>
+      </dl></div>
+      <ol class="linie" aria-label="Schreibfahrplan">
+        <li><div class="halt"><span class="nr">1</span><span class="text"><span class="name">Ziel und Adressat</span><span class="frage">Für wen, und wozu?</span></span></div></li>
+        <li><div class="halt"><span class="nr">2</span><span class="text"><span class="name">Plan</span><span class="frage">Welche Ideen, in welcher Reihenfolge?</span></span></div></li>
+        <li><div class="halt" aria-current="step"><span class="nr">3</span><span class="text"><span class="hier">Du bist hier</span><span class="name">Schreiben</span><span class="zusatz">hier: Sprechen</span><span class="frage">Wie sage ich meinen Plan?</span></span></div></li>
+        <li><div class="halt"><span class="nr">4</span><span class="text"><span class="name">Überarbeiten</span><span class="zusatz">hier: Probe</span><span class="frage">Erfüllt es jede Frage?</span></span></div></li>
+      </ol>
+      <p class="mini">Vorschlag aus „Offene Punkte“: Der feste Name bleibt, der Auftrag ergänzt eine Zeile darunter.</p>
+      <div class="planhinweis">E11, Station 2 aktiv: „Dein Plan ist die <a href="#">Erzählkurve unten</a>.“ Das
+        Werkzeug ist ein eigener Block unter dem Fahrplan, keine Komponente in der Komponente.</div>
+    </div>
+  </section>
+</div>
+</main>
+<script>
+  const vorrat = document.getElementById('zvorrat');
+  const linie = document.getElementById('zlinie');
+  const rueck = document.getElementById('zrueck');
+  let gewaehlt = null;
+  function waehle(k) {
+    if (gewaehlt) gewaehlt.removeAttribute('aria-pressed');
+    gewaehlt = (gewaehlt === k) ? null : k;
+    if (gewaehlt) gewaehlt.setAttribute('aria-pressed', 'true');
+  }
+  function lege(st) {
+    if (!gewaehlt) return;
+    const k = gewaehlt; waehle(k);
+    const ziel = linie.querySelector('.halt[data-st="' + st + '"]').nextElementSibling;
+    const li = document.createElement('li'); li.appendChild(k); ziel.appendChild(li);
+    k.dataset.st = st;
+    let nr = k.querySelector('.snr');
+    if (!nr) { nr = document.createElement('span'); nr.className = 'snr'; k.prepend(nr); }
+    nr.textContent = st + ' ·';
+    zaehle(); k.focus();
+  }
+  function zurueck(k) {
+    const li = k.parentElement; vorrat.appendChild(k); if (li.tagName === 'LI') li.remove();
+    delete k.dataset.st; const nr = k.querySelector('.snr'); if (nr) nr.remove(); zaehle();
+  }
+  function zaehle() {
+    linie.querySelectorAll('.halt').forEach(h => {
+      const n = h.nextElementSibling.children.length;
+      h.setAttribute('aria-label', 'Station ' + h.dataset.st + ', ' + h.querySelector('.name').textContent + ', ' + n + (n === 1 ? ' Karte' : ' Karten'));
+    });
+  }
+  document.querySelectorAll('#zvorrat .karte').forEach(k => {
+    k.addEventListener('click', () => { if (k.dataset.st) { zurueck(k); return; } waehle(k); });
+  });
+  linie.addEventListener('click', e => { const h = e.target.closest('.halt'); if (h) lege(h.dataset.st); });
+  document.addEventListener('keydown', e => {
+    if (!gewaehlt) return;
+    if (['1','2','3','4'].includes(e.key)) { e.preventDefault(); lege(e.key); }
+    if (e.key === 'Escape') waehle(gewaehlt);
+  });
+  document.getElementById('zpruefen').addEventListener('click', () => {
+    const karten = [...document.querySelectorAll('[data-ok]')];
+    rueck.hidden = false;
+    if (karten.some(k => !k.dataset.st)) { rueck.className = 'rueck falsch'; rueck.textContent = 'Leg jede Karte an eine Station.'; return; }
+    const falsch = karten.find(k => !k.dataset.ok.split(' ').includes(k.dataset.st));
+    const namen = { 1: 'Ziel und Adressat: Hier klärst du, wer liest und was er danach tun soll.', 2: 'Plan: Hier ordnest du Ideen, bevor du Sätze schreibst.', 3: 'Schreiben: Hier wird dein Plan zu Sätzen.', 4: 'Überarbeiten: Hier prüfst du den fertigen Text mit der Checkliste.' };
+    if (falsch) {
+      const st = falsch.dataset.ok.split(' ')[0];
+      rueck.className = 'rueck falsch';
+      rueck.textContent = '„' + falsch.textContent.replace(/^\d ·/, '').trim() + '“ gehört zu Station ' + st + ', ' + namen[st];
+    } else { rueck.className = 'rueck richtig'; rueck.textContent = 'Richtig. Jede Karte liegt an ihrer Station. „Zur Probe vorlesen“ passt an Station 2 und an Station 4.'; }
+  });
+  zaehle();
+</script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-02 Checkliste – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .liste { margin: 0; padding-left: 1.6rem; }
+  .liste li { margin: .3rem 0; padding: .2rem .4rem; border-radius: .3rem; }
+  .liste li.neu { border: 3px solid var(--page-accent); background: var(--page-surface); }
+  .neu-etikett { display: inline-block; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+    background: var(--page-accent); color: var(--page-on-accent); border-radius: .25rem; padding: 0 .35rem; margin-right: .35rem; }
+  .liste details { font-size: .85rem; color: var(--page-muted); }
+  .liste summary { cursor: pointer; }
+  .geerbt { font-size: .75rem; color: var(--page-muted); margin-left: .3rem; }
+  .gegenstand { border: 2px solid var(--page-border); border-radius: .4rem; background: var(--page-background); padding: .6rem .75rem; }
+  .gegenstand h3 { font-size: 1rem; margin: 0 0 .4rem; }
+  .gegenstand p { margin: 0 0 .4rem; }
+  .stelle { font: inherit; text-align: left; border: 2px solid transparent; background: none; color: var(--page-text);
+    padding: 0 .15rem; border-radius: .25rem; cursor: pointer; display: inline; line-height: 1.7; }
+  .stelle .snr { font-size: .7rem; font-weight: 700; color: var(--page-muted); border: 1px solid var(--page-border);
+    border-radius: .2rem; padding: 0 .2rem; margin-right: .2rem; vertical-align: .1em; }
+  .stelle:hover { border-color: var(--page-border-soft); }
+  .stelle[aria-pressed="true"] { border-color: var(--page-wrong); border-style: dashed; background: var(--page-wrong-background); }
+  .waehlt .stelle { border-color: var(--page-accent); border-style: dotted; }
+  .fragen { list-style: none; padding: 0; margin: .8rem 0 0; display: flex; flex-direction: column; gap: .5rem; }
+  .fragen > li { border: 1px solid var(--page-border-soft); border-radius: .4rem; padding: .45rem .6rem; background: var(--page-background); }
+  .fragen fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .fragen legend { padding: 0; font-size: .92rem; }
+  .fragen legend b { margin-right: .3rem; }
+  .urteile { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .35rem; align-items: center; }
+  .urteile label { display: inline-flex; align-items: center; gap: .3rem; border: 2px solid var(--page-border); border-radius: .4rem;
+    padding: .1rem .55rem; cursor: pointer; font-size: .9rem; }
+  .urteile input { margin: 0; }
+  .urteile label:has(input:checked) { border-color: var(--page-accent); background: var(--page-surface); font-weight: 600; }
+  .urteile label:focus-within { outline: 3px solid var(--page-text); outline-offset: 2px; }
+  .ort { font-size: .85rem; color: var(--page-muted); }
+  .ort button { font-size: .8rem; padding: .05rem .5rem; }
+  .beob { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .3rem; }
+  .beob .stelle { display: block; width: 100%; border-color: var(--page-border-soft); }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · K-02 · Komponente <code>Checkliste</code> · nutzen E04, E09, E10, E13, E18, E20 (und K-01 an Station 4)</p>
+  <h1>Wachsende Checkliste</h1>
+  <p class="hinweis">Jedes Kapitel bringt eine Frage. Jede Frage lässt sich mit Ja oder Nein beantworten und an einer
+    Stelle zeigen. „Prüfen“, Rückmeldung und „Lösung zeigen“ zeichnet der Explainer, nicht die Komponente.</p>
+
+  <h2>Modus <code>anzeigen</code> (E10, <code>bisKapitel: 5</code>)</h2>
+  <section class="uebung" aria-labelledby="u1">
+    <header id="u1">Deine Checkliste bis jetzt</header>
+    <div class="inhalt">
+      <ol class="liste">
+        <li>Weiß ich, für wen und wozu ich schreibe, und passt jeder Satz dazu?</li>
+        <li>Folgt mein Text meinem Plan, mit Anfang, Mitte und Schluss?</li>
+        <li>Zeigen Überschrift und Absätze meinen Plan?</li>
+        <li>Ist jeder Satz verständlich, und klingt kein Wort zu oft?</li>
+        <li class="neu"><span class="neu-etikett">neu</span>Beschreibe ich sachlich und genau, vom Ganzen zu den Einzelheiten, im Präsens?
+          <details><summary>Woran erkenne ich es?</summary>„schön“ sagt, was ich finde, nicht was man sieht.</details></li>
+      </ol>
+    </div>
+  </section>
+
+  <h2>Modus <code>pruefen</code> (Kern, E10)</h2>
+  <section class="uebung" aria-labelledby="u2">
+    <header id="u2">Prüfe die Beschreibung mit der Checkliste. Wähle bei „nicht erfüllt“ die Stelle im Text.</header>
+    <div class="inhalt">
+      <div class="gegenstand" id="text" aria-label="Text mit Mängeln">
+        <h3>Verloren: blauer Rucksack</h3>
+        <p><button class="stelle" data-s="1"><span class="snr">1</span>Sehr geehrte Damen und Herren, seit Montag vermisse ich meinen Rucksack aus dem Bus der Linie 7.</button></p>
+        <p><button class="stelle" data-s="2"><span class="snr">2</span>Es ist ein blauer Rucksack aus festem Stoff, etwa 40 Zentimeter hoch.</button>
+          <button class="stelle" data-s="3"><span class="snr">3</span>Er ist wunderschön.</button>
+          <button class="stelle" data-s="4"><span class="snr">4</span>Vorne hat er eine große Tasche mit Reißverschluss.</button>
+          <button class="stelle" data-s="5"><span class="snr">5</span>Am Reißverschluss hängt ein Plüschtintenfisch, und der Reißverschluss ist grün.</button></p>
+        <p><button class="stelle" data-s="6"><span class="snr">6</span>Innen liegt ein rotes Mäppchen, auf dem mein Name steht.</button>
+          <button class="stelle" data-s="7"><span class="snr">7</span>Bitte rufen Sie mich an, wenn Sie ihn finden.</button></p>
+      </div>
+      <ol class="fragen" id="fragen"></ol>
+      <p class="mini">Tastatur: Pfeiltasten wechseln das Urteil. Nach „nicht erfüllt“ mit Tab zum Text und Enter auf dem Satz.
+        Die Nummern der Sätze stehen sichtbar im Text, die gewählte Stelle steht als Wort bei der Frage.</p>
+    </div>
+    <footer><button class="primaer" id="pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" id="rueck" role="status" hidden></div>
+  </section>
+
+  <h2>Erweiterung: Prüfgegenstand „beschriebener Vortrag“ (E09)</h2>
+  <section class="uebung" aria-labelledby="u3">
+    <header id="u3">Ben stellt sein Lieblingsbuch vor. Prüfe ihn mit dem Feedback-Bogen.</header>
+    <div class="inhalt">
+      <ul class="beob" aria-label="Beobachtungen">
+        <li><button class="stelle" aria-pressed="true"><span class="snr">B1</span>Ben spricht so leise, dass die letzte Reihe nachfragt.</button></li>
+        <li><button class="stelle"><span class="snr">B2</span>Bei der Leseprobe macht er an jedem Punkt eine kurze Pause.</button></li>
+        <li><button class="stelle"><span class="snr">B3</span>Er schaut nur kurz auf seinen Stichwortzettel und erzählt frei.</button></li>
+      </ul>
+      <ol class="fragen">
+        <li><fieldset><legend><b>1</b>Spricht er laut, langsam und deutlich genug, und schaut er die Zuhörer an?</legend>
+          <div class="urteile"><label><input type="radio" name="b1">erfüllt</label><label><input type="radio" name="b1" checked>nicht erfüllt</label>
+          <span class="ort">Stelle: B1</span></div></fieldset></li>
+        <li><fieldset><legend><b>2</b>Betont er so, dass man den Sinn hört, mit Pausen an den richtigen Stellen?</legend>
+          <div class="urteile"><label><input type="radio" name="b2" checked>erfüllt</label><label><input type="radio" name="b2">nicht erfüllt</label></div></fieldset></li>
+        <li><fieldset><legend><b>3</b>Spricht er frei mit Stichwortzettel?</legend>
+          <div class="urteile"><label><input type="radio" name="b3" checked>erfüllt</label><label><input type="radio" name="b3">nicht erfüllt</label></div></fieldset></li>
+      </ol>
+      <p class="mini">Jede Beobachtung ist eine Stelle. Der Generator wählt sie aus einem Katalog guter und mangelhafter
+        Beobachtungen je Frage. Ab Kapitel 4 steht der Bogen für andere: „Spricht er …?“ statt „Spreche ich …?“ (offener Punkt).
+        Die Fragen sind hier gekürzt.</p>
+    </div>
+    <footer><button class="primaer" onclick="document.getElementById('r3').hidden=false">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck richtig" id="r3" role="status" hidden>Richtig. B1 zeigt den Mangel zu Frage 1: Wer hinten sitzt, versteht Ben nicht.</div>
+  </section>
+
+  <h2>Erweiterung: fortgesetzte Liste (E18 setzt E04 fort)</h2>
+  <section class="uebung" aria-labelledby="u4">
+    <header id="u4">Deine Komma-Checkliste</header>
+    <div class="inhalt">
+      <ol class="liste">
+        <li>Wo endet der Satz, und was will er?<span class="geerbt">aus Klasse 5-6</span></li>
+        <li>Spricht jemand? Wo steht der Begleitsatz?<span class="geerbt">aus Klasse 5-6</span></li>
+        <li>Steht Gleichrangiges nebeneinander, ohne „und“ oder „oder“?<span class="geerbt">aus Klasse 5-6</span></li>
+        <li>Wie viele gebeugte Verben? Wo beginnt ein neuer Satz?<span class="geerbt">aus Klasse 5-6</span></li>
+        <li class="neu"><span class="neu-etikett">neu</span>Erklärt eine Gruppe ein Wort davor, und kann ich sie weglassen? Dann steht sie zwischen Kommas.</li>
+      </ol>
+      <p class="mini">Vorschlag: übernommene Fragen tragen <code>kapitel: 0</code> und <code>herkunft</code>, nie „neu“.</p>
+    </div>
+  </section>
+</div>
+</main>
+<script>
+  const fragen = [
+    { t: 'Weiß ich, für wen und wozu ich schreibe, und passt jeder Satz dazu?', ok: 'e' },
+    { t: 'Folgt mein Text meinem Plan, mit Anfang, Mitte und Schluss?', ok: 'e' },
+    { t: 'Zeigen Überschrift und Absätze meinen Plan?', ok: 'e' },
+    { t: 'Ist jeder Satz verständlich, und klingt kein Wort zu oft?', ok: 'n', stellen: ['4', '5'],
+      grund: 'Frage 4 ist nicht erfüllt: „Reißverschluss“ steht in Satz 4 und 5 dreimal. Ersetze ein Wort, zum Beispiel durch „er“.' },
+    { t: 'Beschreibe ich sachlich und genau, vom Ganzen zu den Einzelheiten, im Präsens?', ok: 'n', stellen: ['3'],
+      grund: 'Frage 5 ist nicht erfüllt: In Satz 3 steht „wunderschön“. Das ist eine Wertung. Eine Beschreibung sagt, was man sieht.' }
+  ];
+  const liste = document.getElementById('fragen');
+  const text = document.getElementById('text');
+  const antwort = {}; let aktiv = null;
+  fragen.forEach((f, i) => {
+    const n = i + 1;
+    const li = document.createElement('li');
+    li.innerHTML = '<fieldset><legend><b>' + n + '</b>' + f.t + '</legend><div class="urteile">' +
+      '<label><input type="radio" name="f' + n + '" value="e">erfüllt</label>' +
+      '<label><input type="radio" name="f' + n + '" value="n">nicht erfüllt</label>' +
+      '<span class="ort" id="ort' + n + '" hidden>Stelle: <span>noch keine</span> <button type="button">Stelle wählen</button></span></div></fieldset>';
+    liste.appendChild(li);
+    const ort = li.querySelector('.ort');
+    li.querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => {
+      antwort[n] = { u: inp.value, s: inp.value === 'n' ? (antwort[n] && antwort[n].s) : undefined };
+      ort.hidden = inp.value !== 'n';
+      if (inp.value === 'n' && !antwort[n].s) starte(n); else if (aktiv === n) starte(null);
+      markiere();
+    }));
+    ort.querySelector('button').addEventListener('click', () => starte(n));
+  });
+  function starte(n) {
+    aktiv = n; text.classList.toggle('waehlt', n !== null);
+    text.setAttribute('aria-label', n ? 'Text mit Mängeln. Wähle die Stelle für Frage ' + n : 'Text mit Mängeln');
+  }
+  function markiere() {
+    const belegt = new Set(Object.values(antwort).filter(a => a.u === 'n' && a.s).map(a => a.s));
+    text.querySelectorAll('.stelle').forEach(s => s.setAttribute('aria-pressed', belegt.has(s.dataset.s) ? 'true' : 'false'));
+    for (let n = 1; n <= fragen.length; n++) {
+      const sp = document.querySelector('#ort' + n + ' > span');
+      sp.textContent = antwort[n] && antwort[n].s ? 'Satz ' + antwort[n].s : 'noch keine';
+    }
+  }
+  text.querySelectorAll('.stelle').forEach(s => s.addEventListener('click', () => {
+    if (!aktiv) return; antwort[aktiv].s = s.dataset.s; starte(null); markiere();
+  }));
+  document.getElementById('pruefen').addEventListener('click', () => {
+    const r = document.getElementById('rueck'); r.hidden = false;
+    for (let n = 1; n <= fragen.length; n++) {
+      const a = antwort[n];
+      if (!a || (a.u === 'n' && !a.s)) { r.className = 'rueck falsch'; r.textContent = 'Entscheide bei jeder Frage: erfüllt oder nicht erfüllt? Zeig bei „nicht erfüllt“ die Stelle.'; return; }
+    }
+    for (let n = 1; n <= fragen.length; n++) {
+      const a = antwort[n], f = fragen[n - 1];
+      if (a.u !== f.ok) { r.className = 'rueck falsch'; r.textContent = f.ok === 'e' ? 'Frage ' + n + ' ist erfüllt: Dazu findest du im Text keinen Mangel.' : f.grund; return; }
+      if (f.ok === 'n' && !f.stellen.includes(a.s)) { r.className = 'rueck falsch'; r.textContent = 'Frage ' + n + ' ist richtig nicht erfüllt. Der Mangel steht aber nicht in Satz ' + a.s + '.'; return; }
+    }
+    r.className = 'rueck richtig'; r.textContent = 'Richtig. Satz 3 wertet, und in Satz 4 und 5 klingt „Reißverschluss“ zu oft. Die Fragen 1 bis 3 sind erfüllt.';
+  });
+</script>
+</body>
+</html>

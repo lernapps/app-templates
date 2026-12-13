@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-04 SatzKarten – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .luecke { min-width: 2rem; height: 2.25rem; border: 2px dashed var(--page-border); border-radius: .3rem;
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.3rem;
+    background: var(--page-surface); cursor: pointer; }
+  .luecke[aria-pressed="true"] { border-style: solid; border-color: var(--page-accent); }
+  .zeichenwahl { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .6rem; }
+  .zeichenwahl button { min-width: 2.4rem; font-weight: 700; }
+  .rollenwahl { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .6rem; }
+  .karte[aria-pressed="true"] { outline: 3px solid var(--page-accent); outline-offset: 2px; }
+  .felder { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .3rem; font-size: .8rem; text-align: center; }
+  @media (max-width: 30rem) { .felder { grid-template-columns: 1fr 1fr; } .felder > div:nth-child(-n+5) { display: none; } }
+  .zaun { display: inline-block; width: 4px; height: 2rem; background: var(--page-text); border-radius: 2px; margin: 0 .1rem; }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · K-04 · Komponente <code>SatzKarten</code> · nutzen E02, E04, E17, E18</p>
+  <h1>Satzglied-Karten</h1>
+  <p class="hinweis">Ein Satz liegt als Kartenfolge da. Das gebeugte Verb ist ein fester Pfosten (dicker Rahmen). Die
+    Modi unten sind dieselbe Komponente mit anderer Aufgabe. „Prüfen“, Rückmeldung und „Lösung zeigen“ zeichnet der
+    Explainer, nicht die Komponente.</p>
+
+  <h2>Modus <code>umstellen</code> (E02, Umstellprobe)</h2>
+  <section class="uebung" aria-labelledby="u1">
+    <header id="u1">Stell den Satz um. Was zusammen bleibt, ist ein Satzglied.</header>
+    <div class="inhalt">
+      <div class="karten" id="umstellen" role="list" aria-label="Satz als Karten">
+        <span class="karte" role="listitem" tabindex="0">Am Montag</span>
+        <span class="karte pfosten" role="listitem" tabindex="0" aria-label="schenkt, Pfosten, fest">schenkt</span>
+        <span class="karte" role="listitem" tabindex="0">der Pinguin</span>
+        <span class="karte" role="listitem" tabindex="0">dem Kaktus</span>
+        <span class="karte" role="listitem" tabindex="0">einen Wollschal</span>
+      </div>
+      <p class="mini">Karte antippen, dann die Stelle antippen. Mit Tastatur: Pfeil links/rechts verschiebt die gewählte Karte.</p>
+    </div>
+    <footer><button class="primaer" onclick="pruefen('r1')">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck richtig" id="r1" hidden>Richtig. „der Pinguin“ steht jetzt vorn, und „schenkt“ steht weiter an zweiter Stelle.</div>
+  </section>
+
+  <h2>Modus <code>rolle</code> (E02, Satzglieder bestimmen)</h2>
+  <section class="uebung" aria-labelledby="u2">
+    <header id="u2">Welche Rolle hat jede Karte? Wähl eine Karte, dann die Rolle.</header>
+    <div class="inhalt">
+      <div class="karten">
+        <span class="karte r4" tabindex="0">Am Montag<span class="etikett">Adverbiale</span></span>
+        <span class="karte pfosten r2" tabindex="0">schenkt<span class="etikett">Prädikat</span></span>
+        <span class="karte r1" tabindex="0">der Pinguin<span class="etikett">Subjekt</span></span>
+        <span class="karte" tabindex="0" aria-pressed="true">dem Kaktus</span>
+        <span class="karte" tabindex="0">einen Wollschal</span>
+      </div>
+      <div class="rollenwahl" role="group" aria-label="Rolle wählen">
+        <button>Subjekt</button><button>Prädikat</button><button>Akkusativobjekt</button>
+        <button>Dativobjekt</button><button>Adverbiale</button>
+      </div>
+      <div class="legende">
+        <span><span class="karte r1">Subjekt</span></span><span><span class="karte r2">Prädikat</span></span>
+        <span><span class="karte r3">Objekt</span></span><span><span class="karte r4">Adverbiale</span></span>
+      </div>
+      <p class="mini">Jede Rolle hat Farbe <em>und</em> Rahmenmuster, damit sie nicht nur an der Farbe erkennbar ist.</p>
+    </div>
+    <footer><button class="primaer" onclick="pruefen('r2')">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck falsch" id="r2" hidden>„dem Kaktus“ ist noch offen. Frag: Wem schenkt der Pinguin etwas? Die Antwort ist ein Dativobjekt.</div>
+  </section>
+
+  <h2>Modus <code>zeichen</code> (E04, Satzzeichen setzen)</h2>
+  <section class="uebung" aria-labelledby="u3">
+    <header id="u3">Setz die fehlenden Satzzeichen. Tippe eine Lücke an, dann das Zeichen.</header>
+    <div class="inhalt">
+      <div class="karten">
+        <span class="karte">Ich</span><span class="karte pfosten">gehe</span><span class="karte">heute Abend</span>
+        <span class="karte">früh</span><span class="karte">ins Bett</span>
+        <span class="luecke" tabindex="0" role="button" aria-pressed="true" aria-label="Lücke 1">,</span>
+        <span class="karte">weil</span><span class="karte">mir</span><span class="karte">Schokolade</span>
+        <span class="karte">gut</span><span class="karte pfosten">schmeckt</span>
+        <span class="luecke" tabindex="0" role="button" aria-pressed="false" aria-label="Lücke 2, leer"></span>
+      </div>
+      <div class="zeichenwahl" role="group" aria-label="Zeichen wählen">
+        <button>.</button><button>,</button><button>?</button><button>!</button><button>:</button>
+        <button aria-label="Anführungszeichen unten">„</button><button aria-label="Anführungszeichen oben">“</button>
+        <button aria-label="leer lassen">leer</button>
+      </div>
+      <p class="mini">Zwei Pfosten = zwei Sätze = ein Zaun dazwischen. Ein freiwilliges Komma (vor „und“ zwischen Hauptsätzen) nimmt <code>check</code> in beiden Fassungen an.</p>
+    </div>
+    <footer><button class="primaer" onclick="pruefen('r3')">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck falsch" id="r3" hidden>Am Satzende fehlt ein Zeichen. Der Satz teilt etwas mit: Welches Zeichen gehört dann ans Ende?</div>
+  </section>
+
+  <h2>Modus <code>felder</code> (E17, Feldermodell)</h2>
+  <section class="uebung" aria-labelledby="u4">
+    <header id="u4">Zieh die Karten in die Felder.</header>
+    <div class="inhalt">
+      <div class="felder">
+        <div>Vorfeld</div><div>linke Klammer</div><div>Mittelfeld</div><div>rechte Klammer</div><div>Nachfeld</div>
+        <div class="karte" style="justify-content:center">Die Wolke</div>
+        <div class="karte pfosten" style="justify-content:center">wird</div>
+        <div class="karte" style="justify-content:center">von der Giraffe</div>
+        <div class="karte pfosten" style="justify-content:center">gebügelt</div>
+        <div class="luecke" style="width:100%"></div>
+      </div>
+      <p class="mini">Ab Klasse 7-8. Die Karten aus Klasse 5-6 sehen gleich aus und wandern hier in Felder.</p>
+    </div>
+  </section>
+</div>
+</main>
+<script>
+  function pruefen(id){ document.getElementById(id).hidden = false; }
+  // Umstellen: antippen, dann Ziel antippen; Pfeiltasten verschieben
+  const liste = document.getElementById('umstellen'); let gewaehlt = null;
+  liste.addEventListener('click', e => {
+    const k = e.target.closest('.karte'); if (!k) return;
+    if (k.classList.contains('pfosten') && !gewaehlt) return;
+    if (!gewaehlt) { gewaehlt = k; k.setAttribute('aria-pressed','true'); return; }
+    if (k !== gewaehlt && !k.classList.contains('pfosten')) { const a = gewaehlt.nextSibling; liste.insertBefore(gewaehlt, k); liste.insertBefore(k, a); }
+    gewaehlt.removeAttribute('aria-pressed'); gewaehlt = null;
+  });
+  liste.addEventListener('keydown', e => {
+    const k = e.target.closest('.karte'); if (!k || k.classList.contains('pfosten')) return;
+    if (e.key === 'ArrowLeft' && k.previousElementSibling) { liste.insertBefore(k, k.previousElementSibling); k.focus(); }
+    if (e.key === 'ArrowRight' && k.nextElementSibling) { liste.insertBefore(k.nextElementSibling, k); k.focus(); }
+  });
+</script>
+</body>
+</html>
