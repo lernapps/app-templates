@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "strand": "franzoesisch/wortschatz",
+  "recapSkip": true,
+  "pages": [
+    {
+      "path": "bonjour/se-presenter/",
+      "title": "Sich vorstellen",
+      "competencies": [
+        "begruessen-und-vorstellen"
+      ]
+    },
+    {
+      "path": "bonjour/a-table/",
+      "title": "À table !",
+      "competencies": [
+        "essen-und-lebensmittel"
+      ]
+    }
+  ]
+}
