@@ -13,3 +13,10 @@ export const usesSql = (sources: readonly string[]) => sources.some((source) => 
 /** Whether a component's code uses the spreadsheet building block. */
 export const usesSpreadsheet = (sources: readonly string[]) =>
   sources.some((source) => SPREADSHEET_IMPORT.test(source));
+
+/** What a component imports to use the annotated text building block. */
+const ANNOTATED_TEXT_IMPORT = /@lernapps\/app-templates\/explainer\/components\/annotated-text(-logic)?["']/;
+
+/** Whether a component's code uses the annotated text building block (dec-annotated-text). */
+export const usesAnnotatedText = (sources: readonly string[]) =>
+  sources.some((source) => ANNOTATED_TEXT_IMPORT.test(source));

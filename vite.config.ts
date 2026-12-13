@@ -39,6 +39,8 @@ export default defineConfig({
       "test/fixtures/explainer-sql/**",
       "test/.sql-app-*/**",
       "test/.spreadsheet-app-*/**",
+      "test/.annotated-text-app-*/**",
+      "test/.explainer-app-*/**",
       "**/node_modules/**",
     ],
   },
@@ -67,6 +69,9 @@ export default defineConfig({
       "explainer-spreadsheet": "runtime/explainer/components/spreadsheet.ts",
       "explainer-spreadsheet-logic": "runtime/explainer/components/spreadsheet-logic.ts",
       "explainer-spreadsheet-formula": "runtime/explainer/components/spreadsheet-formula.ts",
+      // the annotated text building block (dec-annotated-text): its components and the logic of its marking exercise
+      "explainer-annotated-text": "runtime/explainer/components/annotated-text.ts",
+      "explainer-annotated-text-logic": "runtime/explainer/components/annotated-text-logic.ts",
       // the 3D model of a labelled figure (dec-labelled-figure-3d): the offer to load it, which each page with one
       // loads; its viewer is a chunk of its own that only the click imports, with three.js from the app
       "explainer-model-3d": "runtime/explainer/model/client.ts",

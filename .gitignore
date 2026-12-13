@@ -3,3 +3,6 @@ dist/
 # the apps of test/explainer-sql.test.ts, while it runs
 test/.sql-app-*/
 test/.spreadsheet-app-*/
+test/.annotated-text-app-*/
+# the app of the French example that test/explainer-open-material.test.ts builds, while it runs
+test/.explainer-app-*/

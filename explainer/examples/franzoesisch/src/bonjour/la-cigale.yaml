@@ -1,0 +1,180 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: La Cigale et la Fourmi
+description: "Eine Fabel von La Fontaine auf Französisch lesen, Wörter und Stellen markieren, Notizen machen und Belege finden."
+competencies: [textbesprechung]
+scope: |
+  Die Fabel „La Cigale et la Fourmi“ von Jean de La Fontaine (1668) lesen: Wer handelt, was sagt die Fourmi, was verspricht
+  die Cigale? Die Lernenden markieren Wörter, die sie nachschlagen wollen, und Stellen im Text. Zu jeder Markierung können sie
+  eine Notiz schreiben, zum Beispiel die Übersetzung. Dazu Aufgaben, in denen Stellen im Text zu markieren sind.
+blocks:
+  - type: section
+    id: lire
+    title: Die Fabel lesen
+    blocks:
+      - type: text
+        text: |
+          Jean de La Fontaine hat die Fabel vor mehr als 350 Jahren geschrieben. Eine Grille (*la cigale*) hat im Sommer
+          gesungen und nichts gesammelt. Im Winter bittet sie die Ameise (*la fourmi*) um Essen. Lies die Fabel. Die
+          Zeilennummern helfen dir beim Zitieren: „Z. 12“ ist immer dieselbe Zeile. Markiere, wer vorkommt und welche Wörter
+          du nachschlagen willst, und schreib dir die Übersetzung in eine Notiz. Deine Markierungen und Notizen bleiben
+          auf diesem Gerät, die App sendet nichts.
+
+          Wie man Figuren, Ort, Zeit und Handlung eines Textes beschreibt, steht auf der Lernlandkarte bei
+          [Figuren, Ort, Zeit, Handlung](https://lernapps.net/apps/map/franzoesisch/c/figuren-ort-zeit-handlung/). Wie du
+          eine Meinung zu einem Text sagst, steht bei
+          [Meinung äußern](https://lernapps.net/apps/map/franzoesisch/c/meinung-aeussern/).
+      - type: vue-component
+        id: cigale-lire
+        component: TextReader
+        props:
+          id: la-cigale
+          name: La Cigale et la Fourmi von Jean de La Fontaine
+          categories:
+            - { id: personnage, name: Figur }
+            - { id: mot, name: Neues Wort }
+            - { id: temps, name: Zeit }
+          text: |
+            La Cigale, ayant chanté
+            Tout l’été,
+            Se trouva fort dépourvue
+            Quand la bise fut venue.
+            Pas un seul petit morceau
+            De mouche ou de vermisseau.
+            Elle alla crier famine
+            Chez la Fourmi sa voisine,
+            La priant de lui prêter
+            Quelque grain pour subsister
+            Jusqu’à la saison nouvelle.
+            « Je vous paierai, lui dit-elle,
+            Avant l’août, foi d’animal,
+            Intérêt et principal. »
+            La Fourmi n’est pas prêteuse ;
+            C’est là son moindre défaut.
+            « Que faisiez-vous au temps chaud ?
+            Dit-elle à cette emprunteuse.
+            — Nuit et jour à tout venant
+            Je chantais, ne vous déplaise.
+            — Vous chantiez ? j’en suis fort aise.
+            Eh bien ! dansez maintenant. »
+        nojs: |
+          La Cigale, ayant chanté  
+          Tout l’été,  
+          Se trouva fort dépourvue  
+          Quand la bise fut venue.  
+          Pas un seul petit morceau  
+          De mouche ou de vermisseau.  
+          Elle alla crier famine  
+          Chez la Fourmi sa voisine,  
+          La priant de lui prêter  
+          Quelque grain pour subsister  
+          Jusqu’à la saison nouvelle.  
+          « Je vous paierai, lui dit-elle,  
+          Avant l’août, foi d’animal,  
+          Intérêt et principal. »  
+          La Fourmi n’est pas prêteuse ;  
+          C’est là son moindre défaut.  
+          « Que faisiez-vous au temps chaud ?  
+          Dit-elle à cette emprunteuse.  
+          — Nuit et jour à tout venant  
+          Je chantais, ne vous déplaise.  
+          — Vous chantiez ? j’en suis fort aise.  
+          Eh bien ! dansez maintenant. »
+  - type: section
+    id: preuves
+    title: Belege finden
+    blocks:
+      - type: text
+        text: |
+          Wer etwas über einen Text sagt, belegt es mit einer Stelle. Hier suchst du die Stellen und markierst sie. Es zählt,
+          dass du die Stelle triffst. Ein Wort mehr oder weniger am Rand ist nicht schlimm.
+      - type: vue-component
+        id: cigale-preuves
+        component: MarkingExercise
+        props:
+          text: |
+            La Cigale, ayant chanté
+            Tout l’été,
+            Se trouva fort dépourvue
+            Quand la bise fut venue.
+            Pas un seul petit morceau
+            De mouche ou de vermisseau.
+            Elle alla crier famine
+            Chez la Fourmi sa voisine,
+            La priant de lui prêter
+            Quelque grain pour subsister
+            Jusqu’à la saison nouvelle.
+            « Je vous paierai, lui dit-elle,
+            Avant l’août, foi d’animal,
+            Intérêt et principal. »
+            La Fourmi n’est pas prêteuse ;
+            C’est là son moindre défaut.
+            « Que faisiez-vous au temps chaud ?
+            Dit-elle à cette emprunteuse.
+            — Nuit et jour à tout venant
+            Je chantais, ne vous déplaise.
+            — Vous chantiez ? j’en suis fort aise.
+            Eh bien ! dansez maintenant. »
+          tasks:
+            - task: Markiere die Stelle, die sagt, was die Grille im Sommer gemacht hat.
+              category: Was die Grille tat
+              passages:
+                - ayant chanté Tout l’été
+            - task: Markiere die beiden Stellen, die zeigen, dass die Ameise nicht gern etwas leiht.
+              category: Die Ameise leiht nicht
+              passages:
+                - La Fourmi n’est pas prêteuse
+                - dansez maintenant
+            - task: Markiere, was die Grille der Ameise verspricht.
+              category: Das Versprechen
+              passages:
+                - Je vous paierai lui dit-elle Avant l’août foi d’animal Intérêt et principal
+        examples:
+          accepted:
+            - seed: 1
+              answer:
+                - { quote: ayant chanté Tout l’été }
+            - seed: 2
+              answer:
+                - { quote: La Fourmi n’est pas prêteuse }
+                - { quote: dansez maintenant }
+            - seed: 2
+              answer:
+                - { quote: Fourmi n’est pas prêteuse }
+                - { quote: dansez maintenant }
+            - seed: 3
+              answer:
+                - { quote: "Je vous paierai, lui dit-elle, Avant l’août, foi d’animal, Intérêt et principal" }
+          rejected:
+            - seed: 1
+              answer:
+                - { quote: Se trouva fort dépourvue }
+            - seed: 2
+              answer:
+                - { quote: dansez maintenant }
+            - seed: 2
+              answer:
+                - { quote: La Fourmi n’est pas prêteuse }
+                - { quote: dansez maintenant }
+                - { quote: Nuit et jour }
+            - seed: 3
+              answer:
+                - { quote: Je vous paierai }
+  - type: section
+    id: uebung
+    title: Aufgabe
+    blocks:
+      - type: single-choice
+        id: fourmi-bedeutung
+        text: Was heißt *la fourmi* auf Deutsch?
+        explanation: "*La fourmi* ist die Ameise. Sie ist im Text die Figur, die im Sommer gearbeitet hat. Die Grille ist *la cigale*."
+        options:
+          - text: die Ameise
+            correct: true
+            info: Richtig. Das Wort steht in Zeile 8 und in Zeile 15.
+          - text: die Grille
+            correct: false
+            info: Die Grille heißt *la cigale*, sie steht in der ersten Zeile.
+          - text: die Biene
+            correct: false
+            info: Eine Biene heißt *une abeille*.
+        examples: { accepted: ["die Ameise"], rejected: ["die Grille"] }

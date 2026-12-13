@@ -42,6 +42,8 @@ Chapters of pages that explain a topic, with exercises on every page. Every page
   in `app.yaml`.
 - Vue components for what no block can show or check, such as reading a scale or labelling a figure. See
   [Components](#components).
+- A long text to read closely, with stable line numbers, marks in categories, notes and marking exercises: see
+  [Annotated text](#annotated-text). The example is a page of [`examples/franzoesisch`](examples/franzoesisch/src/bonjour/la-cigale.yaml).
 - Navigation, contents and glossary are generated.
 - An AI tutor that the learner brings: see [AI tutor](#ai-tutor).
 - Optional self-assessments: one per chapter (`selfAssessment` in its `chapter.yaml`, at `<chapter>/einschaetzung/`),
@@ -245,6 +247,48 @@ const task = computed(() => generate(props.seed, props));
 
 The fixture shows the full declaration of the wrapper's props.
 
+### Annotated text
+
+A building block for long texts that learners read closely: a poem, a story, a scene (`dec-annotated-text`). It needs no
+library and no declaration in `app.yaml`. An app wraps its components in thin components of its own, as for the
+spreadsheet. The example is the page `la-cigale` of [`examples/franzoesisch`](examples/franzoesisch/src/bonjour/la-cigale.yaml):
+the fable "La Cigale et la Fourmi" to read, mark and annotate, and marking exercises on it.
+
+- `AnnotatedText` from `@lernapps/app-templates/explainer/components/annotated-text`: a text to read, mark and
+  annotate. Props: `text`, `categories` (`{ id, name }` for each, which the content names, for example Figur, Gefühl,
+  Ort), `id` (the text's id: with it the device keeps the marks, the notes and the line the learner reached),
+  `name` (for a screen reader), `numberEvery` (a line number at every n-th line, 5 by default), `texts`.
+- The text is a prop: one text line for each line of the edition, a blank line between stanzas or paragraphs. The line
+  numbers count those lines, so "Z. 12" is the same on every screen; a long line wraps on a narrow screen with a hanging
+  indent and keeps its number. For a poem the lines are the verses. Without JavaScript the page shows the text. In a
+  `vue-component` block, give the text as a block scalar, and the same text as `nojs`.
+- The learner selects words with the mouse, a finger or the keyboard (arrow keys, Shift to extend) and marks them with a
+  category. A mark snaps to whole words, shows its category by colour, underline and a short label, and may carry a note
+  of at most 300 characters. A list of the marks with their lines, and a button that copies them as text for a
+  reading journal, come below the text. The controls sit in a bar at the bottom of the screen.
+- Where the learner's work stays: the marks, the notes and the line reached are kept on the device, per text, through
+  `@lernapps/tooling/storage`, within the 100 kB of the app. Nothing is sent. Notes are only a memory aid for the
+  learner: never part of an answer, never checked, never shown to a tutor. A marking exercise keeps nothing.
+- `AnnotatedTextExercise`: the input of a marking exercise. Props: `text`, `task`, `category` (what the learner marks,
+  as the button names it), `checked`, `lang`. It emits `answer`: the marks as `{ from, to }`, the first and the last
+  word of each, `undefined` while there are none.
+
+The logic module of the exercise is the runtime's:
+
+```ts
+// src/components/MarkingExercise.ts
+import { markingExercise } from "@lernapps/app-templates/explainer/components/annotated-text-logic";
+export const { generate, check, solution, wrong, reason, describe, about, unanswered } = markingExercise(["de"]);
+```
+
+Its block gives the `text` and the `tasks`, each with its `task`, its `category` and its `passages` as quotations from
+the text, each as it stands there (punctuation at its ends does not matter). The build fails when a passage is not in the
+text or occurs twice, so quote enough words. An answer is right when each passage is marked by a mark that shares at least
+`share` of the words with it (0.6 by default), the mark in turn with the passage, so that marking everything does not pass,
+and no more than `extra` marks fit no passage (none by default). "Prüfen" says how many passages were found ("2 von 3
+Stellen gefunden"), names the missing ones only roughly, by the lines of their stanza, and the marks that fit none. Its
+examples may quote: `answer: [{ quote: "was birgst du so bang dein Gesicht" }]`.
+
 ## AI tutor
 
 The learner can bring an AI assistant of their own, with their own account. The app does not offer it; lernapps.net
@@ -273,10 +317,12 @@ only provides the content and the exercises.
 - At most two section levels in a page.
 - An exercise component does not count as a page's required exercise. Each page also needs a question or a generated
   exercise. A recap page needs none and has at most two.
-- Stores only the learner's choice of AI tutor, the choice to load videos directly, and the last result of each
-  self-assessment.
+- Stores only the learner's choice of AI tutor, the choice to load videos directly, the last result of each
+  self-assessment, and, in an app with annotated texts, the learner's marks, notes and reading position, on the device.
 - A self-assessment needs JavaScript. Without it, it is not offered.
 - No video from another platform than YouTube, no thumbnail, no own video files.
+- An annotated text has no font size (the browser's zoom does it), no footnotes, no headings in the text and one
+  category for each marked passage. Its notes are not checked.
 
 ## What the app supplies
 
