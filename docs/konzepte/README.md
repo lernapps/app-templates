@@ -18,9 +18,12 @@ hier, an einer Stelle.
 3. **Alle anderen kopieren.** Spätere Apps übernehmen die Dateien von der App, die es zuerst gebaut hat. Im Kopf jeder
    Datei steht die Herkunft (Repo und Pfad). Sie dürfen erweitern, also neue Modi, Felder oder Baupläne ergänzen. Den
    Kern bauen sie nicht um.
-4. **Ändern geht nur hier.** Braucht ein Werkzeug eine Änderung am Kern, ändert man zuerst die Beschreibung hier. Der
+4. **Erweiterungen werden gemeldet.** Ergänzt eine App einen Modus, ein Feld oder einen Bauplan, meldet sie es dem
+   Orchestrator. Er trägt in der Beschreibung ein, in welchem Repo die Erweiterung zuerst gebaut ist. Wer später kopiert,
+   nimmt die vollständigste dort genannte Fassung.
+5. **Ändern geht nur hier.** Braucht ein Werkzeug eine Änderung am Kern, ändert man zuerst die Beschreibung hier. Der
    Orchestrator meldet die Änderung allen laufenden Sessions. Die Apps ziehen nach.
-5. **Ausnahme: Komponenten der Plattform.** K-16 (annotierter Text) liegt in `@lernapps/app-templates` selbst und wird
+6. **Ausnahme: Komponenten der Plattform.** K-16 (annotierter Text) liegt in `@lernapps/app-templates` selbst und wird
    nie kopiert. Die App wickelt die Komponente in eine dünne eigene Komponente.
 
 ## Konzepte
