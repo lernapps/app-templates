@@ -1,0 +1,77 @@
+## Gemeinsame Regeln für alle Sessions des Epics
+
+> Gilt für jede Session eines Explainers aus diesem Epic. Nachträge stehen unten mit Datum. Der Orchestrator meldet jeden Nachtrag einmal an alle laufenden Sessions. Bei Widerspruch gilt diese Liste vor dem Text des einzelnen Issues. Die Methode und die gemeinsamen Konzepte stehen in der Beschreibung dieses Issues.
+
+### 1. Zuschnitt
+
+| Issue | Repo | Explainer | Welle |
+|---|---|---|---|
+| #1477 E01 | `deutsch-wortarten` | Strang-App `deutsch/sprache` | 1 |
+| #1478 E02 | `deutsch-saetze-bauen` | Strang-App `deutsch/sprache` | 1 |
+| #1479 E03 | `deutsch-zeitformen` | Strang-App `deutsch/sprache` | 1 |
+| #1476 E04 | `deutsch-satzzeichen` | Strang-App `deutsch/schreiben` | 1 |
+| #1490 E15 | `deutsch-maerchen-fabeln-sagen` | Einheiten-App (`subject: deutsch`) | 1 |
+
+- **Ein Issue, ein Repo, eine Session.** Jeder Explainer liegt in genau einer Richtstufe und ist nach seiner Welle fertig.
+- **Was ein Kapitel aus einem anderen Explainer braucht,** wiederholst du kompakt auf einer Wiederholung (`recap`) am Anfang des Kapitels. Du baust es nicht nach.
+- **Ändere die Lernlandkarte nicht.** Funde notierst du im Issue mit dem Label `map-review`.
+
+### 2. Begriffe und Schreibweisen
+
+- **Nur Deutsch.** Deutsch ist hier Muttersprache, es gibt keinen englischen Seitenbaum. Einfache Sprache (ISO 24495), Lernende mit „du“ anreden. Fachwörter beim ersten Auftreten erklären und ins Glossar aufnehmen.
+- **Fachausdrücke wie in den KMK-Bildungsstandards Deutsch** (Verzeichnis der Fachausdrücke, das auch die Karte nennt), mit deutschem Merkwort beim ersten Auftreten:
+  - Wortarten: Nomen (nicht „Substantiv“), Artikel (bestimmter, unbestimmter), Verb, Adjektiv, Pronomen, Präposition, Konjunktion, Adverb.
+  - Kasus: Nominativ (Wer oder was?), Genitiv (Wessen?), Dativ (Wem?), Akkusativ (Wen oder was?).
+  - Zeitformen: Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I, Futur II.
+  - Satzglieder: Subjekt, Prädikat, Objekt, adverbiale Bestimmung. Das Attribut ist ein Satzgliedteil.
+- **Rechtschreibung und Zeichensetzung nach dem Amtlichen Regelwerk** des Rats für deutsche Rechtschreibung in der geltenden Fassung. Wo das Regelwerk Varianten erlaubt, nimmt `check` alle erlaubten an.
+- **Gemeinsame Konzepte** (K-01 bis K-16) heißen und sehen in jeder App gleich aus. Verbindlich ist ihre Beschreibung im Branch `konzepte/deutsch` von lernapps/app-templates (`docs/konzepte/`, mit Mockups). Wer ein Werkzeug zuerst braucht, baut es danach und meldet es dem Orchestrator. Alle späteren Apps kopieren von dieser App.
+
+### 3. Aufgaben und Rückmeldungen
+
+- Jede Seite außer einer Wiederholung hat eine Pflichtübung (Frage oder `generated`), wie die Runtime es verlangt. Eine Übungskomponente zählt dafür nicht.
+- **Generierte Aufgaben, so viele wie möglich.** Wo eine Mechanik geübt wird, kommen die Aufgaben aus einem Generator. Der Generator baut den Satz und kennt deshalb die Lösung. Er rät nie.
+- **Absurd zur Auflockerung, falsch nie.** Die meisten Aufgaben sind alltagsnah. Ab und zu streut der Generator einen Satz ein, der grammatisch stimmt, aber keinen Sinn ergibt: „Ich gehe heute Abend früh ins Bett, weil mir Schokolade gut schmeckt.“ Absurde Sätze bleiben die Ausnahme. Keine Gewalt, keine Beleidigung, keine echten Personen, nichts, was eine Gruppe herabsetzt.
+- **Rückmeldung sagt, warum.** Jede falsche Antwort nennt die Probe oder den Fehlertyp, nie nur „falsch“.
+- **Komponenten:** Vue im Explainer, innerhalb des Budgets der Runtime (20 kB gzip). Eine gemeinsame Komponente kopierst du von der App, die sie zuerst gebaut hat, mit Herkunft im Dateikopf. Gibt es sie noch nicht, baust du sie nach ihrer Beschreibung in `docs/konzepte/`. Brauchst du am Kern etwas anderes, meldest du es dem Orchestrator, statt umzubauen. Ergänzt du einen Modus oder ein Feld, meldest du es ebenfalls. Der Orchestrator trägt in der Beschreibung ein, in welchem Repo es zuerst gebaut ist. Wer später kopiert, nimmt die vollständigste dort genannte Fassung. `AnnotatedText` und `AnnotatedTextExercise` (K-16) kommen aus `@lernapps/app-templates` ab 0.42.0 und werden nie kopiert.
+- **Nichts außerhalb der App nötig:** keine Konten, keine fremden Websites. Beispiele mit Personen sind erfunden.
+
+### 4. Quellen und Texte
+
+- **Fachlich:** die Lernlandkarte Deutsch, die KMK-Bildungsstandards Deutsch und die Lehrpläne aus der Recherche (`.vibe/research-deutsch.md` in lernapps/apps), das Amtliche Regelwerk und das Amtliche Wörterverzeichnis. Weitere Fakten nur aus Primärquellen, mit Link.
+- **Literarische Texte nur gemeinfrei oder mit klarer Lizenz,** mit Quelle auf der Seite. Achtung bei Übersetzungen und Bearbeitungen: Eine alte Fabel kann gemeinfrei sein, ihre moderne Übersetzung nicht. Im Zweifel eine eigene Nacherzählung, als solche gekennzeichnet.
+- **Bilder:** selbst gezeichnet (SVG) oder mit freier Lizenz und Nachweis.
+
+### 5. Ablauf, Rechte, Meldungen
+
+- **Branches:** Du arbeitest auf `work`. Nie auf `main` pushen.
+- **Vorschau-PR:** Push und Vorschau-PR nach `main` darfst du selbst anlegen. Merge und Katalogeintrag machen Mensch und Orchestrator. Den Schritt „Eintragen“ des Issues machst du nicht.
+- **Checkpoints:** Melde dem Orchestrator an diesen vier Punkten mit `send_message` und warte auf Antwort:
+  - **Recherche:** was du gelesen hast, offene Fragen.
+  - **Plan:** Kapitel, Seiten, Bausteine, Komponenten.
+  - **Musterseite:** eine Seite fertig und als Lernender geprüft, mit Link zur Vorschau.
+  - **Veröffentlichen:** Vorschau-PR grün.
+- **Prüfen durch Dritte:** Zwei Prüfer startest du selbst, bevor du „Veröffentlichen“ meldest. Einer prüft in der Rolle der Lernenden (Klasse 5-6), einer fachlich (Deutsch, mit Regelwerk). Ihre Funde und was du geändert hast, stehen im PR.
+- **Funde an Vorlage, Werkzeug und Karte** behebst du nicht selbst. Melde sie dem Orchestrator, er sammelt sie als Issues.
+- **Kurz berichten:** Entscheidung und Grund. Ungeprüftes nennst du als ungeprüft.
+- **Rollen (vom Menschen bestätigt):** Der Orchestrator beantwortet fachliche und didaktische Fragen. Freigabe, Rechte und Stil entscheidet der Mensch.
+
+### Nachträge
+
+**1 · 2026-12-13 · Keine Klassenstufe in Titeln und Texten (Mensch)**
+- Titel, Beschreibung und Texte der App nennen keine Klassenstufe: kein „für Klasse 5-6“, kein „in Klasse 6 lernst du“, auch nicht im Katalogeintrag, im Repo oder in der README.
+- Die Einordnung leistet die Lernlandkarte: Jede Seite nennt ihre Bausteine, und die Bausteine tragen ihre Stufe. Mehr braucht es nicht.
+- Intern darf die Stufe stehen, wo sie die Arbeit steuert: im Issue, im Plan, im Auftrag an die Prüfer („Kind der Klasse 5-6“).
+
+**2 · 2026-12-13 · Dateinamen und Pflichtübung (Orchestrator, aus der Recherche von #1477)**
+- **Dateinamen in `src/components/` in PascalCase**, nur `<Name>.vue`, `<Name>.ts` und `<Name>.test.ts`. Also `Satzbaukasten.ts`, `SatzbaukastenWoerter.ts`, `SatzbaukastenPlaeneWortarten.ts`, `WortProbe.ts`. Wo Issues kleingeschriebene Namen nennen (`satzbaukasten.ts`, `quellenbaukasten.ts` …), gilt der PascalCase-Name. Die Beschreibungen in `docs/konzepte/` sind angepasst.
+- **Pflichtübung und generierte Aufgaben:** Jede Seite braucht als Pflichtübung eine Frage oder einen `generated`-Block der Runtime; eine Komponente zählt nicht. Der `generated`-Block kann keine TS-Module wie den Satzbaukasten laden. Deshalb: Die Pflichtübung ist je Seite eine feste Frage zur Probe oder zum typischen Fehler. Den großen generierten Übungsvorrat liefern die Komponenten. Wortlisten stehen nur einmal, im Modul, nicht zusätzlich im YAML.
+- **Mehrere Seiten je Baustein sind erlaubt** (Regel `one-competency-per-page`). Der offene Punkt aus #488 ist damit erledigt.
+
+**3 · 2026-12-13 · Daten und Texte der Komponenten (Orchestrator, aus dem Plan von #1490)**
+- **Daten** (Steckbriefe, Geschichten, Schreibformen, Wortlisten ohne Logik) stehen in `src/data/<name>.yaml` und gehen als Props in die Komponente. Ein Modul mit Logik (zum Beispiel der Satzbaukasten) steht als PascalCase-`.ts` in `src/components/`.
+- **Texte für Kinder kommen über Props**, nicht als Strings im Code. Das gilt auch für die Meldungen von `reason`: Sie stehen als Vorlagen mit Platzhaltern in den Daten. Wer eine Komponente kopiert, übernimmt die Vorlagen.
+
+
+---
+_Generated by [Claude Code](https://claude.ai/code)_
