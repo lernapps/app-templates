@@ -43,6 +43,7 @@ Nennt die Adresse dieser Seite `bedarf=`, gilt jeder Abschnitt, den sie nennt, m
 - Selbsteinschätzung des Kapitels
 - „Sich vorstellen“ · Aufgaben A1, A2
 - „À table !“ · Aufgaben A3, A4
+- „La Cigale et la Fourmi“ · nicht abgefragt
 
 ## Die Aufgaben dieser Selbsteinschätzung
 
