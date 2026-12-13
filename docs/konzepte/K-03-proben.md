@@ -113,6 +113,11 @@ zuerst gebaut hat, und nennen die Herkunft im Dateikopf (Repo und Pfad). Sie dü
 Antwortangebote, neue Schlüsse. Sie bauen nicht um: Props `probe`, `plaene` und `woerter`, die Antwort `{ ergebnis, schluss }`
 und die vier Kernproben bleiben, wie sie hier stehen. Ändert sich das Konzept, ändert man diese Beschreibung.
 
+## Grenzen aus der Prüfung von E01 (2026-12-13)
+
+Die Frageprobe befragt keine Genitivattribute. Die Beugeprobe nimmt nur Adjektive nach „sein“. Die Steigerungsprobe
+nimmt nie „sein“. Die Ersatzprobe meidet Sätze, in denen das Pronomen eine falsche Wortstellung ergäbe.
+
 ## Rückmeldung (entschieden 2026-12-13)
 
 `reason` nennt die Probe und die Frage, die das Kind an das Wort stellen soll, aber nicht ihr Ergebnis und nicht den

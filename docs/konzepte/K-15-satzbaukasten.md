@@ -184,6 +184,12 @@ Die Kerntypen hat E01 vorgeschlagen und der Orchestrator bestätigt:
 
 ## Bekannte Fehler und Regeln aus der Arbeit (2026-12-13)
 
+- **Aus der Prüfung von E01** (übernehmen, wer kopiert): Baupläne `faelle-ohne`, `konjugation-besonders`,
+  `konjugation-regel`, `verbunden-gg-unter`, `verbunden-gg-neben`; Hilfe `fallEindeutig` (in `Wortarten.ts` von E01)
+  meidet Aufgaben, in denen nur die Wortstellung Nominativ und Akkusativ trennt; Genitivattribut nur mit „des“ an einem
+  Nomen im Singular; „sitzen“ nur mit Ortsangabe; „wissen“ entfernt. Nicht mehr generiert: Personalform nach „Sie“,
+  Numerus bei gleichen Formen („Lehrer“), aber/obwohl bei kurzen Teilsätzen, Artikelprobe an nominalisierbaren Verben.
+
 - Nomen eines Genitivattributs standen nicht in `benutzt`; derselbe Nomen konnte zweimal vorkommen („der Eule … der
   Eule“). E02 filtert es in seiner Kopie; E01 behebt es im Kern.
 - Nach „während“, „wegen“, „trotz“ nur Singular (sonst „während der Sommer“).
