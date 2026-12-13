@@ -133,6 +133,27 @@ Wörter, neue Felder. Sie bauen die Kernlogik nicht um. Einen Fehler in der Kern
 Beschreibung als offenen Punkt; korrigiert wird er an einer Stelle und dann in alle Kopien übernommen. Ändert sich das
 Konzept, ändert man diese Beschreibung.
 
+## Kerntypen (entschieden 2026-12-13)
+
+Die Kerntypen hat E01 vorgeschlagen und der Orchestrator bestätigt:
+[`kerntypen.ts`](https://github.com/lernapps/deutsch-wortarten/blob/work/.vibe/sketches/kerntypen.ts) im Repo
+`lernapps/deutsch-wortarten`. Nach dem Bauen gilt `src/components/Satzbaukasten.ts` dort.
+
+- **Benannte optionale Felder für die Nutzer schon im Kern:** `Karte.feld` (E17), `Karte.stellungen` (E02),
+  `Karte.einschubBezug` (E18), `Karte.zeit` (E03), `Wort.schreibung` (E06, E18), `Satz.fassungen` (E04, E17). Im
+  Lexikon: `praet`, `partizip2`, `hilfsverb` (auch `"schwankt"`), `klasse`, `trennbar`, `konj1`, `konj2`. Jeder Typ hat
+  `extra?` für Unvorhergesehenes. Damit sind die offenen Punkte 1 und 2 erledigt.
+- **`Satz`** hat eine flache Liste `woerter` (Index, Grundform, Wortart, `merkmale`, `bezug`). Karten und Teilsätze
+  zeigen per Index darauf. `teilsaetze` kennen `finit` und `einleitung`. `luecken` sind `{ nach, muss, darf }`.
+- **`formen(wort)`** liefert `Record<string, string>` mit festen Schlüsseln (`"praesens.2.sg"`, `"dat.pl"`,
+  `"superlativ"`, `"attr.schwach.nom.f"`). Konjunktiv kommt als neue Schlüssel dazu, die Signatur bleibt.
+- **`Bauplan`** ist `{ id, satzart, verbstellung, zeitform, glieder, verb?, verbunden?, absurd? }`. Die Valenz steht
+  am Verb.
+- **Absurde Sätze:** Jedes Verb nennt im Lexikon die Sachgruppen seines Subjekts. Ein Subjekt außerhalb davon ergibt
+  einen absurden Satz, mit der Rate `absurd` (Standard 0,15), am Satz markiert. Heikle Sachgruppen gibt es nicht.
+- **Formen werden berechnet.** Ein Eintrag speichert nur Ausnahmen (Plural, Genitivendung, n-Deklination, Umlaut,
+  unregelmäßige Steigerung).
+
 ## Offene Punkte
 
 1. **Neue Felder ändern die Typen.** Erlaubte Stellungen (E02), Zeitangabe mit Platz (E03), Feld je Karte (E17),

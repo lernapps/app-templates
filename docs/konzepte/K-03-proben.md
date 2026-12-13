@@ -43,7 +43,7 @@ Mockup: [mockups/K-03-proben.html](mockups/K-03-proben.html).
 
 ## Modi
 
-`WortProbe` hat die Props `wort` (ein Wort aus einem `Satz` von K-15, mit Merkmalen) und `probe`. Jede Probe ist ein
+`WortProbe` hat die Props `probe` (welche Probe), `plaene` (ids der Baupläne von K-15) und `woerter` (Filter: welche Wortarten befragt werden dürfen). Das konkrete Wort trägt die Aufgabe aus `generate`, weil ein YAML-Block kein generiertes Wort übergeben kann (entschieden 2026-12-13 mit E01). Jede Probe ist ein
 Modus. Die Aufgabe ist immer: ein Wort in seinem Satz und die Probe, die es befragt. Die Antwort ist immer ein Paar:
 `{ ergebnis, schluss }`. `ergebnis` ist die gebildete Form (gewählt oder getippt), `schluss` die Folgerung.
 
@@ -110,7 +110,7 @@ Wörter bilden ein Satzglied), `ersetzen` (welche Rolle hat die Karte), `weglass
 
 Wer es zuerst braucht, baut es nach dieser Beschreibung. Alle späteren Apps kopieren die Dateien von der App, die es
 zuerst gebaut hat, und nennen die Herkunft im Dateikopf (Repo und Pfad). Sie dürfen erweitern: neue Proben, neue
-Antwortangebote, neue Schlüsse. Sie bauen nicht um: Props `wort` und `probe`, die Antwort `{ ergebnis, schluss }`
+Antwortangebote, neue Schlüsse. Sie bauen nicht um: Props `probe`, `plaene` und `woerter`, die Antwort `{ ergebnis, schluss }`
 und die vier Kernproben bleiben, wie sie hier stehen. Ändert sich das Konzept, ändert man diese Beschreibung.
 
 ## Offene Punkte
