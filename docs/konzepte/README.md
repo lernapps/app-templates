@@ -32,6 +32,11 @@ hier, an einer Stelle.
 - **Daten ohne Logik** (Steckbriefe, Geschichten, Schreibformen, Streitfragen, Wortlisten) stehen in
   `src/data/<name>.yaml` und gehen als Props in die Komponente. Wo eine Beschreibung ein Datenmodul `<Name>.ts` nennt,
   ist das gleichwertig mit einer YAML-Datei. Ein Modul mit Logik (zum Beispiel der Satzbaukasten) bleibt `.ts`.
+- **Anzeige ist eine eigene Komponente.** Eine Komponente, die `answer` meldet, behandelt der Explainer immer als Übung
+  (mit „Prüfen“ und Beispielen). Eine reine Anzeige (Steckbrief, Treppe, Fahrplan zum Ansehen) ist deshalb eine eigene
+  Komponente `<Name>Anzeige.vue` mit denselben Daten, kein Modus `anzeigen`.
+- **Die Aufgabe trägt ihre Lösung.** `check(task, answer)` bekommt keine Props. Was `check` zum Urteilen braucht (zum
+  Beispiel `richtig` je Karte), legt `generate` in die Aufgabe.
 - **Texte für Kinder kommen über Props,** auch die Meldungen von `reason` als Vorlagen mit Platzhaltern.
 
 ## Konzepte
