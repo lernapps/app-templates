@@ -91,6 +91,7 @@ const Core = defineComponent({
     id: { type: String, default: "" },
     name: { type: String, default: "" },
     task: { type: String, default: "" },
+    credit: { type: String, default: "" },
     numberEvery: { type: Number, default: 5 },
     lang: { type: String, default: "de" },
     texts: { type: [Object, Array] as PropType<Fixed["texts"]>, default: undefined },
@@ -567,6 +568,7 @@ const Core = defineComponent({
           },
           model.value.lines.map((_, i) => line(i)),
         ),
+        props.credit === "" ? null : h("p", { class: "at-credit" }, props.credit),
         h("p", { id: `${uid}-keys`, class: "at-hint" }, t("hint-keys")),
         h("p", { class: "at-sr", "aria-live": "polite" }, status.value),
         ...below(),
@@ -581,6 +583,8 @@ const shared = {
   lang: { type: String, default: "de" },
   numberEvery: { type: Number, default: 5 },
   name: { type: String, default: "" },
+  /** Where the text comes from and under which licence, one line below the text. */
+  credit: { type: String, default: "" },
   texts: { type: [Object, Array] as PropType<Fixed["texts"]>, default: undefined },
 } as const;
 
@@ -617,6 +621,7 @@ export const AnnotatedTextExercise = defineComponent({
         lang: props.lang,
         numberEvery: props.numberEvery,
         name: props.name,
+        credit: props.credit,
         texts: props.texts,
         task: props.task,
         exercise: true,

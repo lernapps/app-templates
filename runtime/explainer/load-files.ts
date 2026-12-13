@@ -23,6 +23,7 @@ import { formatOf, validate, type Format } from "./schema.ts";
 import { modelNames, readModels } from "./model/files.ts";
 import { readAudio } from "../shared/audio.ts";
 import { isObject, Problems, readYamlFrom, Texts, type Path, type YamlFile } from "../shared/content-core.ts";
+import { readTextFile, type TextFile } from "./text-file.ts";
 import type { FileSource } from "../shared/files.ts";
 import { isLanguage, LANGUAGES, languageListProblems } from "../shared/languages.ts";
 
@@ -31,10 +32,11 @@ export const RULE_URL = "https://lernapps.net/tooling/rules/#explainer-content-v
 
 /** What src/ may hold besides the chapter folders. */
 const SRC =
-  "src/ holds only app.yaml, the chapter folders, data/, images/, models/, audio/, components/, datasets/ and main.ts";
+  "src/ holds only app.yaml, the chapter folders, data/, texts/, images/, models/, audio/, components/, datasets/ and main.ts";
 /** Chapter ids that would collide with other addresses: data files, images, the glossary, the scope, language trees. */
 const RESERVED = new Set([
   "data",
+  "texts",
   "images",
   "models",
   "audio",
@@ -217,6 +219,7 @@ export function checkFiles(
   // what src/ holds
   const chapterIds: string[] = [];
   const dataFiles = new Map<string, YamlFile>();
+  const textFiles = new Map<string, TextFile>();
   const audio = new Map<string, AudioFile>();
   let modelList: string[] = [];
   for (const name of files.entries("src")) {
@@ -251,6 +254,20 @@ export function checkFiles(
         if (read.meta === undefined) for (const problem of read.problems) problems.file(file, problem);
         else audio.set(`audio/${sound}`, { file: assetPath(`audio/${sound}`), meta: read.meta });
       }
+    } else if (name === "texts") {
+      for (const file of files.entries(path)) {
+        const id = file.replace(/\.md$/, "");
+        if (files.isDirectory(`${path}/${file}`) || !file.endsWith(".md") || !ID.test(id)) {
+          problems.file(
+            `src/texts/${file}`,
+            "not a text file; src/texts/ holds text files <name>.md, with a lower-case name",
+          );
+          continue;
+        }
+        const text = readTextFile(files.readText(`${path}/${file}`), `src/texts/${file}`, problems);
+        // a file with problems stands in with no text, so that the blocks that name it add no problem of their own
+        textFiles.set(id, text ?? { source: "", licence: "", body: "" });
+      }
     } else if (name === "data") {
       for (const file of files.entries(path)) {
         const id = file.replace(/\.yaml$/, "");
@@ -272,7 +289,7 @@ export function checkFiles(
     } else if (RESERVED.has(name) || /^[a-z]{2}$/.test(name)) {
       problems.file(
         `src/${name}/`,
-        `${name} is reserved for the app's addresses (data, images, models, glossar, components, datasets, assets, ${ASSESSMENT} and two-letter language codes); rename the chapter`,
+        `${name} is reserved for the app's addresses (data, texts, images, models, glossar, components, datasets, assets, ${ASSESSMENT} and two-letter language codes); rename the chapter`,
       );
     } else chapterIds.push(name);
   }
@@ -339,6 +356,7 @@ export function checkFiles(
   const anchors = new Map<string, Set<string>>();
   const uses: ComponentUse[] = [];
   const dataUsed = new Set<string>();
+  const textsUsed = new Set<string>();
   const resolveImage = (image: string): string | undefined => {
     const file = `src/${image}`;
     return files.exists(file) && !files.isDirectory(file) ? assetPath(image) : undefined;
@@ -456,6 +474,8 @@ export function checkFiles(
           problems,
           resolveImage,
           dataFiles,
+          textFiles,
+          textsUsed,
           terms,
           images,
           models,
@@ -533,6 +553,17 @@ export function checkFiles(
       problems.file(
         `src/data/${id}.yaml`,
         `never used; no timeline, generated exercise or component prop names { data: ${id} }. Use it, or remove it (explainer-unused-data)`,
+      );
+    }
+  }
+
+  // a text file that nothing names is dead, as a data file is
+  if (complete) {
+    for (const id of textFiles.keys()) {
+      if (textsUsed.has(id)) continue;
+      problems.file(
+        `src/texts/${id}.md`,
+        `never used; no component prop or nojs names { file: ${id} }. Use it, or remove it`,
       );
     }
   }

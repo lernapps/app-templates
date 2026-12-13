@@ -26,6 +26,8 @@ const props = defineProps<{
   seed: number;
   /** Whether the explainer checked the answer the component has now. */
   checked: boolean;
+  /** Where the text comes from and its licence, one line below the text. */
+  credit?: string;
   /** The page's language, which the explainer gives. */
   lang: string;
 }>();
@@ -40,6 +42,7 @@ const task = computed(() => generate(props.seed, props));
     :text="text"
     :task="task.task"
     :category="task.category"
+    :credit="credit"
     :checked="checked"
     :lang="lang"
     @answer="(answer: MarkAnswer | undefined) => emit('answer', answer)"

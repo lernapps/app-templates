@@ -260,8 +260,18 @@ the fable "La Cigale et la Fourmi" to read, mark and annotate, and marking exerc
   `name` (for a screen reader), `numberEvery` (a line number at every n-th line, 5 by default), `texts`.
 - The text is a prop: one text line for each line of the edition, a blank line between stanzas or paragraphs. The line
   numbers count those lines, so "Z. 12" is the same on every screen; a long line wraps on a narrow screen with a hanging
-  indent and keeps its number. For a poem the lines are the verses. Without JavaScript the page shows the text. In a
-  `vue-component` block, give the text as a block scalar, and the same text as `nojs`.
+  indent and keeps its number. For a poem the lines are the verses. Without JavaScript the page shows the text.
+  Short texts stand in the block as a block scalar, with the same text as `nojs`. A longer text, or one that several
+  blocks use, is a text file: see below.
+- A text file `src/texts/<name>.md` has front matter, then the text. The front matter is YAML between two lines of
+  `---`: `source` and `licence` (as SPDX writes it, or `gemeinfrei`; with the author when the licence asks for one) are
+  required, `title`, `author` and `year` optional. A block names it where a text goes, as `text: { file: <name> }`.
+  The component shows the credit as one line below the text when the block gives it as `credit: { file: <name>, as: credit }`
+  (in each language of the app, from the front matter), and `nojs: { file: <name> }` is the text with its line breaks
+  for readers without JavaScript. `as: markdown` gives that in any text prop, `as: text` is the default. The build
+  fails for a file that does not exist, one with an incomplete front matter, and one no block names. The page of the
+  example, [`la-cigale`](examples/franzoesisch/src/bonjour/la-cigale.yaml), reads its fable from
+  [`texts/la-cigale.md`](examples/franzoesisch/src/texts/la-cigale.md) in the reader and in the exercises.
 - The learner selects words with the mouse, a finger or the keyboard (arrow keys, Shift to extend) and marks them with a
   category. A mark snaps to whole words, shows its category by colour, underline and a short label, and may carry a note
   of at most 300 characters. A list of the marks with their lines, and a button that copies them as text for a
@@ -326,7 +336,7 @@ only provides the content and the exercises.
 
 ## What the app supplies
 
-- The content as YAML in `src/`: `app.yaml`, a folder per chapter with `chapter.yaml` and its pages, `data/` and
+- The content as YAML in `src/`: `app.yaml`, a folder per chapter with `chapter.yaml` and its pages, `data/`, `texts/` and
   `images/` (format 2; see the `lernapps-explainer` skill references). Vue components in
   `src/components/` where no block fits.
 - Its place on the catalog's learning map (format 2): the app's strand, and the competencies each page practises. A
