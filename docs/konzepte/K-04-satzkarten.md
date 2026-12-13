@@ -3,7 +3,7 @@
 Ein Satz liegt als Kartenfolge da: Jede Karte ist ein Satzglied, das gebeugte Verb ist ein fester Pfosten, und das
 Kind schiebt, benennt, ersetzt und trennt Karten, bis es den Bau des Satzes sieht.
 
-Zuerst gebaut in: `lernapps/deutsch-saetze-bauen` (E02, #1478), in Arbeit.
+Zuerst gebaut in: `lernapps/deutsch-saetze-bauen` (E02, #1478), Branch `work`: `SatzKarten.vue`, Verteiler `SatzKarten.ts`, Kern `SatzKartenKern.ts`, Modi `SatzKartenUmstellen.ts`, `SatzKartenSchneiden.ts` (weitere folgen). Größe gzip 2,1 + 8,5 kB samt Satzbaukasten.
 
 Die Karten bleiben ein Modell für alle Klassen. Was bei der Umstellprobe zusammenbleibt, ist eine Karte. Der Pfosten
 steht im Aussagesatz an zweiter Stelle, in der Entscheidungsfrage und in der Aufforderung an erster Stelle, im
@@ -159,6 +159,11 @@ baut ihn nach dieser Beschreibung. Ändert sich das Konzept, ändert man diese B
   `generate`, nicht als Prop, weil ein YAML-Block keinen gebauten Satz übergeben kann.
 - **Prop `einheit: wort | karte`** (Standard `karte`): In `umstellen` mit `wort` wählt das Kind einzelne Wörter und holt
   sie nach vorn; so entdeckt es die Satzglieder selbst. `check` bleibt der Kern-`check`.
+- **Mehrdeutige Formen meiden:** Modi, die Karten bewegen, meiden Sätze, in denen Subjekt und Akkusativobjekt gleich
+  aussehen oder Genitivattribut und Dativobjekt mit „der/einer“ verwechselbar sind, und doppelte Nomen. Filter
+  `genDatMehrdeutig` und `nomAkkMehrdeutig` in `SatzKartenKern.ts` (E02). Gilt auch für E04, E17, E18.
+- **Kein Verschmelzen nach „richtig“:** Die Komponente ruft `check` nicht auf und kennt das Ergebnis nicht. Die Idee
+  „richtig → Wörter verschmelzen zu einer Karte“ entfällt.
 - **Dateien in E02:** `SatzKarten.vue`, Verteiler `SatzKarten.ts`, je Modus ein Modul `SatzKarten<Modus>.ts`.
 
 ## Offene Punkte

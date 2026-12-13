@@ -176,6 +176,12 @@ Die Kerntypen hat E01 vorgeschlagen und der Orchestrator bestätigt:
   Adverbiale als Nominalgruppe im Akkusativ („jeden Morgen“) und als Adjektiv („laut“), Präpositionalattribut,
   `Karte.stellungen` gefüllt. Das Perfekt kommt nicht in den Kern, sondern aus `SatzbaukastenZeitformen.ts` (E03).
 
+## Bekannte Fehler und Regeln aus der Arbeit (2026-12-13)
+
+- Nomen eines Genitivattributs standen nicht in `benutzt`; derselbe Nomen konnte zweimal vorkommen („der Eule … der
+  Eule“). E02 filtert es in seiner Kopie; E01 behebt es im Kern.
+- Nach „während“, „wegen“, „trotz“ nur Singular (sonst „während der Sommer“).
+
 ## Offene Punkte
 
 1. **Neue Felder ändern die Typen.** Erlaubte Stellungen (E02), Zeitangabe mit Platz (E03), Feld je Karte (E17),
