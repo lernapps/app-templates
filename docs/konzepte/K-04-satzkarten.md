@@ -155,6 +155,11 @@ baut ihn nach dieser Beschreibung. Ändert sich das Konzept, ändert man diese B
   benutzt, Pfosten an der Stelle der Satzart oder des Teilsatzes, keine Karte zerrissen, übrige Reihenfolge aus
   `Karte.stellungen`.
 - **`umstellen` mit Nebensatz:** Der Nebensatz ist eine Karte des Hauptsatzes. Der Kern-`check` bleibt.
+- **Props:** `modus`, `rollen`, `plaene` (ids der Baupläne), Daten-Props (wie K-15) und `texte`. Der `Satz` kommt aus
+  `generate`, nicht als Prop, weil ein YAML-Block keinen gebauten Satz übergeben kann.
+- **Prop `einheit: wort | karte`** (Standard `karte`): In `umstellen` mit `wort` wählt das Kind einzelne Wörter und holt
+  sie nach vorn; so entdeckt es die Satzglieder selbst. `check` bleibt der Kern-`check`.
+- **Dateien in E02:** `SatzKarten.vue`, Verteiler `SatzKarten.ts`, je Modus ein Modul `SatzKarten<Modus>.ts`.
 
 ## Offene Punkte
 
