@@ -3,7 +3,7 @@
 Ein TypeScript-Modul ohne Oberfläche: Aus kuratierten Wortlisten mit grammatischen Merkmalen und aus Bauplänen setzt
 es beliebig viele grammatisch richtige Sätze zusammen und kennt dabei jede Lösung, weil es den Satz selbst gebaut hat.
 
-Zuerst gebaut in: `lernapps/deutsch-wortarten` (E01, #1477), Branch `work`: `Satzbaukasten.ts` mit Hilfen; Data-Props `nomen`, `verben`, `adjektive`, `adverbien`, `praepositionen`, `konjunktionen`, `bauplaene`, `texte`, dazu `plaene` (ids der Baupläne). Ergänzt von E01: Merkmal `besitzer`, `extra.ohneFach` (für „am“ in „am gelbsten“, „als“ im Vergleich), Valenz `ort` (Pflichtangabe wo/wohin bei legen, stellen, wohnen, liegen, stehen, gehen). Größe gzip: gemeinsamer Teil 6,8 kB.
+Zuerst gebaut in: `lernapps/deutsch-wortarten` (E01, #1477), Branch `work`: `Satzbaukasten.ts` mit Hilfen; Data-Props `nomen`, `verben`, `adjektive`, `adverbien`, `praepositionen`, `konjunktionen`, `bauplaene`, `texte`, dazu `plaene` (ids der Baupläne). Ergänzt von E01: Merkmal `besitzer`, `extra.ohneFach` (für „am“ in „am gelbsten“, „als“ im Vergleich), Valenz `ort` (Pflichtangabe wo/wohin bei legen, stellen, wohnen, liegen, stehen, gehen). Adverbart `kommentar` (Kommentaradverb nach VGGF, zum Beispiel „leider“). Größe gzip: gemeinsamer Teil 6,8 kB.
 
 Es weiß, welches Wort welche Wortart hat, welches Satzglied welche Rolle, welches Verb welche Zeitform, wo ein Zeichen
 stehen muss. Es rät nie aus einem fertigen Satz. Die meisten Sätze sind alltagsnah. Ab und zu ist zur Auflockerung
