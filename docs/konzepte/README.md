@@ -26,6 +26,14 @@ hier, an einer Stelle.
 6. **Ausnahme: Komponenten der Plattform.** K-16 (annotierter Text) liegt in `@lernapps/app-templates` selbst und wird
    nie kopiert. Die App wickelt die Komponente in eine dünne eigene Komponente.
 
+## Dateien und Daten
+
+- In `src/components/` stehen nur `<Name>.vue`, `<Name>.ts` und `<Name>.test.ts`, in PascalCase.
+- **Daten ohne Logik** (Steckbriefe, Geschichten, Schreibformen, Streitfragen, Wortlisten) stehen in
+  `src/data/<name>.yaml` und gehen als Props in die Komponente. Wo eine Beschreibung ein Datenmodul `<Name>.ts` nennt,
+  ist das gleichwertig mit einer YAML-Datei. Ein Modul mit Logik (zum Beispiel der Satzbaukasten) bleibt `.ts`.
+- **Texte für Kinder kommen über Props,** auch die Meldungen von `reason` als Vorlagen mit Platzhaltern.
+
 ## Konzepte
 
 | Kennung | Konzept | Beschreibung | Mockup |
