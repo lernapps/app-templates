@@ -164,6 +164,10 @@ baut ihn nach dieser Beschreibung. Ändert sich das Konzept, ändert man diese B
   `genDatMehrdeutig` und `nomAkkMehrdeutig` in `SatzKartenKern.ts` (E02). Gilt auch für E04, E17, E18.
 - **Kein Verschmelzen nach „richtig“:** Die Komponente ruft `check` nicht auf und kennt das Ergebnis nicht. Die Idee
   „richtig → Wörter verschmelzen zu einer Karte“ entfällt.
+- **Weitere Modi in E02** (Commit `b66f820`): `SatzKartenErsetzen.ts` (Prop `ersatz: pronomen | fragewort`),
+  `SatzKartenWeglassen.ts`, `SatzKartenErweitern.ts`, `SatzKartenSatzart.ts` (Props `variante: erkennen | umbauen`,
+  `arten`). „umbauen“ ist eine Wahl unter drei Fassungen (richtig / nur Satzzeichen geändert / Pfosten oder Befehlsform
+  falsch), kein Verschieben.
 - **Dateien in E02:** `SatzKarten.vue`, Verteiler `SatzKarten.ts`, je Modus ein Modul `SatzKarten<Modus>.ts`.
 
 ## Offene Punkte

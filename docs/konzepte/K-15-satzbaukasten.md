@@ -176,9 +176,17 @@ Die Kerntypen hat E01 vorgeschlagen und der Orchestrator bestätigt:
   jede Form in `richtig` (Groß-/Kleinschreibung und Leerzeichen zählen nicht). Neue Fehlerarten kommen als eigene
   `quelle` in `generate` (bisher `zeitform`); `check`, `reason` und Vue bleiben. **Offen:** Für Fehler der
   Großschreibung (E06, E18) braucht `check` einen Schalter, der Groß- und Kleinschreibung zählt. E04 und E18 kopieren.
+- **Satzarten** (statt Verberst-Zweig im Kern): `SatzbaukastenSatzarten.ts` mit `inSatzart(satz, art, seed, lex)` baut
+  aus einem fertigen Aussagesatz eine `entscheidungsfrage`, `ergaenzungsfrage` (Fragewort vorn, `extra.gefragt`,
+  `extra.fragewort`) oder `aufforderung` (Befehlsform vorn); Lücke am Ende `muss: "?"` bzw. `"!"`, `satz.extra.satzart`.
+  Neues Feld `imperativ` (du-Form) in `verben.yaml`. Achtung: Die Vue-Prop `verben` muss `imperativ?: string`
+  deklarieren, sonst schneidet der Build das Feld ab. Zuerst gebaut in `lernapps/deutsch-saetze-bauen` (E02), Commit
+  `b66f820` auf `work`.
+- **Offen: Valenz Pflicht oder weglassbar.** `valenz` unterscheidet nicht, ob ein Objekt Pflicht ist (finden, holen,
+  reparieren, legen, stellen) oder weglassbar (lesen, malen, essen, kochen, waschen, putzen, suchen, singen). Für die
+  Weglassprobe wichtig. E02 nimmt dafür nur Verben mit echter Pflichtergänzung.
 - **Kern-Erweiterungen aus E02** (`lernapps/deutsch-saetze-bauen`, in Arbeit; gelten als Kern, spätere Apps nehmen
-  diese Fassung): Verberststellung (`verbstellung: erst`) für Entscheidungsfrage und Aufforderung, Imperativ,
-  Fragewörter (Ergänzungsfrage), Nebensatz vorn (`verbunden` mit Reihenfolge), trennbare Verben (Prädikatsrest am Ende),
+  diese Fassung): Nebensatz vorn (`verbunden` mit Reihenfolge), trennbare Verben (Prädikatsrest am Ende),
   Adverbiale als Nominalgruppe im Akkusativ („jeden Morgen“) und als Adjektiv („laut“), Präpositionalattribut,
   `Karte.stellungen` gefüllt. Das Perfekt kommt nicht in den Kern, sondern aus `SatzbaukastenZeitformen.ts` (E03).
 
