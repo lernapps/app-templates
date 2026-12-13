@@ -16,6 +16,13 @@
       "competencies": [
         "essen-und-lebensmittel"
       ]
+    },
+    {
+      "path": "bonjour/la-cigale/",
+      "title": "La Cigale et la Fourmi",
+      "competencies": [
+        "textbesprechung"
+      ]
     }
   ]
 }
