@@ -93,6 +93,14 @@
       "types": "./runtime/explainer/components/spreadsheet-formula.ts",
       "default": "./dist/explainer-spreadsheet-formula.mjs"
     },
+    "./explainer/components/annotated-text": {
+      "types": "./runtime/explainer/components/annotated-text.ts",
+      "default": "./dist/explainer-annotated-text.mjs"
+    },
+    "./explainer/components/annotated-text-logic": {
+      "types": "./runtime/explainer/components/annotated-text-logic.ts",
+      "default": "./dist/explainer-annotated-text-logic.mjs"
+    },
     "./explainer/model-3d": {
       "types": "./runtime/explainer/model/client.ts",
       "default": "./dist/explainer-model-3d.mjs"

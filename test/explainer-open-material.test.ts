@@ -1,6 +1,6 @@
 // The material of an open task: content that helps to solve the task (a figure, a table, …), shown between the task
 // and the answer as a question shows its material; checked like a question's; named on the tutor page.
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, test } from "vite-plus/test";
@@ -99,16 +99,21 @@ describe("the material of an open task", () => {
 
 describe("the material of a language task", () => {
   test("it stands in the same container as a question's and an open task's material", async () => {
-    const root = mkdtempSync(join(tmpdir(), "explainer-language-material-"));
+    // inside test/, so that the example's components import the runtime by its package name from this repository
+    const root = mkdtempSync(join(import.meta.dirname, ".explainer-app-"));
     cpSync(join(import.meta.dirname, "../explainer/examples/franzoesisch/src"), join(root, "src"), { recursive: true });
     writeFileSync(
       join(root, "index.html"),
       `<!doctype html>\n<html lang="de">\n  <head>\n    <meta charset="utf-8" />\n    <script type="module" src="/src/main.ts"></script>\n  </head>\n  <body>\n    <!-- explainer -->\n  </body>\n</html>\n`,
     );
     writeFileSync(join(root, "src/main.ts"), `document.documentElement.dataset["js"] = "on";\n`);
-    await build({ root, base: "./", logLevel: "silent", configFile: false, plugins: [explainer()] });
-    const html = readFileSync(join(root, "dist/bonjour/a-table/index.html"), "utf8");
-    const task = html.split('id="tisch-beschriften"')[1]?.split('class="explainer-exercise-data"')[0] ?? "";
-    expect(task).toContain('<div class="question-material">');
+    try {
+      await build({ root, base: "./", logLevel: "silent", configFile: false, plugins: [explainer()] });
+      const html = readFileSync(join(root, "dist/bonjour/a-table/index.html"), "utf8");
+      const task = html.split('id="tisch-beschriften"')[1]?.split('class="explainer-exercise-data"')[0] ?? "";
+      expect(task).toContain('<div class="question-material">');
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   }, 60_000);
 });
