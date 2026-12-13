@@ -3,7 +3,7 @@
 Eine Karte hält die Merkmale einer Gattung als Fragen fest; Kinder legen Textstellen darauf und grenzen die Gattung von
 ihrer Nachbarin ab.
 
-Zuerst gebaut in: `lernapps/deutsch-maerchen-fabeln-sagen` (E15, #1490), Branch `work`: `src/components/Steckbrief.vue/.ts/.test.ts` (Modi `stelle-merkmal`, `merkmal-gattung`), `SteckbriefAnzeige.vue`, Hilfsmodul `Zufall.ts`, Daten `src/data/steckbriefe.yaml` und `src/data/steckbrief-karten.yaml`. Mockup:
+Zuerst gebaut in: `lernapps/deutsch-maerchen-fabeln-sagen` (E15, #1490), Branch `work`: `src/components/Steckbrief.vue/.ts/.test.ts` (Modi `stelle-merkmal`, `merkmal-gattung`), `SteckbriefAnzeige.vue`, Hilfsmodul `Zufall.ts`, Daten `src/data/steckbriefe.yaml` und `src/data/steckbrief-karten.yaml`. Erweiterung aus E15: Karte mit optionalem Feld `art: stelle | merkmal`; `stelle-merkmal` nimmt nur Textstellen, `merkmal-gattung` nur Karten mit `unterschied`. Mockup:
 [mockups/K-06-steckbrief.html](mockups/K-06-steckbrief.html).
 
 ## Wer es nutzt

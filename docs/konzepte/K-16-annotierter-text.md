@@ -104,6 +104,13 @@ Die Komponente baut niemand nach; sie kommt mit der Plattform. Wer die Hüllen z
 im Dateikopf. Fehlt der Plattform etwas, ändert man nicht die Kopie, sondern meldet es an `lernapps/app-templates`.
 Ändert sich die Nutzung, ändert man diese Beschreibung.
 
+## Hinweis für Kopien der Hüllen (2026-12-13, aus E15)
+
+Die Hüllen `TextReader.vue` und `MarkingExercise.vue` aus `explainer/examples/franzoesisch` bestehen in einer App die
+Typprüfung nicht (`vue-tsc`, `exactOptionalPropertyTypes`): `credit?: string` und `numberEvery?: number` werden als
+`string | undefined` an `AnnotatedText` gereicht. Abhilfe in der App: `credit` als Pflicht-Prop, `numberEvery ?? 5`.
+Gemeldet als Fund an app-templates.
+
 ## Offene Punkte
 
 1. **E12 `TextMarker`.** E12 plant eine eigene Komponente: Schlüsselwörter als Pflicht und erlaubt, Grenzen von
