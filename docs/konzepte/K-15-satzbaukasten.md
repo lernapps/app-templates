@@ -170,8 +170,11 @@ Die Kerntypen hat E01 vorgeschlagen und der Orchestrator bestätigt:
 - **Fehlertexte:** eigene Komponente `Fehlertext` (Wort antippen, richtige Form schreiben; was falsch ist, kommt aus der
   Aufgabe), Logik `fehlertext(...)` im Modul von E03. Zuerst gebaut in `lernapps/deutsch-zeitformen`, in Arbeit.
   Löst den offenen Punkt zu Fehlertexten. E04 und E18 kopieren sie.
-- **Offen: Nebensatz vorn.** Der Kern stellt den Nebensatz immer hinter den Hauptsatz. Wer den vorangestellten
-  Nebensatz zuerst braucht (vermutlich E04), baut ihn im Kern und meldet es.
+- **Kern-Erweiterungen aus E02** (`lernapps/deutsch-saetze-bauen`, in Arbeit; gelten als Kern, spätere Apps nehmen
+  diese Fassung): Verberststellung (`verbstellung: erst`) für Entscheidungsfrage und Aufforderung, Imperativ,
+  Fragewörter (Ergänzungsfrage), Nebensatz vorn (`verbunden` mit Reihenfolge), trennbare Verben (Prädikatsrest am Ende),
+  Adverbiale als Nominalgruppe im Akkusativ („jeden Morgen“) und als Adjektiv („laut“), Präpositionalattribut,
+  `Karte.stellungen` gefüllt. Das Perfekt kommt nicht in den Kern, sondern aus `SatzbaukastenZeitformen.ts` (E03).
 
 ## Offene Punkte
 

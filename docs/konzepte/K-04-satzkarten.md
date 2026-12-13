@@ -145,7 +145,21 @@ Kartenarten, neue Rollen. Sie bauen nicht um: Props `satz`, `modus`, `rollen`, d
 Pfeiltasten) und die sechs Kernmodi bleiben. Wer einen Modus ergänzt, den es noch nicht gibt (`zeichen`, `felder`),
 baut ihn nach dieser Beschreibung. Ändert sich das Konzept, ändert man diese Beschreibung.
 
+## Entschieden (2026-12-13, mit E02)
+
+- **Modus `satzart`:** Aufgabe ist ein Satz als Karten, Antwort die Satzart (aussage, entscheidungsfrage,
+  ergaenzungsfrage, aufforderung) oder in Kap. 5 die Verbindung (einfach, satzreihe, satzgefuege). `reason` zeigt den
+  Pfosten. Variante „umbauen“: Die Zielsatzart ist gegeben, das Kind stellt den Pfosten um; bei der Aufforderung wählt
+  es die Befehlsform aus Angeboten.
+- **Modus `bauen`:** lose Karten (auch Konjunktion, Relativsatz) in eine Reihenfolge bringen. `check`: alle Karten
+  benutzt, Pfosten an der Stelle der Satzart oder des Teilsatzes, keine Karte zerrissen, übrige Reihenfolge aus
+  `Karte.stellungen`.
+- **`umstellen` mit Nebensatz:** Der Nebensatz ist eine Karte des Hauptsatzes. Der Kern-`check` bleibt.
+
 ## Offene Punkte
+
+- **Rollen Prädikativ und Präpositionalobjekt** fehlen. E02 meidet beides (keine Kopulasätze, keine
+  Präpositionalobjekte). Wer sie braucht, ergänzt die Rolle und meldet es.
 
 1. **Kein Modus für die Satzart.** E02 Kapitel 1 lässt die Satzart am Pfosten erkennen und einen Satz in eine andere
    Satzart umbauen; E02 Kapitel 5 sortiert Satzreihe und Satzgefüge. Der Kern hat dafür keinen Modus. Vorschlag:
