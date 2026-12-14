@@ -202,7 +202,7 @@ Die Kerntypen hat E01 vorgeschlagen und der Orchestrator bestätigt:
   `bauplaene.yaml` ab Abschnitt „E04“. Fehlertext dort mit Quelle `zeichen` (eine „Form“ ist Wort samt Zeichen,
   „Äpfel,“).
 - **Bekannter Fehler in `SatzbaukastenSatzarten.ts`:** Ergänzungsfrage mit „Wer …?“ behielt das Verb im Plural („Wer
-  tragen die Eier?“). Gemeldet an E02.
+  tragen die Eier?“). Behoben in E02, Commit `0cba94f`, mit Test (`SatzbaukastenSatzarten.test.ts`).
 - **Offen: Valenz Pflicht oder weglassbar.** `valenz` unterscheidet nicht, ob ein Objekt Pflicht ist (finden, holen,
   reparieren, legen, stellen) oder weglassbar (lesen, malen, essen, kochen, waschen, putzen, suchen, singen). Für die
   Weglassprobe wichtig. E02 nimmt dafür nur Verben mit echter Pflichtergänzung.
