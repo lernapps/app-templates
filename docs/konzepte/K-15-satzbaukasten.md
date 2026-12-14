@@ -199,7 +199,7 @@ Die Kerntypen hat E01 vorgeschlagen und der Orchestrator bestätigt:
   Numerus bei gleichen Formen („Lehrer“), aber/obwohl bei kurzen Teilsätzen, Artikelprobe an nominalisierbaren Verben.
 
 - Nomen eines Genitivattributs standen nicht in `benutzt`; derselbe Nomen konnte zweimal vorkommen („der Eule … der
-  Eule“). E02 filtert es in seiner Kopie; E01 behebt es im Kern.
+  Eule“). Behoben im Kern von E01, Commit `ba3b727` (auch: nach Genitivpräpositionen nur Singular), mit Test.
 - Nach „während“, „wegen“, „trotz“ nur Singular (sonst „während der Sommer“).
 
 ## Offene Punkte
