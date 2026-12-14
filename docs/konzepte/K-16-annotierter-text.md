@@ -104,6 +104,11 @@ Die Komponente baut niemand nach; sie kommt mit der Plattform. Wer die Hüllen z
 im Dateikopf. Fehlt der Plattform etwas, ändert man nicht die Kopie, sondern meldet es an `lernapps/app-templates`.
 Ändert sich die Nutzung, ändert man diese Beschreibung.
 
+## Auftrag einer Markierübung (Rückmeldung des Menschen, 2026-12-14)
+
+Der Auftrag nennt nur das Merkmal, nach dem das Kind sucht („Zauberei“, „eine sich steigernde Aufzählung“, „Aktion und
+Reaktion“), nie den Inhalt der Stelle. Sonst findet das Kind sie durch Wortvergleich statt durch Lesen.
+
 ## Hinweis für Kopien der Hüllen (2026-12-13, aus E15)
 
 Die Hüllen `TextReader.vue` und `MarkingExercise.vue` aus `explainer/examples/franzoesisch` bestehen in einer App die
