@@ -42,6 +42,11 @@ hier, an einer Stelle.
 - **Zurücksetzen nur beim neuen Seed.** Eine Komponente setzt die Eingabe des Kindes nur zurück, wenn sich `seed`
   ändert: `watch(() => props.seed, …)`, nie `watch(task, …)`. `task` wird bei jedem neuen Prop-Objekt neu berechnet,
   auch beim „Prüfen“, und löscht sonst die Antwort. `generate` liest kein `checked`. (Gefunden in E04, 2026-12-14.)
+- **Erst das Modell, dann die Karten** (Rückmeldung des Menschen, 2026-12-14). Wo Kinder Karten auf ein Modell legen
+  (Steckbrief, Figurenkarte, Treppe, Kurve, Fahrplan, Regal, Strahl), steht das Modell oben und die Karten darunter. Bei
+  der Handlungstreppe kommt die Lehre zuletzt.
+- **Geschichten stehen auf der Seite.** Fragen zu einer Geschichte bringen ihren Text mit (Zitat-Block mit Quelle) oder
+  beziehen sich auf einen Text auf derselben Seite.
 - **Die Aufgabe trägt ihre Lösung.** `check(task, answer)` bekommt keine Props. Was `check` zum Urteilen braucht (zum
   Beispiel `richtig` je Karte), legt `generate` in die Aufgabe.
 - **Texte für Kinder kommen über Props,** auch die Meldungen von `reason` als Vorlagen mit Platzhaltern.
