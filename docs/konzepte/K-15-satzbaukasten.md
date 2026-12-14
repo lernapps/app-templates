@@ -182,11 +182,16 @@ Die Kerntypen hat E01 vorgeschlagen und der Orchestrator bestätigt:
   Neues Feld `imperativ` (du-Form) in `verben.yaml`. Achtung: Die Vue-Prop `verben` muss `imperativ?: string`
   deklarieren, sonst schneidet der Build das Feld ab. Zuerst gebaut in `lernapps/deutsch-saetze-bauen` (E02), Commit
   `b66f820` auf `work`.
+- **Nebensatz vorn, Mitte, hinten:** `SatzbaukastenNebensatz.ts` mit Test; `nebensatzStellung(satz, "vorn" | "mitte" |
+  "hinten")` stellt ein Satzgefüge aus `baue` um, indiziert neu, setzt Kommas vor und hinter dem Nebensatz (`muss: ","`);
+  „mitte“ gibt `undefined`, wenn hinter dem Pfosten keine Karte steht; `extra.nebensatz`; Relativsätze ausgenommen.
+  `SatzbaukastenSatzarten.ts` exportiert außerdem `zusammen` und `teileVon`. Zuerst gebaut in
+  `lernapps/deutsch-saetze-bauen` (E02), Commit `1a8d5b0`.
 - **Offen: Valenz Pflicht oder weglassbar.** `valenz` unterscheidet nicht, ob ein Objekt Pflicht ist (finden, holen,
   reparieren, legen, stellen) oder weglassbar (lesen, malen, essen, kochen, waschen, putzen, suchen, singen). Für die
   Weglassprobe wichtig. E02 nimmt dafür nur Verben mit echter Pflichtergänzung.
 - **Kern-Erweiterungen aus E02** (`lernapps/deutsch-saetze-bauen`, in Arbeit; gelten als Kern, spätere Apps nehmen
-  diese Fassung): Nebensatz vorn (`verbunden` mit Reihenfolge), trennbare Verben (Prädikatsrest am Ende),
+  diese Fassung): trennbare Verben (Prädikatsrest am Ende),
   Adverbiale als Nominalgruppe im Akkusativ („jeden Morgen“) und als Adjektiv („laut“), Präpositionalattribut,
   `Karte.stellungen` gefüllt. Das Perfekt kommt nicht in den Kern, sondern aus `SatzbaukastenZeitformen.ts` (E03).
 
