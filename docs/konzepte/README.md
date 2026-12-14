@@ -39,6 +39,9 @@ hier, an einer Stelle.
   „➜“.
 - **`reason` verrät die Lösung nicht** (Regel `quiz-feedback-explains`). Es nennt Probe, Signal oder Frage und was an
   der Wahl nicht passt. Die Lösung zeigt „Lösung zeigen“ (`solution`).
+- **Zurücksetzen nur beim neuen Seed.** Eine Komponente setzt die Eingabe des Kindes nur zurück, wenn sich `seed`
+  ändert: `watch(() => props.seed, …)`, nie `watch(task, …)`. `task` wird bei jedem neuen Prop-Objekt neu berechnet,
+  auch beim „Prüfen“, und löscht sonst die Antwort. `generate` liest kein `checked`. (Gefunden in E04, 2026-12-14.)
 - **Die Aufgabe trägt ihre Lösung.** `check(task, answer)` bekommt keine Props. Was `check` zum Urteilen braucht (zum
   Beispiel `richtig` je Karte), legt `generate` in die Aufgabe.
 - **Texte für Kinder kommen über Props,** auch die Meldungen von `reason` als Vorlagen mit Platzhaltern.
