@@ -168,6 +168,11 @@ baut ihn nach dieser Beschreibung. Ändert sich das Konzept, ändert man diese B
   `SatzKartenWeglassen.ts`, `SatzKartenErweitern.ts`, `SatzKartenSatzart.ts` (Props `variante: erkennen | umbauen`,
   `arten`). „umbauen“ ist eine Wahl unter drei Fassungen (richtig / nur Satzzeichen geändert / Pfosten oder Befehlsform
   falsch), kein Verschieben.
+- **Stand E02 (`e3cbb63`), alle Modi:** umstellen (`einheit`, `nebensatz: karte`), schneiden, ersetzen, weglassen,
+  erweitern, satzart (erkennen, umbauen, verbindung), rolle (mehrteilig, angabe), pfosten, bauen, attribut (markieren,
+  ergaenzen, relativpronomen). Zusätzliche Props: `ersatz`, `variante`, `arten`, `mehrteilig`, `angabe`, `nebensatz`,
+  `praep`. Filter im Kern: `nomAkkMehrdeutig`, `nomAkkIrgendwo`, `genDatMehrdeutig`. `zeichen` (E04) und `felder` (E17)
+  lässt der Verteiler zu.
 - **Dateien in E02:** `SatzKarten.vue`, Verteiler `SatzKarten.ts`, je Modus ein Modul `SatzKarten<Modus>.ts`.
 
 ## Offene Punkte

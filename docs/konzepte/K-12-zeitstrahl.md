@@ -134,6 +134,9 @@ bleiben. Ändert sich das Konzept, ändert man diese Beschreibung.
 - **`reason` ohne Lösung:** `reason` sagt, worauf das Kind achten soll (Zeitangabe, Verbform, Hilfsverb) und was an
   seiner Wahl nicht passt, aber nicht den richtigen Platz. Den zeigt „Lösung zeigen“ (Regel `quiz-feedback-explains`).
 
+- **Erweiterungen aus E03 (Stand `617a9c2`):** Prop `streng` (es zählt nur die geübte Zeitform), `textsorte`,
+  `gefuege` mit Sicht des Nebensatzes (nach „als“ gilt auch Plusquamperfekt), `vermutung`.
+
 ## Offene Punkte
 
 1. **Feste Stufen gegen freie Zeit (E30).** Der Kern hat fünf feste Plätze. E30 braucht Zeitpunkte und Dauern vieler

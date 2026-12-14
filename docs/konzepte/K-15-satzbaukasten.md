@@ -187,6 +187,16 @@ Die Kerntypen hat E01 vorgeschlagen und der Orchestrator bestätigt:
   „mitte“ gibt `undefined`, wenn hinter dem Pfosten keine Karte steht; `extra.nebensatz`; Relativsätze ausgenommen.
   `SatzbaukastenSatzarten.ts` exportiert außerdem `zusammen` und `teileVon`. Zuerst gebaut in
   `lernapps/deutsch-saetze-bauen` (E02), Commit `1a8d5b0`.
+- **Weitere Module aus E02** (`lernapps/deutsch-saetze-bauen`, Stand `e3cbb63`; alle bauen den Satz über
+  `zusammen`/`teileVon` neu, der Kern bleibt): `SatzbaukastenTrennbar.ts` (`mitPartikel`, Feld `partikel` in
+  `verben.yaml` für 12 trennbare Verben), `SatzbaukastenAngaben.ts` (`mitAngabe` zeit-akk und art),
+  `SatzbaukastenAttribute.ts` (`attributeVon`, `mitPraepAttribut`). Neue Verben `bedürfen`, `gedenken` (valenz
+  `[gen]`), Nomen `wasser`, `licht`, `schutz`. Baupläne siehe `bauplaene.yaml` von E02 (Abschnitt E02).
+- **Achtung beim Kopieren der Daten:** Der Build kürzt Datensätze auf die Felder, die die Vue-Prop deklariert. Jedes
+  neue Feld (`imperativ`, `partikel`, …) muss in der Prop der Komponente stehen, sonst fehlt es still.
+- **Zeitformen ausgebaut** (E03, Stand `617a9c2`): `inZeitform` für alle Zeitformen, `gefuege`, `fehlertext` mit
+  `fest`, Präteritum-Varianten, Baupläne `zeit-akk`, `zeit-ohne`, `zeit-bewegung`, `zeit-zustand`, `zeit-dauer`,
+  `zeit-erzaehlen`.
 - **Offen: Valenz Pflicht oder weglassbar.** `valenz` unterscheidet nicht, ob ein Objekt Pflicht ist (finden, holen,
   reparieren, legen, stellen) oder weglassbar (lesen, malen, essen, kochen, waschen, putzen, suchen, singen). Für die
   Weglassprobe wichtig. E02 nimmt dafür nur Verben mit echter Pflichtergänzung.
