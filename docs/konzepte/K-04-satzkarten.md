@@ -171,7 +171,7 @@ baut ihn nach dieser Beschreibung. Ändert sich das Konzept, ändert man diese B
 - **Stand E02 (`e3cbb63`), alle Modi:** umstellen (`einheit`, `nebensatz: karte`), schneiden, ersetzen, weglassen,
   erweitern, satzart (erkennen, umbauen, verbindung), rolle (mehrteilig, angabe), pfosten, bauen, attribut (markieren,
   ergaenzen, relativpronomen). Zusätzliche Props: `ersatz`, `variante`, `arten`, `mehrteilig`, `angabe`, `nebensatz`,
-  `praep`. Filter im Kern: `nomAkkMehrdeutig`, `nomAkkIrgendwo`, `genDatMehrdeutig`. `zeichen` (E04) und `felder` (E17)
+  `praep`, `runde` (verschiebt den Seed, damit zwei Blöcke mit denselben Bauplänen nicht dieselben Sätze zeigen). Filter im Kern: `nomAkkMehrdeutig`, `nomAkkIrgendwo`, `genDatMehrdeutig`. `zeichen` (E04) und `felder` (E17)
   lässt der Verteiler zu.
 - **Dateien in E02:** `SatzKarten.vue`, Verteiler `SatzKarten.ts`, je Modus ein Modul `SatzKarten<Modus>.ts`.
 
