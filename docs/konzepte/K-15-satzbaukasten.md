@@ -197,6 +197,12 @@ Die Kerntypen hat E01 vorgeschlagen und der Orchestrator bestätigt:
 - **Zeitformen ausgebaut** (E03, Stand `617a9c2`): `inZeitform` für alle Zeitformen, `gefuege`, `fehlertext` mit
   `fest`, Präteritum-Varianten, Baupläne `zeit-akk`, `zeit-ohne`, `zeit-bewegung`, `zeit-zustand`, `zeit-dauer`,
   `zeit-erzaehlen`.
+- **Zeichen** (E04, `lernapps/deutsch-satzzeichen`, `bba543e`): `SatzbaukastenZeichen.ts` mit den Arten reihe,
+  sondern, rede, ende, text, teilsaetze; Bauplan-Feld `extra.zeichen`; Redeverben in `redeverben.yaml`; Baupläne in
+  `bauplaene.yaml` ab Abschnitt „E04“. Fehlertext dort mit Quelle `zeichen` (eine „Form“ ist Wort samt Zeichen,
+  „Äpfel,“).
+- **Bekannter Fehler in `SatzbaukastenSatzarten.ts`:** Ergänzungsfrage mit „Wer …?“ behielt das Verb im Plural („Wer
+  tragen die Eier?“). Gemeldet an E02.
 - **Offen: Valenz Pflicht oder weglassbar.** `valenz` unterscheidet nicht, ob ein Objekt Pflicht ist (finden, holen,
   reparieren, legen, stellen) oder weglassbar (lesen, malen, essen, kochen, waschen, putzen, suchen, singen). Für die
   Weglassprobe wichtig. E02 nimmt dafür nur Verben mit echter Pflichtergänzung.

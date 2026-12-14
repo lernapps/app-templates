@@ -2,7 +2,7 @@
 
 Eine Liste aus Ja-Nein-Fragen wächst von Kapitel zu Kapitel um eine Frage und bleibt am Ende als Werkzeug; als Übung prüft das Kind etwas mit Mängeln und zeigt je Frage Urteil und Stelle.
 
-Zuerst gebaut in: noch keine App.
+Zuerst gebaut in: `lernapps/deutsch-satzzeichen` (E04, #1476), Commit `bba543e`: `Checkliste.vue/.ts` (Modus `pruefen`; Antwort `{frageId: {urteil, stelle}}`), `ChecklisteAnzeige.vue` als eigene Anzeige, Daten `checkfragen.yaml` und `checkmaengel.yaml`, Hilfe `textMitMaengeln` (auch für Fehlertexte).
 
 Jede Frage ist so gebaut, dass man sie mit „ja“ oder „nein“ beantworten und die Stelle zeigen kann.
 

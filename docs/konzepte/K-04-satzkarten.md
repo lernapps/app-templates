@@ -173,6 +173,9 @@ baut ihn nach dieser Beschreibung. Ändert sich das Konzept, ändert man diese B
   ergaenzen, relativpronomen). Zusätzliche Props: `ersatz`, `variante`, `arten`, `mehrteilig`, `angabe`, `nebensatz`,
   `praep`, `runde` (verschiebt den Seed, damit zwei Blöcke mit denselben Bauplänen nicht dieselben Sätze zeigen). Filter im Kern: `nomAkkMehrdeutig`, `nomAkkIrgendwo`, `genDatMehrdeutig`. `zeichen` (E04) und `felder` (E17)
   lässt der Verteiler zu.
+- **Modus `zeichen`** (zuerst gebaut in `lernapps/deutsch-satzzeichen`, E04, Commit `bba543e`): `SatzKartenZeichen.ts`
+  mit Lücken-UI in `SatzKarten.vue`, Props `zeichen`, `redeverben`. Antwort: je Lücke eine Zeichenfolge (auch „:„“,
+  „“,“). Lücke `nach: -1` vor der ersten Karte bei wörtlicher Rede. `mistakes`/`about` um vier Fehler ergänzt.
 - **Dateien in E02:** `SatzKarten.vue`, Verteiler `SatzKarten.ts`, je Modus ein Modul `SatzKarten<Modus>.ts`.
 
 ## Offene Punkte
