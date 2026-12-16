@@ -1,7 +1,7 @@
 // The vue-component block, at build time only: each case breaks the history fixture (test/fixtures/explainer-history,
 // with its component AssignLabels) in one way, and its build fails with exactly one problem line, which names the file
 // and the place in it; and the property test of an exercise component's logic module.
-import { copyFileSync, cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, test } from "vite-plus/test";
@@ -9,6 +9,7 @@ import { build } from "vite-plus";
 import { describedProblems, exampleProblems, propertyProblems } from "../runtime/explainer/components/exercise.ts";
 import { explainer } from "../runtime/explainer/plugin.ts";
 import { withData } from "../runtime/explainer/components/props.ts";
+import { readComponents } from "../runtime/explainer/components/read.ts";
 import type { ComponentInfo } from "../runtime/explainer/content.ts";
 
 const FIXTURE = join(import.meta.dirname, "fixtures/explainer-history");
@@ -672,4 +673,32 @@ describe("a list prop given as { data: <name> }", () => {
     withDates(root, "name: unknown; land: unknown", "{ data: orte }");
     expect(await problems(root)).toEqual([]);
   }, 30_000);
+});
+
+describe("prop types written as a type alias, an interface or an import", () => {
+  test("are read as the types they name", () => {
+    const root = mkdtempSync(join(tmpdir(), "explainer-types-"));
+    mkdirSync(join(root, "src/components"), { recursive: true });
+    const write = (name: string, text: string) => writeFileSync(join(root, "src/components", name), text);
+    write("Types.ts", 'export type Level = "easy" | "hard";\n');
+    write(
+      "Zone.vue",
+      `<script setup lang="ts">
+import type { Level } from "./Types.ts";
+type ZoneId = "a" | "b";
+interface Item { id: ZoneId; n: number }
+defineProps<{ zone: ZoneId; items: Item[]; level: Level[]; lang: string }>();
+</script>
+<template><div /></template>
+`,
+    );
+    write("Zone.test.ts", 'import { test } from "vite-plus/test";\ntest("x", () => {});\n');
+    const { components, problems } = readComponents(root);
+    rmSync(root, { recursive: true, force: true });
+    expect(problems.filter((problem) => problem.includes("props-valid"))).toEqual([]);
+    const props = components.get("Zone")?.props;
+    expect(props?.["zone"]?.type).toEqual({ kind: "literal", values: ["a", "b"] });
+    expect(props?.["items"]?.type.kind).toBe("array");
+    expect(props?.["level"]?.type).toEqual({ kind: "array", of: { kind: "literal", values: ["easy", "hard"] } });
+  });
 });

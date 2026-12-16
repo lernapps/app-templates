@@ -68,9 +68,10 @@ squares.
   `css`, `sql` …) holds source code: the same in every language, without the check for HTML and Markdown, at most
   10 000 characters. The component shows it as text, for example `{{ source }}` in a `<pre><code>`; `v-html` stays
   forbidden.
-- Write the prop types out in `defineProps<{ … }>()`: literal types such as `"a" | "b"`, arrays and object types of
-  them. A local type alias (`type ZoneId = "a" | "b"`) and a type imported from another file are refused, so a type
-  that several components share stands in each of them.
+- Prop types may be inline, a local type alias or interface, or a type alias or object type imported from a file of
+  `src/components/` (`import type { Level } from "./Types.ts"`; the file's name is in PascalCase, with its extension). Types
+  that several components share stand in one file. A type must still reduce to string, number, boolean, literal types,
+  and arrays and object types of them; generic types are refused.
 - A list prop given as `{ data: <name> }` gets the records of `src/data/<name>.yaml`, cut to the fields its item type
   declares. A field of the file that the type lacks does not arrive; the build warns which one.
 - The build also checks the component's code: no network, no `eval` or `innerHTML`, browser globals only after it
