@@ -38,8 +38,8 @@ defineProps<{
     :name="name"
     :text="text"
     :categories="categories"
-    :number-every="numberEvery"
-    :credit="credit"
+    :number-every="numberEvery ?? 5"
+    :credit="credit ?? ''"
     :lang="lang"
   />
 </template>

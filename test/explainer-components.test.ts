@@ -623,6 +623,7 @@ describe("a list prop given as { data: <name> }", () => {
     expect(withData({ events: { data: "ereignisse" } }, component, files)).toEqual({
       props: { events: [{ title: "Ballhausschwur" }, { title: "Bastille" }] },
       problems: [],
+      dropped: ["ereignisse.date"],
     });
   });
 
@@ -650,12 +651,13 @@ describe("a list prop given as { data: <name> }", () => {
     expect(withData({ events: { data: "ereignisse" } }, nested, rich)).toEqual({
       props: { events: [{ title: "Eins", uses: ["a", "b"] }] },
       problems: [],
+      dropped: ["ereignisse.date"],
     });
   });
 
   test("leaves a list written out in the block as it is", () => {
     const props = { events: [{ title: "Eins" }] };
-    expect(withData(props, component, files)).toEqual({ props, problems: [] });
+    expect(withData(props, component, files)).toEqual({ props, problems: [], dropped: [] });
   });
 
   test("builds, for a data file whose records have the declared fields", async () => {

@@ -42,7 +42,7 @@ const task = computed(() => generate(props.seed, props));
     :text="text"
     :task="task.task"
     :category="task.category"
-    :credit="credit"
+    :credit="credit ?? ''"
     :checked="checked"
     :lang="lang"
     @answer="(answer: MarkAnswer | undefined) => emit('answer', answer)"

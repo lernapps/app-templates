@@ -228,8 +228,9 @@ async function hydrate(
       // "Richtig!" and the solution hold only for the answer judged: they go once the learner changes it (the
       // component does not lock, as a question does once its solution shows). A wrong answer's feedback stays, as in
       // the questions: its reason helps to correct it, with "Lösung zeigen" again.
-      const wrong = feedback?.classList.contains("question-wrong") === true;
-      if (feedback?.classList.contains("question-right")) {
+      // No answer at all (the component was reset): nothing is left to correct, so the wrong one's reason goes too.
+      const wrong = value !== undefined && feedback?.classList.contains("question-wrong") === true;
+      if (feedback && !wrong && feedback.classList.length > 1) {
         feedback.className = "question-feedback";
         feedback.textContent = "";
       }
