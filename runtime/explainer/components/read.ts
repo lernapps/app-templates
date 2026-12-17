@@ -174,7 +174,8 @@ function propTypes(
       const declaration = statement.type === "ExportNamedDeclaration" ? statement.declaration : statement;
       if (declaration?.type === "TSTypeAliasDeclaration" && !declaration.typeParameters) {
         types[declaration.id.name] = declaration.typeAnnotation;
-        if (statement.type === "ExportNamedDeclaration" && declaration.id.name === name) found = declaration.typeAnnotation;
+        if (statement.type === "ExportNamedDeclaration" && declaration.id.name === name)
+          found = declaration.typeAnnotation;
       } else if (declaration?.type === "TSInterfaceDeclaration") types[declaration.id.name] = declaration;
       if (statement.type === "ImportDeclaration") {
         for (const specifier of statement.specifiers) {
@@ -188,7 +189,9 @@ function propTypes(
         }
       }
     }
-    return found === undefined ? undefined : { type: found, scope: { types, source: code, offset: 0, filename: file, imports } };
+    return found === undefined
+      ? undefined
+      : { type: found, scope: { types, source: code, offset: 0, filename: file, imports } };
   };
   const unsupported = new Error("unsupported");
   const convert = (node: Node, scope: Scoped["_ownerScope"]): PropType => {
