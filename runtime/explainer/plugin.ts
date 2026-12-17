@@ -51,6 +51,7 @@ import { allBlocks, contentPages, routes } from "./routes.ts";
 import { anchorsOf, linkProblems, tutorPageOf } from "./tutor.ts";
 import { assessments, stepHint } from "./assessment.ts";
 import { wideTableHint } from "./wide-tables.ts";
+import { orderingHint } from "../shared/questions/ordering-hint.ts";
 import { creditHint } from "./media.ts";
 import { SCOPE_PAGE, scopeDocument, scopeFiles } from "./scope.ts";
 import { assessmentTutorDocument, assessmentTutorMarkdown, assessmentTutorOf } from "./assessment-page.ts";
@@ -340,8 +341,21 @@ export function explainer(): Plugin[] {
         if (command === "build") modelChunk = this.emitFile({ type: "chunk", id: MODEL_MODULE, name: "model-3d" });
       }
       // a table wider than a phone, and the credit of an image that the media overview cannot show in full: hints
-      // (lernapps/apps#417)
-      for (const hint of [wideTableHint(content), creditHint(content)]) if (hint !== undefined) this.info(hint);
+      // (lernapps/apps#417),
+      // and an ordering whose items show what the learner orders by, e.g. a year (lernapps/apps#546)
+      const orderings = contentPages(content).flatMap((page) =>
+        [...allBlocks(page.blocks)].flatMap((block) =>
+          block.type === "ordering"
+            ? [{ place: block.id === undefined ? page.file : `${page.file} (${block.id})`, items: block.items }]
+            : [],
+        ),
+      );
+      for (const hint of [
+        wideTableHint(content),
+        creditHint(content),
+        orderingHint("explainer", orderings, content.app.languages),
+      ])
+        if (hint !== undefined) this.info(hint);
       // a field of a data file that a component's prop type does not declare: cut without a word until now
       for (const use of content.components) {
         if (use.dropped === undefined) continue;
