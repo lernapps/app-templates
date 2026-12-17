@@ -61,7 +61,7 @@ Ein Issue, ein Repo, eine Session. Diese Runde baut **alle Kapitel der Stufen 5-
 - Eigene Komponenten gibt es nur vier, alle **nur zur Anzeige**: G-01 bis G-04. Verbindlich sind ihre Beschreibungen
   im Branch `konzepte/geschichte` von lernapps/app-templates (`docs/konzepte/G-0x-….md`, Mockups daneben).
 - **Wer eine zuerst braucht, baut sie** nach der Beschreibung und meldet dem Orchestrator Repo, Pfad und Commit.
-  Alle anderen **kopieren** sie aus dem Branch `work` dieses Repos, mit Herkunft im Dateikopf. Ist sie noch nicht
+  Alle anderen **kopieren** sie aus `docs/konzepte/komponenten/` in diesem Branch (Kopie des Orchestrators; maßgeblich bleibt das bauende Repo), mit Herkunft im Dateikopf. Ist sie noch nicht
   da, baue zuerst die übrigen Seiten und frag beim Orchestrator nach.
 - Alles andere mit den Blöcken der Plattform: `single-choice`, `multiple-choice`, `true-false`, `number`,
   `ordering`, `matching`; Material `text`, `figure`, `labelled-figure`, `table`, `quote`, `code`. Eine Übung kann

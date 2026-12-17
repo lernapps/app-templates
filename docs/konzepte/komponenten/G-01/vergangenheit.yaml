@@ -1,0 +1,160 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: Vergangenheit, Gegenwart und Zukunft
+  en: Past, present and future
+description:
+  de: Vergangenheit, Gegenwart und Zukunft unterscheiden und einen Lebensstrahl anlegen.
+  en: Tell past, present and future apart and make a timeline of a life.
+competencies: [was-ist-geschichte]
+blocks:
+  - type: section
+    id: einstieg
+    title:
+      de: Mias Lebensstrahl
+      en: Mia's life timeline
+    blocks:
+      - type: text
+        text:
+          de: |
+            **Leitfrage: Wie kann ich ordnen, wann etwas war?**
+
+            Mia ist eine erfundene Schülerin. Sie wurde 2015 geboren. Im Jahr 2021 kam sie in die Schule. Der Strahl zeigt ihre Jahre von 2015 bis heute. Jedes Kästchen ist ein Jahr.
+          en: |
+            **Key question: How can I put things in order of when they happened?**
+
+            Mia is an invented pupil. She was born in 2015. In 2021 she started school. The line shows her years from 2015 until today. Each box is one year.
+      - type: vue-component
+        component: ZeitstrahlAnzeige
+        props:
+          massstab: leben
+          abschnitt: { von: 2015, bis: 2026, name: { de: Mias Leben, en: Mia's life } }
+          ereignisse:
+            - { name: { de: Mia wird geboren, en: Mia is born }, jahr: 2015 }
+            - { name: { de: Mia kommt in die Schule, en: Mia starts school }, jahr: 2021 }
+          texte:
+            massstab: { de: "Maßstab: mein Leben", en: "Scale: my life" }
+            kaestchen: { de: "Ein Kästchen ist ein Jahr.", en: "One box is one year." }
+            satz:
+              de: "Zeitstrahl von Mias Leben, von 2015 bis 2026. Eingetragen sind ihre Geburt 2015 und ihr Schulanfang 2021."
+              en: "Timeline of Mia's life from 2015 to 2026. Marked are her birth in 2015 and her first school day in 2021."
+            ur: { de: "Ur­ge­schich­te", en: "Pre­his­tory" }
+            antike: { de: "Antike", en: "Ancient times" }
+            mittelalter: { de: "Mittel­alter", en: "Middle Ages" }
+            neuzeit: { de: "Neuzeit", en: "Modern times" }
+            schrift: { de: "ca. 3000 v. Chr.", en: "about 3000 BC" }
+            christi: { de: "Christi Geburt", en: "Birth of Christ" }
+            heute: { de: "heute", en: "today" }
+            vChr: { de: "v. Chr.", en: "BC" }
+            ereignisse: { de: "Eingetragen:", en: "Marked:" }
+            davor: { de: "Davor schon eingetragen:", en: "Already marked before:" }
+        nojs:
+          de: "Zeitstrahl von Mias Leben mit zwölf Kästchen, ein Kästchen für jedes Jahr von 2015 bis 2026. Eingetragen sind: 2015 Mia wird geboren, 2021 Mia kommt in die Schule."
+          en: "Timeline of Mia's life with twelve boxes, one box for each year from 2015 to 2026. Marked: 2015 Mia is born, 2021 Mia starts school."
+  - type: section
+    id: erklaerung
+    title:
+      de: Drei Zeiten und der Zeitstrahl
+      en: Three times and the timeline
+    blocks:
+      - type: text
+        text:
+          de: |
+            Alles, was schon geschehen ist, gehört zur **Vergangenheit**. Das kann vor einer Sekunde sein oder vor tausend Jahren. Was gerade passiert, ist die **Gegenwart**. Was noch kommt, ist die **Zukunft**.
+
+            Mias Schulanfang ist heute Vergangenheit. Dass sie in zehn Jahren groß ist, liegt in der Zukunft.
+          en: |
+            Everything that has already happened belongs to the **past**. That can be a second ago or a thousand years ago. What is happening right now is the **present**. What is still to come is the **future**.
+
+            Mia's first school day is in the past today. That she will be grown up in ten years lies in the future.
+      - type: definition
+        term: { de: Vergangenheit, en: Past }
+        explanation:
+          de: Alles, was schon geschehen ist.
+          en: Everything that has already happened.
+      - type: definition
+        term: { de: Gegenwart, en: Present }
+        explanation:
+          de: Der Augenblick, in dem etwas gerade geschieht.
+          en: The moment in which something is happening right now.
+      - type: definition
+        term: { de: Zukunft, en: Future }
+        explanation:
+          de: Alles, was noch kommt.
+          en: Everything that is still to come.
+      - type: single-choice
+        id: vergangenheit-zeiten
+        text:
+          de: "Welcher Satz handelt von der Vergangenheit?"
+          en: "Which sentence is about the past?"
+        options:
+          - text: { de: "Mia hat gestern Geburtstag gefeiert.", en: "Mia celebrated her birthday yesterday." }
+            correct: true
+            info:
+              {
+                de: "Gestern ist schon geschehen. Das ist Vergangenheit, auch wenn es nur einen Tag her ist.",
+                en: "Yesterday has already happened. That is the past, even if it was only one day ago.",
+              }
+          - text: { de: "Mia macht gerade ihre Hausaufgaben.", en: "Mia is doing her homework right now." }
+            correct: false
+            info:
+              {
+                de: "Das geschieht in diesem Augenblick. Das ist Gegenwart.",
+                en: "That is happening at this moment. That is the present.",
+              }
+          - text: { de: "Mia wird nächstes Jahr in den Urlaub fahren.", en: "Mia will go on holiday next year." }
+            correct: false
+            info:
+              {
+                de: "Das ist noch nicht geschehen. Das ist Zukunft.",
+                en: "That has not happened yet. That is the future.",
+              }
+        explanation:
+          de: Vergangenheit ist alles, was schon geschehen ist, gleich wie lange es her ist.
+          en: The past is everything that has already happened, no matter how long ago.
+      - type: text
+        text:
+          de: |
+            Das Fach **Geschichte** beschäftigt sich mit der Vergangenheit. Es fragt: Was ist damals geschehen? Warum? Und was hat das mit uns heute zu tun? Auf dem **Zeitstrahl** steht links das Frühere und rechts das Spätere. Ganz rechts ist heute.
+          en: |
+            The subject **history** is about the past. It asks: What happened back then? Why? And what has it to do with us today? On a **timeline** the earlier things stand on the left and the later things on the right. Today is at the far right.
+      - type: definition
+        term: { de: Geschichte, en: History }
+        explanation:
+          de: Das Fach, das herausfindet und erzählt, was in der Vergangenheit geschehen ist. Mit Geschichte meint man auch die Vergangenheit selbst.
+          en: The subject that finds out and tells what happened in the past. People also use the word for the past itself.
+      - type: definition
+        term: { de: Zeitstrahl, en: Timeline }
+        explanation:
+          de: Ein Strahl, auf dem Ereignisse in der Reihenfolge stehen, in der sie geschehen sind. Links ist früher, rechts später.
+          en: A line on which events stand in the order in which they happened. Earlier is on the left, later on the right.
+  - type: section
+    id: uebung
+    title:
+      de: Üben
+      en: Practise
+    blocks:
+      - type: ordering
+        id: vergangenheit-reihenfolge
+        text:
+          de: Mia ist 2015 geboren. Bringe diese Ereignisse aus ihrem Leben in die richtige Reihenfolge, das Früheste zuerst.
+          en: Mia was born in 2015. Put these events from her life in the right order, the earliest first.
+        items:
+          - { de: Mia wird geboren, en: Mia is born }
+          - { de: Mia lernt laufen, en: Mia learns to walk }
+          - { de: Mia kommt in die Schule, en: Mia starts school }
+          - {
+              de: Mia fährt zum ersten Mal allein mit dem Rad zur Schule,
+              en: Mia cycles to school on her own for the first time,
+            }
+        explanation:
+          de: Auf dem Zeitstrahl steht das Frühere links. Zuerst wird ein Kind geboren (2015), dann lernt es laufen (etwa 2016), dann kommt die Schule (2021). Allein mit dem Rad fährt Mia erst danach.
+          en: On a timeline the earlier things are on the left. First a child is born (2015), then it learns to walk (about 2016), then school starts (2021). Mia cycles on her own only after that.
+      - type: true-false
+        id: vergangenheit-geschichte
+        text:
+          de: "Geschichte beschäftigt sich nur mit Dingen, die schon viele hundert Jahre her sind."
+          en: "History is only about things that happened many hundreds of years ago."
+        answer: false
+        explanation:
+          de: Falsch. Vergangenheit beginnt schon vor einer Sekunde. Auch Mias Schulanfang 2021 gehört zur Geschichte. Meist erforscht das Fach aber längere Zeiträume.
+          en: False. The past begins a second ago. Mia's first school day in 2021 is also history. But the subject mostly studies longer stretches of time.
