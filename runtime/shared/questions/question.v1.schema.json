@@ -255,7 +255,7 @@
     },
     "ordering": {
       "type": "object",
-      "description": "The learner puts the items in order, e.g. by height. Write them in the right order: the page shows them mixed. The background goes into the explanation.",
+      "description": "The learner puts the items in order, e.g. by height. Write them in the right order: the page shows them mixed. The background goes into the explanation. An item must not show what the learner orders by: else the learner sorts numbers instead of using knowledge. Ordered by time, an item has no year; by height, no height; by rank, no rank. Wrong: „Karl wird Kaiser (800)“. Right: „Karl wird Kaiser“. Where the years help to understand, write them into the explanation, not into the items.",
       "required": ["items"],
       "properties": {
         "items": {
