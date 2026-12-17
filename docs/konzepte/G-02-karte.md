@@ -1,0 +1,44 @@
+# G-02 Karte im Wandel (`KarteAnzeige`)
+
+Eine Grundkarte mit Gebieten und **Ständen** (Zeitpunkten). Das Kind schaltet zwischen den Ständen um; was neu
+dazukommt, bekommt einen dicken Rand. Die Komponente zeigt nur.
+
+Zuerst gebaut in: noch keine App (baut `lernapps/geschichte-griechenland`, #503, Grundkarte Mittelmeer).
+
+## Wer es nutzt
+
+Mittelmeer: #503, #506, #508. Europa: #507, #511, #513, #515, #519. Deutschland: #517. Welt: #512, #518.
+Wer eine neue Grundkarte zuerst braucht, legt sie an und meldet sie dem Orchestrator.
+
+## Aussehen
+
+Mockup: [mockups/G-02-karte.html](mockups/G-02-karte.html) (Geometrie dort nur Platzhalter).
+
+- Grundkarte: Küsten und Länder vereinfacht aus Natural Earth (gemeinfrei), als SVG-Pfade in `src/data/`.
+  Historische Gebiete selbst gezeichnet auf dieser Grundkarte, nach frei lizenzierten Karten (Wikimedia Commons)
+  und Fachliteratur, Nachweis im Bild. Keine Schulatlanten abzeichnen.
+- Gebiete einer Herrschaft: Farbe **und** Muster, Name in der Karte. Neu seit dem Stand davor: dicker Rand.
+- Stände als Knopfgruppe über der Karte (Radiogruppe, Pfeiltasten). Der gewählte Stand steht auch als Satz unter der
+  Karte („133 v. Chr.: dazu Hispanien, Gallien, Griechenland, Afrika“).
+- Legende unter der Karte, Text nie nur in Farbe.
+- 360 px: Karte skaliert, Namen bleiben ≥ 12 px, sonst Kürzel mit Liste darunter.
+
+## Props
+
+| Prop | Typ | Bedeutung |
+|---|---|---|
+| `grundkarte` | Daten (Pfade, viewBox) | aus `src/data/karte-<name>.yaml` |
+| `gebiete` | `{ id, name, pfad, label: {x,y} }[]` | Gebiete |
+| `staende` | `{ id, name, gebiete: string[], satz }[]` | Stände in zeitlicher Folge |
+| `start` | string | zuerst gezeigter Stand |
+| `texte` | Objekt | Legende, Namen, Sätze je Sprache |
+
+## Üben mit Blöcken
+
+- `labelled-figure` als Material (Buchstaben A–E auf den Gebieten) mit `single-choice`.
+- `multiple-choice`: „Welche Gebiete kamen dazu?“ mit zwei Ständen als `figure` im Material.
+
+## Offene Punkte
+
+- Größe der Grundkarten (Ziel < 30 kB je Karte), Ort in `src/data/` statt im Budget der Komponente. Beim ersten Bau
+  messen und melden.

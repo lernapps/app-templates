@@ -8,8 +8,7 @@ Die Geschichte-Explainer (Überblick [lernapps/apps#546](https://github.com/lern
 Zeitstrahl, Karten, Schaubilder, Kurven. Eine App kann keinen Code aus einer anderen App laden.
 Deshalb braucht jede gemeinsame Komponente eine Beschreibung, nach der jede App es gleich baut. Diese Beschreibungen stehen hier.
 
-**Stand: Entwurf.** Die Mockups liegen zur Abstimmung vor. Die Beschreibungen `G-xx-….md` folgen, wenn die Mockups
-bestätigt sind.
+**Stand: verbindlich (2026-12-17, vom Menschen bestätigt).** Die gemeinsamen Regeln des Epics stehen in [`epic/regeln.md`](epic/regeln.md).
 
 ## Regeln
 
@@ -37,12 +36,12 @@ in app-templates: Auftrag an eine eigene Session, 2026-12-17.)
 
 ## Komponenten
 
-| Kennung | Komponente | baut zuerst | nutzen | Mockup |
-|---|---|---|---|---|
-| G-01 | `ZeitstrahlAnzeige` | #497 | alle | [Mockup](mockups/G-01-zeitstrahl.html) |
-| G-02 | `KarteAnzeige` | #503 | #506–#508, #511–#513, #515, #517–#519, #522, #524, #525, #527 | [Mockup](mockups/G-02-karte.html) |
-| G-03 | `SchaubildAnzeige` | #503 | #506, #514, #515, #517, #520, #521, #524 | [Mockup](mockups/G-03-schaubild.html) |
-| G-04 | `VerlaufskurveAnzeige` | #515 | #520, #525 | [Mockup](mockups/G-04-verlaufskurve.html) |
+| Kennung | Komponente | Beschreibung | baut zuerst | nutzen | Mockup |
+|---|---|---|---|---|---|
+| G-01 | `ZeitstrahlAnzeige` | [G-01-zeitstrahl.md](G-01-zeitstrahl.md) | #497 | alle | [Mockup](mockups/G-01-zeitstrahl.html) |
+| G-02 | `KarteAnzeige` | [G-02-karte.md](G-02-karte.md) | #503 | #506–#508, #511–#513, #515, #517–#519, #522, #524, #525, #527 | [Mockup](mockups/G-02-karte.html) |
+| G-03 | `SchaubildAnzeige` | [G-03-schaubild.md](G-03-schaubild.md) | #503 | #506, #514, #515, #517, #520, #521, #524 | [Mockup](mockups/G-03-schaubild.html) |
+| G-04 | `VerlaufskurveAnzeige` | [G-04-verlaufskurve.md](G-04-verlaufskurve.md) | #515 | #520, #525 | [Mockup](mockups/G-04-verlaufskurve.html) |
 
 ## Konventionen ohne eigene Komponente
 
