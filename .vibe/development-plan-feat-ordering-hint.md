@@ -53,7 +53,9 @@ ihn sicher sehen, und, wenn billig, ein Hinweis des Builds.
 
 ## Commit
 ### Tasks
-- [ ] *To be added when this phase becomes active*
+- [x] Commit, Push, PR lernapps/app-templates#298 (nicht mergen)
+- [x] Meldung an den Orchestrator Geschichte
+- [ ] Vor dem Merge: Commits squashen (Mensch oder Orchestrator)
 
 ### Completed
 *None yet*
