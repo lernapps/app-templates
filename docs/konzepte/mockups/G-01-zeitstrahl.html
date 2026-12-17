@@ -92,21 +92,5 @@
 </div>
 </main>
 <script src="mockup.js"></script>
-<script>
-  const liste = document.getElementById('folge');
-  const nummern = () => [...liste.children].forEach((li, i) => li.querySelector('.nr').textContent = (i + 1) + '.');
-  nummern();
-  liste.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return; const li = b.closest('li');
-    if (b.textContent === '↑' && li.previousElementSibling) liste.insertBefore(li, li.previousElementSibling);
-    if (b.textContent === '↓' && li.nextElementSibling) liste.insertBefore(li.nextElementSibling, li);
-    nummern(); b.focus();
-    document.getElementById('ansage').textContent = 'Neue Reihenfolge: ' + [...liste.querySelectorAll('.text')].map(t => t.textContent).join(' – ');
-  });
-  const p = document.querySelector('[data-folge]');
-  p.addEventListener('click', e => { e.stopImmediatePropagation();
-    const u = p.closest('.uebung'); const ok = [...liste.children].map(li => li.dataset.id).join(',') === p.dataset.folge;
-    const r = u.querySelector('.rueck'); r.hidden = false; r.className = 'rueck ' + (ok ? 'richtig' : 'falsch'); r.textContent = ok ? u.dataset.ok : u.dataset.no; }, true);
-</script>
 </body>
 </html>
