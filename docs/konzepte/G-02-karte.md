@@ -5,7 +5,9 @@ dazukommt, bekommt einen dicken Rand. Die Komponente zeigt nur.
 
 Zuerst gebaut in: `lernapps/geschichte-griechenland` (#503), Branch `work`, Commit fd1543a: `src/components/KarteAnzeige.vue/.ts/.test.ts`; Grundkarte Mittelmeer `src/data/mittelmeer-grundkarte.yaml` (Natural Earth 1:50m, 11° W–72° O, 24–56° N, 17 kB gzip), `mittelmeer-gebiete.yaml`, `mittelmeer-orte.yaml`; Beispiel `src/viele-staedte/polis.yaml`. Kopiervorlage: `komponenten/G-02/`.
 
-Erweiterungen aus #503 (gehören zum Kern): Prop `orte` (Punkte mit Namen, je Stand), `ausschnitt` je Stand in Längen- und Breitengrad (Zoom), `muster` 1–6 je Gebiet, Gebiete auf Land beschnitten, unter 600 px Kürzel statt Namen; Daten per `{ data: … }`. Wer eine neue Grundkarte (Europa, Deutschland, Welt) anlegt, nimmt dasselbe Datenformat.
+Erweiterungen aus #503 (gehören zum Kern): Prop `orte` (Punkte mit Namen, je Stand), `ausschnitt` je Stand in Längen- und Breitengrad (Zoom), `muster` 1–6 je Gebiet, Gebiete auf Land beschnitten, unter 600 px Kürzel statt Namen; Daten per `{ data: … }`. Wer eine neue Grundkarte (Deutschland, Welt) anlegt, nimmt dasselbe Datenformat.
+
+Grundkarte Europa: `lernapps/geschichte-frankenreich` (#507), Commit 41bbcaf, `src/data/europa-grundkarte.yaml` (11° W–40° O, 35–60° N, viewBox 0 0 1000 725, x = (Länge + 11) · 19,6, y = (60 − Breite) · 29,0; Detail für 2° W–20° O, 42–56° N; 20 kB gzip). Kopiervorlage: `komponenten/G-02/europa-grundkarte.yaml`.
 
 ## Wer es nutzt
 
