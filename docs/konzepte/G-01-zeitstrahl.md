@@ -3,7 +3,7 @@
 Ein waagrechter Strahl mit den Epochen als farbigen und gemusterten Abschnitten. Er zeigt, wo der Explainer liegt und
 was davor kam. Er zeigt nur; geübt wird mit den Blöcken der Plattform.
 
-Zuerst gebaut in: noch keine App (baut `lernapps/geschichte-zeit-und-quellen`, #497).
+Zuerst gebaut in: `lernapps/geschichte-zeit-und-quellen` (#497), Branch `work`, Commit 1c37655: `src/components/ZeitstrahlAnzeige.vue/.ts/.test.ts`, Beispiel `src/zeit/vergangenheit.yaml`. Props wie unten; `texte` je `{de,en}`, Epochennamen mit weichen Trennstrichen, Jahre v. Chr. negativ.
 
 ## Wer es nutzt
 
