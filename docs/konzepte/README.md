@@ -5,8 +5,8 @@
 > Vorbild: Branch `konzepte/deutsch`.
 
 Die Geschichte-Explainer (Überblick [lernapps/apps#546](https://github.com/lernapps/apps/issues/546)) teilen Werkzeuge:
-Zeitstrahl, Quellenkärtchen, Karten, Schaubilder, Stimmen. Eine App kann keinen Code aus einer anderen App laden.
-Deshalb braucht jedes Werkzeug eine Beschreibung, nach der jede App es gleich baut. Diese Beschreibungen stehen hier.
+Zeitstrahl, Karten, Schaubilder, Kurven. Eine App kann keinen Code aus einer anderen App laden.
+Deshalb braucht jede gemeinsame Komponente eine Beschreibung, nach der jede App es gleich baut. Diese Beschreibungen stehen hier.
 
 **Stand: Entwurf.** Die Mockups liegen zur Abstimmung vor. Die Beschreibungen `G-xx-….md` folgen, wenn die Mockups
 bestätigt sind.
@@ -24,31 +24,45 @@ bestätigt sind.
 Dazu gelten die Regeln zu Dateien, Anzeige-Komponenten, Auswahl ohne „✓“, `reason` ohne Lösung und Zurücksetzen beim
 neuen Seed aus `konzepte/deutsch` (`docs/konzepte/README.md`, Abschnitt „Dateien und Daten“) unverändert.
 
-## Für alle Werkzeuge des Fachs
+## Grundsatz: Komponente nur für eine besondere Darbietung
 
-- **Epochenfarben** mit Farbe und Muster, gleich in Zeitstrahl, Karte und Kärtchen: Urgeschichte braun (Punkte),
-  Antike blau (senkrechte Linien), Mittelalter grün (schräge Linien), Neuzeit orange (flach). Werte in
-  `mockups/mockup.css`.
-- **Quelle und Darstellung sehen verschieden aus:** Quelle gelb mit durchgezogenem Rand, Darstellung grau gestrichelt.
-- **Erfunden oder echt:** Jede Figur trägt eine Marke. Erfundene Figuren stützen sich auf Quellen; echte Menschen
-  sprechen nur mit Worten aus Quellen.
-- **Jedes Bild hat seinen Inhalt auch als Text** (Liste der Pfeile, Stände der Karte, Punkte der Kurve).
+Eine eigene Komponente gibt es nur, wo die Plattform die Darbietung nicht kann. Diese Komponenten **zeigen nur**
+(`<Name>Anzeige.vue`, keine Modi, keine eigene Prüfung). Geübt wird immer mit den Blöcken der Plattform:
+`single-choice`, `multiple-choice`, `true-false`, `number`, `ordering`, `matching`. Material einer Übung sind
+`text`, `figure`, `labelled-figure`, `table`, `quote` und `code`.
 
-## Konzepte
+**Reihenfolge (`ordering`):** Die Optionen nennen das Merkmal nicht, nach dem geordnet wird. Kein Jahr in der Option
+(„Gründung Roms“, nicht „Gründung Roms (753 v. Chr.)“). Jahre stehen in Rückmeldung und Lösung. (Hinweis für den Block
+in app-templates: Auftrag an eine eigene Session, 2026-12-17.)
 
-| Kennung | Konzept | baut zuerst | nutzen | Mockup |
+## Komponenten
+
+| Kennung | Komponente | baut zuerst | nutzen | Mockup |
 |---|---|---|---|---|
-| G-01 | Zeitstrahl | #497 | alle | [Mockup](mockups/G-01-zeitstrahl.html) |
-| G-02 | Quellenlupe und Quellenkärtchen | #497 | alle | [Mockup](mockups/G-02-quellenlupe.html) |
-| G-03 | Karte im Wandel | #503 | #506–#508, #511–#513, #515, #517–#519, #522, #524, #525, #527 | [Mockup](mockups/G-03-karte.html) |
-| G-04 | Schaubild: Wer bestimmt? | #503 | #506, #514, #515, #517, #520, #521, #524 | [Mockup](mockups/G-04-schaubild.html) |
-| G-05 | Gesellschaftspyramide | #501 | #510, #515 | [Mockup](mockups/G-05-pyramide.html) |
-| G-06 | Verlaufskurve | #515 | #520, #525 | [Mockup](mockups/G-06-verlaufskurve.html) |
-| G-07 | Stimmen: Wer sieht es wie? | #503 | 16 Explainer | [Mockup](mockups/G-07-stimmen.html) |
-| G-08 | Leitfrage und Urteil | #497 | alle | [Mockup](mockups/G-08-leitfrage.html) |
+| G-01 | `ZeitstrahlAnzeige` | #497 | alle | [Mockup](mockups/G-01-zeitstrahl.html) |
+| G-02 | `KarteAnzeige` | #503 | #506–#508, #511–#513, #515, #517–#519, #522, #524, #525, #527 | [Mockup](mockups/G-02-karte.html) |
+| G-03 | `SchaubildAnzeige` | #503 | #506, #514, #515, #517, #520, #521, #524 | [Mockup](mockups/G-03-schaubild.html) |
+| G-04 | `VerlaufskurveAnzeige` | #515 | #520, #525 | [Mockup](mockups/G-04-verlaufskurve.html) |
 
-**Kein eigenes Konzept:** Vergleichstabellen (#499 Alt- und Jungsteinzeit, #506 Herrschaftsformen, #527 Ost und West)
-nutzen `table` und `matching` der Runtime.
+## Konventionen ohne eigene Komponente
+
+| Was | Block | So sieht es aus |
+|---|---|---|
+| **Quelle (Text)** | `quote` mit `origin` (Autor, Werk, Jahr) und Nachweis | Zitat, darunter Herkunft und Lizenz |
+| **Quelle (Bild, Gegenstand)** | `figure` mit Bildunterschrift und Nachweis | Bild, darunter „Was, wer, wann“ |
+| **Quellenkärtchen** | `table` mit zwei Spalten: Was? Wer? Wann? Für wen? Warum? Überrest oder Tradition? | gleich in allen Explainern, Reihenfolge der Zeilen fest |
+| **Quelle oder Darstellung** | Darstellung als `text` mit „Darstellung:“ und Jahr; Quelle als `quote`/`figure` | Unterschied steht im Text, nicht nur in der Farbe |
+| **Gesellschaftspyramide** (#501, #510, #515) | `labelled-figure` mit gemeinsamer SVG-Vorlage | Stufen von oben (wenige) nach unten (viele), Beschriftung übersetzbar |
+| **Stimmen und Perspektiven** | `text` mit Zeilen „**Name** (Rolle, erfunden): …“, Leerzeile dazwischen; Zuordnen mit `matching` | jede Figur mit Marke „erfunden“ oder „echt“ |
+| **Leitfrage und Urteil** | `text` am Kapitelanfang („Leitfrage: …“) und am Ende; Belege mit `multiple-choice`, Urteilsart mit `single-choice` | dieselbe Frage am Anfang und am Ende |
+| **Vergleichstabelle** (#499, #506, #527) | `table`; Einsortieren mit `matching` | |
+
+## Für alle Darbietungen des Fachs
+
+- **Epochenfarben** mit Farbe und Muster, gleich in Zeitstrahl und Karte: Urgeschichte braun (Punkte), Antike blau
+  (senkrechte Linien), Mittelalter grün (schräge Linien), Neuzeit orange (flach). Werte in `mockups/mockup.css`.
+- **Erfunden oder echt:** Erfundene Figuren stützen sich auf Quellen; echte Menschen sprechen nur mit Worten aus Quellen.
+- **Jedes Bild hat seinen Inhalt auch als Text** (Liste der Pfeile, Stände der Karte, Punkte der Kurve).
 
 ## Mockups ansehen
 

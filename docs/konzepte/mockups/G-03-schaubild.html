@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>G-04 Schaubild – Mockup</title>
+<title>G-03 Schaubild – Mockup</title>
 <link rel="stylesheet" href="mockup.css">
 <style>
   svg.schaubild { width: 100%; height: auto; display: block; }
@@ -29,7 +29,7 @@
 <body>
 <main>
 <div class="blatt">
-  <p class="kennung">Mockup · G-04 · Komponenten <code>Schaubild</code>, <code>SchaubildAnzeige</code> · baut zuerst #503 (Athen), nutzen #506, #514, #515, #517, #520, #521, #524</p>
+  <p class="kennung">Mockup · G-03 · Komponente <code>SchaubildAnzeige</code> (nur Anzeige) · baut zuerst #503 (Athen), nutzen #506, #514, #515, #517, #520, #521, #524</p>
   <h1>Schaubild: Wer bestimmt?</h1>
   <p class="hinweis">Kästen für Ämter, Versammlungen und das Volk, Pfeile mit einem Verb: <i>wählt, ernennt, entlässt, kontrolliert,
     beschließt, löst auf</i>. Die Verben sind eine feste Liste für alle Explainer. Kastenarten haben Farbe <b>und</b> Rand:
@@ -61,64 +61,22 @@
       </ul></details>
   </figure>
 
-  <h2>Modus <code>bauen</code>: Pfeil ergänzen</h2>
-  <section class="uebung" aria-labelledby="u1" data-ok="Richtig. Der Reichspräsident ernennt den Kanzler. Der Reichstag wählt ihn nicht. Das ist eine Schwäche: Der Kanzler hängt vom Präsidenten ab." data-no="Lies Artikel 53: „Der Reichskanzler und auf seinen Vorschlag die Reichsminister werden vom Reichspräsidenten ernannt und entlassen.“ Wer steht dort am Anfang des Pfeils?">
-    <header id="u1">Wer ernennt die Reichsregierung? Wähle den Anfang des Pfeils.</header>
-    <div class="inhalt">
-      <blockquote class="quelle" style="margin:0 0 .5rem">„Der Reichskanzler und auf seinen Vorschlag die Reichsminister werden vom Reichspräsidenten ernannt und entlassen.“
-        <div class="herkunft">Weimarer Reichsverfassung vom 11. August 1919, Artikel 53 (gemeinfrei)</div></blockquote>
-      <div class="wahl" role="radiogroup" aria-label="Anfang des Pfeils" data-richtig="praesident">
-        <button role="radio" aria-checked="false" data-wert="volk">Wahlberechtigte</button>
-        <button role="radio" aria-checked="false" data-wert="reichstag">Reichstag</button>
-        <button role="radio" aria-checked="false" data-wert="praesident">Reichspräsident</button>
-      </div>
-      <p class="mini">Im Schaubild ist der Pfeil gestrichelt mit „?“ eingezeichnet. Nach der Wahl zeichnet die Komponente ihn ein. Verwechslung mit dem Grundgesetz (Bundestag wählt den Kanzler) bekommt eine eigene Rückmeldung.</p>
-    </div>
-    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
-    <div class="rueck" hidden aria-live="polite"></div>
-  </section>
-
-  <h2>Modus <code>streichen</code>: Treppe in die Diktatur (#521)</h2>
-  <section class="uebung" aria-labelledby="u2" data-ok="Richtig. Mit dem Ermächtigungsgesetz konnte die Regierung Gesetze ohne den Reichstag machen. Der Reichstag verlor seine wichtigste Aufgabe." data-no="Frag: Wer hat vor dem 24. März 1933 Gesetze beschlossen, und wer konnte es danach allein? Der Pfeil zwischen diesen beiden verliert seine Bedeutung.">
-    <header id="u2">Ermächtigungsgesetz, 24. März 1933: Welcher Pfeil verliert seine Bedeutung?</header>
-    <div class="inhalt">
-      <div class="wahl" role="radiogroup" aria-label="Pfeile" data-richtig="gesetz">
-        <button role="radio" aria-checked="false" data-wert="wahl">Wahlberechtigte → wählen → Reichstag</button>
-        <button role="radio" aria-checked="false" data-wert="gesetz">Reichstag → beschließt Gesetze</button>
-        <button role="radio" aria-checked="false" data-wert="ernennt">Präsident → ernennt → Regierung</button>
-      </div>
-      <p class="mini">In der Anzeige wird der gewählte Pfeil danach gestrichelt und durchgestrichen (<code>weg</code>), mit Datum. So wächst die Treppe Stufe für Stufe.</p>
-    </div>
-    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
-    <div class="rueck" hidden aria-live="polite"></div>
-  </section>
-
-  <h2>Modus <code>vergleichen</code>: zwei Schaubilder nebeneinander (#524, Gegenwartsbezug)</h2>
-  <section class="uebung" aria-labelledby="u3" data-ok="Richtig. Den Bundespräsidenten wählt die Bundesversammlung, nicht das Volk. Er hat weniger Macht als der Reichspräsident." data-no="Such in beiden Schaubildern den Pfeil, der beim Staatsoberhaupt endet. Wo beginnt er?">
-    <header id="u3">Was ist im Grundgesetz anders? Wer wählt das Staatsoberhaupt?</header>
-    <div class="inhalt">
-      <div class="nebeneinander">
-        <figure><figcaption>Weimar 1919</figcaption><div class="platzhalter" style="height:7rem">kleines Schaubild (Anzeige)<br>Volk → wählt → Reichspräsident</div></figure>
-        <figure><figcaption>Grundgesetz 1949</figcaption><div class="platzhalter" style="height:7rem">kleines Schaubild (Anzeige)<br>? → wählt → Bundespräsident</div></figure>
-      </div>
-      <div class="wahl" role="radiogroup" aria-label="Wer wählt den Bundespräsidenten?" data-richtig="bv">
-        <button role="radio" aria-checked="false" data-wert="volk">die Wahlberechtigten</button>
-        <button role="radio" aria-checked="false" data-wert="bt">der Bundestag allein</button>
-        <button role="radio" aria-checked="false" data-wert="bv">die Bundesversammlung</button>
-      </div>
-    </div>
-    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
-    <div class="rueck" hidden aria-live="polite"></div>
-  </section>
-
   <h2>Form <code>sonne</code> (#514 Absolutismus)</h2>
   <p class="mini">Gleiche Daten, andere Anordnung: Der König in der Mitte, Hof, Heer, Beamte, Kirche und Wirtschaft als Strahlen; alle Pfeile gehen von der Mitte aus. Kein eigenes Konzept, nur eine Form (Prop <code>form: sonne</code>).</p>
+
+  <h2>Üben mit den Blöcken der Plattform</h2>
+  <p class="mini">Die Komponente zeigt nur. Geübt wird mit den Blöcken, die es schon gibt:</p>
+  <ul class="mini">
+    <li><code>single-choice</code> mit dem Verfassungsartikel als <code>quote</code> im Material: „Wer ernennt die Reichsregierung?“</li>
+    <li><code>single-choice</code>: „Welcher Pfeil verliert mit dem Ermächtigungsgesetz seine Bedeutung?“ – danach zeigt die Anzeige ihn gestrichen.</li>
+    <li><code>matching</code>: Aufgaben den Organen zuordnen; Vergleich Weimar – Grundgesetz als <code>table</code>.</li>
+  </ul>
 
   <h2>Offene Punkte</h2>
   <ul class="offen">
     <li><b>Freies Zeichnen oder feste Plätze?</b> Vorschlag: feste Plätze (oben, links, rechts, unten, Mitte) je Schaubild in den Daten. Kein Ziehen; das Kind wählt Kästen, Pfeile und Verben.</li>
     <li><b>Feste Verbliste</b> für alle Explainer: wählt, ernennt, entlässt, kontrolliert, beschließt, löst auf, berät, setzt ein. Ergänzen nur über diese Beschreibung.</li>
-    <li><b>Gesellschaftspyramide (G-05)</b> könnte eine weitere Form sein. Vorschlag: getrennt, weil dort Menschen eingeordnet werden, nicht Organe verbunden.</li>
+    <li><b>Gesellschaftspyramide</b> (#501, #510, #515) braucht keine Komponente: ein <code>labelled-figure</code> mit gemeinsamer SVG-Vorlage.</li>
   </ul>
 </div>
 </main>

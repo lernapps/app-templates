@@ -38,7 +38,7 @@
 <body>
 <main>
 <div class="blatt">
-  <p class="kennung">Mockup · G-01 · Komponenten <code>Zeitstrahl</code>, <code>ZeitstrahlAnzeige</code> · baut zuerst #497, nutzen alle 24</p>
+  <p class="kennung">Mockup · G-01 · Komponente <code>ZeitstrahlAnzeige</code> (nur Anzeige) · baut zuerst #497, nutzen alle 24</p>
   <h1>Zeitstrahl</h1>
   <p class="hinweis">Der Zeitstrahl wächst über alle Explainer. #497 legt ihn an, jeder spätere Explainer trägt seinen Abschnitt
     ein. Die Epochen haben feste Farben <b>und</b> Muster. Die Urgeschichte ist so lang, dass der Strahl dort einen
@@ -75,71 +75,17 @@
     <p class="mini">Ein Kästchen ist ein Jahr. Eingetragen: 2021 Einschulung. Beim Maßstab „Familie“ ist ein Kästchen ein Jahrzehnt.</p>
   </div>
 
-  <h2>Modus <code>epoche</code>: Ereignis einordnen</h2>
-  <section class="uebung" aria-labelledby="u1" data-ok="Richtig. 800 liegt zwischen 500 und 1500. Das ist das Mittelalter." data-no="Schau auf die Jahreszahl 800 und die Grenzen der Epochen: Das Mittelalter reicht ungefähr von 500 bis 1500.">
-    <header id="u1">Karl wird im Jahr 800 zum Kaiser gekrönt. In welche Epoche gehört das?</header>
-    <div class="inhalt">
-      <div class="leiste" role="radiogroup" aria-label="Epochen" data-richtig="ma">
-        <button class="epoche ep-ur" role="radio" aria-checked="false" data-wert="ur" style="flex:2.1">Ur&shy;ge&shy;schich&shy;te</button>
-        <button class="epoche ep-antike" role="radio" aria-checked="false" data-wert="antike" style="flex:3">Antike</button>
-        <button class="epoche ep-ma" role="radio" aria-checked="false" data-wert="ma" style="flex:2">Mittel&shy;alter</button>
-        <button class="epoche ep-nz" role="radio" aria-checked="false" data-wert="nz" style="flex:2.4;border-right:0">Neuzeit</button>
-      </div>
-      <div class="marken" aria-hidden="true">
-        <span style="left:18%">ca. 3000<br>v. Chr.</span><span style="left:47%">Christi<br>Geburt</span>
-        <span style="left:63%">500</span><span style="left:82%">1500</span><span style="left:100%;transform:translateX(-100%);text-align:right">heute</span>
-      </div>
-    </div>
-    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
-    <div class="rueck" hidden aria-live="polite"></div>
-  </section>
-
-  <h2>Modus <code>jahrhundert</code></h2>
-  <section class="uebung" aria-labelledby="u2" data-ok="Richtig. 1517 liegt zwischen 1501 und 1600. Das ist das 16. Jahrhundert." data-no="Das 1. Jahrhundert sind die Jahre 1 bis 100. Welche Jahre gehören dann zum Jahrhundert von 1517? Zähl ab der ersten Zahl eins weiter.">
-    <header id="u2">Luther veröffentlicht 1517 seine Thesen. In welchem Jahrhundert war das?</header>
-    <div class="inhalt">
-      <label>Im <input class="zahl" inputmode="numeric" data-richtig="16" aria-label="Jahrhundert als Zahl"> . Jahrhundert</label>
-      <p class="mini">Typischer Fehler: 15 (die ersten beiden Ziffern). <code>reason</code> zeigt dafür die Jahre 1501–1600.</p>
-    </div>
-    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
-    <div class="rueck" hidden aria-live="polite"></div>
-  </section>
-
-  <h2>Modus <code>rechnen</code>: vor und nach Christus</h2>
-  <section class="uebung" aria-labelledby="u3" data-ok="Richtig. 753 Jahre bis Christi Geburt und 476 Jahre danach. Ein Jahr 0 gibt es nicht. Darum 753 + 476 − 1 = 1228." data-no="Rechne in zwei Teilen: von 753 v. Chr. bis Christi Geburt, dann bis 476 n. Chr. Achtung: Auf 1 v. Chr. folgt gleich 1 n. Chr., ein Jahr 0 gibt es nicht.">
-    <header id="u3">Rom wird der Sage nach 753 v. Chr. gegründet. 476 n. Chr. endet das Weströmische Reich. Wie viele Jahre liegen dazwischen?</header>
-    <div class="inhalt">
-      <div class="rechnung" aria-hidden="true">
-        <span class="ep-antike" style="padding:.3rem;border-radius:.3rem">753 v. Chr.</span>
-        <span class="null">Christi Geburt<br><small>kein Jahr 0</small></span>
-        <span class="ep-antike" style="padding:.3rem;border-radius:.3rem">476 n. Chr.</span>
-      </div>
-      <label><input class="zahl" inputmode="numeric" data-richtig="1228" aria-label="Anzahl der Jahre"> Jahre</label>
-    </div>
-    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
-    <div class="rueck" hidden aria-live="polite"></div>
-  </section>
-
-  <h2>Modus <code>reihenfolge</code></h2>
-  <section class="uebung" aria-labelledby="u4" data-ok="Richtig. So liegen die Ereignisse auf dem Strahl." data-no="Leg zuerst alles mit „v. Chr.“ nach links: Je größer die Zahl vor Christus, desto früher.">
-    <header id="u4">Bring die Ereignisse in die richtige Reihenfolge. Das früheste nach oben.</header>
-    <div class="inhalt">
-      <ol class="folge" id="folge" aria-describedby="folge-hilfe">
-        <li data-id="c"><span class="nr"></span><span class="text">Karl wird Kaiser (800)</span><button aria-label="nach oben">↑</button><button aria-label="nach unten">↓</button></li>
-        <li data-id="a"><span class="nr"></span><span class="text">Pyramiden von Gizeh (um 2500 v. Chr.)</span><button aria-label="nach oben">↑</button><button aria-label="nach unten">↓</button></li>
-        <li data-id="d"><span class="nr"></span><span class="text">Buchdruck (um 1450)</span><button aria-label="nach oben">↑</button><button aria-label="nach unten">↓</button></li>
-        <li data-id="b"><span class="nr"></span><span class="text">Gründung Roms (753 v. Chr.)</span><button aria-label="nach oben">↑</button><button aria-label="nach unten">↓</button></li>
-      </ol>
-      <p id="folge-hilfe" class="mini">Mit ↑ und ↓ verschieben. Ansage nach jedem Schritt.</p>
-      <p id="ansage" class="mini" aria-live="polite"></p>
-    </div>
-    <footer><button class="primaer pruefen" data-folge="a,b,c,d">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
-    <div class="rueck" hidden aria-live="polite"></div>
-  </section>
+  <h2>Üben mit den Blöcken der Plattform</h2>
+  <p class="mini">Die Komponente zeigt nur. Geübt wird mit den Blöcken, die es schon gibt:</p>
+  <ul class="mini">
+    <li><code>single-choice</code>: „In welche Epoche gehört …?“ – die Epochengrenzen stehen im Text der Frage.</li>
+    <li><code>number</code>: Jahrhundert bestimmen; Jahre über Christi Geburt rechnen (kein Jahr 0).</li>
+    <li><code>ordering</code>: Ereignisse ordnen – <b>ohne Jahreszahl in den Optionen</b> („Gründung Roms“, nicht „Gründung Roms (753 v. Chr.)“). Die Jahre stehen erst in Rückmeldung und Lösung.</li>
+  </ul>
 
   <h2>Offene Punkte</h2>
   <ul class="offen">
-    <li><b>Jahr 0:</b> Viele Schulbücher rechnen 753 + 476 = 1229. Fachlich richtig ist 1228. Vorschlag: <code>check</code> nimmt nur 1228, <code>reason</code> erklärt das fehlende Jahr 0.</li>
+    <li><b>Jahr 0:</b> Viele Schulbücher rechnen 753 + 476 = 1229. Fachlich richtig ist 1228. Vorschlag: Der <code>number</code>-Block nimmt nur 1228; die Rückmeldung zu 1229 erklärt das fehlende Jahr 0.</li>
     <li><b>Epochengrenzen:</b> fest als „ungefähr“ (ca. 3000 v. Chr., 500, 1500). Aufgaben nahe einer Grenze baut der Generator nicht.</li>
     <li><b>Neuzeit teilen?</b> Ab Welle 2 vielleicht eine fünfte Farbe „Zeitgeschichte“ (ab 1917 oder 1945, Lila schon vorgesehen).</li>
   </ul>

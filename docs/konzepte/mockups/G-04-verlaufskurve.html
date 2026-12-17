@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>G-06 Verlaufskurve – Mockup</title>
+<title>G-04 Verlaufskurve – Mockup</title>
 <link rel="stylesheet" href="mockup.css">
 <style>
   svg.kurve { width: 100%; height: auto; display: block; }
@@ -23,10 +23,10 @@
 <body>
 <main>
 <div class="blatt">
-  <p class="kennung">Mockup · G-06 · Komponenten <code>Verlaufskurve</code>, <code>VerlaufskurveAnzeige</code> · baut zuerst #515 (Revolutionskurve), nutzen #520 (Fieberkurve), #525 (Krisenbarometer)</p>
+  <p class="kennung">Mockup · G-04 · Komponente <code>VerlaufskurveAnzeige</code> (nur Anzeige) · baut zuerst #515 (Revolutionskurve), nutzen #520 (Fieberkurve), #525 (Krisenbarometer)</p>
   <h1>Verlaufskurve</h1>
   <p class="hinweis">Waagrecht die Ereignisse in ihrer Reihenfolge (keine Zeitskala), senkrecht eine Skala mit fünf <b>benannten</b> Stufen.
-    Das Kind trägt jedes neue Ereignis ein und begründet die Höhe. Es gibt kein „genau richtig“: <code>check</code> nimmt einen
+    Das Kind schätzt jedes neue Ereignis ein und begründet die Höhe; die Anzeige zeigt danach den Punkt. Es gibt kein „genau richtig“: Die Übung nimmt einen
     Bereich an (zum Beispiel Stufe 4 oder 5) und prüft die Begründung. Die Skala heißt in jedem Explainer anders:</p>
   <ul class="mini">
     <li>#515 Revolutionskurve: von „gemäßigt“ bis „radikal“</li>
@@ -51,37 +51,17 @@
     <figcaption id="fk-text" class="mini">1919 Versailles: Krise (4). 1920 Kapp-Putsch: Krise (4). 1923 Inflation und Hitler-Putsch: schwere Krise (5). Als Nächstes: die Jahre 1924 bis 1929.</figcaption>
   </figure>
 
-  <h2>Modus <code>einschaetzen</code>: neues Ereignis eintragen</h2>
-  <section class="uebung" aria-labelledby="u1" data-ok="Gut begründet. Neue Mark, Kredite aus Amerika, Verträge mit den Nachbarn: Die Republik wurde ruhiger. Stufe 1 oder 2 passt. Ganz ohne Sorgen war sie nicht: Die Feinde der Republik blieben." data-no="Lies die drei Meldungen noch einmal. Wird es schlimmer oder besser als 1923? Wähle eine Höhe und den Grund, der dazu passt.">
-    <header id="u1">1924 bis 1929: Wie hoch ist das Fieber der Republik? Trag die Höhe ein und wähle den Grund.</header>
-    <div class="inhalt">
-      <div class="darstellung" style="font-size:.9rem">1923 kommt die neue Rentenmark. Ab 1924 leiht Amerika Deutschland Geld (Dawes-Plan). 1926 wird Deutschland in den Völkerbund aufgenommen.</div>
-      <div class="zwei">
-        <div><b id="h">Höhe</b>
-          <div class="wahl-senkrecht" role="radiogroup" aria-labelledby="h" data-richtig="2" id="hoehe">
-            <button role="radio" aria-checked="false" data-wert="5">5 schwere Krise</button>
-            <button role="radio" aria-checked="false" data-wert="4">4 Krise</button>
-            <button role="radio" aria-checked="false" data-wert="3">3 unruhig</button>
-            <button role="radio" aria-checked="false" data-wert="2">2 ruhiger</button>
-            <button role="radio" aria-checked="false" data-wert="1">1 stabil</button>
-          </div></div>
-        <div><b id="g">Grund</b>
-          <div class="wahl-senkrecht" role="radiogroup" aria-labelledby="g" data-richtig="geld">
-            <button role="radio" aria-checked="false" data-wert="geld">Das Geld ist wieder etwas wert, und die Nachbarn arbeiten mit Deutschland zusammen.</button>
-            <button role="radio" aria-checked="false" data-wert="schulden">Deutschland hat Schulden in Amerika.</button>
-            <button role="radio" aria-checked="false" data-wert="kaiser">Der Kaiser ist zurück.</button>
-          </div></div>
-      </div>
-      <p class="mini">Im Mockup gilt nur Stufe 2. Die echte Komponente nimmt den Bereich aus den Daten an (hier 1–2) und prüft, ob der Grund zur Höhe passt: „Schulden in Amerika“ passt zu 3, nicht zu 1.</p>
-    </div>
-    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
-    <div class="rueck" hidden aria-live="polite"></div>
-  </section>
+  <h2>Üben mit den Blöcken der Plattform</h2>
+  <p class="mini">Die Komponente zeigt nur. Geübt wird mit den Blöcken, die es schon gibt:</p>
+  <ul class="mini">
+    <li>Zwei <code>single-choice</code>: erst die Höhe (fünf benannte Stufen), dann der Grund. Mehrere Stufen dürfen richtig sein (Urteil, kein Punkt).</li>
+    <li>Danach zeigt die Anzeige auf der nächsten Seite den neuen Punkt.</li>
+  </ul>
 
   <h2>Offene Punkte</h2>
   <ul class="offen">
-    <li><b>Urteil oder Wissen?</b> Die Höhe ist ein Urteil. Darum Bereich statt Punkt, und die Begründung zählt mehr als die Stufe. Ist das für die Runtime eine Übung (mit „richtig/falsch“)? Vorschlag: ja, mit Rückmeldung „gut begründet“.</li>
-    <li><b>Figuren urteilen mit (#515):</b> Ein Adliger, ein Pariser Bürger, eine Marktfrau und ein Bauer setzen je eine eigene Markierung. Das ist G-07 Stimmen auf der Kurve – als Erweiterung, nicht im Kern.</li>
+    <li><b>Urteil oder Wissen?</b> Die Höhe ist ein Urteil. Darum Bereich statt Punkt, und die Begründung zählt mehr als die Stufe. Mit <code>single-choice</code> geht nur eine richtige Stufe; für einen Bereich braucht es <code>multiple-choice</code> („Welche Höhen passen?“) oder zwei richtige Optionen. Zu klären.</li>
+    <li><b>Figuren urteilen mit (#515):</b> Ein Adliger, ein Pariser Bürger, eine Marktfrau und ein Bauer setzen je eine eigene Markierung. Als Erweiterung der Anzeige (Markierung je Figur), nicht im Kern.</li>
   </ul>
 </div>
 </main>

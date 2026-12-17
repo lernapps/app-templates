@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>G-03 Karte im Wandel – Mockup</title>
+<title>G-02 Karte im Wandel – Mockup</title>
 <link rel="stylesheet" href="mockup.css">
 <style>
   svg.karte { width: 100%; height: auto; display: block; background: #cfe3f3; border: 2px solid var(--page-border); border-radius: .4rem; }
@@ -28,7 +28,7 @@
 <body>
 <main>
 <div class="blatt">
-  <p class="kennung">Mockup · G-03 · Komponenten <code>Karte</code>, <code>KarteAnzeige</code> · baut zuerst #503 (Mittelmeer), nutzen #506–#508, #511, #513, #515–#519, #522, #524, #525, #527</p>
+  <p class="kennung">Mockup · G-02 · Komponente <code>KarteAnzeige</code> (nur Anzeige) · baut zuerst #503 (Mittelmeer), nutzen #506–#508, #511, #513, #515–#519, #522, #524, #525, #527</p>
   <h1>Karte im Wandel</h1>
   <p class="hinweis">Eine Karte mit <b>Ständen</b> (Zeitpunkten). Zwischen den Ständen wechselt das Kind mit Knöpfen; was neu dazukommt,
     bekommt einen dicken Rand. Herrschaft wird mit Farbe <b>und</b> Muster gezeigt, Namen stehen in der Karte.
@@ -59,43 +59,6 @@
   </svg>
   <p class="legende mini" id="anzeige-text"><span><i></i> unter römischer Herrschaft</span> <span><i class="neu"></i> neu seit dem Stand davor</span> · Stand: <b id="stand-text">264 v. Chr.: nur Italien</b></p>
 
-  <h2>Modus <code>zeigen</code>: Gebiet antippen</h2>
-  <section class="uebung" aria-labelledby="u1" data-ok="Richtig. Ägypten kam erst in der Kaiserzeit dazu, nach dem Sieg über Kleopatra 30 v. Chr." data-no="Schau auf das Gebiet am Nil, ganz im Südosten des Mittelmeers.">
-    <header id="u1">Tippe auf das Gebiet, das Augustus 30 v. Chr. zum Reich hinzufügte.</header>
-    <div class="inhalt">
-      <svg class="karte" viewBox="0 0 600 340" role="radiogroup" aria-label="Karte des Mittelmeers, Gebiete wählbar" data-richtig="aegypten">
-        <path class="land" d="M20,40 L210,20 L330,30 L420,15 L590,40 L590,120 L470,150 L430,135 L380,160 L330,150 L300,175 L250,140 L200,150 L150,130 L90,150 L40,130 Z"/>
-        <path class="land" d="M20,250 L200,230 L330,250 L460,245 L590,230 L590,330 L20,330 Z"/>
-        <g class="region" role="radio" aria-checked="false" data-wert="gallien" aria-label="Gallien"><path d="M120,70 L210,65 L240,95 L200,145 L150,128 L110,110 Z"/><text x="140" y="105">Gallien</text></g>
-        <g class="region" role="radio" aria-checked="false" data-wert="griechenland" aria-label="Griechenland"><path d="M330,140 L380,130 L400,160 L360,180 L335,165 Z"/><text x="338" y="160" style="font-size:11px">Griechenl.</text></g>
-        <g class="region" role="radio" aria-checked="false" data-wert="kleinasien" aria-label="Kleinasien"><path d="M420,120 L540,100 L580,140 L500,165 L440,160 Z"/><text x="470" y="140">Kleinasien</text></g>
-        <g class="region" role="radio" aria-checked="false" data-wert="afrika" aria-label="Afrika"><path d="M170,235 L300,232 L310,275 L180,280 Z"/><text x="205" y="262">Afrika</text></g>
-        <g class="region" role="radio" aria-checked="false" data-wert="aegypten" aria-label="Ägypten"><path d="M430,245 L520,240 L530,300 L440,305 Z"/><text x="447" y="276">Ägypten</text></g>
-      </svg>
-      <p class="mini">Tastatur: Tab auf die Karte, Pfeiltasten wandern durch die Gebiete, jedes Gebiet sagt seinen Namen. Ohne Maus und ohne Sehen lösbar.</p>
-    </div>
-    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
-    <div class="rueck" hidden aria-live="polite"></div>
-  </section>
-
-  <h2>Modus <code>wandel</code>: Was hat sich verändert?</h2>
-  <section class="uebung" aria-labelledby="u2" data-ok="Richtig. Zwischen 264 und 133 v. Chr. kamen Hispanien, Gallien (der Süden), Griechenland und Afrika dazu." data-no="Vergleiche beide Stände. Wähle alle Gebiete, die 133 v. Chr. römisch sind, 264 v. Chr. aber noch nicht.">
-    <header id="u2">Vergleiche die Stände 264 v. Chr. und 133 v. Chr. Welche Gebiete kamen dazu? Wähle alle.</header>
-    <div class="inhalt">
-      <div class="wahl" data-mehrfach data-richtig="hispanien,gallien,griechenland,afrika" role="group" aria-label="Gebiete">
-        <button aria-pressed="false" data-wert="italien">Italien</button>
-        <button aria-pressed="false" data-wert="hispanien">Hispanien</button>
-        <button aria-pressed="false" data-wert="gallien">Gallien</button>
-        <button aria-pressed="false" data-wert="germanien">Germanien</button>
-        <button aria-pressed="false" data-wert="griechenland">Griechenland</button>
-        <button aria-pressed="false" data-wert="afrika">Afrika</button>
-      </div>
-      <p class="mini">Die beiden Stände stehen als kleine Karten nebeneinander über den Knöpfen (hier weggelassen). Bei 360 px untereinander.</p>
-    </div>
-    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
-    <div class="rueck" hidden aria-live="polite"></div>
-  </section>
-
   <h2>Karten des Epics</h2>
   <table class="mini" style="border-collapse:collapse;width:100%">
     <tr><th style="text-align:left">Grundkarte</th><th style="text-align:left">Stände (Beispiele)</th><th style="text-align:left">Explainer</th></tr>
@@ -104,6 +67,13 @@
     <tr><td>Deutschland</td><td>Deutscher Bund 1815; Paulskirche 1849; Reich 1871; Zonen 1945; BRD/DDR 1949; 1990</td><td>#517, #524, #527</td></tr>
     <tr><td>Welt</td><td>Entdeckungsfahrten; Kolonialreiche 1914; Blöcke 1955 und 1975</td><td>#512, #518, #525</td></tr>
   </table>
+
+  <h2>Üben mit den Blöcken der Plattform</h2>
+  <p class="mini">Die Komponente zeigt nur. Geübt wird mit den Blöcken, die es schon gibt:</p>
+  <ul class="mini">
+    <li><code>labelled-figure</code> als Material mit Buchstaben A–E auf den Gebieten, dazu <code>single-choice</code>: „Welches Gebiet kam 30 v. Chr. dazu?“</li>
+    <li><code>multiple-choice</code>: „Welche Gebiete kamen zwischen zwei Ständen dazu?“ – die beiden Stände als zwei Bilder (<code>figure</code>) im Material.</li>
+  </ul>
 
   <h2>Offene Punkte</h2>
   <ul class="offen">
