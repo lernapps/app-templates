@@ -1,0 +1,235 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: Der Pharao und die Gesellschaft
+  en: The pharaoh and society
+description:
+  de: Die Herrschaft des Pharaos und den Aufbau der ägyptischen Gesellschaft als Pyramide beschreiben.
+  en: Describe the rule of the pharaoh and the layers of Egyptian society as a pyramid.
+competencies: [pharao-und-gesellschaft]
+blocks:
+  - type: section
+    id: einstieg
+    title:
+      de: Wer sagt dir, was du tun sollst?
+      en: Who tells you what to do?
+    blocks:
+      - type: vue-component
+        component: ZeitstrahlAnzeige
+        props:
+          massstab: gross
+          abschnitt: { von: -3000, bis: -30, name: { de: "Ägypten", en: "Egypt" } }
+          frueher:
+            - { name: { de: "Jungsteinzeit", en: "New Stone Age" }, jahr: -5500 }
+          texte:
+            massstab: { de: "Maßstab: große Zeitleiste", en: "Scale: long timeline" }
+            kaestchen: { de: "Ein Kästchen ist ein Jahr.", en: "One box is one year." }
+            satz:
+              de: "Zeitstrahl: Ägypten von 3000 v. Chr. bis 30 v. Chr., nach der Jungsteinzeit und vor Griechenland und Rom."
+              en: "Timeline: Egypt from 3000 BC to 30 BC, after the New Stone Age and before Greece and Rome."
+            ur: { de: "Ur­ge­schich­te", en: "Pre­his­tory" }
+            antike: { de: "Antike", en: "Ancient times" }
+            mittelalter: { de: "Mittel­alter", en: "Middle Ages" }
+            neuzeit: { de: "Neuzeit", en: "Modern times" }
+            schrift: { de: "ca. 3000 v. Chr.", en: "about 3000 BC" }
+            christi: { de: "Christi Geburt", en: "Birth of Christ" }
+            heute: { de: "heute", en: "today" }
+            vChr: { de: "v. Chr.", en: "BC" }
+            ereignisse: { de: "Eingetragen:", en: "Marked:" }
+            davor: { de: "Davor schon eingetragen:", en: "Already marked before:" }
+        nojs:
+          de: "Zeitstrahl: Ägypten liegt in der Antike, von etwa 3000 v. Chr. bis 30 v. Chr. Davor liegt die Jungsteinzeit (um 5500 v. Chr.)."
+          en: "Timeline: Egypt lies in ancient times, from about 3000 BC to 30 BC. Before it comes the New Stone Age (about 5500 BC)."
+      - type: text
+        text:
+          de: |
+            **Leitfrage: Wer herrschte in Ägypten, und wer arbeitete für wen?**
+
+            **Sennu** ist ein erfundener Junge, der in Ägypten Schreiber werden will. Heute bringt er seinem Vater, einem Bauern, die Abgaben auf. Ein Beamter prüft sie. Sennu fragt sich: Wem gehört das Getreide am Ende? Wer sagt dem Beamten, was er tun soll? Am Ende des Wegs steht ein einziger Mensch: der **Pharao**.
+          en: |
+            **Key question: Who ruled in Egypt, and who worked for whom?**
+
+            **Sennu** is an invented boy who wants to become a scribe in Egypt. Today he brings the taxes of his father, a farmer, to an official. The official checks them. Sennu wonders: Who owns the grain in the end? Who tells the official what to do? At the end of the line stands one single person: the **pharaoh**.
+  - type: section
+    id: erklaerung
+    title:
+      de: Die Gesellschaftspyramide
+      en: The society pyramid
+    blocks:
+      - type: text
+        text:
+          de: |
+            Eine **Gesellschaft** ist die Ordnung, in der Menschen zusammenleben: Wer hat welche Aufgabe, und wer darf was bestimmen? In Ägypten sah diese Ordnung aus wie eine Pyramide. Oben stehen wenige Menschen mit viel Macht, unten die meisten Menschen, die arbeiten.
+          en: |
+            A **society** is the order in which people live together: Who has which task, and who may decide what? In Egypt this order looked like a pyramid. At the top stand a few people with a lot of power. At the bottom stand most of the people, who do the work.
+      - type: labelled-figure
+        image: images/gesellschaftspyramide-5.svg
+        alt:
+          de: "Eine Pyramide aus fünf Stufen. Oben steht 1 der Pharao, darunter 2 der Wesir und die Oberpriester, dann 3 Beamte und Schreiber, dann 4 Handwerker und Händler. Ganz unten steht 5 die breiteste Stufe mit den Bauern. Über der Spitze steht der Pfeil für wenige Menschen, unter der Basis der Pfeil für die meisten Menschen."
+          en: "A pyramid of five layers. At the top is 1 the pharaoh, below him 2 the vizier and the high priests, then 3 officials and scribes, then 4 craftspeople and traders. At the very bottom is 5 the widest layer with the farmers. Above the tip is the arrow for a few people, below the base the arrow for most people."
+        caption:
+          de: "Die Gesellschaft Ägyptens als Pyramide. Je höher die Stufe, desto mehr Macht und desto weniger Menschen. Darstellung (eigene Zeichnung)."
+          en: "Egyptian society as a pyramid. The higher the layer, the more power and the fewer people. Representation (own drawing)."
+        source: { de: eigene Zeichnung, en: own drawing }
+        licence: CC-BY-4.0
+        labels:
+          - { marker: "▲", x: 50, y: 4, text: { de: "Wenige Menschen", en: "A few people" } }
+          - { marker: "1", x: 50, y: 16.9, text: { de: "Pharao", en: "Pharaoh" } }
+          - { marker: "2", x: 50, y: 33.8, text: { de: "Wesir und Oberpriester", en: "Vizier and high priests" } }
+          - { marker: "3", x: 50, y: 50.8, text: { de: "Beamte und Schreiber", en: "Officials and scribes" } }
+          - { marker: "4", x: 50, y: 67.8, text: { de: "Handwerker und Händler", en: "Craftspeople and traders" } }
+          - { marker: "5", x: 50, y: 84.8, text: { de: "Bauern und Arbeiter", en: "Farmers and workers" } }
+          - { marker: "▼", x: 50, y: 97, text: { de: "Die meisten Menschen", en: "Most people" } }
+      - type: text
+        text:
+          de: |
+            Der **Pharao** ist der König. Er gilt als Sohn der Götter und besitzt das ganze Land. Der **Wesir** ist sein erster Beamter. Er leitet die Verwaltung. **Beamte** sammeln Abgaben und führen Listen, **Schreiber** wie Sennu schreiben alles auf. Die Bauern bilden die breiteste Stufe. Sie liefern einen Teil der Ernte ab und müssen auch für den Pharao arbeiten, zum Beispiel an Bauwerken.
+          en: |
+            The **pharaoh** is the king. He counts as a son of the gods and owns the whole land. The **vizier** is his first official. He runs the administration. **Officials** collect taxes and keep lists, and **scribes** like Sennu write everything down. The farmers form the widest layer. They hand over a part of the harvest and must also work for the pharaoh, for example on buildings.
+      - type: definition
+        term: { de: "Pharao", en: "Pharaoh" }
+        explanation:
+          de: Der König von Ägypten. Er galt auch als Sohn der Götter.
+          en: The king of Egypt. He also counted as a son of the gods.
+      - type: definition
+        term: { de: "Wesir", en: "Vizier" }
+        explanation:
+          de: Der höchste Beamte des Pharaos. Er leitete die Verwaltung.
+          en: The highest official of the pharaoh. He ran the administration.
+      - type: definition
+        term: { de: "Schreiber", en: "Scribe" }
+        explanation:
+          de: Ein Beamter, der lesen und schreiben konnte und Listen führte.
+          en: An official who could read and write and kept lists.
+      - type: note
+        title: { de: "Merke", en: "Remember" }
+        blocks:
+          - type: text
+            text:
+              de: Die Pyramide ist ein Bild für die Ordnung der Gesellschaft. Sie sagt nichts über die Bauwerke. Die großen Pyramiden bauten vor allem Bauern, die dafür Dienst leisteten. Sklaven und Kriegsgefangene arbeiteten auch in Ägypten, aber es waren nicht die meisten.
+              en: The pyramid is a picture of the order of society. It says nothing about the buildings. The great pyramids were built mostly by farmers who did service for the pharaoh. Slaves and prisoners of war also worked in Egypt, but they were not the most.
+  - type: section
+    id: uebung
+    title:
+      de: Üben
+      en: Practise
+    blocks:
+      - type: matching
+        id: pyramide-stufen
+        text:
+          de: Ordne jeder Zahl die Stufe der Gesellschaft zu.
+          en: Match each number to the layer of society.
+        pairsFrom: material
+        material:
+          - type: labelled-figure
+            image: images/gesellschaftspyramide-5.svg
+            legend: false
+            alt:
+              de: "Eine Pyramide aus fünf Stufen mit den Zahlen 1 bis 5 von oben nach unten. 1 ist der Pharao, 2 der Wesir und die Oberpriester, 3 Beamte und Schreiber, 4 Handwerker und Händler, 5 Bauern und Arbeiter."
+              en: "A pyramid of five layers with the numbers 1 to 5 from top to bottom. 1 is the pharaoh, 2 the vizier and the high priests, 3 officials and scribes, 4 craftspeople and traders, 5 farmers and workers."
+            caption:
+              de: "Die Stufen der Pyramide sind von oben nach unten nummeriert."
+              en: "The layers of the pyramid are numbered from top to bottom."
+            source: { de: eigene Zeichnung, en: own drawing }
+            licence: CC-BY-4.0
+            labels:
+              - { marker: "1", x: 50, y: 16.9, text: { de: "Pharao", en: "Pharaoh" } }
+              - { marker: "2", x: 50, y: 33.8, text: { de: "Wesir und Oberpriester", en: "Vizier and high priests" } }
+              - { marker: "3", x: 50, y: 50.8, text: { de: "Beamte und Schreiber", en: "Officials and scribes" } }
+              - { marker: "4", x: 50, y: 67.8, text: { de: "Handwerker und Händler", en: "Craftspeople and traders" } }
+              - { marker: "5", x: 50, y: 84.8, text: { de: "Bauern und Arbeiter", en: "Farmers and workers" } }
+        explanation:
+          de: Oben steht der Pharao mit der meisten Macht. Je weiter unten, desto mehr Menschen gehören zur Stufe. Die Bauern sind die breiteste Stufe.
+          en: At the top stands the pharaoh with the most power. The further down, the more people belong to the layer. The farmers are the widest layer.
+      - type: single-choice
+        id: pyramide-sennu
+        text:
+          de: Sennu lernt lesen und schreiben und führt später Listen für den Wesir. Zu welcher Stufe der Pyramide wird er dann gehören?
+          en: Sennu learns to read and write and later keeps lists for the vizier. Which layer of the pyramid will he then belong to?
+        options:
+          - text: { de: "Zu den Beamten und Schreibern", en: "To the officials and scribes" }
+            correct: true
+            info:
+              {
+                de: "Wer schreibt und Listen führt, arbeitet in der Verwaltung. Das ist die Stufe der Beamten und Schreiber.",
+                en: "Whoever writes and keeps lists works in the administration. That is the layer of the officials and scribes.",
+              }
+          - text: { de: "Zu den Bauern", en: "To the farmers" }
+            correct: false
+            info:
+              {
+                de: "Sennus Vater ist Bauer. Sennu wird aber Schreiber und steigt in der Ordnung auf.",
+                en: "Sennu's father is a farmer. But Sennu becomes a scribe and moves up in the order.",
+              }
+          - text: { de: "Zum Pharao", en: "To the pharaoh" }
+            correct: false
+            info:
+              {
+                de: "Pharao wird man nur in der Familie des Königs, nicht durch Lernen.",
+                en: "You become pharaoh only in the family of the king, not by learning.",
+              }
+        explanation:
+          de: Schreiber waren wichtig, denn ohne Listen konnte der Staat keine Abgaben einsammeln.
+          en: Scribes were important, because without lists the state could not collect taxes.
+      - type: multiple-choice
+        id: pyramide-bauern
+        text:
+          de: Was stimmt über die Bauern in Ägypten? Wähle alle richtigen Aussagen.
+          en: What is true about the farmers in Egypt? Choose all correct statements.
+        options:
+          - text:
+              {
+                de: "Sie bildeten die breiteste Stufe der Gesellschaft.",
+                en: "They formed the widest layer of society.",
+              }
+            correct: true
+            info: { de: "Die meisten Menschen in Ägypten waren Bauern.", en: "Most people in Egypt were farmers." }
+          - text:
+              {
+                de: "Sie gaben einen Teil der Ernte als Abgabe ab.",
+                en: "They handed over a part of the harvest as tax.",
+              }
+            correct: true
+            info:
+              {
+                de: "Die Beamten sammelten die Abgaben für den Pharao ein.",
+                en: "The officials collected the taxes for the pharaoh.",
+              }
+          - text: { de: "Sie bestimmten, wer Pharao wird.", en: "They decided who became pharaoh." }
+            correct: false
+            info:
+              {
+                de: "Der Pharao wurde aus der Königsfamilie bestimmt, nicht von den Bauern.",
+                en: "The pharaoh came from the royal family and was not chosen by the farmers.",
+              }
+          - text:
+              {
+                de: "Sie arbeiteten auch für den Pharao, zum Beispiel an Bauwerken.",
+                en: "They also worked for the pharaoh, for example on buildings.",
+              }
+            correct: true
+            info: { de: "Dieser Dienst für den Staat war Pflicht.", en: "This service for the state was compulsory." }
+        explanation:
+          de: Die Bauern ernährten das Land und leisteten Dienst für den Pharao. Sie hatten aber keine Macht über ihn.
+          en: The farmers fed the land and did service for the pharaoh. But they had no power over him.
+      - type: true-false
+        id: pyramide-sklaven
+        text:
+          de: "Die großen Pyramiden wurden vor allem von Sklaven gebaut."
+          en: "The great pyramids were built mostly by slaves."
+        answer: false
+        explanation:
+          de: Falsch. Bauern leisteten Dienst für den Pharao, zum Beispiel in der Zeit der Nilflut, wenn die Felder unter Wasser standen. Sklaven gab es, aber nicht als Mehrheit.
+          en: False. Farmers did service for the pharaoh, for example when the Nile flood covered the fields. There were slaves, but they were not the majority.
+      - type: ordering
+        id: pyramide-befehl
+        text:
+          de: Ein Befehl des Pharaos erreicht ein Dorf. Bringe die Schritte in die richtige Reihenfolge, der erste Schritt zuerst.
+          en: An order of the pharaoh reaches a village. Put the steps in the right order, the first step first.
+        items:
+          - { de: "Der Pharao gibt einen Befehl.", en: "The pharaoh gives an order." }
+          - { de: "Der Wesir gibt ihn an die Beamten weiter.", en: "The vizier passes it on to the officials." }
+          - { de: "Ein Schreiber hält ihn auf einer Liste fest.", en: "A scribe records it on a list." }
+          - { de: "Die Bauern des Dorfes führen ihn aus.", en: "The farmers of the village carry it out." }
+        explanation:
+          de: Der Befehl läuft von oben nach unten durch die Pyramide. Der Pharao steht an der Spitze, die Bauern ganz unten.
+          en: The order runs from the top to the bottom of the pyramid. The pharaoh is at the tip, the farmers at the very bottom.

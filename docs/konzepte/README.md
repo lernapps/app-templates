@@ -51,7 +51,7 @@ in app-templates: Auftrag an eine eigene Session, 2026-12-17.)
 | **Quelle (Bild, Gegenstand)** | `figure` mit Bildunterschrift und Nachweis | Bild, darunter „Was, wer, wann“ |
 | **Quellenkärtchen** | `table` mit zwei Spalten: Was? Wer? Wann? Für wen? Warum? Überrest oder Tradition? | gleich in allen Explainern, Reihenfolge der Zeilen fest |
 | **Quelle oder Darstellung** | Darstellung als `text` mit „Darstellung:“ und Jahr; Quelle als `quote`/`figure` | Unterschied steht im Text, nicht nur in der Farbe |
-| **Gesellschaftspyramide** (#501, #510, #515) | `labelled-figure` mit gemeinsamer SVG-Vorlage | Stufen von oben (wenige) nach unten (viele), Beschriftung übersetzbar |
+| **Gesellschaftspyramide** (#501, #510, #515) | `labelled-figure` mit gemeinsamer SVG-Vorlage aus #501 (`komponenten/pyramide/`) | Stufen von oben (wenige) nach unten (viele), Beschriftung übersetzbar |
 | **Stimmen und Perspektiven** | `text` mit Zeilen „**Name** (Rolle, erfunden): …“, Leerzeile dazwischen; Zuordnen mit `matching` | jede Figur mit Marke „erfunden“ oder „echt“ |
 | **Leitfrage und Urteil** | `text` am Kapitelanfang („Leitfrage: …“) und am Ende; Belege mit `multiple-choice`, Urteilsart mit `single-choice` | dieselbe Frage am Anfang und am Ende |
 | **Vergleichstabelle** (#499, #506, #527) | `table`; Einsortieren mit `matching` | |
