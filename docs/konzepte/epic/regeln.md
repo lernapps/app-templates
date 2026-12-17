@@ -66,8 +66,9 @@ Ein Issue, ein Repo, eine Session. Diese Runde baut **alle Kapitel der Stufen 5-
 - Alles andere mit den Blöcken der Plattform: `single-choice`, `multiple-choice`, `true-false`, `number`,
   `ordering`, `matching`; Material `text`, `figure`, `labelled-figure`, `table`, `quote`, `code`. Eine Übung kann
   keine Komponente als Material zeigen: Sie bringt mit, was sie braucht (Text, Zitat, Bild).
-- **`ordering`: Die Optionen nennen das Merkmal nicht, nach dem geordnet wird.** Kein Jahr in der Option
-  („Gründung Roms“, nicht „Gründung Roms (753 v. Chr.)“). Jahre gehören in Rückmeldung und Lösung.
+- **`ordering`: keine Zahl in den Optionen** – kein Jahr, keine Menge, keine Nummer, auch nicht in Klammern
+  („Gründung Roms“, nicht „Gründung Roms (753 v. Chr.)“). Zahlen gehören in Rückmeldung und Lösung. Der Build
+  warnt, sobald eine Option eine Ziffer enthält.
 - Jede Seite außer einer Wiederholung hat eine Pflichtübung. Rückmeldung sagt, warum; sie verrät die Lösung nicht.
 - Übungen sind allein verständlich (sie stehen auch in der Selbsteinschätzung): kein „oben“, kein „im Bild links“
   ohne das Bild im Material.
@@ -103,4 +104,5 @@ Ein Issue, ein Repo, eine Session. Diese Runde baut **alle Kapitel der Stufen 5-
 
 ## Nachträge
 
-*Noch keine.*
+**1 · 2026-12-17 · `ordering` ohne Zahlen (Mensch)**
+- Keine Zahl jedweder Art in den Optionen von `ordering`, nicht nur keine Jahre. Abschnitt 4 ist angepasst.

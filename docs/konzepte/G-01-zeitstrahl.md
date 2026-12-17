@@ -42,7 +42,7 @@ Texte kommen über Props (Deutsch und Englisch), nie als Strings im Code.
 - `single-choice`: „In welche Epoche gehört …?“ – Grenzen im Text der Frage.
 - `number`: Jahrhundert; Jahre über Christi Geburt (es gibt kein Jahr 0: 753 v. Chr. bis 476 n. Chr. sind 1228
   Jahre; Rückmeldung zu 1229 erklärt das).
-- `ordering`: Ereignisse ordnen, **ohne Jahreszahl in den Optionen**.
+- `ordering`: Ereignisse ordnen, **ohne Zahl in den Optionen** (kein Jahr, keine Menge, keine Nummer).
 
 ## Dateien
 

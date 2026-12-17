@@ -30,8 +30,8 @@ Eine eigene Komponente gibt es nur, wo die Plattform die Darbietung nicht kann. 
 `single-choice`, `multiple-choice`, `true-false`, `number`, `ordering`, `matching`. Material einer Übung sind
 `text`, `figure`, `labelled-figure`, `table`, `quote` und `code`.
 
-**Reihenfolge (`ordering`):** Die Optionen nennen das Merkmal nicht, nach dem geordnet wird. Kein Jahr in der Option
-(„Gründung Roms“, nicht „Gründung Roms (753 v. Chr.)“). Jahre stehen in Rückmeldung und Lösung. (Hinweis für den Block
+**Reihenfolge (`ordering`):** Keine Zahl in den Optionen – kein Jahr, keine Menge, keine Nummer („Gründung Roms“,
+nicht „Gründung Roms (753 v. Chr.)“). Zahlen stehen in Rückmeldung und Lösung. (Hinweis für den Block
 in app-templates: Auftrag an eine eigene Session, 2026-12-17.)
 
 ## Komponenten
