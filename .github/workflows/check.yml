@@ -338,6 +338,12 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
+      - name: Nie mergen (Branch konzepte/geschichte)
+        # Dieser Branch sammelt die Beschreibungen und Mockups der gemeinsamen Konzepte der Geschichte-Explainer
+        # (lernapps/apps#546). Er wird nie gemergt: Der Pflicht-Check schlägt hier immer fehl.
+        run: |
+          echo "::error::Branch konzepte/geschichte wird nie gemergt (lernapps/apps#546)."
+          exit 1
       - env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |

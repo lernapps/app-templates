@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemeinsame Konzepte der Geschichte-Explainer – Mockups</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  ul.konzepte { list-style: none; padding: 0; display: grid; gap: .5rem; }
+  ul.konzepte a { display: block; padding: .6rem .8rem; border: 1px solid var(--page-border-soft); border-radius: .4rem;
+    background: var(--page-surface); text-decoration: none; color: var(--page-text); }
+  ul.konzepte a:hover, ul.konzepte a:focus-visible { border-color: var(--page-accent); }
+  ul.konzepte b { color: var(--page-accent); margin-right: .4rem; }
+  ul.konzepte small { display: block; color: var(--page-muted); }
+  .epochen { display: flex; gap: .3rem; flex-wrap: wrap; }
+  .epochen span { padding: .2rem .5rem; border-radius: .3rem; font-weight: 700; font-size: .85rem; border: 2px solid currentColor; }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Branch <code>konzepte/geschichte</code> · wird nie gemergt · lernapps/apps#546</p>
+  <h1>Gemeinsame Konzepte Geschichte – Mockups</h1>
+  <p class="hinweis">Jede Seite zeigt Aussehen und Bedienung eines Werkzeugs, das mehrere Geschichte-Explainer nutzen.
+    Wer ein Werkzeug zuerst braucht, baut es; alle anderen kopieren. Entwurf zur Abstimmung – noch nicht verbindlich.</p>
+  <p class="mini">Epochenfarben (Farbe und Muster), gleich in allen Werkzeugen:</p>
+  <div class="epochen"><span class="ep-ur">Urgeschichte</span><span class="ep-antike">Antike</span><span class="ep-ma">Mittelalter</span><span class="ep-nz">Neuzeit</span><span class="ep-zg">Zeitgeschichte?</span></div>
+  <ul class="konzepte">
+    <li><a href="G-01-zeitstrahl.html"><b>G-01</b>Zeitstrahl<small>baut #497 · alle 24 · Anzeige „Wo sind wir?“, Epoche, Jahrhundert, Rechnen, Reihenfolge</small></a></li>
+    <li><a href="G-02-quellenlupe.html"><b>G-02</b>Quellenlupe und Quellenkärtchen<small>baut #497 · alle 24 · Kärtchen an jeder Quelle, Quelle oder Darstellung</small></a></li>
+    <li><a href="G-03-karte.html"><b>G-03</b>Karte im Wandel<small>baut #503 · 15 Explainer · Stände, Gebiet zeigen, Wandel erkennen</small></a></li>
+    <li><a href="G-04-schaubild.html"><b>G-04</b>Schaubild: Wer bestimmt?<small>baut #503 · 8 Explainer · Verfassungen, Ermächtigungsgesetz, Vergleich, Sonne</small></a></li>
+    <li><a href="G-05-pyramide.html"><b>G-05</b>Gesellschaftspyramide<small>baut #501 · #510, #515 · Einordnen, Lehnswesen</small></a></li>
+    <li><a href="G-06-verlaufskurve.html"><b>G-06</b>Verlaufskurve<small>baut #515 · #520, #525 · Revolutionskurve, Fieberkurve, Krisenbarometer</small></a></li>
+    <li><a href="G-07-stimmen.html"><b>G-07</b>Stimmen: Wer sieht es wie?<small>baut #503 · 16 Explainer · Perspektiven, erfunden oder echt</small></a></li>
+    <li><a href="G-08-leitfrage.html"><b>G-08</b>Leitfrage und Urteil<small>baut #497 · alle 24 · begründete Antwort, Sach- und Werturteil</small></a></li>
+  </ul>
+  <p class="mini">Kein eigenes Konzept: Vergleichstabellen (#499, #506, #527) nutzen <code>table</code> und <code>matching</code> der Runtime.</p>
+</div>
+</main>
+</body>
+</html>

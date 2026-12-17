@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G-04 Schaubild – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  svg.schaubild { width: 100%; height: auto; display: block; }
+  .kasten rect { fill: var(--page-background); stroke: var(--page-text); stroke-width: 2.5; rx: 8; }
+  .kasten.volk rect { fill: var(--rolle-3-bg); stroke: var(--rolle-3); }
+  .kasten.amt rect { fill: var(--rolle-1-bg); stroke: var(--rolle-1); }
+  .kasten.parl rect { fill: var(--rolle-2-bg); stroke: var(--rolle-2); stroke-dasharray: 7 3; }
+  .kasten text { font: 700 14px system-ui, sans-serif; fill: var(--page-text); text-anchor: middle; }
+  .kasten .klein { font-weight: 400; font-size: 11px; }
+  .pfeil line, .pfeil path { stroke: var(--page-text); stroke-width: 2.5; fill: none; marker-end: url(#spitze); }
+  .pfeil text { font: 600 12px system-ui, sans-serif; fill: var(--page-text); paint-order: stroke; stroke: var(--page-background); stroke-width: 4px; }
+  .pfeil.weg line, .pfeil.weg path { stroke-dasharray: 3 4; opacity: .5; }
+  .pfeil.weg text { text-decoration: line-through; }
+  .pfeil.luecke text { fill: var(--page-accent); }
+  marker path { fill: var(--page-text); }
+  .nebeneinander { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .nebeneinander figure { margin: 0; border: 1px solid var(--page-border-soft); border-radius: .4rem; padding: .3rem; }
+  .nebeneinander figcaption { font-weight: 700; text-align: center; font-size: .9rem; }
+  details { margin: .4rem 0; font-size: .9rem; }
+  @media (max-width: 30rem) { .nebeneinander { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · G-04 · Komponenten <code>Schaubild</code>, <code>SchaubildAnzeige</code> · baut zuerst #503 (Athen), nutzen #506, #514, #515, #517, #520, #521, #524</p>
+  <h1>Schaubild: Wer bestimmt?</h1>
+  <p class="hinweis">Kästen für Ämter, Versammlungen und das Volk, Pfeile mit einem Verb: <i>wählt, ernennt, entlässt, kontrolliert,
+    beschließt, löst auf</i>. Die Verben sind eine feste Liste für alle Explainer. Kastenarten haben Farbe <b>und</b> Rand:
+    Volk grün durchgezogen, Amt blau, Versammlung orange gestrichelt. Jedes Schaubild hat unter dem Bild eine Liste
+    der Pfeile als Text („Das Volk wählt den Reichstag.“) – für Screenreader und zum Nachlesen.</p>
+
+  <h2>Anzeige: Weimarer Verfassung 1919 (#520)</h2>
+  <figure style="margin:0">
+    <svg class="schaubild" viewBox="0 0 560 330" role="img" aria-labelledby="weimar-liste">
+      <defs><marker id="spitze" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z"/></marker></defs>
+      <g class="kasten amt"><rect x="190" y="10" width="180" height="50"/><text x="280" y="33">Reichspräsident</text><text class="klein" x="280" y="50">für 7 Jahre</text></g>
+      <g class="kasten amt"><rect x="20" y="130" width="170" height="50"/><text x="105" y="153">Reichsregierung</text><text class="klein" x="105" y="170">Kanzler und Minister</text></g>
+      <g class="kasten parl"><rect x="370" y="130" width="170" height="50"/><text x="455" y="153">Reichstag</text><text class="klein" x="455" y="170">für 4 Jahre</text></g>
+      <g class="kasten volk"><rect x="150" y="265" width="260" height="55"/><text x="280" y="288">Wahlberechtigte</text><text class="klein" x="280" y="306">Frauen und Männer ab 20</text></g>
+      <g class="pfeil"><line x1="230" y1="60" x2="140" y2="128"/><text x="120" y="92">ernennt, entlässt</text></g>
+      <g class="pfeil"><line x1="330" y1="60" x2="430" y2="128"/><text x="392" y="88">kann auflösen</text></g>
+      <g class="pfeil"><line x1="370" y1="165" x2="192" y2="165"/><text x="196" y="182">kann stürzen</text></g>
+      <g class="pfeil"><line x1="340" y1="265" x2="440" y2="182"/><text x="402" y="240">wählt</text></g>
+      <g class="pfeil"><path d="M280,265 L280,62"/><text x="288" y="215">wählt</text></g>
+      <g class="pfeil"><path d="M200,62 C 30,40 10,110 30,128"/><text x="6" y="52">Art. 48: Notverordnungen</text></g>
+    </svg>
+    <details open><summary>Die Pfeile als Text</summary>
+      <ul id="weimar-liste">
+        <li>Die Wahlberechtigten wählen den Reichspräsidenten und den Reichstag.</li>
+        <li>Der Reichspräsident ernennt und entlässt die Reichsregierung.</li>
+        <li>Der Reichspräsident kann den Reichstag auflösen.</li>
+        <li>Der Reichstag kann die Regierung stürzen.</li>
+        <li>Der Reichspräsident kann mit Notverordnungen regieren (Artikel 48).</li>
+      </ul></details>
+  </figure>
+
+  <h2>Modus <code>bauen</code>: Pfeil ergänzen</h2>
+  <section class="uebung" aria-labelledby="u1" data-ok="Richtig. Der Reichspräsident ernennt den Kanzler. Der Reichstag wählt ihn nicht. Das ist eine Schwäche: Der Kanzler hängt vom Präsidenten ab." data-no="Lies Artikel 53: „Der Reichskanzler und auf seinen Vorschlag die Reichsminister werden vom Reichspräsidenten ernannt und entlassen.“ Wer steht dort am Anfang des Pfeils?">
+    <header id="u1">Wer ernennt die Reichsregierung? Wähle den Anfang des Pfeils.</header>
+    <div class="inhalt">
+      <blockquote class="quelle" style="margin:0 0 .5rem">„Der Reichskanzler und auf seinen Vorschlag die Reichsminister werden vom Reichspräsidenten ernannt und entlassen.“
+        <div class="herkunft">Weimarer Reichsverfassung vom 11. August 1919, Artikel 53 (gemeinfrei)</div></blockquote>
+      <div class="wahl" role="radiogroup" aria-label="Anfang des Pfeils" data-richtig="praesident">
+        <button role="radio" aria-checked="false" data-wert="volk">Wahlberechtigte</button>
+        <button role="radio" aria-checked="false" data-wert="reichstag">Reichstag</button>
+        <button role="radio" aria-checked="false" data-wert="praesident">Reichspräsident</button>
+      </div>
+      <p class="mini">Im Schaubild ist der Pfeil gestrichelt mit „?“ eingezeichnet. Nach der Wahl zeichnet die Komponente ihn ein. Verwechslung mit dem Grundgesetz (Bundestag wählt den Kanzler) bekommt eine eigene Rückmeldung.</p>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>streichen</code>: Treppe in die Diktatur (#521)</h2>
+  <section class="uebung" aria-labelledby="u2" data-ok="Richtig. Mit dem Ermächtigungsgesetz konnte die Regierung Gesetze ohne den Reichstag machen. Der Reichstag verlor seine wichtigste Aufgabe." data-no="Frag: Wer hat vor dem 24. März 1933 Gesetze beschlossen, und wer konnte es danach allein? Der Pfeil zwischen diesen beiden verliert seine Bedeutung.">
+    <header id="u2">Ermächtigungsgesetz, 24. März 1933: Welcher Pfeil verliert seine Bedeutung?</header>
+    <div class="inhalt">
+      <div class="wahl" role="radiogroup" aria-label="Pfeile" data-richtig="gesetz">
+        <button role="radio" aria-checked="false" data-wert="wahl">Wahlberechtigte → wählen → Reichstag</button>
+        <button role="radio" aria-checked="false" data-wert="gesetz">Reichstag → beschließt Gesetze</button>
+        <button role="radio" aria-checked="false" data-wert="ernennt">Präsident → ernennt → Regierung</button>
+      </div>
+      <p class="mini">In der Anzeige wird der gewählte Pfeil danach gestrichelt und durchgestrichen (<code>weg</code>), mit Datum. So wächst die Treppe Stufe für Stufe.</p>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>vergleichen</code>: zwei Schaubilder nebeneinander (#524, Gegenwartsbezug)</h2>
+  <section class="uebung" aria-labelledby="u3" data-ok="Richtig. Den Bundespräsidenten wählt die Bundesversammlung, nicht das Volk. Er hat weniger Macht als der Reichspräsident." data-no="Such in beiden Schaubildern den Pfeil, der beim Staatsoberhaupt endet. Wo beginnt er?">
+    <header id="u3">Was ist im Grundgesetz anders? Wer wählt das Staatsoberhaupt?</header>
+    <div class="inhalt">
+      <div class="nebeneinander">
+        <figure><figcaption>Weimar 1919</figcaption><div class="platzhalter" style="height:7rem">kleines Schaubild (Anzeige)<br>Volk → wählt → Reichspräsident</div></figure>
+        <figure><figcaption>Grundgesetz 1949</figcaption><div class="platzhalter" style="height:7rem">kleines Schaubild (Anzeige)<br>? → wählt → Bundespräsident</div></figure>
+      </div>
+      <div class="wahl" role="radiogroup" aria-label="Wer wählt den Bundespräsidenten?" data-richtig="bv">
+        <button role="radio" aria-checked="false" data-wert="volk">die Wahlberechtigten</button>
+        <button role="radio" aria-checked="false" data-wert="bt">der Bundestag allein</button>
+        <button role="radio" aria-checked="false" data-wert="bv">die Bundesversammlung</button>
+      </div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Form <code>sonne</code> (#514 Absolutismus)</h2>
+  <p class="mini">Gleiche Daten, andere Anordnung: Der König in der Mitte, Hof, Heer, Beamte, Kirche und Wirtschaft als Strahlen; alle Pfeile gehen von der Mitte aus. Kein eigenes Konzept, nur eine Form (Prop <code>form: sonne</code>).</p>
+
+  <h2>Offene Punkte</h2>
+  <ul class="offen">
+    <li><b>Freies Zeichnen oder feste Plätze?</b> Vorschlag: feste Plätze (oben, links, rechts, unten, Mitte) je Schaubild in den Daten. Kein Ziehen; das Kind wählt Kästen, Pfeile und Verben.</li>
+    <li><b>Feste Verbliste</b> für alle Explainer: wählt, ernennt, entlässt, kontrolliert, beschließt, löst auf, berät, setzt ein. Ergänzen nur über diese Beschreibung.</li>
+    <li><b>Gesellschaftspyramide (G-05)</b> könnte eine weitere Form sein. Vorschlag: getrennt, weil dort Menschen eingeordnet werden, nicht Organe verbunden.</li>
+  </ul>
+</div>
+</main>
+<script src="mockup.js"></script>
+</body>
+</html>

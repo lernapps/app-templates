@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G-07 Stimmen – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .stimmen { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .6rem; margin: .5rem 0; }
+  .stimme { border: 2px solid var(--page-border); border-radius: .5rem; background: var(--page-background); padding: .5rem; display: flex; flex-direction: column; gap: .35rem; }
+  .stimme .kopf { display: flex; gap: .45rem; align-items: center; }
+  .stimme .bild { width: 2.8rem; height: 2.8rem; border-radius: 50%; flex: none; padding: 0; font-size: .6rem; }
+  .stimme .name { font-weight: 700; line-height: 1.15; } .stimme .rolle { font-size: .78rem; color: var(--page-muted); }
+  .blase { position: relative; background: var(--page-surface); border: 1.5px solid var(--page-border); border-radius: .5rem; padding: .35rem .5rem; font-size: .88rem; }
+  .blase::before { content: ""; position: absolute; top: -.45rem; left: 1rem; border: .4rem solid transparent; border-top: 0; border-bottom-color: var(--page-border); }
+  .stimme > .marke { align-self: flex-start; }
+  .marke.echt { color: var(--rolle-3); } .marke.erfunden { color: var(--rolle-2); }
+  .zuordnung { display: grid; gap: .5rem; }
+  .zuordnung .aussage { border-left: 4px solid var(--page-accent); padding-left: .6rem; }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · G-07 · Komponenten <code>Stimmen</code>, <code>StimmenAnzeige</code> · baut zuerst #503 (Agora), nutzen #507, #508, #510, #512, #513, #515, #516, #518, #519, #521–#527</p>
+  <h1>Stimmen: Wer sieht es wie?</h1>
+  <p class="hinweis">Mehrere Menschen erleben dasselbe Ereignis. Ihre Karten stehen nebeneinander, jede mit Name, Rolle und einer
+    Sprechblase. Jede Karte trägt eine Marke: <span class="marke erfunden">erfunden</span> (Figur, gestützt auf Quellen) oder
+    <span class="marke echt">echt</span> (echter Mensch, Worte aus einer Quelle, mit Nachweis). Wiederkehrende Figuren eines
+    Explainers sehen in jedem Kapitel gleich aus.</p>
+
+  <h2>Anzeige: Auf der Agora von Athen (#503)</h2>
+  <p><b>Leitfrage:</b> Darfst du in der Volksversammlung mitbestimmen?</p>
+  <div class="stimmen">
+    <div class="stimme"><div class="kopf"><div class="platzhalter bild">Bild</div><div><div class="name">Kallias</div><div class="rolle">Bürger, 35, Töpfer</div></div></div>
+      <div class="blase">Ja. Ich bin Athener, mein Vater war Athener. Morgen stimme ich auf der Pnyx ab.</div><span class="marke erfunden">erfunden</span></div>
+    <div class="stimme"><div class="kopf"><div class="platzhalter bild">Bild</div><div><div class="name">Melitta</div><div class="rolle">Frau des Kallias</div></div></div>
+      <div class="blase">Nein. Frauen dürfen nicht in die Versammlung. Ich führe das Haus.</div><span class="marke erfunden">erfunden</span></div>
+    <div class="stimme"><div class="kopf"><div class="platzhalter bild">Bild</div><div><div class="name">Lysias</div><div class="rolle">Metöke, Händler aus Milet</div></div></div>
+      <div class="blase">Nein. Ich lebe seit 20 Jahren hier und zahle Steuern. Mitbestimmen darf ich nicht.</div><span class="marke erfunden">erfunden</span></div>
+    <div class="stimme"><div class="kopf"><div class="platzhalter bild">Bild</div><div><div class="name">Tibios</div><div class="rolle">Sklave im Haus des Kallias</div></div></div>
+      <div class="blase">Ich? Ich gehöre Kallias. Ich werde nicht gefragt.</div><span class="marke erfunden">erfunden</span></div>
+  </div>
+
+  <h2>Modus <code>zuordnen</code>: Wer sagt das?</h2>
+  <section class="uebung" aria-labelledby="u1" data-ok="Richtig. Nur Lysias zahlt Steuern und darf trotzdem nicht mitbestimmen – er ist kein Bürger, weil seine Eltern nicht aus Athen kommen." data-no="Lies die Rollen noch einmal. Wer lebt frei in Athen, verdient Geld, kommt aber von woanders?">
+    <header id="u1">„Ich zahle hier Steuern. Warum darf ich nicht mitreden?“ – Wer könnte das sagen?</header>
+    <div class="inhalt">
+      <div class="wahl" role="radiogroup" aria-label="Personen" data-richtig="lysias">
+        <button role="radio" aria-checked="false" data-wert="kallias">Kallias, Bürger</button>
+        <button role="radio" aria-checked="false" data-wert="melitta">Melitta, Frau</button>
+        <button role="radio" aria-checked="false" data-wert="lysias">Lysias, Metöke</button>
+        <button role="radio" aria-checked="false" data-wert="tibios">Tibios, Sklave</button>
+      </div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>warum</code>: Standort erkennen (ab 7-8)</h2>
+  <section class="uebung" aria-labelledby="u2" data-ok="Richtig. Der Fabrikbesitzer sieht vor allem seine Kosten. Wer etwas verliert oder gewinnt, sieht ein Ereignis anders." data-no="Frag: Was hat diese Person zu gewinnen oder zu verlieren? Ihr Platz in der Gesellschaft erklärt oft ihre Sicht.">
+    <header id="u2">Warum ist der Fabrikbesitzer gegen kürzere Arbeitszeit für Kinder?</header>
+    <div class="inhalt">
+      <div class="stimme" style="max-width:24rem"><div class="kopf"><div class="platzhalter bild">Bild</div><div><div class="name">Herr Brandt</div><div class="rolle">Fabrikbesitzer, Barmen 1839</div></div></div>
+        <div class="blase">Wenn die Kinder kürzer arbeiten, stehen meine Maschinen still. Dann kann ich nicht billiger sein als die Engländer.</div><span class="marke erfunden">erfunden</span></div>
+      <div class="wahl" role="radiogroup" aria-label="Gründe" data-richtig="kosten">
+        <button role="radio" aria-checked="false" data-wert="boese">Er ist ein böser Mensch.</button>
+        <button role="radio" aria-checked="false" data-wert="kosten">Er hätte höhere Kosten und weniger Gewinn.</button>
+        <button role="radio" aria-checked="false" data-wert="kinder">Er glaubt, Arbeit ist gut für Kinder.</button>
+      </div>
+      <p class="mini">„Böse“ ist ein Werturteil über die Person, keine Erklärung. Dafür gibt es eine eigene Rückmeldung.</p>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Offene Punkte</h2>
+  <ul class="offen">
+    <li><b>Echte Menschen (#521, #523, #527):</b> Opfer, Täter, Zeitzeugen. Nur mit Quelle und Nachweis, nie mit erfundenen Worten. Täterworte immer als Zitat mit Einordnung. Regel vor Welle 3 mit dem Menschen klären.</li>
+    <li><b>Bilder der Figuren:</b> eigene Zeichnungen im selben Stil für alle Explainer? Vorschlag: einfache Büsten wie die Klasse 6b in Informatik, Kleidung der Zeit, keine Karikatur.</li>
+    <li><b>Abgrenzung zu G-02:</b> Eine Stimme ist keine Quelle, wenn sie erfunden ist. Die Marke „erfunden“ sagt das.</li>
+  </ul>
+</div>
+</main>
+<script src="mockup.js"></script>
+</body>
+</html>

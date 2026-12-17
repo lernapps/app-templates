@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G-08 Leitfrage und Urteil – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .leitfrage { border: 3px solid var(--page-text); border-radius: .6rem; padding: .6rem .9rem; background: var(--page-surface); display: flex; gap: .7rem; align-items: center; }
+  .leitfrage .zeichen { font-size: 1.8rem; font-weight: 800; line-height: 1; border: 3px solid var(--page-text); border-radius: 50%; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; flex: none; }
+  .leitfrage p { margin: 0; font-size: 1.1rem; font-weight: 700; }
+  .leitfrage small { display: block; font-weight: 400; color: var(--page-muted); font-size: .8rem; }
+  .bau { display: grid; gap: .5rem; }
+  .bau .teil { border: 2px solid var(--page-border); border-radius: .5rem; padding: .5rem; background: var(--page-background); }
+  .bau .teil > b { display: block; font-size: .85rem; margin-bottom: .25rem; }
+  .belege button { text-align: left; }
+  .satz { background: var(--page-right-background); color: var(--page-right); border-radius: .4rem; padding: .5rem .7rem; font-size: .95rem; }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · G-08 · Komponenten <code>Leitfrage</code> (Anzeige), <code>Urteil</code> (Übung) · baut zuerst #497, nutzen alle 24</p>
+  <h1>Leitfrage und Urteil</h1>
+  <p class="hinweis">Jedes Kapitel beginnt mit einer Leitfrage, die Kinder verstehen, und endet mit einer eigenen, begründeten Antwort.
+    Die Leitfrage steht als Kasten am Anfang und kehrt am Ende wieder. Die Antwort baut das Kind aus drei Teilen:
+    <b>Antwort</b>, <b>zwei Belege</b> aus den Quellen des Kapitels, ab 7-8 dazu <b>ein Einwand</b>. Ähnlich K-10
+    Argumentationsbaukasten in Deutsch, aber mit Quellen als Belegen.</p>
+
+  <h2>Anzeige: Leitfrage am Kapitelanfang (#524)</h2>
+  <div class="leitfrage" role="note" aria-label="Leitfrage des Kapitels">
+    <span class="zeichen" aria-hidden="true">?</span>
+    <p>War 1945 eine „Stunde Null“?<small>Am Ende des Kapitels beantwortest du die Frage selbst.</small></p>
+  </div>
+
+  <h2>Modus <code>begruenden</code>: am Kapitelende (#506, 5-6)</h2>
+  <section class="uebung" aria-labelledby="u1"
+    data-ok="Gut begründet. Beide Belege stützen deine Antwort: Die Sage erzählt von einer Wölfin und einem Gott als Vater, und sie wurde erst Jahrhunderte später aufgeschrieben."
+    data-no="Prüf jeden Beleg: Stützt er deine Antwort? Dass Rom am Tiber liegt, stimmt – aber es sagt nichts darüber, ob die Sage wahr ist.">
+    <header id="u1">Leitfrage: Ist die Geschichte von Romulus und Remus wahr? Bau deine Antwort.</header>
+    <div class="inhalt bau">
+      <div class="teil"><b id="a1">1 · Meine Antwort</b>
+        <div class="wahl" role="radiogroup" aria-labelledby="a1" data-richtig="sage">
+          <button role="radio" aria-checked="false" data-wert="wahr">Ja, so ist Rom entstanden.</button>
+          <button role="radio" aria-checked="false" data-wert="sage">Nein, es ist eine Sage. Sie erzählt, wie die Römer sich ihre Herkunft vorstellten.</button>
+        </div></div>
+      <div class="teil"><b id="a2">2 · Zwei Belege aus dem Kapitel</b>
+        <div class="wahl belege" data-mehrfach data-richtig="woelfin,spaet" role="group" aria-labelledby="a2">
+          <button aria-pressed="false" data-wert="woelfin">Die Zwillinge werden von einer Wölfin gesäugt, ihr Vater ist der Gott Mars. (Sage, bei Livius)</button>
+          <button aria-pressed="false" data-wert="spaet">Livius schrieb die Sage um 25 v. Chr. auf – mehr als 700 Jahre nach der Gründung. (Quellenkärtchen)</button>
+          <button aria-pressed="false" data-wert="tiber">Rom liegt am Fluss Tiber. (Karte)</button>
+          <button aria-pressed="false" data-wert="huetten">Archäologen fanden auf dem Palatin Reste von Hütten aus dem 8. Jahrhundert v. Chr. (Fund)</button>
+        </div></div>
+      <p class="mini">Der Fund der Hütten zeigt: Um diese Zeit lebten dort Menschen. Er stützt nicht die Sage, aber auch nicht „Nein“ – die Rückmeldung sagt das, wenn er gewählt wird. Genau zwei Belege.</p>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h3>Nach „Prüfen“: die Antwort als Satz</h3>
+  <p class="satz">Ich denke: Es ist eine Sage. Denn die Zwillinge werden von einer Wölfin gesäugt, und ihr Vater ist ein Gott. Außerdem schrieb Livius die Sage erst 700 Jahre später auf.</p>
+  <p class="mini">Die Komponente setzt die gewählten Teile zu einem Satz zusammen. Das Kind sieht, wie eine begründete Antwort klingt.</p>
+
+  <h2>Modus <code>urteilsart</code> (ab 7-8): Sachurteil oder Werturteil?</h2>
+  <section class="uebung" aria-labelledby="u2" data-ok="Richtig. „Es war falsch“ misst das Handeln an unseren Werten heute: ein Werturteil." data-no="Frag: Sagt der Satz, wie etwas war und warum (Sachurteil)? Oder sagt er, ob es gut oder schlecht war (Werturteil)?">
+    <header id="u2">„Es war falsch, dass Frauen in Athen nicht mitbestimmen durften.“ Was für ein Urteil ist das?</header>
+    <div class="inhalt">
+      <div class="wahl" role="radiogroup" aria-label="Urteilsart" data-richtig="wert">
+        <button role="radio" aria-checked="false" data-wert="sach">Sachurteil</button>
+        <button role="radio" aria-checked="false" data-wert="wert">Werturteil</button>
+      </div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Offene Punkte</h2>
+  <ul class="offen">
+    <li><b>Freie Antwort?</b> Die Runtime hat offene Aufgaben (Tutor). Vorschlag: <code>begruenden</code> als geschlossene Übung; danach optional „Schreib es mit eigenen Worten“ als offene Aufgabe.</li>
+    <li><b>Mehrere vertretbare Antworten:</b> Bei echten Streitfragen („War Karl der Große ein guter Herrscher?“) zählen beide Antworten, wenn die Belege passen. Die Daten nennen je Beleg, welche Antwort er stützt.</li>
+    <li><b>Begriffe:</b> „Sachurteil“ und „Werturteil“ erst ab 7-8 (Bausteine der Karte prüfen); in 5-6 nur „begründete Antwort“.</li>
+  </ul>
+</div>
+</main>
+<script src="mockup.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G-03 Karte im Wandel – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  svg.karte { width: 100%; height: auto; display: block; background: #cfe3f3; border: 2px solid var(--page-border); border-radius: .4rem; }
+  @media (prefers-color-scheme: dark) { svg.karte { background: #10263b; } }
+  .land { fill: #eee7d6; stroke: #6b5b3e; stroke-width: 1.5; }
+  @media (prefers-color-scheme: dark) { .land { fill: #3a3326; stroke: #c9b78f; } }
+  .region { cursor: pointer; }
+  .region path { fill: transparent; stroke: #6b5b3e; stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .region.rom path { fill: url(#muster-rom); stroke: #9f1239; stroke-width: 2.5; stroke-dasharray: none; }
+  .region.neu path { stroke: #0f172a; stroke-width: 4; }
+  .region text { font: 600 13px system-ui, sans-serif; fill: #0f172a; pointer-events: none; }
+  @media (prefers-color-scheme: dark) { .region text { fill: #f8fafc; } }
+  .region:focus-visible path, .region[aria-checked="true"] path, .region[aria-pressed="true"] path { stroke: #1d4ed8; stroke-width: 5; stroke-dasharray: none; }
+  .region:focus { outline: none; }
+  .stufen { display: flex; gap: .3rem; flex-wrap: wrap; margin: .4rem 0; }
+  .legende span { display: inline-flex; gap: .3rem; align-items: center; }
+  .legende i { display: inline-block; width: 1.4rem; height: .9rem; border: 2px solid #9f1239;
+    background: repeating-linear-gradient(45deg, #fecdd3 0 4px, #fb7185 4px 6px); }
+  .legende i.neu { border: 4px solid #0f172a; background: transparent; }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · G-03 · Komponenten <code>Karte</code>, <code>KarteAnzeige</code> · baut zuerst #503 (Mittelmeer), nutzen #506–#508, #511, #513, #515–#519, #522, #524, #525, #527</p>
+  <h1>Karte im Wandel</h1>
+  <p class="hinweis">Eine Karte mit <b>Ständen</b> (Zeitpunkten). Zwischen den Ständen wechselt das Kind mit Knöpfen; was neu dazukommt,
+    bekommt einen dicken Rand. Herrschaft wird mit Farbe <b>und</b> Muster gezeigt, Namen stehen in der Karte.
+    <b>Die Geometrie hier ist ein Platzhalter.</b> Die echte Grundkarte kommt aus Natural Earth (gemeinfrei),
+    vereinfacht als SVG; die Gebiete je Stand stehen als Daten in <code>src/data/karte-*.yaml</code>.</p>
+
+  <h2>Anzeige mit Ständen (#506 Rom)</h2>
+  <div class="stufen" role="radiogroup" aria-label="Stand der Karte" id="stand">
+    <button role="radio" aria-checked="true" data-stand="1">264 v. Chr.</button>
+    <button role="radio" aria-checked="false" data-stand="2">133 v. Chr.</button>
+    <button role="radio" aria-checked="false" data-stand="3">117 n. Chr.</button>
+  </div>
+  <svg class="karte" id="anzeige" viewBox="0 0 600 340" role="img" aria-labelledby="anzeige-text">
+    <defs><pattern id="muster-rom" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fecdd3"/><rect width="2.5" height="8" fill="#fb7185"/></pattern></defs>
+    <path class="land" d="M20,40 L210,20 L330,30 L420,15 L590,40 L590,120 L470,150 L430,135 L380,160 L330,150 L300,175 L250,140 L200,150 L150,130 L90,150 L40,130 Z"/>
+    <path class="land" d="M20,250 L200,230 L330,250 L460,245 L590,230 L590,330 L20,330 Z"/>
+    <g class="region" data-in="3"><path d="M60,25 L130,18 L120,60 L70,65 Z"/><text x="70" y="47">Britannien</text></g>
+    <g class="region" data-in="3"><path d="M210,25 L320,32 L310,85 L240,90 L210,70 Z"/><text x="228" y="60">Germanien</text></g>
+    <g class="region" data-in="2 3" data-neu="2"><path d="M120,70 L210,65 L240,95 L200,145 L150,128 L110,110 Z"/><text x="140" y="105">Gallien</text></g>
+    <g class="region" data-in="2 3" data-neu="2"><path d="M30,125 L110,112 L150,132 L90,152 L40,140 Z"/><text x="45" y="138">Hispanien</text></g>
+    <g class="region" data-in="1 2 3"><path d="M245,100 L300,95 L310,120 L290,172 L265,160 L270,130 Z"/><text x="262" y="125" style="font-size:11px">Italien</text></g>
+    <g class="region" data-in="2 3" data-neu="2"><path d="M330,140 L380,130 L400,160 L360,180 L335,165 Z"/><text x="338" y="160" style="font-size:11px">Griechenl.</text></g>
+    <g class="region" data-in="3"><path d="M420,120 L540,100 L580,140 L500,165 L440,160 Z"/><text x="470" y="140">Kleinasien</text></g>
+    <g class="region" data-in="2 3" data-neu="2"><path d="M170,235 L300,232 L310,275 L180,280 Z"/><text x="205" y="262">Afrika</text></g>
+    <g class="region" data-in="3"><path d="M430,245 L520,240 L530,300 L440,305 Z"/><text x="447" y="276">Ägypten</text></g>
+    <text x="300" y="215" style="font: italic 14px system-ui; fill:#1e40af" text-anchor="middle">Mittelmeer</text>
+  </svg>
+  <p class="legende mini" id="anzeige-text"><span><i></i> unter römischer Herrschaft</span> <span><i class="neu"></i> neu seit dem Stand davor</span> · Stand: <b id="stand-text">264 v. Chr.: nur Italien</b></p>
+
+  <h2>Modus <code>zeigen</code>: Gebiet antippen</h2>
+  <section class="uebung" aria-labelledby="u1" data-ok="Richtig. Ägypten kam erst in der Kaiserzeit dazu, nach dem Sieg über Kleopatra 30 v. Chr." data-no="Schau auf das Gebiet am Nil, ganz im Südosten des Mittelmeers.">
+    <header id="u1">Tippe auf das Gebiet, das Augustus 30 v. Chr. zum Reich hinzufügte.</header>
+    <div class="inhalt">
+      <svg class="karte" viewBox="0 0 600 340" role="radiogroup" aria-label="Karte des Mittelmeers, Gebiete wählbar" data-richtig="aegypten">
+        <path class="land" d="M20,40 L210,20 L330,30 L420,15 L590,40 L590,120 L470,150 L430,135 L380,160 L330,150 L300,175 L250,140 L200,150 L150,130 L90,150 L40,130 Z"/>
+        <path class="land" d="M20,250 L200,230 L330,250 L460,245 L590,230 L590,330 L20,330 Z"/>
+        <g class="region" role="radio" aria-checked="false" data-wert="gallien" aria-label="Gallien"><path d="M120,70 L210,65 L240,95 L200,145 L150,128 L110,110 Z"/><text x="140" y="105">Gallien</text></g>
+        <g class="region" role="radio" aria-checked="false" data-wert="griechenland" aria-label="Griechenland"><path d="M330,140 L380,130 L400,160 L360,180 L335,165 Z"/><text x="338" y="160" style="font-size:11px">Griechenl.</text></g>
+        <g class="region" role="radio" aria-checked="false" data-wert="kleinasien" aria-label="Kleinasien"><path d="M420,120 L540,100 L580,140 L500,165 L440,160 Z"/><text x="470" y="140">Kleinasien</text></g>
+        <g class="region" role="radio" aria-checked="false" data-wert="afrika" aria-label="Afrika"><path d="M170,235 L300,232 L310,275 L180,280 Z"/><text x="205" y="262">Afrika</text></g>
+        <g class="region" role="radio" aria-checked="false" data-wert="aegypten" aria-label="Ägypten"><path d="M430,245 L520,240 L530,300 L440,305 Z"/><text x="447" y="276">Ägypten</text></g>
+      </svg>
+      <p class="mini">Tastatur: Tab auf die Karte, Pfeiltasten wandern durch die Gebiete, jedes Gebiet sagt seinen Namen. Ohne Maus und ohne Sehen lösbar.</p>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>wandel</code>: Was hat sich verändert?</h2>
+  <section class="uebung" aria-labelledby="u2" data-ok="Richtig. Zwischen 264 und 133 v. Chr. kamen Hispanien, Gallien (der Süden), Griechenland und Afrika dazu." data-no="Vergleiche beide Stände. Wähle alle Gebiete, die 133 v. Chr. römisch sind, 264 v. Chr. aber noch nicht.">
+    <header id="u2">Vergleiche die Stände 264 v. Chr. und 133 v. Chr. Welche Gebiete kamen dazu? Wähle alle.</header>
+    <div class="inhalt">
+      <div class="wahl" data-mehrfach data-richtig="hispanien,gallien,griechenland,afrika" role="group" aria-label="Gebiete">
+        <button aria-pressed="false" data-wert="italien">Italien</button>
+        <button aria-pressed="false" data-wert="hispanien">Hispanien</button>
+        <button aria-pressed="false" data-wert="gallien">Gallien</button>
+        <button aria-pressed="false" data-wert="germanien">Germanien</button>
+        <button aria-pressed="false" data-wert="griechenland">Griechenland</button>
+        <button aria-pressed="false" data-wert="afrika">Afrika</button>
+      </div>
+      <p class="mini">Die beiden Stände stehen als kleine Karten nebeneinander über den Knöpfen (hier weggelassen). Bei 360 px untereinander.</p>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Karten des Epics</h2>
+  <table class="mini" style="border-collapse:collapse;width:100%">
+    <tr><th style="text-align:left">Grundkarte</th><th style="text-align:left">Stände (Beispiele)</th><th style="text-align:left">Explainer</th></tr>
+    <tr><td>Mittelmeer</td><td>Poleis, Kolonien, Alexander; Rom 264 v. Chr. bis 117 n. Chr.; drei Religionen um 750</td><td>#503, #506, #508</td></tr>
+    <tr><td>Europa</td><td>Frankenreich 768/814/843; Konfessionen 1555; Napoleon 1812; 1914 und 1919; 1942</td><td>#507, #511, #513, #515, #519, #522</td></tr>
+    <tr><td>Deutschland</td><td>Deutscher Bund 1815; Paulskirche 1849; Reich 1871; Zonen 1945; BRD/DDR 1949; 1990</td><td>#517, #524, #527</td></tr>
+    <tr><td>Welt</td><td>Entdeckungsfahrten; Kolonialreiche 1914; Blöcke 1955 und 1975</td><td>#512, #518, #525</td></tr>
+  </table>
+
+  <h2>Offene Punkte</h2>
+  <ul class="offen">
+    <li><b>Größe:</b> Vier Grundkarten als SVG, je unter ~30 kB. Sie gehören in <code>src/images/</code> oder <code>src/data/</code>, nicht ins Budget der Komponente (20 kB gzip). Zu prüfen beim ersten Bau.</li>
+    <li><b>Historische Grenzen</b> sind nicht in Natural Earth. Woher? Vorschlag: selbst gezeichnet auf der Grundkarte, nach Karten mit freier Lizenz (Wikimedia Commons) und nach Fachliteratur, mit Nachweis. Schulatlanten nicht abzeichnen (Rechte).</li>
+    <li><b>Eine Komponente für vier Karten?</b> Vorschlag ja: Grundkarte als Prop, Gebiete und Stände als Daten.</li>
+  </ul>
+</div>
+</main>
+<script src="mockup.js"></script>
+<script>
+  // SVG-Gebiete als Radiogruppe: mockup.js kennt [role="radio"] auch in SVG; Tabindex setzen.
+  document.querySelectorAll('svg [role="radio"]').forEach((g, i) => g.setAttribute('tabindex', i ? -1 : 0));
+  const texte = { 1: '264 v. Chr.: nur Italien', 2: '133 v. Chr.: dazu Hispanien, Gallien (Süden), Griechenland, Afrika', 3: '117 n. Chr.: größte Ausdehnung' };
+  const zeige = s => { document.querySelectorAll('#anzeige .region').forEach(r => {
+      r.classList.toggle('rom', r.dataset.in.split(' ').includes(s));
+      r.classList.toggle('neu', (r.dataset.neu === s) || (s === '3' && !r.dataset.in.includes('2')));
+    }); document.getElementById('stand-text').textContent = texte[s]; };
+  document.getElementById('stand').addEventListener('wahl', e => zeige(e.detail.dataset.stand));
+  zeige('1');
+</script>
+</body>
+</html>

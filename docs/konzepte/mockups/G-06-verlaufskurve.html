@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G-06 Verlaufskurve – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  svg.kurve { width: 100%; height: auto; display: block; }
+  .achse { stroke: var(--page-text); stroke-width: 2; }
+  .gitter { stroke: var(--page-border-soft); stroke-width: 1; }
+  .linie { fill: none; stroke: var(--rolle-5); stroke-width: 3.5; }
+  .punkt { fill: var(--page-background); stroke: var(--rolle-5); stroke-width: 3; }
+  .neu { fill: var(--page-accent); stroke: var(--page-text); }
+  svg text { font: 15px system-ui, sans-serif; fill: var(--page-text); }
+  svg .stufe-text { font-weight: 700; font-size: 14px; }
+  .wahl-senkrecht { display: grid; gap: .25rem; }
+  .wahl-senkrecht button { text-align: left; }
+  .zwei { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .75rem; }
+  @media (max-width: 30rem) { .zwei { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · G-06 · Komponenten <code>Verlaufskurve</code>, <code>VerlaufskurveAnzeige</code> · baut zuerst #515 (Revolutionskurve), nutzen #520 (Fieberkurve), #525 (Krisenbarometer)</p>
+  <h1>Verlaufskurve</h1>
+  <p class="hinweis">Waagrecht die Ereignisse in ihrer Reihenfolge (keine Zeitskala), senkrecht eine Skala mit fünf <b>benannten</b> Stufen.
+    Das Kind trägt jedes neue Ereignis ein und begründet die Höhe. Es gibt kein „genau richtig“: <code>check</code> nimmt einen
+    Bereich an (zum Beispiel Stufe 4 oder 5) und prüft die Begründung. Die Skala heißt in jedem Explainer anders:</p>
+  <ul class="mini">
+    <li>#515 Revolutionskurve: von „gemäßigt“ bis „radikal“</li>
+    <li>#520 Fieberkurve der Republik: von „stabil“ bis „schwere Krise“</li>
+    <li>#525 Krisenbarometer: von „Entspannung“ bis „am Rand eines Atomkriegs“</li>
+  </ul>
+
+  <h2>Anzeige: Fieberkurve der Republik (#520), drei Ereignisse eingetragen</h2>
+  <figure style="margin:0">
+    <svg class="kurve" viewBox="0 0 560 250" role="img" aria-labelledby="fk-text">
+      <g class="gitter"><line x1="130" y1="30" x2="550" y2="30"/><line x1="130" y1="70" x2="550" y2="70"/><line x1="130" y1="110" x2="550" y2="110"/><line x1="130" y1="150" x2="550" y2="150"/><line x1="130" y1="190" x2="550" y2="190"/></g>
+      <text class="stufe-text" x="4" y="34">5 schwere Krise</text><text class="stufe-text" x="4" y="74">4 Krise</text><text class="stufe-text" x="4" y="114">3 unruhig</text><text class="stufe-text" x="4" y="154">2 ruhiger</text><text class="stufe-text" x="4" y="194">1 stabil</text>
+      <line class="achse" x1="130" y1="20" x2="130" y2="200"/><line class="achse" x1="130" y1="200" x2="550" y2="200"/>
+      <polyline class="linie" points="150,70 240,70 330,30"/>
+      <circle class="punkt" cx="150" cy="70" r="7"/><circle class="punkt" cx="240" cy="70" r="7"/><circle class="punkt" cx="330" cy="30" r="7"/>
+      <text x="150" y="220" text-anchor="middle">1919</text><text x="150" y="240" text-anchor="middle">Versailles</text>
+      <text x="240" y="220" text-anchor="middle">1920</text><text x="240" y="240" text-anchor="middle">Kapp-Putsch</text>
+      <text x="330" y="220" text-anchor="middle">1923</text><text x="330" y="240" text-anchor="middle">Inflation</text>
+      <text x="420" y="220" text-anchor="middle">1924–29</text><text x="420" y="240" text-anchor="middle">?</text>
+      <circle cx="420" cy="110" r="8" fill="none" stroke="var(--page-muted)" stroke-dasharray="3 3" stroke-width="2"/>
+    </svg>
+    <figcaption id="fk-text" class="mini">1919 Versailles: Krise (4). 1920 Kapp-Putsch: Krise (4). 1923 Inflation und Hitler-Putsch: schwere Krise (5). Als Nächstes: die Jahre 1924 bis 1929.</figcaption>
+  </figure>
+
+  <h2>Modus <code>einschaetzen</code>: neues Ereignis eintragen</h2>
+  <section class="uebung" aria-labelledby="u1" data-ok="Gut begründet. Neue Mark, Kredite aus Amerika, Verträge mit den Nachbarn: Die Republik wurde ruhiger. Stufe 1 oder 2 passt. Ganz ohne Sorgen war sie nicht: Die Feinde der Republik blieben." data-no="Lies die drei Meldungen noch einmal. Wird es schlimmer oder besser als 1923? Wähle eine Höhe und den Grund, der dazu passt.">
+    <header id="u1">1924 bis 1929: Wie hoch ist das Fieber der Republik? Trag die Höhe ein und wähle den Grund.</header>
+    <div class="inhalt">
+      <div class="darstellung" style="font-size:.9rem">1923 kommt die neue Rentenmark. Ab 1924 leiht Amerika Deutschland Geld (Dawes-Plan). 1926 wird Deutschland in den Völkerbund aufgenommen.</div>
+      <div class="zwei">
+        <div><b id="h">Höhe</b>
+          <div class="wahl-senkrecht" role="radiogroup" aria-labelledby="h" data-richtig="2" id="hoehe">
+            <button role="radio" aria-checked="false" data-wert="5">5 schwere Krise</button>
+            <button role="radio" aria-checked="false" data-wert="4">4 Krise</button>
+            <button role="radio" aria-checked="false" data-wert="3">3 unruhig</button>
+            <button role="radio" aria-checked="false" data-wert="2">2 ruhiger</button>
+            <button role="radio" aria-checked="false" data-wert="1">1 stabil</button>
+          </div></div>
+        <div><b id="g">Grund</b>
+          <div class="wahl-senkrecht" role="radiogroup" aria-labelledby="g" data-richtig="geld">
+            <button role="radio" aria-checked="false" data-wert="geld">Das Geld ist wieder etwas wert, und die Nachbarn arbeiten mit Deutschland zusammen.</button>
+            <button role="radio" aria-checked="false" data-wert="schulden">Deutschland hat Schulden in Amerika.</button>
+            <button role="radio" aria-checked="false" data-wert="kaiser">Der Kaiser ist zurück.</button>
+          </div></div>
+      </div>
+      <p class="mini">Im Mockup gilt nur Stufe 2. Die echte Komponente nimmt den Bereich aus den Daten an (hier 1–2) und prüft, ob der Grund zur Höhe passt: „Schulden in Amerika“ passt zu 3, nicht zu 1.</p>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Offene Punkte</h2>
+  <ul class="offen">
+    <li><b>Urteil oder Wissen?</b> Die Höhe ist ein Urteil. Darum Bereich statt Punkt, und die Begründung zählt mehr als die Stufe. Ist das für die Runtime eine Übung (mit „richtig/falsch“)? Vorschlag: ja, mit Rückmeldung „gut begründet“.</li>
+    <li><b>Figuren urteilen mit (#515):</b> Ein Adliger, ein Pariser Bürger, eine Marktfrau und ein Bauer setzen je eine eigene Markierung. Das ist G-07 Stimmen auf der Kurve – als Erweiterung, nicht im Kern.</li>
+  </ul>
+</div>
+</main>
+<script src="mockup.js"></script>
+</body>
+</html>

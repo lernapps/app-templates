@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G-01 Zeitstrahl – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .massstab { display: flex; gap: .3rem; flex-wrap: wrap; margin: .25rem 0 .75rem; }
+  .leiste { display: flex; align-items: stretch; height: 3.2rem; border: 2px solid var(--page-text); border-radius: .3rem; overflow: hidden; }
+  .leiste > * { display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700;
+    font-size: .8rem; line-height: 1.15; padding: 0 .2rem; border-right: 2px solid var(--page-text); min-width: 0; overflow-wrap: anywhere; }
+  .leiste > *:last-child { border-right: 0; }
+  .bruch { flex: 0 0 1.1rem; background: var(--page-background); color: var(--page-text); font-size: 1.1rem; padding: 0; }
+  button.epoche { border-radius: 0; border-width: 0 2px 0 0; border-color: var(--page-text); height: 100%; }
+  button.epoche[aria-checked="true"] { outline: 4px solid var(--page-text); outline-offset: -6px; background-image: none; }
+  .marken { position: relative; height: 3.4rem; margin-top: .15rem; font-size: .72rem; color: var(--page-muted); }
+  .marken span { position: absolute; transform: translateX(-50%); white-space: nowrap; text-align: center; }
+  .marken span::before { content: ""; display: block; margin: 0 auto .1rem; height: .5rem; border-left: 2px solid var(--page-text); width: 0; }
+  .marken .hier { color: var(--page-text); font-weight: 700; }
+  .spanne { position: relative; height: 1.6rem; margin-top: .25rem; }
+  .spanne .balken { position: absolute; top: 0; height: 1.4rem; border: 3px solid var(--page-text); border-radius: 999px;
+    font-size: .75rem; font-weight: 700; display: flex; align-items: center; justify-content: center; background: var(--page-background); }
+  .vorher { font-size: .8rem; color: var(--page-muted); margin: .4rem 0 0; }
+  .vorher b { color: var(--page-text); }
+  ol.folge { list-style: none; padding: 0; margin: .5rem 0; display: grid; gap: .35rem; }
+  ol.folge li { display: flex; gap: .4rem; align-items: center; border: 2px solid var(--page-border); border-radius: .4rem; padding: .3rem .5rem; background: var(--page-background); }
+  ol.folge .nr { font-weight: 700; min-width: 1.4rem; } ol.folge .text { flex: 1; min-width: 0; } ol.folge button { padding: .1rem .5rem; }
+  .rechnung { display: grid; grid-template-columns: 1fr auto 1fr; gap: .3rem; align-items: center; text-align: center; font-size: .9rem; margin: .5rem 0; }
+  .rechnung .null { font-weight: 700; border: 2px solid var(--page-text); border-radius: .3rem; padding: .2rem; }
+  input.zahl { font: inherit; width: 6rem; padding: .25rem .4rem; border: 2px solid var(--page-border); border-radius: .3rem; }
+  .klein-leben { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin: .4rem 0; }
+  .klein-leben span { height: 1.6rem; border: 1px solid var(--page-border); font-size: .65rem; display: grid; place-items: center; }
+  .klein-leben span.ereignis { background: var(--rolle-1-bg); border: 2px solid var(--rolle-1); font-weight: 700; }
+  @media (max-width: 30rem) { .leiste { height: 4rem; } .leiste > * { font-size: .66rem; hyphens: manual; overflow-wrap: normal; } .marken { font-size: .62rem; } }
+</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · G-01 · Komponenten <code>Zeitstrahl</code>, <code>ZeitstrahlAnzeige</code> · baut zuerst #497, nutzen alle 24</p>
+  <h1>Zeitstrahl</h1>
+  <p class="hinweis">Der Zeitstrahl wächst über alle Explainer. #497 legt ihn an, jeder spätere Explainer trägt seinen Abschnitt
+    ein. Die Epochen haben feste Farben <b>und</b> Muster. Die Urgeschichte ist so lang, dass der Strahl dort einen
+    Bruch (≈) hat. Drei Maßstäbe: mein Leben, meine Familie, die große Zeitleiste.</p>
+
+  <h2>Anzeige: Wo sind wir? (Anfang jedes Kapitels)</h2>
+  <p class="mini">Die Anzeige ist keine Übung. Sie zeigt den Abschnitt des Explainers und was davor lag.</p>
+  <figure role="group" aria-label="Zeitstrahl: Rom von 753 vor Christus bis 476 nach Christus" style="margin:0">
+    <div class="massstab" aria-hidden="true"><span class="marke">Maßstab: große Zeitleiste</span></div>
+    <div class="leiste">
+      <span class="ep-ur" style="flex:2.1">Ur&shy;ge&shy;schich&shy;te</span><span class="bruch">≈</span>
+      <span class="ep-antike" style="flex:3">Antike</span>
+      <span class="ep-ma" style="flex:2">Mittel&shy;alter</span>
+      <span class="ep-nz" style="flex:2.4">Neuzeit</span>
+    </div>
+    <div class="spanne" aria-hidden="true">
+      <span class="balken" style="left:39%;width:20%">Rom</span>
+    </div>
+    <div class="marken" aria-hidden="true">
+      <span style="left:18%">ca. 3000<br>v. Chr.</span>
+      <span style="left:47%" class="hier">Christi<br>Geburt</span>
+      <span style="left:63%">500</span>
+      <span style="left:82%">1500</span>
+      <span style="left:100%;transform:translateX(-100%);text-align:right">heute</span>
+    </div>
+    <p class="vorher">Davor schon eingetragen: <b>Steinzeit</b> (#499) · <b>Ägypten</b> (#501) · <b>Griechenland</b> (#503)</p>
+  </figure>
+
+  <h2>Maßstab „mein Leben“ (#497, Kapitel 1)</h2>
+  <div role="img" aria-label="Lebensstrahl von 2015 bis 2026, eingetragen: 2021 Einschulung">
+    <div class="klein-leben" aria-hidden="true">
+      <span>2015</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span class="ereignis">2021</span><span>22</span><span>23</span><span>24</span><span>25</span><span>2026</span>
+    </div>
+    <p class="mini">Ein Kästchen ist ein Jahr. Eingetragen: 2021 Einschulung. Beim Maßstab „Familie“ ist ein Kästchen ein Jahrzehnt.</p>
+  </div>
+
+  <h2>Modus <code>epoche</code>: Ereignis einordnen</h2>
+  <section class="uebung" aria-labelledby="u1" data-ok="Richtig. 800 liegt zwischen 500 und 1500. Das ist das Mittelalter." data-no="Schau auf die Jahreszahl 800 und die Grenzen der Epochen: Das Mittelalter reicht ungefähr von 500 bis 1500.">
+    <header id="u1">Karl wird im Jahr 800 zum Kaiser gekrönt. In welche Epoche gehört das?</header>
+    <div class="inhalt">
+      <div class="leiste" role="radiogroup" aria-label="Epochen" data-richtig="ma">
+        <button class="epoche ep-ur" role="radio" aria-checked="false" data-wert="ur" style="flex:2.1">Ur&shy;ge&shy;schich&shy;te</button>
+        <button class="epoche ep-antike" role="radio" aria-checked="false" data-wert="antike" style="flex:3">Antike</button>
+        <button class="epoche ep-ma" role="radio" aria-checked="false" data-wert="ma" style="flex:2">Mittel&shy;alter</button>
+        <button class="epoche ep-nz" role="radio" aria-checked="false" data-wert="nz" style="flex:2.4;border-right:0">Neuzeit</button>
+      </div>
+      <div class="marken" aria-hidden="true">
+        <span style="left:18%">ca. 3000<br>v. Chr.</span><span style="left:47%">Christi<br>Geburt</span>
+        <span style="left:63%">500</span><span style="left:82%">1500</span><span style="left:100%;transform:translateX(-100%);text-align:right">heute</span>
+      </div>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>jahrhundert</code></h2>
+  <section class="uebung" aria-labelledby="u2" data-ok="Richtig. 1517 liegt zwischen 1501 und 1600. Das ist das 16. Jahrhundert." data-no="Das 1. Jahrhundert sind die Jahre 1 bis 100. Welche Jahre gehören dann zum Jahrhundert von 1517? Zähl ab der ersten Zahl eins weiter.">
+    <header id="u2">Luther veröffentlicht 1517 seine Thesen. In welchem Jahrhundert war das?</header>
+    <div class="inhalt">
+      <label>Im <input class="zahl" inputmode="numeric" data-richtig="16" aria-label="Jahrhundert als Zahl"> . Jahrhundert</label>
+      <p class="mini">Typischer Fehler: 15 (die ersten beiden Ziffern). <code>reason</code> zeigt dafür die Jahre 1501–1600.</p>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>rechnen</code>: vor und nach Christus</h2>
+  <section class="uebung" aria-labelledby="u3" data-ok="Richtig. 753 Jahre bis Christi Geburt und 476 Jahre danach. Ein Jahr 0 gibt es nicht. Darum 753 + 476 − 1 = 1228." data-no="Rechne in zwei Teilen: von 753 v. Chr. bis Christi Geburt, dann bis 476 n. Chr. Achtung: Auf 1 v. Chr. folgt gleich 1 n. Chr., ein Jahr 0 gibt es nicht.">
+    <header id="u3">Rom wird der Sage nach 753 v. Chr. gegründet. 476 n. Chr. endet das Weströmische Reich. Wie viele Jahre liegen dazwischen?</header>
+    <div class="inhalt">
+      <div class="rechnung" aria-hidden="true">
+        <span class="ep-antike" style="padding:.3rem;border-radius:.3rem">753 v. Chr.</span>
+        <span class="null">Christi Geburt<br><small>kein Jahr 0</small></span>
+        <span class="ep-antike" style="padding:.3rem;border-radius:.3rem">476 n. Chr.</span>
+      </div>
+      <label><input class="zahl" inputmode="numeric" data-richtig="1228" aria-label="Anzahl der Jahre"> Jahre</label>
+    </div>
+    <footer><button class="primaer pruefen">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Modus <code>reihenfolge</code></h2>
+  <section class="uebung" aria-labelledby="u4" data-ok="Richtig. So liegen die Ereignisse auf dem Strahl." data-no="Leg zuerst alles mit „v. Chr.“ nach links: Je größer die Zahl vor Christus, desto früher.">
+    <header id="u4">Bring die Ereignisse in die richtige Reihenfolge. Das früheste nach oben.</header>
+    <div class="inhalt">
+      <ol class="folge" id="folge" aria-describedby="folge-hilfe">
+        <li data-id="c"><span class="nr"></span><span class="text">Karl wird Kaiser (800)</span><button aria-label="nach oben">↑</button><button aria-label="nach unten">↓</button></li>
+        <li data-id="a"><span class="nr"></span><span class="text">Pyramiden von Gizeh (um 2500 v. Chr.)</span><button aria-label="nach oben">↑</button><button aria-label="nach unten">↓</button></li>
+        <li data-id="d"><span class="nr"></span><span class="text">Buchdruck (um 1450)</span><button aria-label="nach oben">↑</button><button aria-label="nach unten">↓</button></li>
+        <li data-id="b"><span class="nr"></span><span class="text">Gründung Roms (753 v. Chr.)</span><button aria-label="nach oben">↑</button><button aria-label="nach unten">↓</button></li>
+      </ol>
+      <p id="folge-hilfe" class="mini">Mit ↑ und ↓ verschieben. Ansage nach jedem Schritt.</p>
+      <p id="ansage" class="mini" aria-live="polite"></p>
+    </div>
+    <footer><button class="primaer pruefen" data-folge="a,b,c,d">Prüfen</button><span class="runtime">← Knopf der Runtime</span></footer>
+    <div class="rueck" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>Offene Punkte</h2>
+  <ul class="offen">
+    <li><b>Jahr 0:</b> Viele Schulbücher rechnen 753 + 476 = 1229. Fachlich richtig ist 1228. Vorschlag: <code>check</code> nimmt nur 1228, <code>reason</code> erklärt das fehlende Jahr 0.</li>
+    <li><b>Epochengrenzen:</b> fest als „ungefähr“ (ca. 3000 v. Chr., 500, 1500). Aufgaben nahe einer Grenze baut der Generator nicht.</li>
+    <li><b>Neuzeit teilen?</b> Ab Welle 2 vielleicht eine fünfte Farbe „Zeitgeschichte“ (ab 1917 oder 1945, Lila schon vorgesehen).</li>
+  </ul>
+</div>
+</main>
+<script src="mockup.js"></script>
+<script>
+  const liste = document.getElementById('folge');
+  const nummern = () => [...liste.children].forEach((li, i) => li.querySelector('.nr').textContent = (i + 1) + '.');
+  nummern();
+  liste.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const li = b.closest('li');
+    if (b.textContent === '↑' && li.previousElementSibling) liste.insertBefore(li, li.previousElementSibling);
+    if (b.textContent === '↓' && li.nextElementSibling) liste.insertBefore(li.nextElementSibling, li);
+    nummern(); b.focus();
+    document.getElementById('ansage').textContent = 'Neue Reihenfolge: ' + [...liste.querySelectorAll('.text')].map(t => t.textContent).join(' – ');
+  });
+  const p = document.querySelector('[data-folge]');
+  p.addEventListener('click', e => { e.stopImmediatePropagation();
+    const u = p.closest('.uebung'); const ok = [...liste.children].map(li => li.dataset.id).join(',') === p.dataset.folge;
+    const r = u.querySelector('.rueck'); r.hidden = false; r.className = 'rueck ' + (ok ? 'richtig' : 'falsch'); r.textContent = ok ? u.dataset.ok : u.dataset.no; }, true);
+</script>
+</body>
+</html>
