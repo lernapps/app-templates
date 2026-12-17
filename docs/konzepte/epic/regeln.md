@@ -106,3 +106,11 @@ Ein Issue, ein Repo, eine Session. Diese Runde baut **alle Kapitel der Stufen 5-
 
 **1 · 2026-12-17 · `ordering` ohne Zahlen (Mensch)**
 - Keine Zahl jedweder Art in den Optionen von `ordering`, nicht nur keine Jahre. Abschnitt 4 ist angepasst.
+
+**2 · 2026-12-17 · Vorbilder und YAML-Fallen (Orchestrator, aus #497)**
+- Vorbilder für Quellenkärtchen, Quelle/Darstellung, Leitfrage und Urteil: `docs/konzepte/komponenten/konventionen/`
+  (aus #497). Quellenkärtchen = `table` mit `rowHeaders`, Zeilen Was? Wer? Wann? Für wen? Warum? Überrest oder
+  Tradition? Darstellung als `text` „Darstellung (Jahr)“ neben der Quelle als `quote`.
+- Ein Glossarbegriff (`definition`) darf in einer App nur einmal definiert sein.
+- In Flow-Maps `{ de: …, en: … }` Texte mit „, “ oder „: “ in Anführungszeichen setzen.
+- Vorgaben ohne Zugriff auf app-templates: Branch `vorgaben` im eigenen Repo (`git fetch origin vorgaben`).

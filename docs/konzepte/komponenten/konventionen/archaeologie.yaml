@@ -1,0 +1,252 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: Archäologie
+  en: Archaeology
+description:
+  de: Erklären, wie Archäologinnen und Archäologen Funde ausgraben, datieren und deuten.
+  en: Explain how archaeologists dig up, date and interpret finds.
+competencies: [archaeologie]
+blocks:
+  - type: section
+    id: einstieg
+    title:
+      de: Die Übungsgrabung im Schulgarten
+      en: The practice dig in the school garden
+    blocks:
+      - type: text
+        text:
+          de: |
+            Stell dir eine Übungsgrabung im Schulgarten vor. Sie ist erfunden. Die Klasse gräbt ein Loch und findet vier Dinge in vier Erdschichten. Das Bild zeigt die Seitenwand der Grabung.
+          en: |
+            Imagine a practice dig in a school garden. It is invented. The class digs a hole and finds four things in four layers of soil. The picture shows the side wall of the dig.
+      - type: labelled-figure
+        image: images/grabung.svg
+        alt:
+          de: "Seitenwand einer Grabung mit vier Erdschichten. In der obersten Schicht liegt 1 eine Plastikflasche, in der zweiten 2 eine Murmel, in der dritten 3 eine Münze und in der untersten 4 eine Tonscherbe."
+          en: "Side wall of a dig with four layers of soil. In the top layer lies 1 a plastic bottle, in the second 2 a marble, in the third 3 a coin and in the lowest 4 a pottery shard."
+        caption:
+          de: Übungsgrabung im Schulgarten (erfunden)
+          en: Practice dig in a school garden (invented)
+        legend: true
+        labels:
+          - { marker: "1", x: 31, y: 19, text: { de: Plastikflasche, en: Plastic bottle } }
+          - { marker: "2", x: 65, y: 42, text: { de: Murmel, en: Marble } }
+          - { marker: "3", x: 35, y: 65, text: { de: Münze, en: Coin } }
+          - { marker: "4", x: 73, y: 90, text: { de: Tonscherbe, en: Pottery shard } }
+        source: { de: eigene Zeichnung, en: own drawing }
+        author: Oliver Jägle
+        licence: CC0-1.0
+      - type: ordering
+        id: archaeologie-schichten
+        text:
+          de: "Bringe die Funde in die Reihenfolge ihres Alters, den ältesten zuerst. Die Schichten sind ungestört."
+          en: "Put the finds in the order of their age, the oldest first. The layers are undisturbed."
+        material:
+          - type: labelled-figure
+            image: images/grabung.svg
+            alt:
+              de: "Seitenwand einer Grabung mit vier Erdschichten. In der obersten Schicht liegt 1 eine Plastikflasche, in der zweiten 2 eine Murmel, in der dritten 3 eine Münze und in der untersten 4 eine Tonscherbe."
+              en: "Side wall of a dig with four layers of soil. In the top layer lies 1 a plastic bottle, in the second 2 a marble, in the third 3 a coin and in the lowest 4 a pottery shard."
+            legend: true
+            labels:
+              - { marker: "1", x: 31, y: 19, text: { de: Plastikflasche, en: Plastic bottle } }
+              - { marker: "2", x: 65, y: 42, text: { de: Murmel, en: Marble } }
+              - { marker: "3", x: 35, y: 65, text: { de: Münze, en: Coin } }
+              - { marker: "4", x: 73, y: 90, text: { de: Tonscherbe, en: Pottery shard } }
+            source: { de: eigene Zeichnung, en: own drawing }
+            author: Oliver Jägle
+            licence: CC0-1.0
+        items:
+          - { de: Die Tonscherbe, en: The pottery shard }
+          - { de: Die Münze, en: The coin }
+          - { de: Die Murmel, en: The marble }
+          - { de: Die Plastikflasche, en: The plastic bottle }
+        explanation:
+          de: "Neue Erde legt sich über die alte. Was weiter unten liegt, ist darum älter, wenn niemand die Schichten durchwühlt hat."
+          en: "New soil settles on top of old soil. So what lies further down is older, if nobody has stirred up the layers."
+  - type: section
+    id: erklaerung
+    title:
+      de: Ausgraben, datieren, deuten
+      en: Digging, dating, interpreting
+    blocks:
+      - type: text
+        text:
+          de: |
+            **Archäologinnen und Archäologen** erforschen die Vergangenheit mit Funden aus der Erde. Sie arbeiten in drei Schritten:
+
+            1. **Ausgraben:** Sie tragen die Erde vorsichtig Schicht für Schicht ab. Sie fotografieren, zeichnen und messen, wo jeder **Fund** liegt.
+            2. **Datieren:** Sie bestimmen das Alter. Tiefere Schichten sind älter. Bei Holz oder Knochen misst man, wie viel von einem bestimmten Kohlenstoff noch da ist (**Radiokarbonmethode**). Eine Münze trägt oft eine Jahreszahl.
+            3. **Deuten:** Sie fragen, wozu der Fund diente, wer ihn benutzte und was er über das Leben damals sagt.
+          en: |
+            **Archaeologists** study the past with finds from the ground. They work in three steps:
+
+            1. **Digging:** They remove the soil carefully, layer by layer. They photograph, draw and measure where every **find** lies.
+            2. **Dating:** They work out the age. Deeper layers are older. For wood or bone you measure how much of a certain kind of carbon is left (**radiocarbon dating**). A coin often carries a year.
+            3. **Interpreting:** They ask what the find was for, who used it and what it says about life back then.
+      - type: definition
+        term: { de: Archäologie, en: Archaeology }
+        explanation:
+          de: Die Wissenschaft, die Funde aus der Erde ausgräbt, datiert und deutet.
+          en: The science that digs up, dates and interprets finds from the ground.
+      - type: definition
+        term: { de: Fund, en: Find }
+        explanation:
+          de: Ein Gegenstand, den man bei einer Grabung entdeckt.
+          en: An object that is discovered during a dig.
+      - type: definition
+        term: { de: Datierung, en: Dating }
+        explanation:
+          de: Die Bestimmung des Alters eines Fundes.
+          en: Working out the age of a find.
+  - type: section
+    id: uebung
+    title:
+      de: Üben
+      en: Practise
+    blocks:
+      - type: ordering
+        id: archaeologie-schritte
+        text:
+          de: "Bringe die Arbeitsschritte einer Grabung in die richtige Reihenfolge."
+          en: "Put the steps of a dig in the right order."
+        items:
+          - { de: Eine Fundstelle aussuchen und abstecken, en: Choose and mark out a site }
+          - { de: Die Erde Schicht für Schicht abtragen, en: Remove the soil layer by layer }
+          - { de: Den Fund fotografieren und seine Lage messen, en: Photograph the find and measure where it lies }
+          - { de: Den Fund untersuchen und sein Alter bestimmen, en: Examine the find and work out its age }
+          - { de: Den Fund deuten und die Ergebnisse veröffentlichen, en: Interpret the find and publish the results }
+        explanation:
+          de: "Erst wird die Stelle gewählt, dann ausgegraben. Die Lage muss gemessen werden, bevor der Fund bewegt wird, sonst geht sie verloren. Datiert und gedeutet wird zum Schluss."
+          en: "First the site is chosen, then dug. The position has to be measured before the find is moved, otherwise it is lost. Dating and interpreting come last."
+      - type: multiple-choice
+        id: archaeologie-datieren
+        text:
+          de: "Wie kann man das Alter eines Fundes bestimmen? Wähle alle richtigen Wege."
+          en: "How can you work out the age of a find? Choose all the right ways."
+        options:
+          - text: { de: "Man schaut, in welcher Erdschicht er lag.", en: "You look at which layer of soil it lay in." }
+            correct: true
+            info:
+              {
+                de: "Tiefere Schichten sind älter, wenn sie ungestört sind.",
+                en: "Deeper layers are older if they are undisturbed.",
+              }
+          - text:
+              {
+                de: "Bei Holz oder Knochen misst man den Kohlenstoff (Radiokarbonmethode).",
+                en: "For wood or bone you measure the carbon (radiocarbon dating).",
+              }
+            correct: true
+            info:
+              {
+                de: "Aus dem Rest des Kohlenstoffs kann man das Alter berechnen.",
+                en: "You can calculate the age from the carbon that is left.",
+              }
+          - text: { de: Man liest die Jahreszahl auf einer Münze., en: You read the year on a coin. }
+            correct: true
+            info:
+              { de: "Die Zahl sagt, wann die Münze geprägt wurde.", en: "The number says when the coin was minted." }
+          - text: { de: "Man fragt den Fund, wie alt er ist.", en: "You ask the find how old it is." }
+            correct: false
+            info:
+              {
+                de: "Ein Fund kann nicht antworten. Man muss messen und vergleichen.",
+                en: "A find cannot answer. You have to measure and compare.",
+              }
+        explanation:
+          de: "Schichten, Radiokarbonmethode und Jahreszahlen helfen beim Datieren."
+          en: "Layers, radiocarbon dating and years help with dating."
+  - type: section
+    id: urteil
+    title:
+      de: Zurück zur Leitfrage
+      en: Back to the key question
+    blocks:
+      - type: text
+        text:
+          de: |
+            **Leitfrage: Woher wissen wir etwas über die Vergangenheit?** Du kennst jetzt die Quellenlupe. Wie lautet deine Antwort, und womit begründest du sie?
+          en: |
+            **Key question: How do we know about the past?** Now you know the source lens. What is your answer, and how do you support it?
+      - type: multiple-choice
+        id: urteil-quellen-belege
+        text:
+          de: "Woher wissen wir etwas über die Vergangenheit? Wähle alle Belege, die stimmen."
+          en: "How do we know about the past? Choose all the proofs that are right."
+        options:
+          - text:
+              {
+                de: "Aus Quellen: Texten, Bildern, Gegenständen und Erzählungen",
+                en: "From sources: texts, pictures, objects and stories",
+              }
+            correct: true
+            info: { de: "Das sind die vier Arten von Quellen.", en: "These are the four types of sources." }
+          - text:
+              {
+                de: "Aus Funden, die Archäologen ausgraben und datieren",
+                en: "From finds that archaeologists dig up and date",
+              }
+            correct: true
+            info:
+              {
+                de: "Funde sind gegenständliche Quellen, oft Überreste.",
+                en: "Finds are object sources, often Überreste.",
+              }
+          - text:
+              { de: "Aus Darstellungen, die sich auf Quellen stützen", en: "From accounts that are based on sources" }
+            correct: true
+            info: { de: "Darstellungen erzählen später über die Zeit.", en: "Accounts tell about the time later." }
+          - text:
+              {
+                de: "Aus dem, was ein Text sagt, ohne zu fragen, wer ihn schrieb",
+                en: "From what a text says, without asking who wrote it",
+              }
+            correct: false
+            info:
+              {
+                de: "Dann übersiehst du, dass jede Quelle eine Sicht und einen Grund hat.",
+                en: "Then you overlook that every source has a point of view and a reason.",
+              }
+        explanation:
+          de: "Wir wissen es aus Quellen und aus Darstellungen, die Quellen prüfen. Die Quellenlupe hilft dabei."
+          en: "We know it from sources and from accounts that check sources. The source lens helps with that."
+      - type: single-choice
+        id: urteil-quellen-art
+        text:
+          de: "Jemand findet einen Brief von 1920 und sagt: So haben alle Menschen damals gedacht. Wie beurteilst du das?"
+          en: "Somebody finds a letter from 1920 and says: That is how all people thought back then. How do you judge that?"
+        options:
+          - text:
+              {
+                de: "Zu allgemein: Ein Brief zeigt die Sicht eines Menschen. Man braucht mehr Quellen.",
+                en: "Too general: a letter shows one person's point of view. You need more sources.",
+              }
+            correct: true
+            info:
+              {
+                de: "Jede Quelle hat einen Verfasser mit eigener Sicht.",
+                en: "Every source has an author with their own point of view.",
+              }
+          - text:
+              {
+                de: "Richtig: Eine Quelle zeigt immer, was alle dachten.",
+                en: "Right: a source always shows what everybody thought.",
+              }
+            correct: false
+            info: { de: "Ein Mensch spricht nicht für alle.", en: "One person does not speak for everybody." }
+        explanation:
+          de: "Gute Urteile stützen sich auf mehrere Quellen verschiedener Art und fragen: Wer? Für wen? Warum?"
+          en: "Good judgements rest on several sources of different types and ask: Who? For whom? Why?"
+  - type: section
+    id: heute
+    title:
+      de: Und heute?
+      en: And today?
+    blocks:
+      - type: text
+        text:
+          de: |
+            Auch von dir bleiben Quellen: Fotos, Nachrichten, Zeichnungen. Vielleicht erforscht jemand in 100 Jahren, wie ihr gelebt habt. Was würdest du dafür aufheben? Und wüsste jemand später, wer das gemacht hat und warum? Schreib es dazu, so wie das Kärtchen der Quellenlupe.
+          en: |
+            Sources of you will survive, too: photos, messages, drawings. Perhaps somebody will study in 100 years how you lived. What would you keep for that? And would somebody later know who made it and why? Write it down, like the card of the source lens.

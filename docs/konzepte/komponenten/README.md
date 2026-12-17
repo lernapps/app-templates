@@ -8,6 +8,7 @@ gebauten Komponenten. **Maßgeblich ist das Repo, das sie zuerst gebaut hat**; d
 | `G-02/` | `lernapps/geschichte-griechenland`, Branch `work` | fd1543a | `KarteAnzeige.*` → `src/components/`; `mittelmeer-*.yaml` → `src/data/`; `polis.yaml` nur Beispiel |
 | `G-03/` | `lernapps/geschichte-griechenland`, Branch `work` | fd1543a | `SchaubildAnzeige.*` → `src/components/`; `demokratie.yaml` nur Beispiel |
 | `pyramide/` | `lernapps/geschichte-aegypten`, Branch `work` | 8022147 | `gesellschaftspyramide-<n>.svg` → `src/images/`; Nutzung in `beschreibung.md`, Beispiel `pharao-und-gesellschaft.yaml`; `pyramide.py` erzeugt die SVG |
+| `konventionen/` | `lernapps/geschichte-zeit-und-quellen`, Branch `work` | 50847d2 | Vorbilder, nicht kopieren: Quellenkärtchen und Quelle/Darstellung in `quelle-und-darstellung.yaml`; Leitfrage in `vergangenheit.yaml`, `spuren.yaml`; Urteil und Gegenwartsbezug in `epochen.yaml`, `archaeologie.yaml` |
 | `G-01/` | `lernapps/geschichte-zeit-und-quellen`, Branch `work` | 1c37655 | `ZeitstrahlAnzeige.*` → `src/components/`; `vergangenheit.yaml` ist nur ein Beispiel für die Nutzung |
 
 Beim Kopieren den Dateikopf mit der Herkunft behalten.

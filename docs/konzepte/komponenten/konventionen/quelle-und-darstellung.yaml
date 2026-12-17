@@ -1,0 +1,177 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: Quelle und Darstellung
+  en: Source and account
+description:
+  de: Eine Quelle von einer Darstellung unterscheiden und die Quellenlupe benutzen.
+  en: Tell a source from an account written later and use the source lens.
+competencies: [quelle-und-darstellung]
+blocks:
+  - type: section
+    id: einstieg
+    title:
+      de: Zwei Texte über denselben Mann
+      en: Two texts about the same man
+    blocks:
+      - type: text
+        text:
+          de: |
+            Hier stehen zwei Texte über Gaius Julius Caesar, einen römischen Feldherrn. Der erste stammt von ihm selbst. Der zweite wurde viel später geschrieben.
+          en: |
+            Here are two texts about Gaius Julius Caesar, a Roman general. The first comes from him himself. The second was written much later.
+      - type: quote
+        text:
+          de: "Ganz Gallien ist in drei Teile geteilt."
+          en: "All Gaul is divided into three parts."
+        origin:
+          author: Gaius Julius Caesar
+          work: { de: "Der Gallische Krieg, Buch 1, Kapitel 1", en: "The Gallic War, book 1, chapter 1" }
+          year: { de: um 50 v. Chr., en: about 50 BC }
+        source: { de: "eigene Übersetzung aus dem Lateinischen", en: "own translation from the Latin" }
+        licence: CC0-1.0
+      - type: text
+        text:
+          de: |
+            **Darstellung** (Schulbuchtext, 2026 geschrieben, eigener Text): Gaius Julius Caesar war ein römischer Feldherr und Politiker. Ungefähr von 58 bis 50 v. Chr. eroberte er Gallien. Das Land entspricht ungefähr dem heutigen Frankreich.
+          en: |
+            **Account** (textbook text, written in 2026, own text): Gaius Julius Caesar was a Roman general and politician. From about 58 to 50 BC he conquered Gaul. The land is roughly the same as today's France.
+      - type: single-choice
+        id: quelle-welcher
+        text:
+          de: "Welcher der beiden Texte ist eine Quelle für die Zeit Caesars?"
+          en: "Which of the two texts is a source for the time of Caesar?"
+        options:
+          - text: { de: "Der Satz von Caesar („Ganz Gallien …“)", en: 'Caesar''s sentence ("All Gaul …")' }
+            correct: true
+            info:
+              {
+                de: "Er stammt aus der Zeit selbst, Caesar hat ihn um 50 v. Chr. geschrieben.",
+                en: "It comes from the time itself. Caesar wrote it about 50 BC.",
+              }
+          - text: { de: "Der Schulbuchtext von 2026", en: "The textbook text from 2026" }
+            correct: false
+            info:
+              {
+                de: "Er wurde rund 2000 Jahre später geschrieben. Er erzählt über die Zeit. Er ist eine Darstellung.",
+                en: "It was written about 2000 years later. It tells about the time. It is an account.",
+              }
+        explanation:
+          de: "Eine Quelle stammt aus der Zeit, über die wir etwas wissen wollen. Eine Darstellung wurde später darüber geschrieben."
+          en: "A source comes from the time we want to know about. An account was written about it later."
+  - type: section
+    id: erklaerung
+    title:
+      de: Quelle, Darstellung und die Quellenlupe
+      en: Source, account and the source lens
+    blocks:
+      - type: text
+        text:
+          de: |
+            Eine **Quelle** stammt aus der Zeit, über die wir etwas erfahren wollen. Eine **Darstellung** wurde später geschrieben und erzählt über die Zeit, zum Beispiel ein Schulbuch, ein Film oder ein Text im Museum. Darstellungen stützen sich auf Quellen.
+
+            Bei jeder Quelle stellst du dir die Fragen der **Quellenlupe**. Du schreibst die Antworten auf ein Kärtchen. Hier das Kärtchen zu Caesars Satz:
+          en: |
+            A **source** comes from the time we want to learn about. An **account** was written later and tells about the time, for example a textbook, a film or a text in a museum. Accounts are based on sources.
+
+            For every source you ask the questions of the **source lens**. You write the answers on a card. Here is the card for Caesar's sentence:
+      - type: table
+        caption:
+          de: Quellenkärtchen zu Caesars Satz
+          en: Source card for Caesar's sentence
+        header:
+          - { de: Frage, en: Question }
+          - { de: Antwort, en: Answer }
+        rowHeaders: true
+        rows:
+          - - { de: "Was?", en: "What?" }
+            - {
+                de: "Ein Satz aus einem Bericht über den Krieg in Gallien",
+                en: "A sentence from a report on the war in Gaul",
+              }
+          - - { de: "Wer?", en: "Who?" }
+            - {
+                de: "Gaius Julius Caesar, römischer Feldherr und Politiker",
+                en: "Gaius Julius Caesar, Roman general and politician",
+              }
+          - - { de: "Wann?", en: "When?" }
+            - { de: "um 50 v. Chr.", en: "about 50 BC" }
+          - - { de: "Für wen?", en: "For whom?" }
+            - { de: "Für Leserinnen und Leser in Rom", en: "For readers in Rome" }
+          - - { de: "Warum?", en: "Why?" }
+            - {
+                de: "Caesar wollte seine Taten bekannt machen und in Rom gut dastehen.",
+                en: "Caesar wanted to make his deeds known and to look good in Rome.",
+              }
+          - - { de: "Überrest oder Tradition?", en: "Unintentional or intentional?" }
+            - {
+                de: "Tradition: absichtlich geschrieben (mehr dazu auf der nächsten Seite)",
+                en: "Intentional: written on purpose (more on the next page)",
+              }
+      - type: definition
+        term: { de: Darstellung, en: Account (secondary source) }
+        explanation:
+          de: Etwas, das später über eine Zeit geschrieben oder gemacht wurde, zum Beispiel ein Schulbuch oder ein Film.
+          en: Something written or made later about a time, for example a textbook or a film.
+      - type: definition
+        term: { de: Quellenlupe, en: Source lens }
+        explanation:
+          de: Die Fragen, die du an jede Quelle stellst - Was? Wer? Wann? Für wen? Warum? - und das Kärtchen mit den Antworten.
+          en: The questions you ask of every source - What? Who? When? For whom? Why? - and the card with the answers.
+  - type: section
+    id: uebung
+    title:
+      de: Üben
+      en: Practise
+    blocks:
+      - type: multiple-choice
+        id: quelle-sortieren
+        text:
+          de: "Du erforschst das Leben in einer Stadt im Jahr 1930. Was davon ist eine Quelle? Wähle alle."
+          en: "You are studying life in a town in 1930. Which of these is a source? Choose all."
+        options:
+          - text: { de: Ein Foto vom Markt aus dem Jahr 1930, en: A photo of the market from 1930 }
+            correct: true
+            info: { de: "Es stammt aus der Zeit selbst.", en: "It comes from the time itself." }
+          - text: { de: "Ein Brief, den ein Händler 1930 schrieb", en: "A letter that a trader wrote in 1930" }
+            correct: true
+            info: { de: "Auch er stammt aus der Zeit.", en: "It also comes from the time." }
+          - text: { de: Ein Geschichtsbuch von 2020 über die Stadt, en: A history book from 2020 about the town }
+            correct: false
+            info:
+              {
+                de: "Es wurde später geschrieben. Das ist eine Darstellung.",
+                en: "It was written later. That is an account.",
+              }
+          - text: { de: Ein Film von 2015 über das Leben damals, en: A film from 2015 about life back then }
+            correct: false
+            info:
+              { de: "Er wurde später gedreht. Das ist eine Darstellung.", en: "It was made later. That is an account." }
+        explanation:
+          de: "Die Frage ist immer: Wann ist es entstanden? Aus der Zeit selbst: Quelle. Später darüber: Darstellung."
+          en: "The question is always: When was it made? From the time itself: source. Later about it: account."
+      - type: true-false
+        id: quelle-darstellung-wahr
+        text:
+          de: "Eine Quelle sagt immer die ganze Wahrheit, weil sie aus der Zeit stammt."
+          en: "A source always tells the whole truth because it comes from the time."
+        answer: false
+        explanation:
+          de: "Falsch. Auch eine Quelle hat einen Verfasser, der etwas will. Darum fragst du mit der Quellenlupe: Wer? Für wen? Warum?"
+          en: "False. A source also has an author who wants something. That is why you ask with the source lens: Who? For whom? Why?"
+      - type: matching
+        id: quelle-darstellung-zuordnen
+        text:
+          de: "Quelle oder Darstellung? Ordne zu."
+          en: "Source or account? Match."
+        pairs:
+          - {
+              left: { de: "Ein Tagebuch, das ein Mädchen 1944 schrieb", en: "A diary that a girl wrote in 1944" },
+              right: { de: Quelle, en: Source },
+            }
+          - {
+              left: { de: "Ein Film von 2020 über das Jahr 1944", en: "A film from 2020 about the year 1944" },
+              right: { de: Darstellung, en: Account },
+            }
+        explanation:
+          de: "Das Tagebuch entstand im Jahr 1944 selbst. Der Film wurde viel später gemacht und erzählt über die Zeit."
+          en: "The diary was made in 1944 itself. The film was made much later and tells about the time."

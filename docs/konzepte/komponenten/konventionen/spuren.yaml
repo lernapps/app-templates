@@ -1,0 +1,164 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: Spuren der Vergangenheit
+  en: Traces of the past
+description:
+  de: Spuren der Vergangenheit in der eigenen Umgebung finden und deuten.
+  en: Find and read traces of the past in your own surroundings.
+competencies: [spuren-der-vergangenheit]
+blocks:
+  - type: section
+    id: einstieg
+    title:
+      de: Was war hier früher?
+      en: What was here in the past?
+    blocks:
+      - type: text
+        text:
+          de: |
+            **Leitfrage: Woher wissen wir etwas über die Vergangenheit?**
+
+            Die Vergangenheit ist vorbei. Aber sie hat **Spuren** hinterlassen, die heute noch da sind. Der Strahl zeigt drei Beispiele aus Deutschland, die du besuchen kannst.
+          en: |
+            **Key question: How do we know about the past?**
+
+            The past is over. But it has left **traces** that are still there today. The line shows three examples from Germany that you can visit.
+      - type: vue-component
+        component: ZeitstrahlAnzeige
+        props:
+          massstab: gross
+          abschnitt: { von: -3000, bis: 2026, name: { de: Spuren aus allen Zeiten, en: Traces from all times } }
+          ereignisse:
+            - {
+                name:
+                  { de: Bau der Porta Nigra in Trier (um 170), en: Building of the Porta Nigra in Trier (about 170) },
+                jahr: 170,
+              }
+            - { name: { de: "Baubeginn des Kölner Doms", en: "Building of Cologne Cathedral begins" }, jahr: 1248 }
+            - {
+                name: { de: "Fertigstellung des Brandenburger Tors", en: "The Brandenburg Gate is finished" },
+                jahr: 1791,
+              }
+          texte:
+            massstab: { de: "Maßstab: große Zeitleiste", en: "Scale: the big timeline" }
+            kaestchen: { de: "", en: "" }
+            satz:
+              de: "Zeitstrahl mit drei Spuren der Vergangenheit: die Porta Nigra um 170, der Kölner Dom ab 1248, das Brandenburger Tor 1791."
+              en: "Timeline with three traces of the past: the Porta Nigra about AD 170, Cologne Cathedral from 1248, the Brandenburg Gate in 1791."
+            ur: { de: "Ur­ge­schich­te", en: "Pre­his­tory" }
+            antike: { de: "Antike", en: "Ancient times" }
+            mittelalter: { de: "Mittel­alter", en: "Middle Ages" }
+            neuzeit: { de: "Neuzeit", en: "Modern times" }
+            schrift: { de: "ca. 3000 v. Chr.", en: "about 3000 BC" }
+            christi: { de: "Christi Geburt", en: "Birth of Christ" }
+            heute: { de: "heute", en: "today" }
+            vChr: { de: "v. Chr.", en: "BC" }
+            ereignisse: { de: "Eingetragen:", en: "Marked:" }
+            davor: { de: "Davor schon eingetragen:", en: "Already marked before:" }
+        nojs:
+          de: "Zeitstrahl mit drei Spuren der Vergangenheit: um 170 die Porta Nigra in Trier, ab 1248 der Kölner Dom, 1791 das Brandenburger Tor."
+          en: "Timeline with three traces of the past: about AD 170 the Porta Nigra in Trier, from 1248 Cologne Cathedral, 1791 the Brandenburg Gate."
+      - type: multiple-choice
+        id: spuren-finden
+        text:
+          de: "Du gehst durch deine Stadt. Was davon ist eine Spur der Vergangenheit? Wähle alle."
+          en: "You walk through your town. Which of these is a trace of the past? Choose all."
+        options:
+          - text: { de: Ein Denkmal auf dem Marktplatz, en: A monument in the market square }
+            correct: true
+            info:
+              {
+                de: "Es wurde gebaut, um an etwas zu erinnern, und steht noch.",
+                en: "It was built to remember something, and it is still there.",
+              }
+          - text: { de: Ein Straßenname wie „Gerberstraße“, en: A street name like "Tanners Street" }
+            correct: true
+            info:
+              {
+                de: "Der Name erinnert an Gerber, die dort früher arbeiteten.",
+                en: "The name reminds us of tanners who worked there long ago.",
+              }
+          - text: { de: Ein altes Stadttor, en: An old town gate }
+            correct: true
+            info:
+              {
+                de: "Es erzählt, dass die Stadt früher von einer Mauer geschützt wurde.",
+                en: "It tells us that the town used to be protected by a wall.",
+              }
+          - text: { de: Ein Wetterbericht für morgen, en: A weather report for tomorrow }
+            correct: false
+            info:
+              {
+                de: "Morgen ist Zukunft, keine Spur der Vergangenheit.",
+                en: "Tomorrow is the future, not a trace of the past.",
+              }
+        explanation:
+          de: "Eine Spur ist etwas, das aus früherer Zeit übrig ist und heute noch da ist."
+          en: "A trace is something left over from an earlier time that is still there today."
+  - type: section
+    id: erklaerung
+    title:
+      de: Spuren lesen
+      en: Reading traces
+    blocks:
+      - type: text
+        text:
+          de: |
+            Eine **Spur der Vergangenheit** ist etwas, das aus früherer Zeit übrig ist, zum Beispiel ein altes Gebäude, ein Straßenname oder ein Denkmal. Spuren geben Hinweise, aber sie erzählen nicht alles. Du musst fragen: Wer hat das gebaut oder benannt? Wann? Warum?
+          en: |
+            A **trace of the past** is something left over from an earlier time, for example an old building, a street name or a monument. Traces give hints, but they do not tell everything. You have to ask: Who built or named it? When? Why?
+      - type: definition
+        term: { de: Spur der Vergangenheit, en: Trace of the past }
+        explanation:
+          de: Etwas aus früherer Zeit, das es heute noch gibt und das von früher erzählt.
+          en: Something from an earlier time that still exists today and tells about the past.
+  - type: section
+    id: uebung
+    title:
+      de: Üben
+      en: Practise
+    blocks:
+      - type: matching
+        id: spuren-deuten
+        text:
+          de: "Was erzählt die Spur? Ordne zu."
+          en: "What does the trace tell? Match."
+        pairs:
+          - {
+              left: { de: "Der Straßenname „Gerberstraße“", en: 'The street name "Tanners Street"' },
+              right:
+                {
+                  de: "Dort arbeiteten früher Gerber, die Leder herstellten.",
+                  en: "Tanners who made leather used to work there.",
+                },
+            }
+          - {
+              left: { de: "Ein altes Stadttor", en: "An old town gate" },
+              right:
+                {
+                  de: "Die Stadt war früher mit einer Mauer geschützt.",
+                  en: "The town used to be protected by a wall.",
+                },
+            }
+          - {
+              left: { de: "Ein Denkmal auf dem Marktplatz", en: "A monument in the market square" },
+              right:
+                {
+                  de: "Menschen wollten an eine Person oder ein Ereignis erinnern.",
+                  en: "People wanted to remember a person or an event.",
+                },
+            }
+        distractors:
+          - { de: "Dort wird bald ein neues Haus gebaut.", en: "A new house will soon be built there." }
+        explanation:
+          de: "Spuren geben Hinweise auf früher. Der Name, das Tor und das Denkmal erzählen jeweils etwas anderes."
+          en: "Traces give hints about the past. The name, the gate and the monument each tell something different."
+      - type: true-false
+        id: spuren-immer-alt
+        text:
+          de: "Eine Spur der Vergangenheit ist immer viele hundert Jahre alt."
+          en: "A trace of the past is always many hundreds of years old."
+        answer: false
+        explanation:
+          de: "Falsch. Auch ein Haus aus dem Jahr 1950 oder ein Denkmal von 1990 ist eine Spur der Vergangenheit. Entscheidend ist, dass es aus früherer Zeit übrig ist."
+          en: "False. A house from 1950 or a monument from 1990 is also a trace of the past. What matters is that it is left over from an earlier time."
