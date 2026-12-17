@@ -342,6 +342,13 @@ export function explainer(): Plugin[] {
       // a table wider than a phone, and the credit of an image that the media overview cannot show in full: hints
       // (lernapps/apps#417)
       for (const hint of [wideTableHint(content), creditHint(content)]) if (hint !== undefined) this.info(hint);
+      // a field of a data file that a component's prop type does not declare: cut without a word until now
+      for (const use of content.components) {
+        if (use.dropped === undefined) continue;
+        this.warn(
+          `lernapps explainer: ${use.place}: ${use.component.name} gets no ${use.dropped.join(", ")}; its prop type does not declare ${use.dropped.length === 1 ? "that field" : "those fields"}, so the build cuts ${use.dropped.length === 1 ? "it" : "them"}`,
+        );
+      }
       if (command !== "build" || content.components.length === 0) return;
       const rendered = await withServer(root, (loader) => renderComponents(content, loader, true, results), [sql]);
       if (rendered.problems.length > 0) {
