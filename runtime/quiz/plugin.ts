@@ -109,7 +109,7 @@ export function quiz(): Plugin {
       } catch (error) {
         this.error(error instanceof Error ? error.message : String(error));
       }
-      // an ordering whose items show what the learner orders by, e.g. a year: a hint (lernapps/apps#546)
+      // an ordering with a number in an item, e.g. a year: a hint (lernapps/apps#546)
       const orderings = bank.quiz.questions.flatMap((question, index) =>
         question.type === "ordering"
           ? [
