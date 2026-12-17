@@ -1,0 +1,121 @@
+# Orte der Mittelmeerkarte
+# Küsten: Natural Earth land 1:50m (gemeinfrei) über das npm-Paket world-atlas 2.0.2 (ISC), vereinfacht und projiziert
+# (Plattkarte, Längengrade mit cos 40° gestaucht; x = (Länge - -11) * 12.0, y = (56 - Breite) * 15.7).
+# Gebiete und Orte: eigene grobe Zeichnung nach Längen- und Breitengraden, nach frei lizenzierten Karten
+# (Wikimedia Commons) und Fachliteratur (z. B. Alexanderreich, Persisches Reich). Keine Schulatlanten abgezeichnet.
+- id: "athen"
+  name: { "de": "Athen", "en": "Athens" }
+  x: 418.4
+  y: 283.4
+- id: "sparta"
+  name: { "de": "Sparta", "en": "Sparta" }
+  x: 402.8
+  y: 297.7
+- id: "korinth"
+  name: { "de": "Korinth", "en": "Corinth" }
+  x: 408.2
+  y: 284.7
+- id: "theben"
+  name: { "de": "Theben", "en": "Thebes" }
+  x: 413.5
+  y: 278.1
+- id: "olympia"
+  name: { "de": "Olympia", "en": "Olympia" }
+  x: 393.1
+  y: 288.8
+- id: "delphi"
+  name: { "de": "Delphi", "en": "Delphi" }
+  x: 403.6
+  y: 275.6
+- id: "milet"
+  name: { "de": "Milet", "en": "Miletus" }
+  x: 461.2
+  y: 290.5
+- id: "syrakus"
+  name: { "de": "Syrakus", "en": "Syracuse" }
+  x: 316.7
+  y: 297.7
+- id: "tarent"
+  name: { "de": "Tarent", "en": "Taras (Tarentum)" }
+  x: 340.1
+  y: 244.3
+- id: "massalia"
+  name: { "de": "Massalia", "en": "Massalia" }
+  x: 197.2
+  y: 199.7
+- id: "kyrene"
+  name: { "de": "Kyrene", "en": "Cyrene" }
+  x: 395.9
+  y: 364.6
+- id: "byzantion"
+  name: { "de": "Byzantion", "en": "Byzantion" }
+  x: 481.7
+  y: 235.8
+- id: "olbia"
+  name: { "de": "Olbia", "en": "Olbia" }
+  x: 516.9
+  y: 146.7
+- id: "marathon"
+  name: { "de": "Marathon", "en": "Marathon" }
+  x: 421.2
+  y: 280.7
+- id: "salamis"
+  name: { "de": "Salamis", "en": "Salamis" }
+  x: 415.7
+  y: 283.9
+- id: "thermopylen"
+  name: { "de": "Thermopylen", "en": "Thermopylae" }
+  x: 404.1
+  y: 270.5
+- id: "plataiai"
+  name: { "de": "Plataiai", "en": "Plataea" }
+  x: 412.9
+  y: 279.6
+- id: "sardes"
+  name: { "de": "Sardes", "en": "Sardis" }
+  x: 470.4
+  y: 275.4
+- id: "susa"
+  name: { "de": "Susa", "en": "Susa" }
+  x: 713.9
+  y: 374.5
+- id: "pella"
+  name: { "de": "Pella", "en": "Pella" }
+  x: 403.9
+  y: 239.7
+- id: "issos"
+  name: { "de": "Issos", "en": "Issus" }
+  x: 568.7
+  y: 301.2
+- id: "gaugamela"
+  name: { "de": "Gaugamela", "en": "Gaugamela" }
+  x: 655.4
+  y: 305.9
+- id: "babylon"
+  name: { "de": "Babylon", "en": "Babylon" }
+  x: 667.7
+  y: 369
+- id: "persepolis"
+  name: { "de": "Persepolis", "en": "Persepolis" }
+  x: 769.9
+  y: 410
+- id: "alexandria"
+  name: { "de": "Alexandria", "en": "Alexandria" }
+  x: 493
+  y: 390
+- id: "pergamon-ort"
+  name: { "de": "Pergamon", "en": "Pergamon" }
+  x: 460
+  y: 265.3
+- id: "hydaspes"
+  name: { "de": "Hydaspes (Indus-Gebiet)", "en": "Hydaspes (Indus region)" }
+  x: 1000
+  y: 369.6
+- id: "ephesos"
+  name: { "de": "Ephesos", "en": "Ephesus" }
+  x: 461.9
+  y: 284
+- id: "rhodos"
+  name: { "de": "Rhodos", "en": "Rhodes" }
+  x: 472.5
+  y: 307.8

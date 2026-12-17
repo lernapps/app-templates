@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: "Die Demokratie in Athen"
+  en: "Democracy in Athens"
+description:
+  de: "Wie die Demokratie in Athen um 430 v. Chr. funktionierte: Volksversammlung, Rat, Strategen und Volksgerichte."
+  en: "How democracy worked in Athens about 430 BC: assembly, council, generals and people's courts."
+competencies: [attische-demokratie]
+blocks:
+  - type: section
+    id: einstieg
+    title: { de: Einstieg, en: Start }
+    blocks:
+      - type: vue-component
+        component: SchaubildAnzeige
+        props:
+          kaesten:
+            - {
+                id: volk,
+                art: volk,
+                platz: unten,
+                name: { de: "Bürger", en: "Citizens" },
+                zeile: { de: "Männer, in Athen geboren", en: "men born in Athens" },
+                satzVon: { de: "Die Bürger", en: "The citizens" },
+                satzNach: { de: "die Bürger", en: "the citizens" },
+                mehrzahl: true,
+              }
+            - {
+                id: versammlung,
+                art: versammlung,
+                platz: oben,
+                name: { de: "Volksversammlung", en: "Assembly" },
+                zeile: { de: "etwa 40-mal im Jahr", en: "about 40 times a year" },
+                satzVon: { de: "Die Volksversammlung", en: "The assembly" },
+                satzNach: { de: "die Volksversammlung", en: "the assembly" },
+              }
+            - {
+                id: rat,
+                art: versammlung,
+                platz: links,
+                name: { de: "Rat der 500", en: "Council of 500" },
+                zeile: { de: "per Los, ein Jahr", en: "by lot, one year" },
+                satzVon: { de: "Der Rat der 500", en: "The Council of 500" },
+                satzNach: { de: "den Rat der 500", en: "the Council of 500" },
+              }
+            - {
+                id: strategen,
+                art: amt,
+                platz: rechts,
+                name: { de: "10 Strategen", en: "10 generals" },
+                zeile: { de: "gewählt, ein Jahr", en: "elected, one year" },
+                satzVon: { de: "Die Strategen", en: "The generals" },
+                satzNach: { de: "die Strategen", en: "the generals" },
+                mehrzahl: true,
+              }
+            - {
+                id: gerichte,
+                art: versammlung,
+                platz: unten-rechts,
+                name: { de: "Volksgerichte", en: "People's courts" },
+                zeile: { de: "Geschworene per Los", en: "jurors by lot" },
+                satzVon: { de: "Die Volksgerichte", en: "The people's courts" },
+                satzNach: { de: "die Volksgerichte", en: "the people's courts" },
+                mehrzahl: true,
+              }
+          pfeile:
+            - { von: volk, nach: versammlung, verb: bildet }
+            - { von: volk, nach: rat, verb: setzt-ein }
+            - { von: volk, nach: strategen, verb: waehlt }
+            - { von: volk, nach: gerichte, verb: setzt-ein }
+            - { von: rat, nach: versammlung, verb: beraet }
+            - { von: versammlung, nach: strategen, verb: kontrolliert }
+            - { von: gerichte, nach: strategen, verb: kontrolliert }
+          verben:
+            - { id: bildet, text: { de: bildet, en: forms }, mehr: { de: bilden, en: form } }
+            - { id: setzt-ein, text: { de: "setzt ein", en: "appoints" }, mehr: { de: "setzen ein", en: "appoint" } }
+            - { id: waehlt, text: { de: wählt, en: elects }, mehr: { de: wählen, en: elect } }
+            - { id: beraet, text: { de: berät, en: advises }, mehr: { de: beraten, en: advise } }
+            - { id: kontrolliert, text: { de: kontrolliert, en: checks }, mehr: { de: kontrollieren, en: check } }
+          texte:
+            satz: { de: "{von} {verb} {nach}.", en: "{von} {verb} {nach}." }
+            wegSatz: { de: "{satz} (Nicht mehr seit {datum}.)", en: "{satz} (No longer since {datum}.)" }
+            weg: { de: bis, en: until }
+            titel: { de: "Schaubild: Athen um 430 v. Chr.", en: "Diagram: Athens about 430 BC" }
+            liste: { de: "Die Pfeile als Sätze:", en: "The arrows as sentences:" }
+            volk: { de: Volk, en: People }
+            amt: { de: Amt, en: Office }
+            versammlung: { de: Versammlung, en: Assembly }
+            herrscher: { de: Herrscher, en: Ruler }
+        nojs:
+          de: "Schaubild der Demokratie in Athen: Die Bürger bilden die Volksversammlung, setzen per Los den Rat der 500 und die Volksgerichte ein und wählen die 10 Strategen. Der Rat berät die Volksversammlung. Volksversammlung und Volksgerichte kontrollieren die Strategen."
+          en: "Diagram of democracy in Athens: the citizens form the assembly, appoint the Council of 500 and the people's courts by lot, and elect the 10 generals. The council advises the assembly. Assembly and courts check the generals."
+  - type: section
+    id: uebung
+    title: { de: Übung, en: Practice }
+    blocks:
+      - type: true-false
+        id: strategen-gewaehlt
+        text: { de: "Die Strategen wurden gewählt.", en: "The generals were elected." }
+        answer: true
+        explanation:
+          {
+            de: "Strategen wurden gewählt, die meisten anderen Ämter per Los.",
+            en: "Generals were elected; most other offices were filled by lot.",
+          }

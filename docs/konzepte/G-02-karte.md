@@ -3,7 +3,9 @@
 Eine Grundkarte mit Gebieten und **Ständen** (Zeitpunkten). Das Kind schaltet zwischen den Ständen um; was neu
 dazukommt, bekommt einen dicken Rand. Die Komponente zeigt nur.
 
-Zuerst gebaut in: noch keine App (baut `lernapps/geschichte-griechenland`, #503, Grundkarte Mittelmeer).
+Zuerst gebaut in: `lernapps/geschichte-griechenland` (#503), Branch `work`, Commit fd1543a: `src/components/KarteAnzeige.vue/.ts/.test.ts`; Grundkarte Mittelmeer `src/data/mittelmeer-grundkarte.yaml` (Natural Earth 1:50m, 11° W–72° O, 24–56° N, 17 kB gzip), `mittelmeer-gebiete.yaml`, `mittelmeer-orte.yaml`; Beispiel `src/viele-staedte/polis.yaml`. Kopiervorlage: `komponenten/G-02/`.
+
+Erweiterungen aus #503 (gehören zum Kern): Prop `orte` (Punkte mit Namen, je Stand), `ausschnitt` je Stand in Längen- und Breitengrad (Zoom), `muster` 1–6 je Gebiet, Gebiete auf Land beschnitten, unter 600 px Kürzel statt Namen; Daten per `{ data: … }`. Wer eine neue Grundkarte (Europa, Deutschland, Welt) anlegt, nimmt dasselbe Datenformat.
 
 ## Wer es nutzt
 

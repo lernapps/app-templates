@@ -1,0 +1,117 @@
+import { expect, test } from "vite-plus/test";
+import {
+  fehler,
+  fuelle,
+  lege,
+  linie,
+  randPunkt,
+  saetze,
+  schneidet,
+  verbText,
+  versaetze,
+  type Kasten,
+  type Pfeil,
+  type Texte,
+  type Verb,
+} from "./SchaubildAnzeige.ts";
+
+const kaesten: Kasten[] = [
+  {
+    id: "volk",
+    art: "volk",
+    platz: "unten",
+    name: "Bürger",
+    satzVon: "Die Bürger",
+    satzNach: "die Bürger",
+    mehrzahl: true,
+  },
+  { id: "rat", art: "versammlung", platz: "links", name: "Rat", satzVon: "Der Rat", satzNach: "den Rat" },
+  { id: "rechts", art: "amt", platz: "rechts", name: "Amt", satzVon: "Das Amt", satzNach: "das Amt" },
+  { id: "oben", art: "amt", platz: "oben", name: "Oben", satzVon: "Oben", satzNach: "oben" },
+  { id: "mitte", art: "versammlung", platz: "mitte", name: "Mitte", satzVon: "Die Mitte", satzNach: "die Mitte" },
+];
+const verben: Verb[] = [
+  { id: "waehlt", text: "wählt", mehr: "wählen" },
+  { id: "kontrolliert", text: "kontrolliert" },
+];
+const texte: Texte = { satz: "{von} {verb} {nach}.", wegSatz: "{satz} (Nicht mehr seit {datum}.)", weg: "bis" };
+
+test("Sätze: Nominativ vorn, Akkusativ hinten; verlorene Pfeile nennen das Datum", () => {
+  const pfeile: Pfeil[] = [
+    { von: "volk", nach: "rat", verb: "waehlt" },
+    { von: "rat", nach: "volk", verb: "kontrolliert", weg: "1933" },
+  ];
+  expect(saetze(kaesten, pfeile, verben, texte)).toEqual([
+    "Die Bürger wählen den Rat.",
+    "Der Rat kontrolliert die Bürger. (Nicht mehr seit 1933.)",
+  ]);
+});
+
+test("Fehler der Daten: fehlender Kasten, Verb ohne Text, zwei Kästen auf einem Platz", () => {
+  expect(fehler(kaesten, [{ von: "volk", nach: "rat", verb: "waehlt" }], verben)).toEqual([]);
+  expect(fehler(kaesten, [{ von: "volk", nach: "nix", verb: "waehlt" }], verben)[0]).toContain("Kasten fehlt");
+  expect(fehler(kaesten, [{ von: "volk", nach: "rat", verb: "singt" }], verben)[0]).toContain("Verb singt");
+  expect(
+    fehler(
+      [...kaesten, { id: "zwei", art: "volk", platz: "unten", name: "Zwei", satzVon: "Zwei", satzNach: "zwei" }],
+      [],
+      verben,
+    ),
+  ).toContain("zwei Kästen auf einem Platz");
+});
+
+test("feste Plätze: jeder Platz hat seine Stelle, zwei Kästen überdecken sich nicht", () => {
+  const g = lege(kaesten);
+  for (const a of g)
+    for (const b of g) if (a.id < b.id) expect(Math.abs(a.x - b.x) >= a.w || Math.abs(a.y - b.y) >= a.h).toBe(true);
+});
+
+test("Form sonne: der Herrscher in der Mitte, die anderen im Kreis darum", () => {
+  const k: Kasten[] = [
+    { id: "k", art: "herrscher", platz: "mitte", name: "König", satzVon: "Der König", satzNach: "den König" },
+    { id: "a", art: "amt", platz: "oben", name: "A", satzVon: "A", satzNach: "A" },
+    { id: "b", art: "amt", platz: "links", name: "B", satzVon: "B", satzNach: "B" },
+    { id: "c", art: "amt", platz: "rechts", name: "C", satzVon: "C", satzNach: "C" },
+  ];
+  const g = lege(k, "sonne");
+  expect(g[0]?.x).toBe(310);
+  const abstand = g.slice(1).map((x) => Math.hypot((x.x - 310) / 215, (x.y - 195) / 150));
+  for (const a of abstand) expect(a).toBeCloseTo(1, 5);
+});
+
+test("ein Pfeil geht gerade, wenn nichts im Weg steht, und biegt aus, wenn ein Kasten im Weg steht", () => {
+  const g = lege(kaesten);
+  const von = g.find((k) => k.id === "volk")!;
+  const rat = g.find((k) => k.id === "rat")!;
+  const oben = g.find((k) => k.id === "oben")!;
+  expect(linie(von, rat, g).kurve).toBe(false);
+  expect(linie(von, oben, g).kurve).toBe(true);
+});
+
+test("Randpunkt liegt außerhalb des Kastens; die Strecke schneidet nur, was dazwischen liegt", () => {
+  const g = lege(kaesten);
+  const volk = g.find((k) => k.id === "volk")!;
+  const [x, y] = randPunkt(volk, [310, 100]);
+  expect(y).toBeLessThan(volk.y - volk.h / 2);
+  expect(x).toBeCloseTo(310, 5);
+  const mitte = g.find((k) => k.id === "mitte")!;
+  expect(schneidet([310, 320], [310, 70], mitte)).toBe(true);
+  expect(schneidet([100, 320], [100, 70], mitte)).toBe(false);
+});
+
+test("hin und zurück laufen nebeneinander, ein einzelner Pfeil ohne Versatz", () => {
+  expect(
+    versaetze([
+      { von: "a", nach: "b", verb: "x" },
+      { von: "b", nach: "a", verb: "y" },
+      { von: "a", nach: "c", verb: "z" },
+    ]),
+  ).toEqual([9, -9, 0]);
+});
+
+test("Verbtext und Vorlage", () => {
+  expect(verbText(verben, "waehlt")).toBe("wählt");
+  expect(verbText(verben, "waehlt", true)).toBe("wählen");
+  expect(verbText(verben, "unbekannt")).toBe("unbekannt");
+  expect(fuelle("{a} und {b}", { a: "x" })).toBe("x und {b}");
+});

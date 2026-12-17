@@ -3,7 +3,9 @@
 Kästen für Ämter, Versammlungen und Gruppen, Pfeile mit einem Verb. Für Verfassungen und Herrschaftsordnungen.
 Die Komponente zeigt nur.
 
-Zuerst gebaut in: noch keine App (baut `lernapps/geschichte-griechenland`, #503, attische Demokratie).
+Zuerst gebaut in: `lernapps/geschichte-griechenland` (#503), Branch `work`, Commit fd1543a: `src/components/SchaubildAnzeige.vue/.ts/.test.ts`; Beispiel `src/demokratie-athen/demokratie.yaml`. Kopiervorlage: `komponenten/G-03/`.
+
+Erweiterungen aus #503 (gehören zum Kern): Prop `verben` `[{ id, text, mehr }]` mit Mehrzahl, Kastenfelder `satzVon`, `satzNach`, `mehrzahl` für richtige Sätze, Verb `bildet`; Pfeile weichen Kästen aus; unter 600 px Kästen untereinander. Form `sonne` ist noch nicht gebaut (#514 ergänzt sie).
 
 ## Wer es nutzt
 

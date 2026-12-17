@@ -1,0 +1,152 @@
+# Gebiete der Mittelmeerkarte (grob gezeichnet)
+# Küsten: Natural Earth land 1:50m (gemeinfrei) über das npm-Paket world-atlas 2.0.2 (ISC), vereinfacht und projiziert
+# (Plattkarte, Längengrade mit cos 40° gestaucht; x = (Länge - -11) * 12.0, y = (56 - Breite) * 15.7).
+# Gebiete und Orte: eigene grobe Zeichnung nach Längen- und Breitengraden, nach frei lizenzierten Karten
+# (Wikimedia Commons) und Fachliteratur (z. B. Alexanderreich, Persisches Reich). Keine Schulatlanten abgezeichnet.
+- id: "attika"
+  name: { "de": "Athen (Attika)", "en": "Athens (Attica)" }
+  kuerzel: "A"
+  muster: 1
+  pfad: "M413.9 280.7L418.1 278.4L422.3 280.0L422.3 287.8L416.9 285.5L414.5 283.9Z"
+  x: 418.7
+  y: 282.3
+- id: "lakonien"
+  name: { "de": "Sparta (Lakonien)", "en": "Sparta (Laconia)" }
+  kuerzel: "S"
+  muster: 2
+  pfad: "M398.8 297.3L402.4 292.5L408.4 295.7L410.8 306.7L403.6 308.3L402.4 302.0Z"
+  x: 404.8
+  y: 301.2
+- id: "korinthia"
+  name: { "de": "Korinth", "en": "Corinth" }
+  kuerzel: "K"
+  muster: 3
+  pfad: "M404.8 283.1L409.6 282.3L410.8 285.5L406.0 287.8L404.2 285.5Z"
+  x: 407.8
+  y: 283.9
+- id: "boeotien"
+  name: { "de": "Theben (Böotien)", "en": "Thebes (Boeotia)" }
+  kuerzel: "T"
+  muster: 4
+  pfad: "M408.4 275.2L416.9 274.5L421.7 276.0L418.1 280.0L410.8 280.0Z"
+  x: 414.5
+  y: 276.8
+- id: "argolis"
+  name: { "de": "Argos (Argolis)", "en": "Argos (Argolis)" }
+  kuerzel: "R"
+  muster: 5
+  pfad: "M403.6 286.2L412.0 287.8L413.3 292.5L407.2 294.1L404.8 291.0Z"
+  x: 408.4
+  y: 290.2
+- id: "elis"
+  name: { "de": "Elis (mit Olympia)", "en": "Elis (with Olympia)" }
+  kuerzel: "E"
+  muster: 6
+  pfad: "M388.0 284.7L396.4 283.9L396.4 291.0L389.2 292.5Z"
+  x: 392.2
+  y: 287.8
+- id: "mutterland"
+  name: { "de": "Mutterland (Griechenland)", "en": "Greek homeland" }
+  kuerzel: "M"
+  muster: 1
+  pfad: "M375.9 257.9L388.0 245.4L404.8 245.4L415.7 251.6L422.9 270.5L421.7 289.4L412.0 308.3L402.4 308.3L394.0 302.0L391.6 286.2L386.7 275.2L379.5 270.5Z"
+  x: 396.4
+  y: 264.2
+- id: "ionien"
+  name: { "de": "Ionien (Kleinasien)", "en": "Ionia (Asia Minor)" }
+  kuerzel: "I"
+  muster: 2
+  pfad: "M448.2 262.7L462.7 262.7L465.1 280.0L465.1 294.1L451.8 297.3L448.2 283.1Z"
+  x: 472.3
+  y: 281.5
+- id: "grossgriechenland"
+  name: { "de": "Süditalien und Sizilien", "en": "Southern Italy and Sicily" }
+  kuerzel: "G"
+  muster: 3
+  pfad: "M281.9 284.7L294.0 280.0L320.5 278.4L320.5 294.1L314.5 303.5L306.0 303.5L284.3 289.4ZM321.1 283.1L327.7 268.9L332.5 251.6L339.8 243.8L354.2 250.1L339.8 262.7L332.5 270.5L325.3 283.1Z"
+  x: 300
+  y: 284.7
+- id: "massalia"
+  name: { "de": "Massalia (Südfrankreich)", "en": "Massalia (southern France)" }
+  kuerzel: "F"
+  muster: 4
+  pfad: "M188.0 198.2L204.8 201.3L219.3 195.0L192.8 190.3Z"
+  x: 197.6
+  y: 188.7
+- id: "kyrene"
+  name: { "de": "Kyrene (Libyen)", "en": "Cyrene (Libya)" }
+  kuerzel: "L"
+  muster: 5
+  pfad: "M379.5 363.3L406.0 363.3L406.0 377.5L380.7 374.3Z"
+  x: 392.8
+  y: 377.5
+- id: "schwarzmeer"
+  name: { "de": "Schwarzmeerküste", "en": "Black Sea coast" }
+  kuerzel: "B"
+  muster: 6
+  pfad: "M469.9 232.8L494.0 229.6L530.1 217.0L572.3 220.2L602.4 231.2L634.9 226.5L634.9 239.1L602.4 239.1L566.3 237.5L530.1 235.9L494.0 235.9ZM469.9 196.6L490.4 166.7L503.6 147.8L530.1 169.9L560.2 169.9L573.5 168.3L573.5 179.3L530.1 180.9L506.0 162.0L490.4 179.3L478.3 198.2Z"
+  x: 548.2
+  y: 206
+- id: "perserreich"
+  name: { "de": "Persisches Reich", "en": "Persian Empire" }
+  kuerzel: "P"
+  muster: 2
+  pfad: "M448.2 250.1L475.9 232.8L506.0 232.8L556.6 220.2L632.5 226.5L686.7 232.8L722.9 275.2L783.1 298.8L855.4 283.1L939.8 275.2L1000.0 306.7L1000.0 416.8L975.9 487.6L879.5 495.4L819.3 471.8L759.0 448.2L710.8 408.9L698.8 385.3L638.6 393.2L590.4 393.2L554.2 416.8L545.8 443.5L536.1 487.6L530.1 500.1L433.7 503.3L433.7 380.6L457.8 377.5L481.9 372.7L542.2 377.5L556.6 338.1L566.3 308.3L548.2 300.4L518.1 308.3L494.0 308.3L463.9 300.4L460.2 286.2L450.6 275.2L448.2 267.4Z"
+  x: 710.8
+  y: 330.3
+- id: "seebund"
+  name: { "de": "Attischer Seebund", "en": "Delian League" }
+  kuerzel: "D"
+  muster: 1
+  pfad: "M415.7 243.8L433.7 237.5L450.6 246.9L448.2 262.7L465.1 270.5L465.1 300.4L445.8 308.3L436.1 317.7L416.9 313.0L415.7 284.7L422.9 275.2L415.7 267.4Z"
+  x: 433.7
+  y: 294.1
+- id: "mutterland-sparta"
+  name: { "de": "Peloponnes (Spartas Bund)", "en": "Peloponnese (Spartan league)" }
+  kuerzel: "N"
+  muster: 4
+  pfad: "M388.0 280.0L402.4 280.0L412.0 286.2L413.3 305.1L407.2 309.8L397.6 308.3L391.6 300.4Z"
+  x: 396.4
+  y: 298.8
+- id: "makedonien"
+  name: { "de": "Makedonien", "en": "Macedon" }
+  kuerzel: "M"
+  muster: 3
+  pfad: "M377.1 237.5L397.6 224.9L427.7 228.1L427.7 243.8L409.6 250.1L391.6 251.6Z"
+  x: 397.6
+  y: 235.9
+- id: "alexanderreich"
+  name: { "de": "Reich Alexanders", "en": "Alexander's empire" }
+  kuerzel: "X"
+  muster: 1
+  pfad: "M373.5 257.9L385.5 235.9L409.6 220.2L451.8 217.0L475.9 231.2L506.0 232.8L556.6 220.2L632.5 226.5L686.7 232.8L722.9 275.2L783.1 298.8L855.4 283.1L939.8 275.2L1000.0 306.7L1000.0 416.8L975.9 487.6L879.5 495.4L819.3 471.8L759.0 448.2L710.8 408.9L698.8 385.3L638.6 393.2L590.4 393.2L554.2 416.8L545.8 443.5L536.1 487.6L530.1 500.1L433.7 503.3L433.7 380.6L397.6 368.0L379.5 363.3L373.5 330.3Z"
+  x: 698.8
+  y: 338.1
+- id: "ptolemaeer"
+  name: { "de": "Reich der Ptolemäer", "en": "Ptolemaic kingdom" }
+  kuerzel: "Y"
+  muster: 5
+  pfad: "M433.7 503.3L433.7 380.6L397.6 368.0L379.5 363.3L406.0 377.5L431.3 383.8L481.9 372.7L542.2 386.9L545.8 443.5L536.1 487.6L530.1 500.1Z"
+  x: 488
+  y: 440.4
+- id: "seleukiden"
+  name: { "de": "Reich der Seleukiden", "en": "Seleucid empire" }
+  kuerzel: "Z"
+  muster: 6
+  pfad: "M475.9 289.4L494.0 305.1L530.1 305.1L556.6 305.1L566.3 308.3L556.6 338.1L542.2 377.5L590.4 393.2L638.6 393.2L698.8 385.3L710.8 408.9L759.0 448.2L819.3 471.8L879.5 495.4L927.7 487.6L951.8 408.9L988.0 346.0L1000.0 306.7L939.8 275.2L855.4 283.1L783.1 298.8L722.9 275.2L686.7 232.8L632.5 235.9L566.3 251.6L500.0 262.7Z"
+  x: 734.9
+  y: 361.7
+- id: "antigoniden"
+  name: { "de": "Reich der Antigoniden", "en": "Antigonid kingdom" }
+  kuerzel: "W"
+  muster: 4
+  pfad: "M375.9 257.9L378.3 239.1L397.6 224.9L427.7 228.1L427.7 243.8L422.9 270.5L421.7 289.4L412.0 308.3L402.4 308.3L394.0 302.0L391.6 286.2L386.7 275.2L379.5 270.5Z"
+  x: 396.4
+  y: 264.2
+- id: "pergamon"
+  name: { "de": "Reich von Pergamon", "en": "Pergamon" }
+  kuerzel: "Q"
+  muster: 3
+  pfad: "M451.8 256.4L481.9 253.2L498.8 265.8L484.3 276.8L460.2 273.7Z"
+  x: 469.9
+  y: 262.7

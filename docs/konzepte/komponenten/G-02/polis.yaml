@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: "Poleis: viele Städte statt eines Landes"
+  en: "Poleis: many cities instead of one country"
+description:
+  de: "Warum es in Griechenland viele selbstständige Stadtstaaten gab, und was eine Polis ausmacht."
+  en: "Why Greece had many independent city-states, and what a polis is."
+competencies: [polis]
+blocks:
+  - type: section
+    id: einstieg
+    title: { de: Einstieg, en: Start }
+    blocks:
+      - type: vue-component
+        component: KarteAnzeige
+        props:
+          grundkarte: { data: mittelmeer-grundkarte }
+          gebiete: { data: mittelmeer-gebiete }
+          orte: { data: mittelmeer-orte }
+          start: poleis
+          staende:
+            - id: poleis
+              name: { de: "Um 700 v. Chr.", en: "About 700 BC" }
+              gebiete: [attika, lakonien, korinthia, boeotien, argolis, elis]
+              satz:
+                {
+                  de: "Um 700 v. Chr.: Athen, Sparta, Korinth, Theben und Argos regieren sich selbst.",
+                  en: "About 700 BC: Athens, Sparta, Corinth, Thebes and Argos each govern themselves.",
+                }
+              ausschnitt: { west: 20.4, ost: 25.0, sued: 36.1, nord: 39.2 }
+          texte:
+            staende: { de: "Stand der Karte", en: "Stage of the map" }
+            gebiete: { de: "Gebiete:", en: "Areas:" }
+            orte: { de: "Orte:", en: "Places:" }
+            neu: { de: "neu", en: "new" }
+            neuLegende: { de: "Neu:", en: "New:" }
+            schmal:
+              {
+                de: "Die Kürzel stehen in der Karte, die Namen in der Liste.",
+                en: "The letters are in the map, the names in the list.",
+              }
+            karte: { de: "Karte von Griechenland.", en: "Map of Greece." }
+        nojs:
+          de: "Karte von Griechenland um 700 v. Chr.: Athen (Attika), Sparta (Lakonien), Korinth, Theben (Böotien), Argos (Argolis) und Elis mit Olympia sind eigene Gebiete."
+          en: "Map of Greece about 700 BC: Athens (Attica), Sparta (Laconia), Corinth, Thebes (Boeotia), Argos (Argolis) and Elis with Olympia are areas of their own."
+  - type: section
+    id: uebung
+    title: { de: Übung, en: Practice }
+    blocks:
+      - type: true-false
+        id: ein-staat
+        text:
+          {
+            de: "Um 700 v. Chr. gab es ein Land Griechenland mit einer Regierung.",
+            en: "About 700 BC there was a country called Greece with one government.",
+          }
+        answer: false
+        explanation: { de: "Jede Polis regierte sich selbst.", en: "Each polis governed itself." }

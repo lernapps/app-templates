@@ -5,6 +5,8 @@ gebauten Komponenten. **Maßgeblich ist das Repo, das sie zuerst gebaut hat**; d
 
 | Ordner | Herkunft | Commit | Ziel in deiner App |
 |---|---|---|---|
+| `G-02/` | `lernapps/geschichte-griechenland`, Branch `work` | fd1543a | `KarteAnzeige.*` → `src/components/`; `mittelmeer-*.yaml` → `src/data/`; `polis.yaml` nur Beispiel |
+| `G-03/` | `lernapps/geschichte-griechenland`, Branch `work` | fd1543a | `SchaubildAnzeige.*` → `src/components/`; `demokratie.yaml` nur Beispiel |
 | `G-01/` | `lernapps/geschichte-zeit-und-quellen`, Branch `work` | 1c37655 | `ZeitstrahlAnzeige.*` → `src/components/`; `vergangenheit.yaml` ist nur ein Beispiel für die Nutzung |
 
 Beim Kopieren den Dateikopf mit der Herkunft behalten.
