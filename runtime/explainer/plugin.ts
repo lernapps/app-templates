@@ -342,7 +342,7 @@ export function explainer(): Plugin[] {
       }
       // a table wider than a phone, and the credit of an image that the media overview cannot show in full: hints
       // (lernapps/apps#417),
-      // and an ordering whose items show what the learner orders by, e.g. a year (lernapps/apps#546)
+      // and an ordering with a number in an item, e.g. a year (lernapps/apps#546)
       const orderings = contentPages(content).flatMap((page) =>
         [...allBlocks(page.blocks)].flatMap((block) =>
           block.type === "ordering"
