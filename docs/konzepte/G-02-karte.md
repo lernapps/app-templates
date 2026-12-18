@@ -9,6 +9,8 @@ Erweiterungen aus #503 (gehören zum Kern): Prop `orte` (Punkte mit Namen, je St
 
 Grundkarte Europa: `lernapps/geschichte-frankenreich` (#507), Commit 41bbcaf, `src/data/europa-grundkarte.yaml` (11° W–40° O, 35–60° N, viewBox 0 0 1000 725, x = (Länge + 11) · 19,6, y = (60 − Breite) · 29,0; Detail für 2° W–20° O, 42–56° N; 20 kB gzip). Kopiervorlage: `komponenten/G-02/europa-grundkarte.yaml`.
 
+Grundkarte Welt: `lernapps/geschichte-neue-welten` (#512), Commit 4614e40, `src/data/welt-grundkarte.yaml` (ohne Antarktis, x = (Länge + 180) · 2,7778, y = (84 − Breite) · 2,2; 24 kB gzip). Routen und Handelswege als schmale Bänder (Gebiete). Kopiervorlage: `komponenten/G-02/welt-*.yaml`.
+
 ## Wer es nutzt
 
 Mittelmeer: #503, #506, #508. Europa: #507, #511, #513, #515, #519. Deutschland: #517. Welt: #512, #518.

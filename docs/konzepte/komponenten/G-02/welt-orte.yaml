@@ -1,0 +1,79 @@
+# Orte der Weltkarte
+# Küsten: Natural Earth (gemeinfrei) über world-atlas 2.0.2, Projektion der Grundkarte Welt (x = (Länge - -180) * 2.7778, y = (84 - Breite) * 2.2).
+# Gebiete, Wege und Orte: eigene grobe Zeichnung nach Längen- und Breitengraden; Wege als schmale Bänder. Keine Atlanten abgezeichnet.
+- id: palos
+  name: { de: Palos, en: Palos }
+  x: 480.8
+  y: 103.0
+- id: guanahani
+  name: { de: Guanahani (Bahamas), en: Guanahani (Bahamas) }
+  x: 293.1
+  y: 131.6
+- id: lissabon
+  name: { de: Lissabon, en: Lisbon }
+  x: 474.4
+  y: 99.7
+- id: kap
+  name: { de: Kap der Guten Hoffnung, en: Cape of Good Hope }
+  x: 551.4
+  y: 260.5
+- id: calicut
+  name: { de: Calicut, en: Calicut }
+  x: 710.6
+  y: 160.1
+- id: magellanstrasse
+  name: { de: Magellanstraße, en: Strait of Magellan }
+  x: 305.6
+  y: 300.3
+- id: cebu
+  name: { de: Cebu (Philippinen), en: Cebu (Philippines) }
+  x: 844.2
+  y: 162.1
+- id: tenochtitlan
+  name: { de: Tenochtitlan, en: Tenochtitlan }
+  x: 224.7
+  y: 142.1
+- id: veracruz
+  name: { de: Veracruz, en: Veracruz }
+  x: 233.1
+  y: 142.6
+- id: cajamarca
+  name: { de: Cajamarca, en: Cajamarca }
+  x: 281.9
+  y: 200.6
+- id: panama
+  name: { de: Panama, en: Panama }
+  x: 279.2
+  y: 165.0
+- id: sevilla
+  name: { de: Sevilla, en: Seville }
+  x: 483.3
+  y: 102.5
+- id: manila
+  name: { de: Manila, en: Manila }
+  x: 836.1
+  y: 152.7
+- id: venedig
+  name: { de: Venedig, en: Venice }
+  x: 534.2
+  y: 84.9
+- id: guinea
+  name: { de: Guinea-Küste, en: Guinea coast }
+  x: 500.0
+  y: 171.6
+- id: karibik
+  name: { de: Karibik, en: Caribbean }
+  x: 327.8
+  y: 151.8
+- id: liverpool
+  name: { de: Bristol und Liverpool, en: Bristol and Liverpool }
+  x: 491.7
+  y: 70.4
+- id: acapulco
+  name: { de: Acapulco, en: Acapulco }
+  x: 222.2
+  y: 147.4
+- id: potosi
+  name: { de: Potosí, en: Potosí }
+  x: 317.5
+  y: 227.9
