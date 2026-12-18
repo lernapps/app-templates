@@ -88,6 +88,18 @@ the feedback and "Lösung zeigen". It emits the learner's answer at each change 
 may declare the props `checked: boolean` (true while the checked answer stands) and `seed: number` (the seed of its
 task number).
 
+After a wrong answer, the reason stays while the learner changes the answer, also when the component emits
+`undefined` (for example, a query edited but not run yet, or a sentence half built). It helps to correct the answer.
+A component with its own "Zurücksetzen" button also emits `reset`, with no value. Then the page clears the feedback,
+the reason and the solution, as for a new start:
+
+```ts
+const emit = defineEmits<{ answer: [Answer | undefined]; reset: [] }>();
+// on "Zurücksetzen"
+emit("answer", undefined);
+emit("reset");
+```
+
 Its logic module `<Name>.ts` exports:
 
 - `generate(seed, props)`: the task for a seed.
