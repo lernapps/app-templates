@@ -149,7 +149,7 @@
     "three": "0.187.0",
     "typescript": "6.0.3",
     "vite-plus": "1.4.0",
-    "vue-tsc": "3.3.14"
+    "vue-tsc": "3.4.2"
   },
   "peerDependencies": {
     "@duckdb/duckdb-wasm": "1.32.0",
