@@ -126,3 +126,16 @@ Ein Issue, ein Repo, eine Session. Diese Runde baut **alle Kapitel der Stufen 5-
   zwei Sichten unterscheiden. Falsche Optionen sind typische Fehlvorstellungen, gleich lang und glaubhaft.
 - Der Prüfer in der Rolle der Lernenden prüft das ausdrücklich: Er versucht jede Übung ohne den Seitentext zu lösen
   und meldet jede, die das zulässt.
+
+**4 · 2026-12-20 · Originalbilder statt Nachzeichnungen (Mensch)**
+- **Berühmte Gemälde, Porträts, Fotos, Karikaturen, Flugblätter, Münzen und Funde zeigt die App im Original**, nicht als
+  Strichzeichnung. Eine gezeichnete Figur, die eine historische Person darstellen soll, ist nicht erlaubt.
+- Eigene SVG bleiben erlaubt für Schaubilder, Karten, Zeitstrahl, Pyramide, Wimmelbilder und erfundene Figuren.
+- **Bilder besorgt die Bilder-Session** (Umgebung mit vollem Internet): Schick ihr per `send_message` einen Auftrag –
+  Repo, Seite, was das Bild zeigen soll, Zweck, gewünschte Größe. Sie sucht ein gemeinfreies oder frei lizenziertes
+  Original (Wikimedia Commons, Museen mit Open Access), lädt es herunter, verkleinert es und legt es mit Nachweis
+  (Titel, Urheber, Jahr, Quelle-URL, Lizenz) ab: lernapps/app-templates, Branch `bilder/geschichte`,
+  Ordner `<repo>/`, Nachweise in `<repo>/nachweis.yaml`. Der Orchestrator zieht sie in deinen Branch `vorgaben`
+  (Ordner `bilder/`). Du baust sie mit dem Nachweis aus `nachweis.yaml` ein (`figure` mit `source`, `author`, `licence`).
+- Findet die Bilder-Session kein freies Original, meldet sie das. Dann zeigt die App kein Bild, sondern beschreibt
+  das Werk im Text und nennt, wo man es sieht (Museum, Link).
