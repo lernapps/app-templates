@@ -148,4 +148,32 @@
   grund: "Kein freies deutsches Plakat bzw. keine Karikatur gefunden (Ersatz: John-Bull-Plakat, Reichstags-Demonstration 1919, Lenin 1920). Für Petrograd z. B. File:19170704_Riot_on_Nevsky_prosp_Petrograd.jpg (PD), nicht geprüft."
   quelle: https://commons.wikimedia.org/wiki/Category:Propaganda_posters_of_World_War_I
   lizenz: PD (Commons-Kandidaten)
-
+  update: "Stand Bildersession 2: deutsches Plakat (Kriegsanleihe 1917) und Petrograd 1917 ERLEDIGT; Schandfrieden-Protestkarikatur weiterhin offen. Brotkarte, Kriegerdenkmal und Niemandsland ebenfalls offen (LoC und Met ohne freien Treffer)."
+- datei: kriegsanleihe-plakat-frank-1917.jpg
+  seite: heimatfront
+  zeigt: Deutsches Plakat "Leiht euer Geld für der Heimat Schutz und Wehr! Zeichnet Kriegsanleihe!" (Stahl & Federer AG, Stuttgart), Schwert über Landschaft
+  titel:
+    de: Plakat zur Kriegsanleihe, 1917
+    en: War bond poster, 1917
+  alt:
+    de: Plakat mit einem großen schwarzen Schwert vor Sonnenstrahlen über einer Flusslandschaft; darunter in Frakturschrift der Aufruf, Kriegsanleihe zu zeichnen.
+    en: Poster with a large black sword in front of sun rays above a river landscape; below, in blackletter, the call to subscribe to war bonds.
+  urheber: Hugo Frank (Künstler, geb. 1892)
+  jahr: 1917
+  quelle: https://www.loc.gov/pictures/item/2004665880/
+  lizenz: PD (Library of Congress, "No known restrictions on publication")
+  hinweis: LoC-Plakatsammlung (POS - Ger .F733, no. 1). Urheberrecht in Deutschland nicht geklärt (Todesjahr des Künstlers unbekannt, daher vor Veröffentlichung prüfen); Scanrand und Farbkarten entfernt.
+- datei: petrograd-trauerzug-maerz-1917.jpg
+  seite: frieden
+  zeigt: Massenzug in Petrograd am 23. März 1917 (Trauerfeier für die Opfer der Februarrevolution) mit Fahne "Land und Freiheit" und Kapelle
+  titel:
+    de: Massenzug in Petrograd, März 1917
+    en: Mass procession in Petrograd, March 1917
+  alt:
+    de: Schwarz-weiß-Foto einer dichten Menschenmenge mit Soldaten und Fahnen auf einer Straße; ein Banner trägt die Aufschrift "Земля и воля" (Land und Freiheit), vorn eine Blaskapelle.
+    en: Black-and-white photo of a dense crowd with soldiers and flags in a street; one banner reads "Земля и воля" (Land and Freedom), a brass band in front.
+  urheber: unbekannt (russisches Pressefoto)
+  jahr: 1917
+  quelle: https://www.loc.gov/pictures/item/2002697943/
+  lizenz: PD (Library of Congress; "Rights status not evaluated", Aufnahme von 1917)
+  hinweis: Zeigt eine Trauerprozession der Revolution, keine Gewalt oder Tote. Auflösung nur 640x415 px (LoC gibt nur diese frei).

@@ -23,14 +23,25 @@
   lizenz: CC0-1.0
   hinweis: Reproduktion des Musée Carnavalet (Paris Musées), verkleinert; Datei-Seite nennt PD/CC0.
 - datei: null
-  seite: revolution/ursachen
-  zeigt: Karikatur 1789 "Il faut espérer que ce jeu-là finira bientôt"
-  hinweis: Dateiname nicht ermittelt (Commons-Suche überlastet). https://commons.wikimedia.org/wiki/Category:Caricatures_of_the_Third_Estate
-- datei: null
-  seite: revolution/revolution-1789
-  zeigt: David, Ballhausschwur (Zeichnung)
-  hinweis: Dateiname nicht ermittelt. https://commons.wikimedia.org/wiki/Category:Tennis_Court_Oath
-- datei: null
   seite: napoleon/napoleon
   zeigt: Krönung Karls des Großen 800 (3)
   hinweis: Nicht bearbeitet (Bild liegt thematisch auch bei geschichte-frankenreich).
+  update: "Stand Bildersession 2: weiterhin offen. Raffael/Miniatur in Met, LoC, Wellcome nicht gefunden. Bild liegt bei geschichte-frankenreich (karl-kaiserkroenung-800.jpg)."
+- datei: karikatur-1789-dritter-stand-traegt-adel-klerus.jpg
+  seite: revolution/ursachen
+  zeigt: "Karikatur \"Vive le Roi, Vive la Nation - J'savois ben qu'jaurions not tour\": eine Frau des Dritten Standes mit Kind und Spindel trägt Adligen und Geistliche auf dem Rücken"
+  alt: Kolorierter Stich; eine Frau mit Strohhut, Kind auf dem Arm und Spindel trägt einen Mann in blauem Rock auf dem Rücken, daneben steht eine Ordensfrau in schwarzem Habit.
+  urheber: unbekannt (französisch)
+  jahr: 1789
+  quelle: https://www.loc.gov/pictures/item/2009633429/
+  lizenz: PD (Library of Congress, "No known restrictions on publication")
+  hinweis: ABWEICHUNG - nicht "Il faut espérer que ce jeu-là finira bientôt", sondern gleiches Motiv (Dritter Stand trägt die privilegierten Stände); LoC PC 5 - 1789, no. 23. Verkleinert, 475x640 px.
+- datei: ballhausschwur-prieur-berthault-1804.jpg
+  seite: revolution/revolution-1789
+  zeigt: Der Ballhausschwur in Versailles am 20. Juni 1789, Stich von Pierre-Gabriel Berthault nach Jean-Louis Prieur
+  alt: Schwarz-weißer Stich einer großen Halle; unten drängen sich viele Abgeordnete mit erhobenen Armen um einen Tisch, oben auf der Galerie schauen Zuschauer zu.
+  urheber: Pierre-Gabriel Berthault (Stich) nach Jean-Louis Prieur (Entwurf)
+  jahr: 1804
+  quelle: https://www.loc.gov/pictures/item/97509916/
+  lizenz: PD (Library of Congress, "No known restrictions on publication in the U.S.")
+  hinweis: ABWEICHUNG - nicht Jacques-Louis David (dessen Entwurfszeichnung im Louvre/Versailles; Carnavalet und Paris-Musées-Server nicht abrufbar). Verkleinert, 640x513 px.

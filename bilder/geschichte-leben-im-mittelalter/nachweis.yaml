@@ -37,4 +37,59 @@
 - datei: null
   seite: staende/ritter-und-burg, staende/lehnswesen, land-kloster/*, stadt/*, handel/hanse-und-fernhandel, juden-pest/juden-im-mittelalter
   zeigt: Manesse, Sachsenspiegel, Burg-Foto, Feldarbeit, Klosterplan, Handwerker, Rathaus, Kogge, jüdisches Leben
-  hinweis: Nicht bearbeitet (Commons-API überlastet). Klosterplan St. Gallen auf Commons nur als neuzeitliche Umzeichnung (Strichzeichnung) gefunden, daher verworfen: https://commons.wikimedia.org/wiki/File:St_gall_plan.jpg. Dreifelderwirtschaft.svg ist SVG, keine Original-Abbildung.
+  hinweis: "Nicht bearbeitet (Commons-API überlastet). Klosterplan St. Gallen auf Commons nur als neuzeitliche Umzeichnung (Strichzeichnung) gefunden, daher verworfen: https://commons.wikimedia.org/wiki/File:St_gall_plan.jpg. Dreifelderwirtschaft.svg ist SVG, keine Original-Abbildung."
+  update: "Stand Bildersession 2: Burg-Foto, Kloster (Mönche), Monatsbild, Rathaus und Hansestadt-Ansicht (Ersatz: Danzig; Hansekaufmann) ERLEDIGT. Weiterhin offen: Manesse und Sachsenspiegel/Lehnswesen (Heidelberg-Digi sperrt Skripte mit Anubis-Bot-Schutz, nicht umgangen), Stadtrecht/Siegel, Handwerker (Hausbücher), Kogge/Siegel, Marco-Polo-Karawane, Juden im Mittelalter."
+- datei: moenche-choralbuch-initiale-1476.jpg
+  seite: land-kloster/kloster
+  zeigt: Mönche beim Chorgesang in einer Initiale K eines Chorbuchs, Buchmalerei von Bartolomeo Gossi da Gallarate (oder Kreis)
+  alt: Reich verzierte goldene Initiale; darin singen mehrere Mönche in schwarzen und weißen Kutten vor einem aufgeschlagenen Buch auf einem Pult.
+  urheber: Bartolomeo Gossi da Gallarate (oder Kreis)
+  jahr: 1476
+  quelle: https://www.metmuseum.org/art/collection/search/929276
+  lizenz: CC0-1.0 (Met Open Access, isPublicDomain)
+  hinweis: Italienische Handschrift (Nordital.), zeigt aber den klösterlichen Alltag aus Gebet und Gesang. Verkleinert auf 1600 px.
+- datei: monatsbild-juni-psalter-13jh.jpg
+  seite: land-kloster/dorf-und-landarbeit
+  zeigt: Kalenderblatt Juni aus einem königlichen Psalter, England, mit Medaillons der Monatsarbeiten
+  alt: Pergamentblatt mit blau-goldener Initiale, links lateinischer Kalendertext in Rot und Blau, rechts vier farbige Medaillons mit kleinen Szenen.
+  urheber: unbekannt (englische Buchmalerei)
+  jahr: 13. Jh.
+  quelle: https://www.metmuseum.org/art/collection/search/466372
+  lizenz: CC0-1.0 (Met Open Access, isPublicDomain)
+  hinweis: Behelfsmotiv für Feldarbeit/Monatsbild; die kleinen Szenen der Medaillons sind nur eingeschränkt erkennbar. Blatt hat Fehlstellen. Verkleinert.
+- datei: burg-eltz-postkarte-um-1900.jpg
+  seite: staende/ritter-und-burg
+  zeigt: Burg Eltz im Moseltal (Rheinland-Pfalz), mittelalterliche Höhenburg, Postkarte
+  alt: Braune Fotografie einer Burg mit vielen Türmen und Spitzdächern auf einem bewaldeten Hang.
+  urheber: unbekannt (Verlagspostkarte)
+  jahr: zwischen 1890 und 1910
+  quelle: https://www.loc.gov/pictures/item/2025709681/
+  lizenz: PD (Library of Congress, "No known restrictions on publication")
+  hinweis: Foto-Postkarte (Original, nicht nachgezeichnet); Rand abgeschnitten, verkleinert.
+- datei: rathaus-bremen-obere-halle-ratsgestuehl.jpg
+  seite: stadt/stadtregierung-rathaus
+  zeigt: Altes Rathaus Bremen, Obere Halle mit Ratsgestühl und hängenden Schiffsmodellen
+  alt: Große Halle mit reich verzierter Holzdecke, Kronleuchtern, einem hängenden Segelschiffsmodell und Holzgestühl an der Wand.
+  urheber: unbekannt (Verlagspostkarte)
+  jahr: zwischen 1890 und 1940
+  quelle: https://www.loc.gov/pictures/item/2025709372/
+  lizenz: PD (Library of Congress, "No known restrictions on publication")
+  hinweis: Foto-Postkarte des Rathauses (um 1400/1600), das Ratsgestühl steht für die Ratsherren der Hansestadt. Rand abgeschnitten, verkleinert.
+- datei: hansestadt-danzig-langer-markt-um-1895.jpg
+  seite: handel/hanse-und-fernhandel
+  zeigt: Danzig (Hansestadt), Langer Markt mit Rathausturm und Marienkirche
+  alt: Farbfoto einer Stadtstraße mit hohem Rathausturm, Giebelhäusern, einer großen Backsteinkirche mit Spitztürmen und vielen kleinen Menschen auf dem Platz.
+  urheber: Detroit Publishing Co. (Photochrom)
+  jahr: zwischen 1890 und 1900
+  quelle: https://www.loc.gov/pictures/item/2002714025/
+  lizenz: PD (Library of Congress, "No known restrictions on publication")
+  hinweis: ABWEICHUNG - Ansicht des 19. Jh. (koloriertes Photochrom), kein mittelalterliches Bild; zeigt die Hansestadt mit ihren mittelalterlichen Bauten. Verkleinert.
+- datei: hansekaufmann-derick-berck-holbein-1536.jpg
+  seite: handel/hanse-und-fernhandel
+  zeigt: Hans Holbein d. J., Bildnis des Hansekaufmanns Derick Berck aus Köln (Londoner Stalhof)
+  alt: Porträt eines bärtigen Mannes mit schwarzer Mütze und schwarzem Gewand, der an einem roten Tisch sitzt und einen Brief hält; links grüner Vorhang.
+  urheber: Hans Holbein der Jüngere
+  jahr: 1536
+  quelle: https://www.metmuseum.org/art/collection/search/436659
+  lizenz: CC0-1.0 (Met Open Access, isPublicDomain)
+  hinweis: "ABWEICHUNG - Ersatz für Hansestadt-Ansicht/Kogge: Porträt eines Hansekaufmanns am Ende des Mittelalters. Verkleinert."

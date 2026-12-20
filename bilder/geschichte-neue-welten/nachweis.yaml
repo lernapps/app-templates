@@ -16,7 +16,7 @@
   hinweis: Hochauflösende C2RMF-Reproduktion, beschnitten/verkleinert.
 - datei: buchdrucker-amman-1568.jpg
   seite: buchdruck
-  zeigt: Druckerwerkstatt, Holzschnitt von Jost Amman aus dem Ständebuch (Verse: Hans Sachs) (Auftrag 6)
+  zeigt: "Druckerwerkstatt, Holzschnitt von Jost Amman aus dem Ständebuch (Verse: Hans Sachs) (Auftrag 6)"
   urheber: Jost Amman
   jahr: 1568
   quelle: https://commons.wikimedia.org/wiki/File:Buchdrucker-1568.png
@@ -55,14 +55,6 @@
   lizenz: PD
   hinweis: Library of Congress cph.3a34658, verkleinert (Maße der Datei 3952×4672).
 - datei: null
-  seite: renaissance-und-humanismus
-  zeigt: Madonna auf Goldgrund (1), Porträt Pico della Mirandola (3)
-  hinweis: Nicht bearbeitet – Commons-Suche war überlastet (429). Vorschlag Madonna - https://commons.wikimedia.org/wiki/Category:Madonna_and_Child_paintings_by_Duccio_di_Buoninsegna
-- datei: null
-  seite: kunst-und-wissenschaft
-  zeigt: Kopernikus heliozentrisches Diagramm (5)
-  hinweis: Nicht gefunden (API überlastet). https://commons.wikimedia.org/wiki/Category:De_revolutionibus_orbium_coelestium
-- datei: null
   seite: entdeckungsfahrten
   zeigt: Waldseemüller 1507 / Behaim-Globus (9)
   hinweis: Download scheiterte (Rate-Limit). Datei zum Nachholen - https://commons.wikimedia.org/wiki/File:A_Map_of_the_Entire_World_According_to_the_Traditional_Method_of_Ptolemy_and_Corrected_with_Other_Lands_of_Amerigo_Vespucci_WDL369.jpg (PD, 1837×1024)
@@ -70,10 +62,7 @@
   seite: eroberung-amerikas
   zeigt: Karte Tenochtitlan Nürnberg 1524 (10), Florentiner Codex (11)
   hinweis: Nicht gefunden. Codex-Kategorie - https://commons.wikimedia.org/wiki/Category:Florentine_Codex (gefundene Datei zeigt nur eine Hinrichtungsszene, daher nicht übernommen)
-- datei: null
-  seite: welthandel
-  zeigt: Porträt Equiano 1789 (14)
-  hinweis: Dateiname nicht ermittelt. https://commons.wikimedia.org/wiki/Category:Olaudah_Equiano
+  update: "Stand Bildersession 2: weiterhin offen. Met, LoC, Wellcome und Art Institute ohne passenden freien Treffer; Heidelberg-Digi (Anubis-Bot-Schutz) und Europeana (403) nicht abrufbar; Rijksmuseum nicht ausgewertet."
 - datei: waldseemueller-1507.jpg
   seite: entdeckungsfahrten
   zeigt: Weltkarte von Martin Waldseemüller, "Universalis Cosmographia" - erste Karte mit dem Namen "America"; hier die zwölf Einzelblätter (Holzschnitt, Library of Congress) (Auftrag 9)
@@ -86,3 +75,40 @@
   seite: renaissance-und-humanismus, kunst-und-wissenschaft, eroberung-amerikas, welthandel
   zeigt: Madonna auf Goldgrund; Pico della Mirandola; Kopernikus-Diagramm; Tenochtitlan-Karte 1524; Florentiner Codex (Ankunft Spanier/Cortés-Moctezuma); Equiano-Porträt 1789
   hinweis: Commons erneut rate-limitiert (429), nicht geladen. Kandidaten Equiano - https://commons.wikimedia.org/wiki/File:Olaudah_Equiano_-_The_interesting_Narrative_of_the_Life_of_Olaudah_Equiano_(1789),_frontispiece_-_BL.jpg (CC0, 1071x1785); Pico - https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Beauregard_-_Giovanni_Pico_della_Mirandola.jpg. Florentiner Codex - die gefundene Datei "Moctezuma II observando la ejecución de Huitznahuatl..." zeigt eine Hinrichtung, daher verworfen.
+  update: "Stand Bildersession 2: Madonna, Pico, Kopernikus (Ersatz) und Equiano ERLEDIGT (siehe oben); offen bleiben Tenochtitlan-Karte 1524 und Florentiner Codex."
+- datei: madonna-goldgrund-sano-di-pietro-1450.jpg
+  seite: renaissance-und-humanismus
+  zeigt: Sano di Pietro, Madonna mit Kind (Tempera auf Holz, Goldgrund), Siena, Metropolitan Museum of Art
+  alt: Maria im dunkelblauen Mantel hält das Jesuskind im roten Gewand; beide schauen nachdenklich, hinter ihnen ein reich punzierter goldener Hintergrund.
+  urheber: Sano di Pietro (Ansano di Pietro di Mencio)
+  jahr: um 1450
+  quelle: https://www.metmuseum.org/art/collection/search/458991
+  lizenz: CC0-1.0 (Met Open Access, isPublicDomain)
+  hinweis: Gegenbild zur Perspektivmalerei der Renaissance (Goldgrund = mittelalterliche Tradition, Siena). Statt Duccio (Commons nicht erreichbar). Verkleinert auf 1068x1600.
+- datei: pico-della-mirandola-stimmer-1589.jpg
+  seite: renaissance-und-humanismus
+  zeigt: Giovanni Pico della Mirandola, Holzschnitt-Profilbildnis (Beschriftung IOANNES PICVS MIRANDVLA PHOENIX cognominatus)
+  alt: Holzschnitt-Profil eines jungen Mannes mit Mütze und lockigem langem Haar, der ein Buch hält; oben lateinische Namensbeschriftung.
+  urheber: Tobias Stimmer
+  jahr: 1589
+  quelle: https://wellcomecollection.org/works/qzj3ybru
+  lizenz: Public Domain Mark (Wellcome Collection)
+  hinweis: Postum entstandener Druck (Pico lebte 1463-1494), unterer rechter Rand beschädigt. Verkleinert.
+- datei: kopernikanisches-weltsystem-fuessli-1732.jpg
+  seite: kunst-und-wissenschaft
+  zeigt: Kosmologischer Plan des kopernikanischen (heliozentrischen) Weltsystems mit der Sonne im Zentrum, umgeben vom Tierkreis; in den Ecken Diagramme der Systeme von Ptolemäus und Tycho Brahe
+  alt: Großer Kreis mit strahlender Sonne in der Mitte, um den die Planetenbahnen laufen; außen die Tierkreiszeichen, in den Ecken kleinere Kreisdiagramme.
+  urheber: Melchior Füssli (Entwurf), Jacob Andreas Fridrich (Kupferstich)
+  jahr: 1732
+  quelle: https://wellcomecollection.org/works/bxb6umba
+  lizenz: Public Domain Mark (Wellcome Collection)
+  hinweis: ABWEICHUNG - kein Blatt aus De revolutionibus (1543); stattdessen Kupferstich von 1732, der das Weltsystem des Kopernikus zeigt. Verkleinert.
+- datei: equiano-frontispiz-1789-ausgabe-1794.jpg
+  seite: welthandel
+  zeigt: Olaudah Equiano (Gustavus Vassa), Frontispiz-Porträt (Erstveröffentlichung 1789) und Titelblatt der 8. Auflage seiner Autobiografie, Norwich 1794
+  alt: Aufgeschlagenes Buch; links ein ovales Porträt eines Mannes in Rock und Halsbinde mit einem Buch in der Hand, rechts das Titelblatt mit englischem Text.
+  urheber: Porträt nach William Denton, Stich von Daniel Orme; Buchdruck Norwich
+  jahr: Porträt 1789; Aufnahme der Ausgabe 1794
+  quelle: https://www.loc.gov/pictures/item/98501896/
+  lizenz: PD (Library of Congress, "No known restrictions on publication")
+  hinweis: ABWEICHUNG - Exemplar der Library of Congress (Rare Book, Signatur HT869.E6A3 1794) statt British Library; Porträt trägt den Druckvermerk "March 1, 1789". Schwarz-weiß-Reproduktion, 640x526 px (mehr stellt die LoC online nicht frei).
