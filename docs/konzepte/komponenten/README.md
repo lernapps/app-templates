@@ -5,7 +5,7 @@ gebauten Komponenten. **Maßgeblich ist das Repo, das sie zuerst gebaut hat**; d
 
 | Ordner | Herkunft | Commit | Ziel in deiner App |
 |---|---|---|---|
-| `G-02/` | `lernapps/geschichte-griechenland`, Branch `work` | fd1543a | `KarteAnzeige.*` → `src/components/`; `mittelmeer-*.yaml` → `src/data/`; `polis.yaml` nur Beispiel |
+| `G-02/` | `lernapps/geschichte-neue-welten`, Branch `work` (Kern aus geschichte-griechenland fd1543a, mit `meer: true`) | 21d154f | `KarteAnzeige.*` → `src/components/`; `mittelmeer-*.yaml` → `src/data/`; `polis.yaml` nur Beispiel |
 | `G-02/europa-grundkarte.yaml` | `lernapps/geschichte-frankenreich`, Branch `work` | 41bbcaf | Grundkarte Europa → `src/data/` |
 | `G-02/welt-*.yaml` | `lernapps/geschichte-neue-welten`, Branch `work` | 4614e40 | Grundkarte Welt (180° W–180° O, 58° S–84° N, viewBox 0 0 1000 312.4) → `src/data/`; Gebiete/Orte als Beispiel (Routen als schmale Bänder) |
 | `G-02/deutschland-grundkarte.yaml` | `lernapps/geschichte-einheit-und-freiheit`, Branch `work` | f017520 | Grundkarte Deutschland (4,5–24,5° O, 44,5–56,5° N, viewBox 0 0 1000 943,3; Zusatzfeld `grenzen` = heutige Staatsgrenzen) → `src/data/` |

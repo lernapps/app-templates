@@ -20,7 +20,17 @@ export type Grundkarte = {
 /** Ein Ausschnitt in Längen- und Breitengraden. */
 export type Ausschnitt = { west: number; ost: number; sued: number; nord: number };
 
-export type Gebiet = { id: string; name: string; kuerzel: string; muster: number; pfad: string; x: number; y: number };
+export type Gebiet = {
+  id: string;
+  name: string;
+  kuerzel: string;
+  muster: number;
+  pfad: string;
+  x: number;
+  y: number;
+  /** Erweiterung #512: auch auf dem Wasser zeichnen (Fahrten, Handelswege). */
+  meer?: boolean;
+};
 export type Ort = { id: string; name: string; x: number; y: number };
 export type Stand = {
   id: string;

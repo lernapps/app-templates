@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // G-02 Karte im Wandel (KarteAnzeige). Zuerst gebaut in lernapps/geschichte-griechenland (#503, Grundkarte Mittelmeer).
-// Kopien nennen die Herkunft im Dateikopf. Die Komponente zeigt nur: Stände der Karte zum Umschalten, Gebiete mit
+// Kopien nennen die Herkunft im Dateikopf. Erweiterung in lernapps/geschichte-neue-welten (#512): Gebiet-Feld meer. Die Komponente zeigt nur: Stände der Karte zum Umschalten, Gebiete mit
 // Farbe, Muster und Namen, neue Gebiete mit dickem Rand, die Orte, darunter Satz und Legende. Ihre Logik steht in
 // KarteAnzeige.ts.
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId } from "vue";
@@ -48,6 +48,8 @@ const props = defineProps<{
     muster: number;
     /** @verbatim */
     pfad: string;
+    /** Erweiterung #512: auch auf dem Wasser zeichnen (Fahrten, Handelswege), nicht auf das Land beschneiden. */
+    meer?: boolean;
     x: number;
     y: number;
   }[];
@@ -200,7 +202,7 @@ const ist = (g: { id: string }) => neu.value.includes(g.id);
       <path class="land" :d="land" :style="{ strokeWidth: strich }" />
       <g :clip-path="`url(#${id}-land)`">
         <path
-          v-for="g in imStand"
+          v-for="g in imStand.filter((x) => !x.meer)"
           :key="g.id"
           :d="g.pfad"
           class="gebiet"
@@ -208,6 +210,15 @@ const ist = (g: { id: string }) => neu.value.includes(g.id);
           :style="{ fill: `url(#${id}-m${g.muster})`, strokeWidth: ist(g) ? strich * 3.2 : strich * 1.4 }"
         />
       </g>
+      <!-- Erweiterung (#512): Wege und Gebiete mit meer: true liegen auch auf dem Wasser und werden nicht auf das Land beschnitten. -->
+      <path
+        v-for="g in imStand.filter((x) => x.meer)"
+        :key="g.id"
+        :d="g.pfad"
+        class="gebiet"
+        :class="{ neu: ist(g) }"
+        :style="{ fill: `url(#${id}-m${g.muster})`, strokeWidth: ist(g) ? strich * 3.2 : strich * 1.4 }"
+      />
       <g :style="{ fontSize: schrift + 'px' }" aria-hidden="true">
         <template v-for="g in imStand" :key="g.id">
           <g v-if="schmal" class="kuerzel">
