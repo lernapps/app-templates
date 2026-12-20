@@ -3,7 +3,9 @@
 Ereignisse waagrecht in ihrer Reihenfolge, senkrecht eine Skala mit fünf benannten Stufen. Zeigt, wie eine Lage
 sich verändert. Die Komponente zeigt nur.
 
-Zuerst gebaut in: noch keine App (baut `lernapps/geschichte-aufklaerung-revolution`, #515, Revolutionskurve).
+Zuerst gebaut in: `lernapps/geschichte-aufklaerung-revolution` (#515), Branch `work`, Commit 33928fc: `src/components/VerlaufskurveAnzeige.vue/.ts/.test.ts`. Kopiervorlage: `komponenten/G-04/`.
+
+Erweiterung aus #515 (Kern): Prop `figuren` (`{ name, kuerzel, stufen[] }`, je Punkt eine Marke aus Form und Buchstabe, 0 = keine), `texte` mit `titel`, `satz`, `offen`, `figuren`. Layout in HTML/CSS; unter 34rem Containerbreite Nummer im Punkt und Sätze darunter.
 
 ## Wer es nutzt
 
