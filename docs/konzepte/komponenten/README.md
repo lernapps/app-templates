@@ -8,7 +8,7 @@ gebauten Komponenten. **Maßgeblich ist das Repo, das sie zuerst gebaut hat**; d
 | `G-02/` | `lernapps/geschichte-griechenland`, Branch `work` | fd1543a | `KarteAnzeige.*` → `src/components/`; `mittelmeer-*.yaml` → `src/data/`; `polis.yaml` nur Beispiel |
 | `G-02/europa-grundkarte.yaml` | `lernapps/geschichte-frankenreich`, Branch `work` | 41bbcaf | Grundkarte Europa → `src/data/` |
 | `G-02/welt-*.yaml` | `lernapps/geschichte-neue-welten`, Branch `work` | 4614e40 | Grundkarte Welt (180° W–180° O, 58° S–84° N, viewBox 0 0 1000 312.4) → `src/data/`; Gebiete/Orte als Beispiel (Routen als schmale Bänder) |
-| `G-03/` | `lernapps/geschichte-griechenland`, Branch `work` | fd1543a | `SchaubildAnzeige.*` → `src/components/`; `demokratie.yaml` nur Beispiel |
+| `G-03/` | `lernapps/geschichte-absolutismus`, Branch `work` (Kern aus geschichte-griechenland fd1543a) | 7d5f5a6 | `SchaubildAnzeige.*` → `src/components/` (mit Form `sonne`); `demokratie.yaml`, `absolutismus.yaml` nur Beispiele |
 | `pyramide/` | `lernapps/geschichte-aegypten`, Branch `work` | 8022147 | `gesellschaftspyramide-<n>.svg` → `src/images/`; Nutzung in `beschreibung.md`, Beispiel `pharao-und-gesellschaft.yaml`; `pyramide.py` erzeugt die SVG |
 | `konventionen/` | `lernapps/geschichte-zeit-und-quellen`, Branch `work` | 50847d2 | Vorbilder, nicht kopieren: Quellenkärtchen und Quelle/Darstellung in `quelle-und-darstellung.yaml`; Leitfrage in `vergangenheit.yaml`, `spuren.yaml`; Urteil und Gegenwartsbezug in `epochen.yaml`, `archaeologie.yaml` |
 | `G-01/` | `lernapps/geschichte-zeit-und-quellen`, Branch `work` | 1c37655 | `ZeitstrahlAnzeige.*` → `src/components/`; `vergangenheit.yaml` ist nur ein Beispiel für die Nutzung |

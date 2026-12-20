@@ -5,7 +5,7 @@ Die Komponente zeigt nur.
 
 Zuerst gebaut in: `lernapps/geschichte-griechenland` (#503), Branch `work`, Commit fd1543a: `src/components/SchaubildAnzeige.vue/.ts/.test.ts`; Beispiel `src/demokratie-athen/demokratie.yaml`. Kopiervorlage: `komponenten/G-03/`.
 
-Erweiterungen aus #503 (gehören zum Kern): Prop `verben` `[{ id, text, mehr }]` mit Mehrzahl, Kastenfelder `satzVon`, `satzNach`, `mehrzahl` für richtige Sätze, Verb `bildet`; Pfeile weichen Kästen aus; unter 600 px Kästen untereinander. Form `sonne` ist noch nicht gebaut (#514 ergänzt sie).
+Erweiterungen aus #503 (gehören zum Kern): Prop `verben` `[{ id, text, mehr }]` mit Mehrzahl, Kastenfelder `satzVon`, `satzNach`, `mehrzahl` für richtige Sätze, Verb `bildet`; Pfeile weichen Kästen aus; unter 600 px Kästen untereinander. Form `sonne` gebaut in `lernapps/geschichte-absolutismus` (#514), Commit 7d5f5a6 (Sonne-Scheibe und Strahlen, eigene viewBox 760 × 500; Dativ-Erweiterung `satzDat`/`verb.dativ` für „gehorcht“, „zahlt“; mehrere Pfeile je Kastenpaar mit Versatz). Beispiel `absolutismus.yaml`. Diese Fassung ist jetzt die Kopiervorlage `komponenten/G-03/`.
 
 ## Wer es nutzt
 

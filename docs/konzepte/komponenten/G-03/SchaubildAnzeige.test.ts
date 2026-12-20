@@ -6,6 +6,8 @@ import {
   linie,
   randPunkt,
   saetze,
+  SONNE_R,
+  strahlen,
   schneidet,
   verbText,
   versaetze,
@@ -74,9 +76,22 @@ test("Form sonne: der Herrscher in der Mitte, die anderen im Kreis darum", () =>
     { id: "c", art: "amt", platz: "rechts", name: "C", satzVon: "C", satzNach: "C" },
   ];
   const g = lege(k, "sonne");
-  expect(g[0]?.x).toBe(310);
-  const abstand = g.slice(1).map((x) => Math.hypot((x.x - 310) / 215, (x.y - 195) / 150));
+  expect(g[0]?.x).toBe(380);
+  expect(g[0]?.y).toBe(250);
+  const abstand = g.slice(1).map((x) => Math.hypot((x.x - 380) / 295, (x.y - 250) / 200));
   for (const a of abstand) expect(a).toBeCloseTo(1, 5);
+});
+
+test("Form sonne: ein Strahl je Kasten außer dem Herrscher, er beginnt am Rand der Sonne", () => {
+  const k: Kasten[] = [
+    { id: "k", art: "herrscher", platz: "mitte", name: "König", satzVon: "Der König", satzNach: "den König" },
+    { id: "a", art: "amt", platz: "oben", name: "A", satzVon: "A", satzNach: "A" },
+    { id: "b", art: "amt", platz: "links", name: "B", satzVon: "B", satzNach: "B" },
+  ];
+  const s = strahlen(lege(k, "sonne"));
+  expect(s.map((x) => x.id)).toEqual(["a", "b"]);
+  for (const x of s) expect(Math.hypot(x.x1 - 380, x.y1 - 250)).toBeCloseTo(SONNE_R, 5);
+  expect(strahlen(lege(k.slice(1), "sonne"))).toEqual([]);
 });
 
 test("ein Pfeil geht gerade, wenn nichts im Weg steht, und biegt aus, wenn ein Kasten im Weg steht", () => {
@@ -106,7 +121,7 @@ test("hin und zurück laufen nebeneinander, ein einzelner Pfeil ohne Versatz", (
       { von: "b", nach: "a", verb: "y" },
       { von: "a", nach: "c", verb: "z" },
     ]),
-  ).toEqual([9, -9, 0]);
+  ).toEqual([-9, -9, 0]);
 });
 
 test("Verbtext und Vorlage", () => {
@@ -114,4 +129,26 @@ test("Verbtext und Vorlage", () => {
   expect(verbText(verben, "waehlt", true)).toBe("wählen");
   expect(verbText(verben, "unbekannt")).toBe("unbekannt");
   expect(fuelle("{a} und {b}", { a: "x" })).toBe("x und {b}");
+});
+
+test("ein Verb mit Dativ nimmt satzDat des Ziels (Erweiterung für die Form sonne)", () => {
+  const k: Kasten[] = [
+    {
+      id: "k",
+      art: "herrscher",
+      platz: "mitte",
+      name: "König",
+      satzVon: "Der König",
+      satzNach: "den König",
+      satzDat: "dem König",
+    },
+    { id: "v", art: "volk", platz: "oben", name: "Volk", satzVon: "Das Volk", satzNach: "das Volk" },
+  ];
+  const verben2: Verb[] = [{ id: "gehorcht", text: "gehorcht", mehr: "gehorchen", dativ: true }];
+  const s = saetze(k, [{ von: "v", nach: "k", verb: "gehorcht" }], verben2, {
+    satz: "{von} {verb} {nach}.",
+    wegSatz: "",
+    weg: "",
+  });
+  expect(s).toEqual(["Das Volk gehorcht dem König."]);
 });

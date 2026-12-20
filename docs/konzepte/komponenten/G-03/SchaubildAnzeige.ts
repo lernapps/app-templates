@@ -1,5 +1,5 @@
 // G-03 Schaubild: Wer bestimmt? (SchaubildAnzeige): Logik ohne Oberfläche. Die Komponente zeigt nur.
-// Zuerst gebaut in lernapps/geschichte-griechenland (#503, attische Demokratie). Kopien nennen die Herkunft im Dateikopf.
+// Zuerst gebaut in lernapps/geschichte-griechenland (#503, Branch work, Commit fd1543a). Kopie nach lernapps/geschichte-absolutismus (#514), erweitert um die Form sonne (Sonne und Strahlen). Kopien nennen die Herkunft im Dateikopf.
 
 export type Art = "volk" | "amt" | "versammlung" | "herrscher";
 export type Platz = "oben" | "links" | "rechts" | "mitte" | "unten" | "unten-links" | "unten-rechts";
@@ -14,12 +14,14 @@ export type Kasten = {
   satzVon: string;
   /** Der Name als Satzglied, das etwas erleidet ("die Volksversammlung", "den Rat"). */
   satzNach: string;
+  /** Erweiterung (#514): der Name im Dativ ("dem König") für Verben, die den Dativ verlangen (gehorcht, zahlt). */
+  satzDat?: string;
   /** Der Name steht in der Mehrzahl ("Die Bürger"): das Verb im Satz hat dann seine Mehrzahlform. */
   mehrzahl?: boolean;
 };
 export type Pfeil = { von: string; nach: string; verb: string; weg?: string };
 /** Ein Verb: im Bild steht text, im Satz mit einem Namen in der Mehrzahl mehr (sonst auch text). */
-export type Verb = { id: string; text: string; mehr?: string };
+export type Verb = { id: string; text: string; mehr?: string; dativ?: boolean };
 export type Texte = {
   /** Satzvorlage mit {von}, {verb} und {nach}. */
   satz: string;
@@ -45,6 +47,8 @@ export const VERBEN = [
 
 export const BREITE = 620;
 export const HOEHE = 390;
+export const SONNE_HOEHE = 500;
+export const SONNE_BREITE = 760;
 export const KASTEN_B = 160;
 export const KASTEN_H = 60;
 /** Schmaler als so viele Pixel: die Kästen stehen untereinander, die Liste trägt die Pfeile. */
@@ -70,18 +74,42 @@ export function lege(kaesten: Kasten[], form: "standard" | "sonne" = "standard")
   }
   const mitte = kaesten.filter((k) => k.art === "herrscher");
   const rand = kaesten.filter((k) => k.art !== "herrscher");
-  const gelegt: Gelegt[] = mitte.map((k) => ({ ...k, x: BREITE / 2, y: HOEHE / 2, w: KASTEN_B, h: KASTEN_H + 10 }));
+  const gelegt: Gelegt[] = mitte.map((k) => ({
+    ...k,
+    x: SONNE_BREITE / 2,
+    y: SONNE_HOEHE / 2,
+    w: KASTEN_B - 20,
+    h: KASTEN_H + 10,
+  }));
   rand.forEach((k, i) => {
     const winkel = -Math.PI / 2 + (2 * Math.PI * i) / rand.length;
     gelegt.push({
       ...k,
-      x: BREITE / 2 + Math.cos(winkel) * 215,
-      y: HOEHE / 2 + Math.sin(winkel) * 150,
-      w: KASTEN_B - 20,
-      h: KASTEN_H,
+      x: SONNE_BREITE / 2 + Math.cos(winkel) * 295,
+      y: SONNE_HOEHE / 2 + Math.sin(winkel) * 200,
+      w: KASTEN_B - 30,
+      h: KASTEN_H - 4,
     });
   });
   return gelegt;
+}
+
+/** Form sonne: ein Strahl vom Rand der Sonne (um den Herrscher) bis zum Rand jedes anderen Kastens. */
+export type Strahl = { id: string; x1: number; y1: number; x2: number; y2: number };
+export const SONNE_R = 76;
+export function strahlen(gelegt: Gelegt[]): Strahl[] {
+  const mitte = gelegt.find((k) => k.art === "herrscher");
+  if (!mitte) return [];
+  return gelegt
+    .filter((k) => k.id !== mitte.id)
+    .map((k) => {
+      const dx = k.x - mitte.x;
+      const dy = k.y - mitte.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const a: [number, number] = [mitte.x + (dx / len) * SONNE_R, mitte.y + (dy / len) * SONNE_R];
+      const b = randPunkt(k, [mitte.x, mitte.y], 2);
+      return { id: k.id, x1: r(a[0]), y1: r(a[1]), x2: r(b[0]), y2: r(b[1]) };
+    });
 }
 
 /** Schneidet die Strecke das Rechteck (mit Rand)? Slab-Verfahren. */
@@ -135,7 +163,7 @@ export type Linie = { d: string; lx: number; ly: number; kurve: boolean };
  * Die Linie eines Pfeils. Zwei Pfeile zwischen denselben Kästen (hin und zurück) laufen nebeneinander, ein Pfeil,
  * der durch einen anderen Kasten ginge, biegt aus.
  */
-export function linie(von: Gelegt, nach: Gelegt, alle: Gelegt[], versatz = 0): Linie {
+export function linie(von: Gelegt, nach: Gelegt, alle: Gelegt[], versatz = 0, anteil = 0.5): Linie {
   const nx = nach.y - von.y;
   const ny = von.x - nach.x;
   const nl = Math.hypot(nx, ny) || 1;
@@ -149,8 +177,8 @@ export function linie(von: Gelegt, nach: Gelegt, alle: Gelegt[], versatz = 0): L
   if (!hindernis) {
     return {
       d: `M${r(a[0])} ${r(a[1])}L${r(b[0])} ${r(b[1])}`,
-      lx: r((a[0] + b[0]) / 2),
-      ly: r((a[1] + b[1]) / 2),
+      lx: r(a[0] + (b[0] - a[0]) * anteil),
+      ly: r(a[1] + (b[1] - a[1]) * anteil),
       kurve: false,
     };
   }
@@ -201,7 +229,7 @@ export function saetze(kaesten: Kasten[], pfeile: Pfeil[], verben: Verb[], texte
     const satz = fuelle(texte.satz, {
       von: von?.satzVon ?? p.von,
       verb: verbText(verben, p.verb, von?.mehrzahl === true),
-      nach: nach?.satzNach ?? p.nach,
+      nach: (verben.find((v) => v.id === p.verb)?.dativ ? nach?.satzDat : undefined) ?? nach?.satzNach ?? p.nach,
     });
     return p.weg ? fuelle(texte.wegSatz, { satz, datum: p.weg }) : satz;
   });
@@ -221,11 +249,25 @@ export function fehler(kaesten: Kasten[], pfeile: Pfeil[], verben: Verb[]): stri
   return out;
 }
 
-/** Hin und zurück zwischen zwei Kästen: der Versatz trennt die beiden Pfeile. */
+/**
+ * Mehrere Pfeile zwischen denselben zwei Kästen (hin und zurück, oder zwei Verben) laufen nebeneinander. Der Versatz
+ * gilt im Rahmen des Pfeils (die Normale kehrt sich mit der Richtung um); der Anteil verschiebt das Verb entlang der
+ * Linie, damit sich die Verben nicht überdecken.
+ */
 export function versaetze(pfeile: Pfeil[]): number[] {
+  return versatzUndAnteil(pfeile).map((x) => x.versatz);
+}
+
+export function versatzUndAnteil(pfeile: Pfeil[]): { versatz: number; anteil: number }[] {
+  const schluessel = (p: Pfeil) => [p.von, p.nach].sort().join("|");
+  const gruppen = new Map<string, number[]>();
+  pfeile.forEach((p, i) => gruppen.set(schluessel(p), [...(gruppen.get(schluessel(p)) ?? []), i]));
   return pfeile.map((p, i) => {
-    const gegen = pfeile.some((q, j) => j !== i && q.von === p.nach && q.nach === p.von);
-    if (!gegen) return 0;
-    return p.von < p.nach ? 9 : -9;
+    const g = gruppen.get(schluessel(p)) ?? [i];
+    if (g.length < 2) return { versatz: 0, anteil: 0.5 };
+    const idx = g.indexOf(i);
+    const mitteIdx = (g.length - 1) / 2;
+    const kanonisch = p.von < p.nach ? 1 : -1;
+    return { versatz: (idx - mitteIdx) * 18 * kanonisch, anteil: 0.5 + (idx - mitteIdx) * 0.26 * kanonisch };
   });
 }

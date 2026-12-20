@@ -4,7 +4,21 @@
 // und Herrscher auf festen Plätzen, Pfeile mit einem Verb, darunter die Pfeile als Sätze. Ihre Logik steht in
 // SchaubildAnzeige.ts. Auf schmalen Bildschirmen stehen die Kästen untereinander und die Sätze tragen die Pfeile.
 import { computed, onBeforeUnmount, onMounted, ref, useId } from "vue";
-import { BREITE, HOEHE, REIHENFOLGE, SCHMAL, lege, linie, saetze, verbText, versaetze } from "./SchaubildAnzeige.ts";
+import {
+  BREITE,
+  HOEHE,
+  REIHENFOLGE,
+  SCHMAL,
+  SONNE_BREITE,
+  SONNE_HOEHE,
+  SONNE_R,
+  lege,
+  linie,
+  saetze,
+  strahlen,
+  verbText,
+  versatzUndAnteil,
+} from "./SchaubildAnzeige.ts";
 
 const props = defineProps<{
   /** Die Kästen: Art (volk, amt, versammlung oder herrscher), fester Platz, Name, eine Zeile Erklärung. */
@@ -19,6 +33,7 @@ const props = defineProps<{
     zeile?: string;
     satzVon: string;
     satzNach: string;
+    satzDat?: string;
     mehrzahl?: boolean;
   }[];
   /** Die Pfeile von einem Kasten zum anderen mit der Kennung eines Verbs; weg ist das Datum des Verlusts. */
@@ -39,6 +54,7 @@ const props = defineProps<{
     id: string;
     text: string;
     mehr?: string;
+    dativ?: boolean;
   }[];
   /** Die Satzvorlagen und die Namen der Kastenarten für die Legende. */
   texte: {
@@ -60,12 +76,17 @@ const reihe = computed(() => {
   const nach = (p: string) => REIHENFOLGE.indexOf(p as (typeof REIHENFOLGE)[number]);
   return [...props.kaesten].sort((a, b) => nach(a.platz) - nach(b.platz));
 });
-const versatz = computed(() => versaetze(props.pfeile));
+const sonne = computed(() => props.form === "sonne" && gelegt.value.some((k) => k.art === "herrscher"));
+const strahlenListe = computed(() => (sonne.value ? strahlen(gelegt.value) : []));
+const mitteKasten = computed(() => gelegt.value.find((k) => k.art === "herrscher"));
+const versatz = computed(() => versatzUndAnteil(props.pfeile));
 const linien = computed(() =>
   props.pfeile.map((p, i) => {
     const von = gelegt.value.find((k) => k.id === p.von);
     const nach = gelegt.value.find((k) => k.id === p.nach);
-    return von && nach ? { p, l: linie(von, nach, gelegt.value, versatz.value[i]) } : undefined;
+    return von && nach
+      ? { p, l: linie(von, nach, gelegt.value, versatz.value[i]?.versatz ?? 0, versatz.value[i]?.anteil ?? 0.5) }
+      : undefined;
   }),
 );
 const saetzeListe = computed(() => saetze(props.kaesten, props.pfeile, props.verben, props.texte));
@@ -90,7 +111,9 @@ onMounted(() => {
 onBeforeUnmount(() => beobachter?.disconnect());
 const schmal = computed(() => breite.value < SCHMAL);
 // Schrift mindestens 13 Pixel auf dem Bildschirm
-const schrift = computed(() => Math.max(14, Math.round((13 / (breite.value / BREITE)) * 10) / 10));
+const schrift = computed(() =>
+  Math.max(14, Math.round((13 / (breite.value / (sonne.value ? SONNE_BREITE : BREITE))) * 10) / 10),
+);
 const klein = computed(() => Math.max(12, schrift.value - 2));
 </script>
 
@@ -100,7 +123,7 @@ const klein = computed(() => Math.max(12, schrift.value - 2));
     <svg
       v-if="!schmal"
       class="schaubild-bild"
-      :viewBox="`0 0 ${BREITE} ${HOEHE}`"
+      :viewBox="`0 0 ${sonne ? SONNE_BREITE : BREITE} ${sonne ? SONNE_HOEHE : HOEHE}`"
       role="img"
       :aria-labelledby="`${id}-liste`"
     >
@@ -117,6 +140,10 @@ const klein = computed(() => Math.max(12, schrift.value - 2));
           <path d="M0,0 L10,5 L0,10 Z" class="spitze" />
         </marker>
       </defs>
+      <g v-if="sonne && mitteKasten" class="sonne" aria-hidden="true">
+        <line v-for="s in strahlenListe" :key="s.id" class="strahl" :x1="s.x1" :y1="s.y1" :x2="s.x2" :y2="s.y2" />
+        <circle class="scheibe" :cx="mitteKasten.x" :cy="mitteKasten.y" :r="SONNE_R" />
+      </g>
       <g v-for="k in gelegt" :key="k.id" class="kasten" :class="k.art">
         <rect
           v-if="k.art === 'herrscher'"
@@ -212,6 +239,21 @@ const klein = computed(() => Math.max(12, schrift.value - 2));
   border: 1px solid var(--page-border-soft);
   border-radius: 0.4rem;
   background: var(--page-surface);
+}
+
+.sonne .strahl {
+  stroke: var(--s-herrscher);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 9;
+  opacity: 0.85;
+}
+
+.sonne .scheibe {
+  fill: var(--s-herrscher-bg);
+  stroke: var(--s-herrscher);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
 }
 
 .kasten rect {

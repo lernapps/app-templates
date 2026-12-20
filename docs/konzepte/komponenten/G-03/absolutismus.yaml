@@ -1,0 +1,303 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: Absolutismus – der König entscheidet
+  en: Absolutism – the king decides
+description:
+  de: Erklären, was Absolutismus bedeutet, am Beispiel Ludwigs XIV. von Frankreich.
+  en: Explain what absolutism means, using the example of Louis XIV of France.
+competencies: [absolutismus]
+blocks:
+  - type: section
+    id: einstieg
+    title: { de: Was dachte ein König über sich?, en: What did a king think of himself? }
+    blocks:
+      - type: text
+        text:
+          de: |
+            **Das kannst du nach dieser Seite:** erklären, was Absolutismus bedeutet. Du baust auch den Anfang eines Schaubilds: der König als Sonne.
+
+            Ludwig XIV. war von 1643 bis 1715 König von Frankreich. Für seinen Sohn schrieb er auf, wie er seine Aufgabe sah. Hier steht ein Satz daraus, sinngemäß übersetzt.
+          en: |
+            **After this page you can** explain what absolutism means. You also start a diagram: the king as a sun.
+
+            Louis XIV was king of France from 1643 to 1715. For his son he wrote down how he saw his job. Here is one sentence from it, translated by meaning.
+      - type: quote
+        text:
+          de: "Gott hat den Menschen Könige gegeben. Er wollte, dass man sie wie seine Stellvertreter achtet. Nur er allein darf prüfen, wie sie sich verhalten."
+          en: "God gave kings to people. He wanted them to be respected as his deputies. He alone may examine how they behave."
+        origin:
+          author: Ludwig XIV.
+          work:
+            {
+              de: "Mémoires pour l'instruction du dauphin (Denkschrift für den Thronfolger)",
+              en: "Mémoires pour l'instruction du dauphin (memoir for the heir)",
+            }
+          year: { de: "um 1666", en: "about 1666" }
+        source:
+          {
+            de: "eigene Übersetzung nach dem französischen Text, sinngemäß",
+            en: "own translation of the French text, by meaning",
+          }
+        licence: CC0-1.0
+      - type: table
+        caption: { de: Quellenkärtchen zu Ludwigs Satz, en: Source card for Louis's sentence }
+        header:
+          - { de: Frage, en: Question }
+          - { de: Antwort, en: Answer }
+        rowHeaders: true
+        rows:
+          - - { de: "Was?", en: "What?" }
+            - { de: "Ein Satz aus einer Denkschrift des Königs", en: "A sentence from a memoir by the king" }
+          - - { de: "Wer?", en: "Who?" }
+            - { de: "Ludwig XIV., König von Frankreich", en: "Louis XIV, king of France" }
+          - - { de: "Wann?", en: "When?" }
+            - { de: "um 1666", en: "about 1666" }
+          - - { de: "Für wen?", en: "For whom?" }
+            - { de: "Für seinen Sohn, den späteren König", en: "For his son, the future king" }
+          - - { de: "Warum?", en: "Why?" }
+            - {
+                de: "Der Sohn sollte lernen, wie ein König denkt und regiert.",
+                en: "The son was to learn how a king thinks and rules.",
+              }
+          - - { de: "Überrest oder Tradition?", en: "Unintentional or intentional?" }
+            - {
+                de: "Tradition: absichtlich für die Nachwelt geschrieben",
+                en: "Intentional: written on purpose for later readers",
+              }
+      - type: single-choice
+        id: absolutismus-quelle
+        text:
+          de: "Wer darf nach Ludwigs Satz prüfen, was ein König tut?"
+          en: "According to Louis's sentence, who may examine what a king does?"
+        options:
+          - text: { de: "Nur Gott", en: "God alone" }
+            correct: true
+            info:
+              {
+                de: "So steht es im Satz: „Nur er allein darf prüfen“. Er meint Gott.",
+                en: "That is what the sentence says: “He alone may examine”. He means God.",
+              }
+          - text: { de: "Die Adligen am Hof", en: "The nobles at court" }
+            correct: false
+            info:
+              {
+                de: "Der Satz nennt keine Adligen. Gerade sie sollten dem König gehorchen.",
+                en: "The sentence names no nobles. They were supposed to obey the king.",
+              }
+          - text: { de: "Das Volk durch eine Wahl", en: "The people in an election" }
+            correct: false
+            info:
+              {
+                de: "Eine Wahl kommt im Satz nicht vor. Das Volk hatte dabei keine Stimme.",
+                en: "An election does not appear in the sentence. The people had no say.",
+              }
+        explanation:
+          de: "Der König sagt: Kein Mensch darf ihn prüfen. Das ist der Kern der Idee, um die es auf dieser Seite geht."
+          en: "The king says that no human may examine him. That is the heart of the idea this page is about."
+  - type: section
+    id: erklaerung
+    title: { de: Was ist Absolutismus?, en: What is absolutism? }
+    blocks:
+      - type: text
+        text:
+          de: |
+            In einer **Monarchie** herrscht ein König. Im Absolutismus ist der Herrscher dazu **nicht an Gesetze und Kontrolle gebunden**: Das Wort kommt vom lateinischen „absolutus“, losgelöst. Der König macht die Gesetze, er führt sie aus und er richtet. Niemand im Land darf ihn kontrollieren.
+
+            Die Könige begründeten das mit ihrem Glauben: Gott selbst hat sie eingesetzt. Das nennt man **Gottesgnadentum**. Wer dem König widersprach, widersprach nach dieser Idee auch Gott.
+          en: |
+            In a **monarchy** a king rules. In **absolutism** the ruler is also **not bound by laws or control**. The word comes from the Latin “absolutus”, free from. The king makes the laws, carries them out and judges. Nobody in the country may control him.
+
+            Kings explained this with their faith: God himself put them there. This is called **divine right of kings**. Anyone who contradicted the king contradicted God as well, said this idea.
+      - type: definition
+        term: { de: Absolutismus, en: Absolutism }
+        explanation:
+          de: Eine Herrschaftsform, in der ein Herrscher die ganze Macht hat und von niemandem kontrolliert wird. Sie war in Europa im 17. und 18. Jahrhundert verbreitet.
+          en: A form of government in which one ruler has all the power and nobody controls him. It was common in Europe in the 17th and 18th centuries.
+      - type: definition
+        term: { de: Gottesgnadentum, en: Divine right of kings }
+        explanation:
+          de: Der Glaube, dass Gott den König eingesetzt hat und nur Gott ihn richten darf.
+          en: The belief that God put the king on the throne and that only God may judge him.
+      - type: note
+        title: { de: Merke, en: Remember }
+        blocks:
+          - type: text
+            text:
+              de: "Von Ludwig XIV. heißt es oft: „Der Staat bin ich.“ Dafür gibt es **keinen sicheren Beleg**. Der Satz ist eine spätere Erzählung. Er passt zur Idee, ist aber keine Quelle."
+              en: "People often say that Louis XIV said “I am the state.” There is **no reliable evidence** for this. The sentence is a story told later. It fits the idea, but it is not a source."
+      - type: true-false
+        id: absolutismus-zitat
+        text:
+          de: "Es ist sicher belegt, dass Ludwig XIV. gesagt hat: „Der Staat bin ich.“"
+          en: "It is certain that Louis XIV said: “I am the state.”"
+        answer: false
+        explanation:
+          de: "Der Satz ist nicht sicher belegt. Er wurde später erzählt. Eine echte Quelle ist dagegen Ludwigs Denkschrift."
+          en: "The sentence is not reliably recorded. It was told later. Louis's own memoir, on the other hand, is a real source."
+  - type: section
+    id: schaubild
+    title: { de: Das Sonnenschaubild beginnt, en: The sun diagram begins }
+    blocks:
+      - type: text
+        text:
+          de: "Ludwig XIV. nannte sich bald „Sonnenkönig“: Alles dreht sich um ihn wie um die Sonne. Das Schaubild zeigt ihn in der Mitte. Die Strahlen zeigen, wer mit ihm zu tun hat. Lies zuerst die Sätze unter dem Bild, sie sagen, was jeder Pfeil bedeutet."
+          en: "Louis XIV soon called himself the “Sun King”: everything turns around him like around the sun. The diagram shows him in the middle. The rays show who deals with him. First read the sentences under the picture; they say what each arrow means."
+      - type: vue-component
+        component: SchaubildAnzeige
+        props:
+          form: sonne
+          kaesten:
+            - {
+                id: koenig,
+                art: herrscher,
+                platz: mitte,
+                name: { de: "Ludwig XIV.", en: "Louis XIV" },
+                zeile: { de: König von Frankreich, en: King of France },
+                satzVon: { de: "Der König", en: "The king" },
+                satzNach: { de: "den König", en: "the king" },
+                satzDat: { de: "dem König", en: "the king" },
+              }
+            - {
+                id: minister,
+                art: amt,
+                platz: oben,
+                name: { de: Minister, en: Ministers },
+                zeile: { de: vom König ausgewählt, en: chosen by the king },
+                satzVon: { de: "Die Minister", en: "The ministers" },
+                satzNach: { de: "die Minister", en: "the ministers" },
+                mehrzahl: true,
+              }
+            - {
+                id: adel,
+                art: versammlung,
+                platz: links,
+                name: { de: Adel, en: Nobility },
+                zeile: { de: reiche Familien, en: rich families },
+                satzVon: { de: "Der Adel", en: "The nobility" },
+                satzNach: { de: "den Adel", en: "the nobility" },
+                satzDat: { de: "dem Adel", en: "the nobility" },
+              }
+            - {
+                id: volk,
+                art: volk,
+                platz: rechts,
+                name: { de: Untertanen, en: Subjects },
+                zeile: { de: alle im Land, en: everyone in the country },
+                satzVon: { de: "Die Untertanen", en: "The subjects" },
+                satzNach: { de: "die Untertanen", en: "the subjects" },
+                mehrzahl: true,
+              }
+          pfeile:
+            - { von: koenig, nach: minister, verb: ernennt }
+            - { von: minister, nach: koenig, verb: beraet }
+            - { von: adel, nach: koenig, verb: gehorcht }
+            - { von: volk, nach: koenig, verb: gehorcht }
+            - { von: volk, nach: koenig, verb: zahlt }
+          verben:
+            - { id: ernennt, text: { de: ernennt, en: appoints }, mehr: { de: ernennen, en: appoint } }
+            - { id: beraet, text: { de: berät, en: advises }, mehr: { de: beraten, en: advise } }
+            - { id: gehorcht, text: { de: gehorcht, en: obeys }, mehr: { de: gehorchen, en: obey }, dativ: true }
+            - {
+                id: zahlt,
+                text: { de: "zahlt Steuern an", en: "pays taxes to" },
+                mehr: { de: "zahlen Steuern an", en: "pay taxes to" },
+              }
+          texte:
+            satz: { de: "{von} {verb} {nach}.", en: "{von} {verb} {nach}." }
+            wegSatz: { de: "{satz}", en: "{satz}" }
+            weg: { de: bis, en: until }
+            titel: { de: "Schaubild: Der König und seine Strahlen", en: "Diagram: the king and his rays" }
+            liste: { de: "Die Pfeile als Sätze:", en: "The arrows as sentences:" }
+            volk: { de: Volk, en: People }
+            amt: { de: Amt, en: Office }
+            versammlung: { de: Gruppe mit Vorrechten, en: Privileged group }
+            herrscher: { de: Herrscher, en: Ruler }
+        nojs:
+          de: "Schaubild: Ludwig XIV. steht in der Mitte. Er ernennt die Minister, die ihn beraten. Der Adel und die Untertanen gehorchen ihm. Die Untertanen zahlen Steuern an den König."
+          en: "Diagram: Louis XIV stands in the middle. He appoints the ministers, who advise him. The nobility and the subjects obey him. The subjects pay taxes to the king."
+  - type: section
+    id: uebung
+    title: { de: Übung, en: Practice }
+    blocks:
+      - type: multiple-choice
+        id: absolutismus-merkmale
+        text:
+          de: "Welche Aussagen passen zum Absolutismus? Wähle alle richtigen."
+          en: "Which statements fit absolutism? Choose all that are right."
+        options:
+          - text: { de: "Der König macht die Gesetze selbst.", en: "The king makes the laws himself." }
+            correct: true
+            info:
+              {
+                de: "Ja: Der Herrscher ist nicht an Gesetze anderer gebunden.",
+                en: "Yes: the ruler is not bound by laws made by others.",
+              }
+          - text:
+              { de: "Der König glaubt, Gott hat ihn eingesetzt.", en: "The king believes God put him on the throne." }
+            correct: true
+            info: { de: "Ja, das ist das Gottesgnadentum.", en: "Yes, that is the divine right of kings." }
+          - text: { de: "Das Volk wählt den König.", en: "The people elect the king." }
+            correct: false
+            info:
+              {
+                de: "Der König war König durch seine Familie, nicht durch eine Wahl.",
+                en: "The king was king through his family, not through an election.",
+              }
+          - text: { de: "Ein Parlament kontrolliert den König.", en: "A parliament controls the king." }
+            correct: false
+            info:
+              {
+                de: "Gerade das gibt es im Absolutismus nicht.",
+                en: "That is exactly what does not exist in absolutism.",
+              }
+        explanation:
+          de: "Ein absoluter Herrscher entscheidet allein und wird nicht kontrolliert. Er beruft sich auf Gott."
+          en: "An absolute ruler decides alone and is not controlled. He refers to God."
+      - type: ordering
+        id: absolutismus-befehlsweg
+        text:
+          de: "Der König will etwas im Land ändern. Bringe den Weg des Befehls in die richtige Reihenfolge, der Anfang zuerst."
+          en: "The king wants to change something in the country. Put the path of the order in the right order, the start first."
+        items:
+          - { de: "Der König entscheidet.", en: "The king decides." }
+          - { de: "Ein Minister gibt den Befehl weiter.", en: "A minister passes on the order." }
+          - { de: "Ein Beamter führt ihn im Land aus.", en: "An official carries it out in the country." }
+          - { de: "Die Untertanen gehorchen.", en: "The subjects obey." }
+        explanation:
+          de: "Im Absolutismus gehen Befehle von oben nach unten. Der Weg endet bei den Untertanen, sie sind nicht gefragt."
+          en: "In absolutism orders go from the top down. The path ends with the subjects; nobody asks them."
+      - type: single-choice
+        id: absolutismus-schaubild
+        text:
+          de: "Im Sonnenschaubild stehen Minister und Untertanen anders zum König. Was ist richtig?"
+          en: "In the sun diagram, ministers and subjects stand differently towards the king. What is right?"
+        material:
+          - type: text
+            text:
+              de: "Die Minister beraten den König. Die Untertanen gehorchen dem König und zahlen Steuern an ihn."
+              en: "The ministers advise the king. The subjects obey the king and pay taxes to him."
+        options:
+          - text: { de: "Die Minister beraten, entscheiden aber nicht.", en: "The ministers advise but do not decide." }
+            correct: true
+            info:
+              {
+                de: "Die Entscheidung bleibt beim König. Er ernennt die Minister und kann sie ersetzen.",
+                en: "The decision stays with the king. He appoints the ministers and can replace them.",
+              }
+          - text: { de: "Die Minister entscheiden gegen den König.", en: "The ministers decide against the king." }
+            correct: false
+            info:
+              {
+                de: "Dann wäre der König nicht der Herrscher. Das widerspricht dem Absolutismus.",
+                en: "Then the king would not be the ruler. That contradicts absolutism.",
+              }
+          - text: { de: "Die Untertanen wählen die Minister.", en: "The subjects elect the ministers." }
+            correct: false
+            info:
+              {
+                de: "Die Minister wurden vom König ausgewählt, nicht gewählt.",
+                en: "The ministers were chosen by the king, not elected.",
+              }
+        explanation:
+          de: "Wer berät, entscheidet nicht. Im Absolutismus fällt der König die Entscheidung."
+          en: "Whoever advises does not decide. In absolutism the king takes the decision."
