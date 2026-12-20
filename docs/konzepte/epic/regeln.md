@@ -131,7 +131,7 @@ Ein Issue, ein Repo, eine Session. Diese Runde baut **alle Kapitel der Stufen 5-
 - **Berühmte Gemälde, Porträts, Fotos, Karikaturen, Flugblätter, Münzen und Funde zeigt die App im Original**, nicht als
   Strichzeichnung. Eine gezeichnete Figur, die eine historische Person darstellen soll, ist nicht erlaubt.
 - Eigene SVG bleiben erlaubt für Schaubilder, Karten, Zeitstrahl, Pyramide, Wimmelbilder und erfundene Figuren.
-- **Bilder besorgt die Bilder-Session** (Umgebung mit vollem Internet): Schick ihr per `send_message` einen Auftrag –
+- **Bilder besorgt die Bilder-Session** `session_016NmpwcszdSnoNGqhvhBRzf` (Umgebung mit vollem Internet): Schick ihr per `send_message` einen Auftrag –
   Repo, Seite, was das Bild zeigen soll, Zweck, gewünschte Größe. Sie sucht ein gemeinfreies oder frei lizenziertes
   Original (Wikimedia Commons, Museen mit Open Access), lädt es herunter, verkleinert es und legt es mit Nachweis
   (Titel, Urheber, Jahr, Quelle-URL, Lizenz) ab: lernapps/app-templates, Branch `bilder/geschichte`,
