@@ -1,0 +1,40 @@
+- datei: drei-staende.jpg
+  seite: staende/staendegesellschaft
+  zeigt: Kleriker, Ritter und Bauer als die drei Stände, Initiale aus Li Livres dou Santé, MS Sloane 2435, fol. 85 (British Library)
+  urheber: unbekannt (französisch)
+  jahr: Ende 13. Jh.
+  quelle: https://commons.wikimedia.org/wiki/File:Cleric,_Knight,_and_Workman_representing_the_Three_Classes.jpg
+  lizenz: PD
+  hinweis: Reproduktion, verkleinert.
+- datei: schedel-augsburg-1493.jpg
+  seite: stadt/stadtgruendung
+  zeigt: Stadtansicht Augsburg (Augusta), kolorierter Holzschnitt aus der Schedelschen Weltchronik
+  urheber: Michael Wolgemut, Wilhelm Pleydenwurff (Werkstatt); Hartmann Schedel
+  jahr: 1493
+  quelle: https://commons.wikimedia.org/wiki/File:Nuremberg_chronicles_-_Augusta_vendilicorum.png
+  lizenz: PD
+  hinweis: Abweichung - Augsburg statt Nürnberg (Datei bekannt); Lizenzfeld auf der Dateiseite nicht einzeln geprüft (Metadaten-API überlastet), 1493er Druck gemeinfrei.
+- datei: katalanischer-atlas-mansa-musa.jpg
+  seite: handel/handel-mit-asien-und-afrika
+  zeigt: Mansa Musa, König von Mali, mit Goldnugget, Ausschnitt aus dem Katalanischen Atlas
+  urheber: Abraham Cresques (Werkstatt)
+  jahr: 1375
+  quelle: https://commons.wikimedia.org/wiki/File:Catalan_Atlas_BNF_Sheet_6_Mansa_Musa.jpg
+  lizenz: PD
+  hinweis: Ausschnitt, verkleinert (BnF). Lizenzfeld nicht einzeln geprüft (API überlastet), Werk von 1375.
+- datei: pest-tournai-1353.jpg
+  seite: juden-pest/pest
+  zeigt: Bestattung von Pestopfern in Tournai, Buchmalerei Gilles li Muisis
+  urheber: Pierart dou Tielt (Illuminator), Chronik des Gilles li Muisis
+  jahr: um 1353
+  quelle: https://commons.wikimedia.org/wiki/File:Burying_Plague_Victims_of_Tournai.jpg
+  lizenz: PD
+  hinweis: Commons-Datei hat nur 400×418 px (Maximum). Lizenzfeld nicht einzeln geprüft.
+- datei: null
+  seite: juden-pest/pest
+  zeigt: Hinrichtung von Juden (Pestverfolgung)
+  hinweis: Download scheiterte (Rate-Limit). https://commons.wikimedia.org/wiki/File:Hinrichtung_von_Juden.JPG
+- datei: null
+  seite: staende/ritter-und-burg, staende/lehnswesen, land-kloster/*, stadt/*, handel/hanse-und-fernhandel, juden-pest/juden-im-mittelalter
+  zeigt: Manesse, Sachsenspiegel, Burg-Foto, Feldarbeit, Klosterplan, Handwerker, Rathaus, Kogge, jüdisches Leben
+  hinweis: Nicht bearbeitet (Commons-API überlastet). Klosterplan St. Gallen auf Commons nur als neuzeitliche Umzeichnung (Strichzeichnung) gefunden, daher verworfen: https://commons.wikimedia.org/wiki/File:St_gall_plan.jpg. Dreifelderwirtschaft.svg ist SVG, keine Original-Abbildung.
