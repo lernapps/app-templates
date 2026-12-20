@@ -114,3 +114,15 @@ Ein Issue, ein Repo, eine Session. Diese Runde baut **alle Kapitel der Stufen 5-
 - Ein Glossarbegriff (`definition`) darf in einer App nur einmal definiert sein.
 - In Flow-Maps `{ de: …, en: … }` Texte mit „, “ oder „: “ in Anführungszeichen setzen.
 - Vorgaben ohne Zugriff auf app-templates: Branch `vorgaben` im eigenen Repo (`git fetch origin vorgaben`).
+
+**3 · 2026-12-20 · Keine trivialen Aufgaben (Mensch)**
+- **Prüffrage für jede Übung:** Kann ein Kind sie ohne das Thema der Seite lösen – nur mit Sprachgefühl, Alltagswissen
+  oder durch Ausschluss? Dann ist sie zu leicht und wird umgebaut.
+- Gegenbeispiel: „Welcher Satz handelt von der Vergangenheit? – Mia hat gestern Geburtstag gefeiert. / Mia macht
+  gerade ihre Hausaufgaben. / Mia wird nächstes Jahr in den Urlaub fahren.“ Die Zeitform verrät die Antwort.
+- Typische Verräter: Signalwörter („gestern“, „früher“), Zeitform, die einzige lange oder die einzige Option mit „und“,
+  absurde Ablenker („Es gab schon das Internet“), Wörter aus der Frage in der richtigen Option, Zahlen in `ordering`.
+- Besser: Die Übung verlangt, was die Seite lehrt – eine Quelle einordnen, einen Grund nennen, eine Folge ableiten,
+  zwei Sichten unterscheiden. Falsche Optionen sind typische Fehlvorstellungen, gleich lang und glaubhaft.
+- Der Prüfer in der Rolle der Lernenden prüft das ausdrücklich: Er versucht jede Übung ohne den Seitentext zu lösen
+  und meldet jede, die das zulässt.
