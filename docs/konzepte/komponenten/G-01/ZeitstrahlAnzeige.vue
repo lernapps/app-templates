@@ -76,7 +76,7 @@ const eintrag = (e: { name: string; jahr: number }) => `${jahrText(e.jahr, props
         </div>
         <div class="zs-spanne" aria-hidden="true">
           <span class="zs-balken" :style="{ left: `${links}%`, width: `${breite}%` }"
-            ><span class="zs-balkenname">{{ abschnitt.name }}</span></span
+            ><span class="zs-balkenname" :class="{ 'zs-name-rechts': links > 50 }">{{ abschnitt.name }}</span></span
           >
           <span v-for="e in ereignisse ?? []" :key="e.name" class="zs-pin" :style="{ left: `${xVonJahr(e.jahr)}%` }"
             >◆</span
@@ -263,6 +263,12 @@ const eintrag = (e: { name: string; jahr: number }) => `${jahrText(e.jahr, props
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.2;
+}
+
+.zs-name-rechts {
+  left: auto;
+  right: 0;
+  transform: translateY(-50%);
 }
 
 .zs-pin {
