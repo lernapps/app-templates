@@ -19,7 +19,7 @@
   jahr: 1512/13
   quelle: https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Emperor_Charlemagne_-_WGA06998.jpg
   lizenz: PD (gemeinfrei)
-  hinweis: Lizenz nicht auf der Datei-Seite geprüft (API ratenbegrenzt); Gemälde von 1512/13, Urheber seit über 450 Jahren tot - gemeinfrei. Hinweis für den Text: Das Bildnis entstand fast 700 Jahre nach Karls Tod, es zeigt Karl als Idealbild der Zeit Dürers, nicht sein wahres Aussehen. Verkleinert, 580 x 1286 px.
+  hinweis: "Lizenz nicht auf der Datei-Seite geprüft (API ratenbegrenzt); Gemälde von 1512/13, Urheber seit über 450 Jahren tot - gemeinfrei. Hinweis für den Text: Das Bildnis entstand fast 700 Jahre nach Karls Tod, es zeigt Karl als Idealbild der Zeit Dürers, nicht sein wahres Aussehen. Verkleinert, 580 x 1286 px."
   bildunterschrift:
     de: Karl der Große, gemalt von Albrecht Dürer um 1512/13 - fast 700 Jahre nach seinem Tod.
     en: Charlemagne, painted by Albrecht Dürer around 1512/13, almost 700 years after his death.
@@ -29,7 +29,7 @@
 - datei: karl-denar-karolvs-imp-avg.jpg
   seite: karl-reich/regieren
   zeigt: Silberdenar Karls des Großen mit der Umschrift KAROLVS IMP AVG und lorbeerbekränztem Brustbild, Münzstätte Mainz (M unter der Büste), 812-814
-  urheber: unbekannt (Münzmeister der Münzstätte Mainz); Foto: Museum, laut Commons-Seite
+  urheber: "unbekannt (Münzmeister der Münzstätte Mainz); Foto: Museum, laut Commons-Seite"
   jahr: 812-814
   quelle: https://commons.wikimedia.org/wiki/File:Charlemagne_denier_Mayence_812_814.jpg
   lizenz: PD (gemeinfrei)
@@ -47,10 +47,24 @@
   jahr: um 1455-1460
   quelle: https://commons.wikimedia.org/wiki/File:Sacre_de_Charlemagne.jpg
   lizenz: PD (gemeinfrei)
-  hinweis: Commons: Public domain (Quelle BnF, expositions.bnf.fr/fouquet). Mittelalterliche Darstellung aus dem 15. Jh., nicht zeitgenössisch (Kleidung und Kirche der Fouquet-Zeit). Verkleinert auf 1280 px.
+  hinweis: "Commons: Public domain (Quelle BnF, expositions.bnf.fr/fouquet). Mittelalterliche Darstellung aus dem 15. Jh., nicht zeitgenössisch (Kleidung und Kirche der Fouquet-Zeit). Verkleinert auf 1280 px."
   bildunterschrift:
     de: Die Krönung Karls im Jahr 800, gemalt um 1455-1460 in Frankreich.
     en: The coronation of Charlemagne in 800, painted in France around 1455-1460.
   alt:
     de: Ein Papst setzt einem knienden Herrscher in blauem Mantel eine Krone auf, ringsum Bischöfe in roten Gewändern in einer Kirche.
     en: A pope places a crown on a kneeling ruler in a blue cloak, surrounded by bishops in red robes inside a church.
+- datei: chlodwig-taufe-chronik.jpg
+  seite: nach-rom/chlodwig
+  zeigt: Taufe Chlodwigs (um 498) durch Bischof Remigius von Reims; Chlodwig im Taufbecken, über ihm die Taube des Heiligen Geistes mit der Ölampulle, Buchmalerei
+  urheber: unbekannter Buchmaler (Chroniques de France ou de Saint-Denis, British Library, Royal MS 16 G VI)
+  jahr: 14. Jh. (um 1332-1350)
+  quelle: https://commons.wikimedia.org/wiki/File:Baptism_of_Clovis,_from_Chroniques_de_France_ou_de_St_Denis,_14th_century_(22727635581).jpg
+  lizenz: PD (gemeinfrei)
+  hinweis: "Lizenz nicht auf der Datei-Seite geprüft (API ratenbegrenzt); mittelalterliche Handschrift, Reproduktion der British Library (Flickr-Bestand \"Mechanical Curator\"/BL, als gemeinfrei bereitgestellt) - vor Veröffentlichung Datei-Seite ansehen. Ersatz: das Wunschbild btv1b105756794 (Gallica) war wegen Download-Sperre (HTTP 429) nicht abrufbar. Darstellung 800 Jahre nach dem Ereignis. Verkleinert auf 1280 px."
+  bildunterschrift:
+    de: Die Taufe Chlodwigs, gemalt im 14. Jahrhundert - rund 800 Jahre nach dem Ereignis.
+    en: The baptism of Clovis, painted in the 14th century - about 800 years after the event.
+  alt:
+    de: "Mittelalterliche Buchmalerei: Ein nackter gekrönter Mann steht im Taufbecken, ein Bischof mit Mitra und Stab segnet ihn, links stehen Männer in langen Gewändern, oben schwebt eine Taube."
+    en: "Medieval manuscript painting: a crowned man stands naked in a baptismal font while a bishop with mitre and crozier blesses him; men in long robes stand at the left and a dove hovers above."
