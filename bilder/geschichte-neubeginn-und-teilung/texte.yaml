@@ -5,54 +5,110 @@
 eintraege:
 - id: truman-doctrine
   seite: null
-  text: I believe that it must be the policy of the United States to support free peoples who are resisting attempted subjugation by armed minorities or by outside pressures.
-  kontext: One way of life is based upon the will of the majority, and is distinguished by free institutions, representative government, free elections, guarantees of individual liberty, freedom of speech and religion, and freedom from political oppression. / The second way of life is based upon the will of a minority forcibly imposed upon the majority. It relies upon terror and oppression, a controlled press and radio, fixed elections, and the suppression of personal freedoms. / I believe that it must be the policy of the United States to support free peoples who are resisting attempted subjugation by armed minorities or by outside pressures. / I believe that we must assist free peoples to work out their own destinies in their own way.
+  text: I believe that it must be the policy of the United States to support free peoples who are resisting
+    attempted subjugation by armed minorities or by outside pressures.
+  kontext: One way of life is based upon the will of the majority, and is distinguished by free institutions,
+    representative government, free elections, guarantees of individual liberty, freedom of speech and
+    religion, and freedom from political oppression. / The second way of life is based upon the will of
+    a minority forcibly imposed upon the majority. It relies upon terror and oppression, a controlled
+    press and radio, fixed elections, and the suppression of personal freedoms. / I believe that it must
+    be the policy of the United States to support free peoples who are resisting attempted subjugation
+    by armed minorities or by outside pressures. / I believe that we must assist free peoples to work
+    out their own destinies in their own way.
   autor: Harry S. Truman
-  werk_anlass: "Special Message to the Congress on Greece and Turkey: The Truman Doctrine (Rede vor einer gemeinsamen Sitzung des Kongresses, ‚as delivered in person‘)"
+  werk_anlass: 'Special Message to the Congress on Greece and Turkey: The Truman Doctrine (Rede vor einer
+    gemeinsamen Sitzung des Kongresses, ‚as delivered in person‘)'
   datum: '1947-03-12'
   quelle: https://www.trumanlibrary.gov/library/public-papers/56/special-message-congress-greece-and-turkey-truman-doctrine
   lizenz: US-Regierungswerk PD (17 U.S.C. § 105; Public Papers of the Presidents)
   originalsprache: en
   uebersetzung: null
   pruefung: Auftraggeber-Satz stimmt exakt (Zeichen für Zeichen, Skriptabgleich gegen den Abruf von trumanlibrary.gov).
-  hinweis: kontext = die drei umgebenden Absätze (Abruf 2026-12-21), getrennt durch ' / '. Keine amtliche deutsche Übersetzung abgerufen.
+  hinweis: kontext = die drei umgebenden Absätze (Abruf 2026-12-21), getrennt durch ' / '. Keine amtliche
+    deutsche Übersetzung abgerufen.
 - id: marshall-harvard
   seite: null
-  text: Our policy is directed not against any country or doctrine but against hunger, poverty, desperation and chaos.
-  kontext: Aside from the demoralizing effect on the world at large and the possibilities of disturbances arising as a result of the desperation of the people concerned, the consequences to the economy of the United States should be apparent to all. It is logical that the United States should do whatever it is able to do to assist in the return of normal economic health in the world, without which there can be no political stability and no assured peace. Our policy is directed not against any country or doctrine but against hunger, poverty, desperation and chaos. Its purpose should be the revival of a working economy in the world so as to permit the emergence of political and social conditions in which free institutions can exist. Such assistance, I am convinced, must not be on a piece-meal basis as various crises develop. Any assistance that this Government may render in the future should provide a cure rather than a mere palliative. Any government that is willing to assist in the task of recovery will find full cooperation, I am sure, on the part of the United States Government. Any government which maneuvers to block the recovery of other countries cannot expect help from us. Furthermore, governments, political parties or groups which seek to perpetuate human misery in order to profit therefrom politically or otherwise will encounter the opposition of the United States.
+  text: Our policy is directed not against any country or doctrine but against hunger, poverty, desperation
+    and chaos.
+  kontext: Aside from the demoralizing effect on the world at large and the possibilities of disturbances
+    arising as a result of the desperation of the people concerned, the consequences to the economy of
+    the United States should be apparent to all. It is logical that the United States should do whatever
+    it is able to do to assist in the return of normal economic health in the world, without which there
+    can be no political stability and no assured peace. Our policy is directed not against any country
+    or doctrine but against hunger, poverty, desperation and chaos. Its purpose should be the revival
+    of a working economy in the world so as to permit the emergence of political and social conditions
+    in which free institutions can exist. Such assistance, I am convinced, must not be on a piece-meal
+    basis as various crises develop. Any assistance that this Government may render in the future should
+    provide a cure rather than a mere palliative. Any government that is willing to assist in the task
+    of recovery will find full cooperation, I am sure, on the part of the United States Government. Any
+    government which maneuvers to block the recovery of other countries cannot expect help from us. Furthermore,
+    governments, political parties or groups which seek to perpetuate human misery in order to profit
+    therefrom politically or otherwise will encounter the opposition of the United States.
   autor: George C. Marshall (Secretary of State)
   werk_anlass: Rede (‚Marshall Plan Speech‘) bei der Harvard University, Cambridge, Mass.
   datum: '1947-06-05'
   quelle: https://www.marshallfoundation.org/the-marshall-plan/speech/
-  lizenz: "US-Regierungswerk PD (Rede des Außenministers in amtlicher Funktion; 17 U.S.C. § 105) – Hostseite: George C. Marshall Foundation"
+  lizenz: 'US-Regierungswerk PD (Rede des Außenministers in amtlicher Funktion; 17 U.S.C. § 105) – Hostseite:
+    George C. Marshall Foundation'
   originalsprache: en
   uebersetzung: null
-  pruefung: Auftraggeber-Satz stimmt exakt (Skriptabgleich gegen den Abruf der Marshall Foundation; Datum 5.6.1947 und Ort Harvard auf der Quellseite bestätigt).
-  hinweis: kontext = ganzer Absatz. Rechtsstatus (US-Regierungswerk) ist meine Einordnung, die Marshall-Foundation-Seite nennt dazu nichts Abgerufenes; vor Veröffentlichung ggf. mit history.state.gov abgleichen. Keine amtliche deutsche Übersetzung abgerufen.
+  pruefung: Auftraggeber-Satz stimmt exakt (Skriptabgleich gegen den Abruf der Marshall Foundation; Datum
+    5.6.1947 und Ort Harvard auf der Quellseite bestätigt).
+  hinweis: kontext = ganzer Absatz. Rechtsstatus (US-Regierungswerk) ist meine Einordnung, die Marshall-Foundation-Seite
+    nennt dazu nichts Abgerufenes; vor Veröffentlichung ggf. mit history.state.gov abgleichen. Keine amtliche
+    deutsche Übersetzung abgerufen.
 - id: churchill-iron-curtain
   seite: null
-  text: From Stettin in the Baltic to Trieste in the Adriatic, an iron curtain has descended across the Continent.
-  kontext: From Stettin in the Baltic to Trieste in the Adriatic, an iron curtain has descended across the Continent. Behind that line lie all the capitals of the ancient states of Central and Eastern Europe. Warsaw, Berlin, Prague, Vienna, Budapest, Belgrade, Bucharest and Sofia, all these famous cities and the populations around them lie in what I must call the Soviet sphere, and all are subject in one form or another, not only to Soviet influence but to a very high and, in many cases, increasing measure of control from Moscow.
+  text: From Stettin in the Baltic to Trieste in the Adriatic, an iron curtain has descended across the
+    Continent.
+  kontext: From Stettin in the Baltic to Trieste in the Adriatic, an iron curtain has descended across
+    the Continent. Behind that line lie all the capitals of the ancient states of Central and Eastern
+    Europe. Warsaw, Berlin, Prague, Vienna, Budapest, Belgrade, Bucharest and Sofia, all these famous
+    cities and the populations around them lie in what I must call the Soviet sphere, and all are subject
+    in one form or another, not only to Soviet influence but to a very high and, in many cases, increasing
+    measure of control from Moscow.
   autor: Winston S. Churchill
   werk_anlass: ‚The Sinews of Peace‘ (‚Iron Curtain Speech‘), Westminster College, Fulton, Missouri
   datum: '1946-03-05'
   quelle: https://www.nationalchurchillmuseum.org/sinews-of-peace-iron-curtain-speech.html
-  lizenz: "Zitatrecht (§ 51 UrhG) – nicht gemeinfrei: © Chartwell Trust / Curtis Brown (Churchill † 1965); nur kurzes Zitat verwenden"
+  lizenz: 'Zitatrecht (§ 51 UrhG) – nicht gemeinfrei: © Chartwell Trust / Curtis Brown (Churchill † 1965);
+    nur kurzes Zitat verwenden'
   originalsprache: en
   uebersetzung: null
-  pruefung: "Auftraggeber-Satz stimmt exakt; Satz in zwei unabhängigen Quellen per Skript gefunden: nationalchurchillmuseum.org und winstonchurchill.org (International Churchill Society, https://winstonchurchill.org/resources/speeches/1946-1963-elder-statesman/the-sinews-of-peace/)."
-  hinweis: "Urheberrecht: ICS-Seite nennt „© Chartwell Trust, Reprinted by kind permission of Curtis Brown, London“. Churchill-Urheberrechtsschutz in Deutschland bis 70 Jahre nach 1965; deshalb kein Volltext, nur Zitat mit Quellenangabe. kontext = ganzer Absatz. Keine amtliche deutsche Übersetzung abgerufen."
+  pruefung: 'Auftraggeber-Satz stimmt exakt; Satz in zwei unabhängigen Quellen per Skript gefunden: nationalchurchillmuseum.org
+    und winstonchurchill.org (International Churchill Society, https://winstonchurchill.org/resources/speeches/1946-1963-elder-statesman/the-sinews-of-peace/).'
+  hinweis: 'Urheberrecht: ICS-Seite nennt „© Chartwell Trust, Reprinted by kind permission of Curtis Brown,
+    London“. Churchill-Urheberrechtsschutz in Deutschland bis 70 Jahre nach 1965; deshalb kein Volltext,
+    nur Zitat mit Quellenangabe. kontext = ganzer Absatz. Keine amtliche deutsche Übersetzung abgerufen.'
 - id: potsdam-entmilitarisierung
   seite: null
-  text: |-
-    3. The purposes of the occupation of Germany by which the Control Council shall be guided are:
-    (i) The complete disarmament and demilitarization of Germany and the elimination or control of all German industry that could be used for military production. To these ends:—
-    (a) All German land, naval and air forces, the S. S., S. A., S. D. and Gestapo, with all their organizations, staffs and institutions, including the General Staff, the Officers’ Corps, Reserve Corps, military schools, war veterans’ organizations and all other military and quasi-military organizations, together with all clubs and associations which serve to keep alive the military tradition in Germany, shall be completely and finally abolished in such manner as permanently to prevent the revival or reorganization of German militarism and Nazism;
-    (b) All arms, ammunition and implements of war and all specialized facilities for their production shall be held at the disposal of the Allies or destroyed. The maintenance and production of all aircraft and all arms, ammunition and implements of war shall be prevented.
-  werk_anlass: Potsdamer Abkommen (Protocol of the Proceedings / Report on the Tripartite Conference of Berlin), Abschn. II.A.3(i) – Entmilitarisierung
+  text: '3. The purposes of the occupation of Germany by which the Control Council shall be guided are:
+
+    (i) The complete disarmament and demilitarization of Germany and the elimination or control of all
+    German industry that could be used for military production. To these ends:—
+
+    (a) All German land, naval and air forces, the S. S., S. A., S. D. and Gestapo, with all their organizations,
+    staffs and institutions, including the General Staff, the Officers’ Corps, Reserve Corps, military
+    schools, war veterans’ organizations and all other military and quasi-military organizations, together
+    with all clubs and associations which serve to keep alive the military tradition in Germany, shall
+    be completely and finally abolished in such manner as permanently to prevent the revival or reorganization
+    of German militarism and Nazism;
+
+    (b) All arms, ammunition and implements of war and all specialized facilities for their production
+    shall be held at the disposal of the Allies or destroyed. The maintenance and production of all aircraft
+    and all arms, ammunition and implements of war shall be prevented.'
+  werk_anlass: Potsdamer Abkommen (Protocol of the Proceedings / Report on the Tripartite Conference of
+    Berlin), Abschn. II.A.3(i) – Entmilitarisierung
   quelle: https://history.state.gov/historicaldocuments/frus1945Berlinv02/d1383
-  pruefung: "Kein Auftraggebersatz zu prüfen; Passage per Skript zwischen FRUS und Avalon abgeglichen: gleich bis auf die im Hinweis genannten Stellen."
-  hinweis: "Text nach FRUS (History Office, Dok. 1383; Fußnotenverweise/Seitenmarker entfernt, Zeilenumbruch vor den Unterpunkten ergänzt, Listenmarke „(1)“ des FRUS-Drucks als „(i)“ gesetzt – FRUS-Fn. 17: in Stage 3 so korrigiert). Achtung: FRUS druckt „quasi-military“ (Stage 1/2); die Schlussfassung (Stage 3, FRUS-Fn. 18; so auch Avalon) lautet „semi-military“. Avalon-Text wegen OCR-/Satzzeichenfehlern („arms. ammunition“) nicht verwendet. Englisches Original, kein deutscher Amtstext abgerufen (documentarchiv.de/GHDI nicht erreichbar). Gegenquelle: https://avalon.law.yale.edu/20th_century/decade17.asp; Abschnittsnummerierung variiert je Edition (siehe potsdam-oder-neisse)."
+  pruefung: 'Kein Auftraggebersatz zu prüfen; Passage per Skript zwischen FRUS und Avalon abgeglichen:
+    gleich bis auf die im Hinweis genannten Stellen.'
+  hinweis: 'Text nach FRUS (History Office, Dok. 1383; Fußnotenverweise/Seitenmarker entfernt, Zeilenumbruch
+    vor den Unterpunkten ergänzt, Listenmarke „(1)“ des FRUS-Drucks als „(i)“ gesetzt – FRUS-Fn. 17: in
+    Stage 3 so korrigiert). Achtung: FRUS druckt „quasi-military“ (Stage 1/2); die Schlussfassung (Stage
+    3, FRUS-Fn. 18; so auch Avalon) lautet „semi-military“. Avalon-Text wegen OCR-/Satzzeichenfehlern
+    („arms. ammunition“) nicht verwendet. Englisches Original, kein deutscher Amtstext abgerufen (documentarchiv.de/GHDI
+    nicht erreichbar). Gegenquelle: https://avalon.law.yale.edu/20th_century/decade17.asp; Abschnittsnummerierung
+    variiert je Edition (siehe potsdam-oder-neisse).'
   autor: Truman, Stalin, Attlee (Dreimächtekonferenz von Berlin/Potsdam)
   datum: '1945-08-02'
   originalsprache: en
@@ -60,11 +116,14 @@ eintraege:
   lizenz: US-Regierungswerk PD (amtliche Veröffentlichung des US State Department)
 - id: potsdam-entnazifizierung
   seite: null
-  text: (iii) To destroy the National Socialist Party and its affiliated and supervised organizations, to dissolve all Nazi institutions, to ensure that they are not revived in any form, and to prevent all Nazi and militarist activity or propaganda.
+  text: (iii) To destroy the National Socialist Party and its affiliated and supervised organizations,
+    to dissolve all Nazi institutions, to ensure that they are not revived in any form, and to prevent
+    all Nazi and militarist activity or propaganda.
   werk_anlass: Potsdamer Abkommen, Abschn. II.A.3(iii) – Entnazifizierung
   quelle: https://avalon.law.yale.edu/20th_century/decade17.asp
-  pruefung: "Kein Auftraggebersatz; Abgleich Avalon↔FRUS: wortgleich (Skript, Ähnlichkeit 1,0)."
-  hinweis: "Englisches Original, kein deutscher Amtstext abgerufen. Weitere einschlägige Stellen: II.A.4–6 (Nazi-Gesetze, Kriegsverbrecher, Entfernung aus Ämtern) nicht aufgenommen. FRUS: https://history.state.gov/historicaldocuments/frus1945Berlinv02/d1383"
+  pruefung: 'Kein Auftraggebersatz; Abgleich Avalon↔FRUS: wortgleich (Skript, Ähnlichkeit 1,0).'
+  hinweis: 'Englisches Original, kein deutscher Amtstext abgerufen. Weitere einschlägige Stellen: II.A.4–6
+    (Nazi-Gesetze, Kriegsverbrecher, Entfernung aus Ämtern) nicht aufgenommen. FRUS: https://history.state.gov/historicaldocuments/frus1945Berlinv02/d1383'
   autor: Truman, Stalin, Attlee (Dreimächtekonferenz von Berlin/Potsdam)
   datum: '1945-08-02'
   originalsprache: en
@@ -72,14 +131,20 @@ eintraege:
   lizenz: US-Regierungswerk PD (amtliche Veröffentlichung des US State Department)
 - id: potsdam-reparationen
   seite: null
-  text: |-
-    1. Reparation claims of the U. S. S. R. shall be met by removals from the zone of Germany occupied by the U. S. S. R., and from appropriate German external assets.
+  text: '1. Reparation claims of the U. S. S. R. shall be met by removals from the zone of Germany occupied
+    by the U. S. S. R., and from appropriate German external assets.
+
     2. The U. S. S. R. undertakes to settle the reparation claims of Poland from its own share of reparations.
-    3. The reparation claims of the United States, the United Kingdom and other countries entitled to reparations shall be met from the Western Zones and from appropriate German external assets.
+
+    3. The reparation claims of the United States, the United Kingdom and other countries entitled to
+    reparations shall be met from the Western Zones and from appropriate German external assets.'
   werk_anlass: Potsdamer Abkommen, Abschn. III (Reparations from Germany), Ziff. 1–3
   quelle: https://avalon.law.yale.edu/20th_century/decade17.asp
-  pruefung: "Kein Auftraggebersatz; Abgleich Avalon↔FRUS: nur „the U.S.S.R.“ (Avalon, Schlusstext) vs. „U. S. S. R.“ und „reparation“ vs. „reparations“ (FRUS Stage 1/2; FRUS-Fn. bestätigt Änderungen in Stage 3)."
-  hinweis: "Englisches Original, kein deutscher Amtstext abgerufen. Ziff. 4–9 (Anteile aus den Westzonen, Zehn-/Fünfzehn-Prozent-Regel) nicht aufgenommen. FRUS: https://history.state.gov/historicaldocuments/frus1945Berlinv02/d1383"
+  pruefung: 'Kein Auftraggebersatz; Abgleich Avalon↔FRUS: nur „the U.S.S.R.“ (Avalon, Schlusstext) vs.
+    „U. S. S. R.“ und „reparation“ vs. „reparations“ (FRUS Stage 1/2; FRUS-Fn. bestätigt Änderungen in
+    Stage 3).'
+  hinweis: 'Englisches Original, kein deutscher Amtstext abgerufen. Ziff. 4–9 (Anteile aus den Westzonen,
+    Zehn-/Fünfzehn-Prozent-Regel) nicht aufgenommen. FRUS: https://history.state.gov/historicaldocuments/frus1945Berlinv02/d1383'
   autor: Truman, Stalin, Attlee (Dreimächtekonferenz von Berlin/Potsdam)
   datum: '1945-08-02'
   originalsprache: en
@@ -87,13 +152,33 @@ eintraege:
   lizenz: US-Regierungswerk PD (amtliche Veröffentlichung des US State Department)
 - id: potsdam-oder-neisse
   seite: null
-  text: |-
-    In conformity with the agreement on Poland reached at the Crimea Conference the three Heads of Government have sought the opinion of the Polish Provisional Government of National Unity in regard to the accession of territory in the north and west which Poland should receive. The President of the National Council of Poland and members of the Polish Provisional Government of National Unity have been received at the Conference and have fully presented their views. The three Heads of Government reaffirm their opinion that the final delimitation of the western frontier of Poland should await the peace settlement.
-    The three Heads of Government agree that, pending the final determination of Poland’s western frontier, the former German territories east of a line running from the Baltic Sea immediately west [of] Swinemunde, and thence along the Oder River to the confluence of the western Neisse River and along the western Neisse to the Czechoslovak frontier, including that portion of East Prussia not placed under the administration of the Union of Soviet Socialist Republics in accordance with the understanding reached at this conference and including the area of the former free city of Danzig, shall be under the administration of the Polish State and for such purposes should not be considered as part of the Soviet zone of occupation in Germany.
-  werk_anlass: Potsdamer Abkommen, Abschn. IX.B (Western Frontier of Poland) – Nummerierung nach FRUS; Avalon/Decade-Edition zählt VIII.B
+  text: 'In conformity with the agreement on Poland reached at the Crimea Conference the three Heads of
+    Government have sought the opinion of the Polish Provisional Government of National Unity in regard
+    to the accession of territory in the north and west which Poland should receive. The President of
+    the National Council of Poland and members of the Polish Provisional Government of National Unity
+    have been received at the Conference and have fully presented their views. The three Heads of Government
+    reaffirm their opinion that the final delimitation of the western frontier of Poland should await
+    the peace settlement.
+
+    The three Heads of Government agree that, pending the final determination of Poland’s western frontier,
+    the former German territories east of a line running from the Baltic Sea immediately west [of] Swinemunde,
+    and thence along the Oder River to the confluence of the western Neisse River and along the western
+    Neisse to the Czechoslovak frontier, including that portion of East Prussia not placed under the administration
+    of the Union of Soviet Socialist Republics in accordance with the understanding reached at this conference
+    and including the area of the former free city of Danzig, shall be under the administration of the
+    Polish State and for such purposes should not be considered as part of the Soviet zone of occupation
+    in Germany.'
+  werk_anlass: Potsdamer Abkommen, Abschn. IX.B (Western Frontier of Poland) – Nummerierung nach FRUS;
+    Avalon/Decade-Edition zählt VIII.B
   quelle: https://history.state.gov/historicaldocuments/frus1945Berlinv02/d1383
-  pruefung: "Auftraggeber-Angabe „Abschnitt IX“ stimmt für die FRUS-Fassung (IX Poland); in der Avalon-Edition (Decade of American Foreign Policy) heißt derselbe Abschnitt VIII. Zentrale Formulierung: „pending the final determination of Poland’s western frontier“ und „the final delimitation … should await the peace settlement“ (= ‚vorläufig‘)."
-  hinweis: "Text nach FRUS (History Office, Dok. 1383), Fußnotenverweise und Seitenmarker „[Page …]“ entfernt; „[of]“ ist redaktionelle Ergänzung der FRUS-Herausgeber im Original so gedruckt. Avalon-Text wegen OCR-Fehlern („cast“, „Swinamunde“) nicht verwendet; Abgleich ergab sonst nur Groß-/Kleinschreibung „Western/western Neisse“. Englisches Original, kein deutscher Amtstext abgerufen. Gegenquelle: https://avalon.law.yale.edu/20th_century/decade17.asp"
+  pruefung: 'Auftraggeber-Angabe „Abschnitt IX“ stimmt für die FRUS-Fassung (IX Poland); in der Avalon-Edition
+    (Decade of American Foreign Policy) heißt derselbe Abschnitt VIII. Zentrale Formulierung: „pending
+    the final determination of Poland’s western frontier“ und „the final delimitation … should await the
+    peace settlement“ (= ‚vorläufig‘).'
+  hinweis: 'Text nach FRUS (History Office, Dok. 1383), Fußnotenverweise und Seitenmarker „[Page …]“ entfernt;
+    „[of]“ ist redaktionelle Ergänzung der FRUS-Herausgeber im Original so gedruckt. Avalon-Text wegen
+    OCR-Fehlern („cast“, „Swinamunde“) nicht verwendet; Abgleich ergab sonst nur Groß-/Kleinschreibung
+    „Western/western Neisse“. Englisches Original, kein deutscher Amtstext abgerufen. Gegenquelle: https://avalon.law.yale.edu/20th_century/decade17.asp'
   autor: Truman, Stalin, Attlee (Dreimächtekonferenz von Berlin/Potsdam)
   datum: '1945-08-02'
   originalsprache: en
@@ -101,14 +186,33 @@ eintraege:
   lizenz: US-Regierungswerk PD (amtliche Veröffentlichung des US State Department)
 - id: potsdam-umsiedlung
   seite: null
-  text: |-
-    The Three Governments, having considered the question in all its aspects, recognize that the transfer to Germany of German populations, or elements thereof, remaining in Poland, Czechoslovakia and Hungary, will have to be undertaken. They agree that any transfers that take place should be effected in an orderly and humane manner.
-    Since the influx of a large number of Germans into Germany would increase the burden already resting on the occupying authorities, they consider that the Control Council in Germany should in the first instance examine the problem, with special regard to the question of the equitable distribution of these Germans among the several zones of occupation. They are accordingly instructing their respective representatives on the Control Council to report to their Governments as soon as possible the extent to which such persons have already entered Germany from Poland, Czechoslovakia and Hungary, to submit an estimate of the time and rate at which further transfers could be carried out having regard to the present situation in Germany.
-    The Czechoslovak Government, the Polish Provisional Government and the Control Council in Hungary are at the same time being informed of the above and are being requested meanwhile to suspend further expulsions pending an examination by the Governments concerned of the report from their representatives on the Control Council.
-  werk_anlass: Potsdamer Abkommen, Abschn. XIII (Orderly Transfer of German Populations) – Nummerierung nach FRUS; Avalon zählt XII
+  text: 'The Three Governments, having considered the question in all its aspects, recognize that the
+    transfer to Germany of German populations, or elements thereof, remaining in Poland, Czechoslovakia
+    and Hungary, will have to be undertaken. They agree that any transfers that take place should be effected
+    in an orderly and humane manner.
+
+    Since the influx of a large number of Germans into Germany would increase the burden already resting
+    on the occupying authorities, they consider that the Control Council in Germany should in the first
+    instance examine the problem, with special regard to the question of the equitable distribution of
+    these Germans among the several zones of occupation. They are accordingly instructing their respective
+    representatives on the Control Council to report to their Governments as soon as possible the extent
+    to which such persons have already entered Germany from Poland, Czechoslovakia and Hungary, to submit
+    an estimate of the time and rate at which further transfers could be carried out having regard to
+    the present situation in Germany.
+
+    The Czechoslovak Government, the Polish Provisional Government and the Control Council in Hungary
+    are at the same time being informed of the above and are being requested meanwhile to suspend further
+    expulsions pending an examination by the Governments concerned of the report from their representatives
+    on the Control Council.'
+  werk_anlass: Potsdamer Abkommen, Abschn. XIII (Orderly Transfer of German Populations) – Nummerierung
+    nach FRUS; Avalon zählt XII
   quelle: https://history.state.gov/historicaldocuments/frus1945Berlinv02/d1383
-  pruefung: "Auftraggeber-Angabe „Abschnitt XIII“ stimmt für FRUS-Fassung (XIII); Avalon/Decade zählt XII. Abgleich Avalon↔FRUS: Abweichungen nur „recognize/recognise“, in FRUS zusätzlich „Allied“ vor „Control Council“ (FRUS-Fn.: in Stage 3 gestrichen) und „and to submit“ statt „to submit“."
-  hinweis: Text nach Avalon (Schlusstext, https://avalon.law.yale.edu/20th_century/decade17.asp), gegengeprüft mit FRUS. Englisches Original, kein deutscher Amtstext abgerufen. Quelle-Feld nennt FRUS als amtliche Referenz.
+  pruefung: 'Auftraggeber-Angabe „Abschnitt XIII“ stimmt für FRUS-Fassung (XIII); Avalon/Decade zählt
+    XII. Abgleich Avalon↔FRUS: Abweichungen nur „recognize/recognise“, in FRUS zusätzlich „Allied“ vor
+    „Control Council“ (FRUS-Fn.: in Stage 3 gestrichen) und „and to submit“ statt „to submit“.'
+  hinweis: Text nach Avalon (Schlusstext, https://avalon.law.yale.edu/20th_century/decade17.asp), gegengeprüft
+    mit FRUS. Englisches Original, kein deutscher Amtstext abgerufen. Quelle-Feld nennt FRUS als amtliche
+    Referenz.
   autor: Truman, Stalin, Attlee (Dreimächtekonferenz von Berlin/Potsdam)
   datum: '1945-08-02'
   originalsprache: en
@@ -116,7 +220,8 @@ eintraege:
   lizenz: US-Regierungswerk PD (amtliche Veröffentlichung des US State Department)
 - id: gg-art-1-abs-1
   seite: null
-  text: Die Würde des Menschen ist unantastbar. Sie zu achten und zu schützen ist Verpflichtung aller staatlichen Gewalt.
+  text: Die Würde des Menschen ist unantastbar. Sie zu achten und zu schützen ist Verpflichtung aller
+    staatlichen Gewalt.
   autor: Parlamentarischer Rat / Bundesgesetzgeber (Grundgesetz vom 23. Mai 1949)
   werk_anlass: Grundgesetz für die Bundesrepublik Deutschland, Art. 1 Abs. 1
   datum: '1949-05-23'
@@ -125,15 +230,23 @@ eintraege:
   originalsprache: de
   uebersetzung:
     sprache: en
-    bezeichnung: Offizielle englische Übersetzung des BMJ/Sprachendienst des Deutschen Bundestages (keine eigene Übersetzung)
-    uebersetzer: Prof. Christian Tomuschat, Prof. David P. Currie, Prof. Donald P. Kommers, Raymond Kerr, in Zusammenarbeit mit dem Sprachendienst des Deutschen Bundestages
-    stand: Übersetzung berücksichtigt die Änderung(en) durch Artikel 1 des Gesetzes vom 22. März 2025 (BGBl. 2025 I Nr. 94); Abruf 2026-12-21
+    bezeichnung: Offizielle englische Übersetzung des BMJ/Sprachendienst des Deutschen Bundestages (keine
+      eigene Übersetzung)
+    uebersetzer: Prof. Christian Tomuschat, Prof. David P. Currie, Prof. Donald P. Kommers, Raymond Kerr,
+      in Zusammenarbeit mit dem Sprachendienst des Deutschen Bundestages
+    stand: Übersetzung berücksichtigt die Änderung(en) durch Artikel 1 des Gesetzes vom 22. März 2025
+      (BGBl. 2025 I Nr. 94); Abruf 2026-12-21
     quelle: https://www.gesetze-im-internet.de/englisch_gg/englisch_gg.html
-    hinweis: "Übersetzungsnote der Quelle: Nutzungsbedingungen siehe Seite ‚Translations‘ (gesetze-im-internet.de/Teilliste_translations.html)"
-    text: Human dignity shall be inviolable. To respect and protect it shall be the duty of all state authority.
+    hinweis: 'Übersetzungsnote der Quelle: Nutzungsbedingungen siehe Seite ‚Translations‘ (gesetze-im-internet.de/Teilliste_translations.html)'
+    text: Human dignity shall be inviolable. To respect and protect it shall be the duty of all state
+      authority.
     artikel: Article 1(1)
-  pruefung: Kein Auftraggebersatz; Wortlaut direkt von gesetze-im-internet.de abgerufen (Einzelnorm-Seite) und per Skript extrahiert.
-  hinweis: "Datum = Verkündung/Ausfertigung des GG; geltender Wortlaut der Norm laut Abruf 2026-12-21. Die Einzelnormseite trägt keinen eigenen Stand-Vermerk; der Gesamtgesetz-Link (BJNR000010949.html) war nicht abrufbar. Zum Stand: englische BMJ-Übersetzung berücksichtigt Änderung durch Art. 1 G v. 22.3.2025 (BGBl. 2025 I Nr. 94)."
+  pruefung: Kein Auftraggebersatz; Wortlaut direkt von gesetze-im-internet.de abgerufen (Einzelnorm-Seite)
+    und per Skript extrahiert.
+  hinweis: 'Datum = Verkündung/Ausfertigung des GG; geltender Wortlaut der Norm laut Abruf 2026-12-21.
+    Die Einzelnormseite trägt keinen eigenen Stand-Vermerk; der Gesamtgesetz-Link (BJNR000010949.html)
+    war nicht abrufbar. Zum Stand: englische BMJ-Übersetzung berücksichtigt Änderung durch Art. 1 G v.
+    22.3.2025 (BGBl. 2025 I Nr. 94).'
 - id: gg-art-3-abs-1
   seite: null
   text: Alle Menschen sind vor dem Gesetz gleich.
@@ -145,20 +258,28 @@ eintraege:
   originalsprache: de
   uebersetzung:
     sprache: en
-    bezeichnung: Offizielle englische Übersetzung des BMJ/Sprachendienst des Deutschen Bundestages (keine eigene Übersetzung)
-    uebersetzer: Prof. Christian Tomuschat, Prof. David P. Currie, Prof. Donald P. Kommers, Raymond Kerr, in Zusammenarbeit mit dem Sprachendienst des Deutschen Bundestages
-    stand: Übersetzung berücksichtigt die Änderung(en) durch Artikel 1 des Gesetzes vom 22. März 2025 (BGBl. 2025 I Nr. 94); Abruf 2026-12-21
+    bezeichnung: Offizielle englische Übersetzung des BMJ/Sprachendienst des Deutschen Bundestages (keine
+      eigene Übersetzung)
+    uebersetzer: Prof. Christian Tomuschat, Prof. David P. Currie, Prof. Donald P. Kommers, Raymond Kerr,
+      in Zusammenarbeit mit dem Sprachendienst des Deutschen Bundestages
+    stand: Übersetzung berücksichtigt die Änderung(en) durch Artikel 1 des Gesetzes vom 22. März 2025
+      (BGBl. 2025 I Nr. 94); Abruf 2026-12-21
     quelle: https://www.gesetze-im-internet.de/englisch_gg/englisch_gg.html
-    hinweis: "Übersetzungsnote der Quelle: Nutzungsbedingungen siehe Seite ‚Translations‘ (gesetze-im-internet.de/Teilliste_translations.html)"
+    hinweis: 'Übersetzungsnote der Quelle: Nutzungsbedingungen siehe Seite ‚Translations‘ (gesetze-im-internet.de/Teilliste_translations.html)'
     text: All persons shall be equal before the law.
     artikel: Article 3(1)
-  pruefung: Kein Auftraggebersatz; Wortlaut direkt von gesetze-im-internet.de abgerufen (Einzelnorm-Seite) und per Skript extrahiert.
-  hinweis: "Datum = Verkündung/Ausfertigung des GG; geltender Wortlaut der Norm laut Abruf 2026-12-21. Die Einzelnormseite trägt keinen eigenen Stand-Vermerk; der Gesamtgesetz-Link (BJNR000010949.html) war nicht abrufbar. Zum Stand: englische BMJ-Übersetzung berücksichtigt Änderung durch Art. 1 G v. 22.3.2025 (BGBl. 2025 I Nr. 94)."
+  pruefung: Kein Auftraggebersatz; Wortlaut direkt von gesetze-im-internet.de abgerufen (Einzelnorm-Seite)
+    und per Skript extrahiert.
+  hinweis: 'Datum = Verkündung/Ausfertigung des GG; geltender Wortlaut der Norm laut Abruf 2026-12-21.
+    Die Einzelnormseite trägt keinen eigenen Stand-Vermerk; der Gesamtgesetz-Link (BJNR000010949.html)
+    war nicht abrufbar. Zum Stand: englische BMJ-Übersetzung berücksichtigt Änderung durch Art. 1 G v.
+    22.3.2025 (BGBl. 2025 I Nr. 94).'
 - id: gg-art-20-abs-1-2
   seite: null
-  text: |-
-    (1) Die Bundesrepublik Deutschland ist ein demokratischer und sozialer Bundesstaat.
-    (2) Alle Staatsgewalt geht vom Volke aus. Sie wird vom Volke in Wahlen und Abstimmungen und durch besondere Organe der Gesetzgebung, der vollziehenden Gewalt und der Rechtsprechung ausgeübt.
+  text: '(1) Die Bundesrepublik Deutschland ist ein demokratischer und sozialer Bundesstaat.
+
+    (2) Alle Staatsgewalt geht vom Volke aus. Sie wird vom Volke in Wahlen und Abstimmungen und durch
+    besondere Organe der Gesetzgebung, der vollziehenden Gewalt und der Rechtsprechung ausgeübt.'
   autor: Parlamentarischer Rat / Bundesgesetzgeber (Grundgesetz vom 23. Mai 1949)
   werk_anlass: Grundgesetz für die Bundesrepublik Deutschland, Art. 20 Abs. 1–2
   datum: '1949-05-23'
@@ -166,11 +287,17 @@ eintraege:
   lizenz: § 5 UrhG (amtliches Werk)
   originalsprache: de
   uebersetzung: null
-  pruefung: Kein Auftraggebersatz; Wortlaut direkt von gesetze-im-internet.de abgerufen (Einzelnorm-Seite) und per Skript extrahiert.
-  hinweis: "Datum = Verkündung/Ausfertigung des GG; geltender Wortlaut der Norm laut Abruf 2026-12-21. Die Einzelnormseite trägt keinen eigenen Stand-Vermerk; der Gesamtgesetz-Link (BJNR000010949.html) war nicht abrufbar. Zum Stand: englische BMJ-Übersetzung berücksichtigt Änderung durch Art. 1 G v. 22.3.2025 (BGBl. 2025 I Nr. 94)."
+  pruefung: Kein Auftraggebersatz; Wortlaut direkt von gesetze-im-internet.de abgerufen (Einzelnorm-Seite)
+    und per Skript extrahiert.
+  hinweis: 'Datum = Verkündung/Ausfertigung des GG; geltender Wortlaut der Norm laut Abruf 2026-12-21.
+    Die Einzelnormseite trägt keinen eigenen Stand-Vermerk; der Gesamtgesetz-Link (BJNR000010949.html)
+    war nicht abrufbar. Zum Stand: englische BMJ-Übersetzung berücksichtigt Änderung durch Art. 1 G v.
+    22.3.2025 (BGBl. 2025 I Nr. 94).'
 - id: gg-art-79-abs-3
   seite: null
-  text: Eine Änderung dieses Grundgesetzes, durch welche die Gliederung des Bundes in Länder, die grundsätzliche Mitwirkung der Länder bei der Gesetzgebung oder die in den Artikeln 1 und 20 niedergelegten Grundsätze berührt werden, ist unzulässig.
+  text: Eine Änderung dieses Grundgesetzes, durch welche die Gliederung des Bundes in Länder, die grundsätzliche
+    Mitwirkung der Länder bei der Gesetzgebung oder die in den Artikeln 1 und 20 niedergelegten Grundsätze
+    berührt werden, ist unzulässig.
   autor: Parlamentarischer Rat / Bundesgesetzgeber (Grundgesetz vom 23. Mai 1949)
   werk_anlass: Grundgesetz für die Bundesrepublik Deutschland, Art. 79 Abs. 3
   datum: '1949-05-23'
@@ -178,5 +305,199 @@ eintraege:
   lizenz: § 5 UrhG (amtliches Werk)
   originalsprache: de
   uebersetzung: null
-  pruefung: Kein Auftraggebersatz; Wortlaut direkt von gesetze-im-internet.de abgerufen (Einzelnorm-Seite) und per Skript extrahiert.
-  hinweis: "Datum = Verkündung/Ausfertigung des GG; geltender Wortlaut der Norm laut Abruf 2026-12-21. Die Einzelnormseite trägt keinen eigenen Stand-Vermerk; der Gesamtgesetz-Link (BJNR000010949.html) war nicht abrufbar. Zum Stand: englische BMJ-Übersetzung berücksichtigt Änderung durch Art. 1 G v. 22.3.2025 (BGBl. 2025 I Nr. 94)."
+  pruefung: Kein Auftraggebersatz; Wortlaut direkt von gesetze-im-internet.de abgerufen (Einzelnorm-Seite)
+    und per Skript extrahiert.
+  hinweis: 'Datum = Verkündung/Ausfertigung des GG; geltender Wortlaut der Norm laut Abruf 2026-12-21.
+    Die Einzelnormseite trägt keinen eigenen Stand-Vermerk; der Gesamtgesetz-Link (BJNR000010949.html)
+    war nicht abrufbar. Zum Stand: englische BMJ-Übersetzung berücksichtigt Änderung durch Art. 1 G v.
+    22.3.2025 (BGBl. 2025 I Nr. 94).'
+- id: smad-befehl-2-original-ru
+  seite: null
+  text: 'Приказ Главноначальствующего Советской Военной Администрации в Германии № 2
+
+    10-го июня 1945 года Гор. Берлин
+
+    2-го мая с. г. Советскими войсками был занят Берлин. Гитлеровские армии, защищавшие Берлин, капитулировали,
+    а спустя несколько дней Германия подписала акт о безоговорочной военной капитуляции. 5 июня от имени
+    Правительств Союза Советских Социалистических Республик, Соединенных Штатов Америки, Великобретании
+    и Франции была обнародована Декларация о поражении Германии и о взятии на себя Правительствами указанных
+    Держав верховной власти на всей территории Германии. С момента занятия Советскими войсками Берлина
+    на территории Советской зоны оккупации Германии установился твердый порядок, организовались местные
+    органы самоуправления и создались необходимые условия для свободной общественной и политической деятельности
+    германского населения.
+
+    Ввиду вышеизложенного, приказываю:
+
+    Разрешить на территории Советской зоны оккупации в Германии образование и деятельность всех антифашистских
+    партий, ставящих своей целью окончательное искоренение остатков фашизма и укрепление начал демократизма
+    и гражданских свобод в Германии и развитие в этом направлении инициативы и самодеятельности широких
+    масс населения;
+
+    Предоставить трудящемуся населению Советской зоны оккупации в Германии право объединения в свободные
+    профессиональные союзы и организации в целях защиты интересов и прав трудящихся. Предоставить профессиональным
+    организациям и объединениям право заключать коллективные договоры с предпринимателями, а также организовывать
+    страховые кассы и другие учреждения по взаимопомощи, культурно-просветительные и иные образовательные
+    учреждения и организации;
+
+    Все указанные в п. 1 и в п. 2 антифашистские партийные организации и свободные профессиональные союзы
+    должны зарегистрировать свои уставы или программы деятельности в органах местного самоуправления и
+    у военных комендантов, представив им одновременно списки членов своих руководящих органов;
+
+    Установить, что на все время осуществления режима оккупации деятельность всех организаций, указанных
+    в п. 1 и п. 2, будет происходить под контролем Советской Военной Администрации и в соответствии с
+    издаваемыми ею инструкциями.
+
+    В соответствии с изложенным выше, отменить все фашистское законодательство, а также все фашистские
+    постановления, приказы, распоряжения, инструкции и т.п., относящиеся к деятельности антифашистских
+    политических партий и свободных профессиональных союзов, направленные против демократических свобод,
+    гражданских прав и интересов германского народа.
+
+    Главноначальствующий Советской Военной Администрации в Германии
+
+    Маршал Советского Союза
+
+    Г. Жуков
+
+    Начальник штаба Советской Военной Администрации в Германии
+
+    генерал-полковник
+
+    В. Курасов'
+  originalsprache: ru
+  uebersetzung: 'Befehl Nr. 2
+
+    des Obersten Chefs der Sowjetischen Militärischen Administration
+
+    10. Juni 1945
+
+    Stadt Berlin
+
+    Am 2. Mai dieses Jahres wurde die Stadt Berlin von den Sowjettruppen besetzt. Die Hitlerarmeen, die
+    Berlin verteidigten, kapitulierten, und einige Tage später unterzeichnete Deutschland die Urkunde
+    über die bedingungslose militärische Kapitulation. Am 5. Juni wurde im Namen der Regierungen der Union
+    der Sozialistischen Sowjetrepubliken, der Vereinigten Staaten von Amerika, Großbritanniens und Frankreichs
+    die Deklaration über die Niederlage Deutschlands und über die Übernahme der höchsten Autorität auf
+    dem ganzen Territorium Deutschlands durch die Regierungen der benannten Länder veröffentlicht. Vom
+    Augenblick der Besetzung Berlins durch die Sowjettruppen an wurde auf dem Gebiet der Sowjetischen
+    Okkupationszone in Deutschland feste Ordnung hergestellt, die städtischen Organe der Selbstverwaltung
+    organisiert und notwendige Bedingungen für die freie gesellschaftliche und politische Tätigkeit der
+    deutschen Bevölkerung geschaffen. Zu Vorstehendem
+
+    BEFEHLE ICH:
+
+    1. Auf dem Territorium der Sowjetischen Okkupationsszone in Deutschland ist die Bildung und Tätigkeit
+    aller antifaschistischen Parteien zu erlauben, die sich die endgültige Ausrottung der Überreste des
+    Faschismus und die Festigung der Grundlage der Demokratie und der bürgerlichen Freiheiten in Deutschland
+    und die Entwicklung der Initiative und Selbstbetätigung der breiten Massen der Bevölkerung in dieser
+    Richtung zum Ziel setzen.
+
+    2. Der werktätigen Bevölkerung in der Sowjetischen Okkupationsszone in Deutschland ist das Recht zur
+    Vereinigung in freien Gewerkschaften und Organisationen zum Zweck der Wahrung der Interessen und Rechte
+    der Werktätigen zu gewähren. Den gewerkschaftlichen Organisationen und Vereinigungen ist das Recht
+    zu gewähren, Kollektivverträge mit den Arbeitgebern zu schließen sowie Sozialversicherungskassen und
+    anderen Institutionen für gegenseitige Unterstützung, Kultur-, Bildungs- und anderen Aufklärungsanstalten
+    und -organisationen zu bilden.
+
+    3. Alle in den Punkten 1 und 2 genannten antifaschistischen Parteiorganisationen und freien Gewerkschaften
+    sollen ihre Vorschriften und Programme der Tätigkeit bei den Organen der städtischen Selbstverwaltung
+    und beim Militärkommandanten registrieren lassen und ihnen gleichzeitig die Listen der Mitglieder
+    ihrer führenden Organe geben.
+
+    4. Es wird bestimmt, daß für die ganze Zeit des Okkupationsregimes die Tätigkeit aller in Punkt 1
+    und Punkt 2 genannten Organisationen unter der Kontrolle der Sowjetischen Militärischen Administration
+    und entsprechend den von ihr gegebenen Instruktionen vor sich gehen wird.
+
+    5. Auf Grund des Vorstehenden sind alle faschistischen Gesetze sowie alle faschistischen Beschlüsse,
+    Befehle, Anordnungen, Instruktionen usw. aufzuheben, die die Tätigkeit der antifaschistischen politischen
+    Parteien und freien Gewerkschaften und Organisationen untersagen und gegen demokratische Freiheiten,
+    bürgerliche Rechte und Interessen des deutschen Volkes gerichtet sind.
+
+    Der Oberste Chef der Sowjetischen Militärischen Administration Marschall der Sowjetunion G. K. Shukow
+
+    Der Stabschef der Sowjetischen Militärischen Administration Generaloberst W. W. Kurasow'
+  uebersetzung_hinweis: Zeitgenössische deutsche Amtsfassung (Verordnungsblatt der Stadt Berlin 1945,
+    S. 28), Transkription documentArchiv.de; keine eigene Übersetzung. Orthografie der Vorlage unverändert
+    (u. a. „Okkupationsszone“ in Punkt 1 – so in der Vorlage).
+  autor: Georgi K. Schukow (Oberster Chef der SMAD); gegengezeichnet Stabschef W. W. Kurassow
+  werk_anlass: 'SMAD-Befehl Nr. 2: Zulassung antifaschistischer Parteien und freier Gewerkschaften in
+    der SBZ'
+  datum: '1945-06-10'
+  quelle: https://www.1000dokumente.de/index.html?c=dokument_de&dokument=0030_sma&l=de&object=translation&st=CREUZBERGER
+  quelle_uebersetzung: http://www.documentarchiv.de/ddr/smad_bef02.html
+  lizenz: 'gemeinfrei (amtliches Werk) – so ausgewiesen bei 1000dokumente.de (Bayerische Staatsbibliothek);
+    Original: GARF, f. R-7317, op. 1, d. 8, l. 2–3 (Kopie)'
+  pruefung: Russischer Text und deutscher Text vollständig per Skript gegen die Abrufdateien abgeglichen
+    (nur Whitespace/Absatzumbruch normalisiert). Inhaltlich Punkt für Punkt (1 Parteien, 2 Gewerkschaften,
+    3 Registrierung, 4 SMAD-Kontrolle, 5 Aufhebung NS-Recht) stimmen beide Fassungen überein; Nummerierung
+    1–5 steht in der Russisch-Transkription nicht (Listennummern entfallen), im deutschen Text ja.
+  hinweis: Vollständiger Befehl, keine Kürzungen. Die Seite 1000dokumente.de bietet zusätzlich eine deutsche
+    Übersetzung von St. Creuzberger (2011) – nicht übernommen (Urheberrecht des Übersetzers; nur Zitatrecht).
+    Der deutsche Wortlaut oben ist die zeitgenössische Veröffentlichung.
+- id: schdanow-zwei-lager-1947
+  seite: null
+  text: 'The fundamental changes caused by the war on the international scene and in the position of individual
+    countries has entirely changed the political landscape of the world. A new alignment of political
+    forces has arisen. The more the war recedes into the past, the more distinct becomes two major trends
+    in postwar international policy, corresponding to the division of the political forces operating on
+    the international arena into two major camps: the imperialist and anti-democratic camp, on the one
+    hand, and the anti-imperialist and democratic camp, on the other. The principal driving force of the
+    imperialist camp is the U.S.A. Allied with it are Great Britain and France. ... The imperialist camp
+    is also supported by colony-owning countries, such as Belgium and Holland, by countries with reactionary
+    anti-democratic regimes, such as Turkey and Greece, and by countries politically and economically
+    dependent upon the United States, such as the Near Eastern and South American countries and China.
+
+
+    The cardinal purpose of the imperialist camp is to strengthen imperialism, to hatch a new imperialist
+    war, to combat socialism and democracy, and to support reactionary and anti-democratic pro-fascist
+    regimes and movements everywhere.
+
+
+    In the pursuit of these ends the imperialist camp is prepared to rely on reactionary and anti-democratic
+    forces in all countries, and to support its former adversaries in the war against its wartime allies.
+
+
+    The anti-fascist forces comprise the second camp. This camp is based on the U.S.S.R. and the new democracies.
+    It also includes countries that have broken with imperialism and have firmly set foot on the path
+    of democratic development, such as Rumania, Hungary and Finland. Indonesia and Vietnam are associated
+    with it; it has the sympathy of India, Egypt and Syria. The anti-imperialist camp is backed by the
+    labor and democratic movement and by the fraternal Communist parties in all countries, by the fighters
+    for national liberation in the colonies and dependencies, by all progressive and democratic forces
+    in every country. The purpose of this camp is to resist the threat of new wars and imperialist expansion,
+    to strengthen democracy and to extirpate the vestiges of fascism.'
+  originalsprache: 'ru (Rede); vorliegende Fassung: englisch (Edition)'
+  uebersetzung: null
+  uebersetzung_grund: 'Keine amtliche/Editions-Übersetzung ins Deutsche abgerufen; eigene Übersetzung
+    ausdrücklich nicht gewünscht. Russisches Original (Информационное совещание …, ОГИЗ/Госполитиздат
+    1948, S. 30–35) nicht abgerufen: cvce.eu-PDF vom Proxy gesperrt (403). Suchtreffer: https://www.cvce.eu/content/publication/1997/10/13/914edbc9-abdf-48a6-9c4a-02f3d6627a24/publishable_ru.pdf'
+  autor: Andrei A. Schdanow (Zhdanov)
+  werk_anlass: Referat „The International Situation“ auf der Gründungskonferenz des Kominform (Informationsbüro),
+    Szklarska Poręba, Polen
+  datum: '1947-09-22'
+  quelle: https://soviethistory.msu.edu/1947/cominform-and-the-soviet-bloc/cominform-and-the-soviet-bloc-texts/report-on-the-international-situation-to-the-cominform/
+  quelle_edition: 'Congressional Record: Proceedings and Debates of the 80th Congress, Vol. 94, Part 9,
+    U.S. GPO 1948, S. A-1288 (so von der MSU-Seite als Quelle des englischen Texts angegeben; Original
+    dort nicht eingesehen)'
+  lizenz: 'Rede: sowjetisches amtliches/politisches Dokument 1947 (Urheber † 1948); englische Fassung
+    als Abdruck im Congressional Record = US-Regierungspublikation (17 U.S.C. § 105). Einordnung ist meine,
+    die MSU-Seite nennt keine Lizenz; bei Veröffentlichung nur als Zitat (§ 51 UrhG) mit Quellenangabe
+    verwenden.'
+  pruefung: Text zeichengenau gegen die abgerufene MSU-Seite abgeglichen (Skript, Teilstring-Test). Nicht
+    gegen Congressional Record oder russisches Original verifiziert.
+  hinweis: 'Auszug: die ersten drei Absätze („zwei Lager“-Passage), Auslassungen „...“ stammen aus der
+    Vorlage (MSU-Edition), nicht von mir. Auf der Seite folgen weitere Auszüge. Die vollständige Rede
+    ist länger; englische Volltexte u. a. csun.edu-PDF und slantchev.ucsd.edu (nicht abgerufen).'
+- id: smad-befehl-35-1948
+  seite: null
+  text: null
+  text_grund: 'Wortlaut nicht abgerufen: Suche lieferte nur Sekundärliteratur; documentarchiv.de (smad_bef35.html)
+    existiert nicht unter der Adresse. Befehl Nr. 35 vom 26.2.1948 „über die Auflösung der Entnazifizierungskommissionen
+    in der SBZ“ (SBZ-ZVoBl. 1948, S. 88; Kommissionen sollten bis 10.3.1948 aufgelöst sein – nach Sekundärquellen).'
+  originalsprache: ru
+  uebersetzung: null
+  autor: Wassili D. Sokolowski (Oberster Chef der SMAD) – nach Sekundärlage, nicht an der Quelle geprüft
+  werk_anlass: 'SMAD-Befehl Nr. 35: Beendigung der Entnazifizierung in der SBZ'
+  datum: '1948-02-26'
+  quelle: https://www.reichsgesetzblatt.de/D/ABl-SU/1948/haupt.htm
+  lizenz: offen
+  hinweis: Nur Fundstellenliste (Befehlsverzeichnis) abgerufen; Text selbst bei Bundesarchiv/Stiftung
+    Aufarbeitung bzw. 1000dokumente.de nachzusehen.
