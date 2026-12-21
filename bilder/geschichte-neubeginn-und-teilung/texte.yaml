@@ -1,0 +1,182 @@
+# texte.yaml – Wortlaute für Epic „Geschichte – Neubeginn und Teilung“ (Repo geschichte-neubeginn-und-teilung, #524)
+# Abruf: 2026-12-21. Nur Wortlaute, die an der Quelle abgerufen und per Skript abgeglichen wurden.
+# Nicht abgerufen: deutscher Amtstext des Potsdamer Abkommens (documentarchiv.de/GHDI per Verbindungsabbruch nicht erreichbar).
+# seite: Seite im Epic – nicht vorgegeben, daher null.
+eintraege:
+- id: truman-doctrine
+  seite: null
+  text: I believe that it must be the policy of the United States to support free peoples who are resisting attempted subjugation by armed minorities or by outside pressures.
+  kontext: One way of life is based upon the will of the majority, and is distinguished by free institutions, representative government, free elections, guarantees of individual liberty, freedom of speech and religion, and freedom from political oppression. / The second way of life is based upon the will of a minority forcibly imposed upon the majority. It relies upon terror and oppression, a controlled press and radio, fixed elections, and the suppression of personal freedoms. / I believe that it must be the policy of the United States to support free peoples who are resisting attempted subjugation by armed minorities or by outside pressures. / I believe that we must assist free peoples to work out their own destinies in their own way.
+  autor: Harry S. Truman
+  werk_anlass: "Special Message to the Congress on Greece and Turkey: The Truman Doctrine (Rede vor einer gemeinsamen Sitzung des Kongresses, ‚as delivered in person‘)"
+  datum: '1947-03-12'
+  quelle: https://www.trumanlibrary.gov/library/public-papers/56/special-message-congress-greece-and-turkey-truman-doctrine
+  lizenz: US-Regierungswerk PD (17 U.S.C. § 105; Public Papers of the Presidents)
+  originalsprache: en
+  uebersetzung: null
+  pruefung: Auftraggeber-Satz stimmt exakt (Zeichen für Zeichen, Skriptabgleich gegen den Abruf von trumanlibrary.gov).
+  hinweis: kontext = die drei umgebenden Absätze (Abruf 2026-12-21), getrennt durch ' / '. Keine amtliche deutsche Übersetzung abgerufen.
+- id: marshall-harvard
+  seite: null
+  text: Our policy is directed not against any country or doctrine but against hunger, poverty, desperation and chaos.
+  kontext: Aside from the demoralizing effect on the world at large and the possibilities of disturbances arising as a result of the desperation of the people concerned, the consequences to the economy of the United States should be apparent to all. It is logical that the United States should do whatever it is able to do to assist in the return of normal economic health in the world, without which there can be no political stability and no assured peace. Our policy is directed not against any country or doctrine but against hunger, poverty, desperation and chaos. Its purpose should be the revival of a working economy in the world so as to permit the emergence of political and social conditions in which free institutions can exist. Such assistance, I am convinced, must not be on a piece-meal basis as various crises develop. Any assistance that this Government may render in the future should provide a cure rather than a mere palliative. Any government that is willing to assist in the task of recovery will find full cooperation, I am sure, on the part of the United States Government. Any government which maneuvers to block the recovery of other countries cannot expect help from us. Furthermore, governments, political parties or groups which seek to perpetuate human misery in order to profit therefrom politically or otherwise will encounter the opposition of the United States.
+  autor: George C. Marshall (Secretary of State)
+  werk_anlass: Rede (‚Marshall Plan Speech‘) bei der Harvard University, Cambridge, Mass.
+  datum: '1947-06-05'
+  quelle: https://www.marshallfoundation.org/the-marshall-plan/speech/
+  lizenz: "US-Regierungswerk PD (Rede des Außenministers in amtlicher Funktion; 17 U.S.C. § 105) – Hostseite: George C. Marshall Foundation"
+  originalsprache: en
+  uebersetzung: null
+  pruefung: Auftraggeber-Satz stimmt exakt (Skriptabgleich gegen den Abruf der Marshall Foundation; Datum 5.6.1947 und Ort Harvard auf der Quellseite bestätigt).
+  hinweis: kontext = ganzer Absatz. Rechtsstatus (US-Regierungswerk) ist meine Einordnung, die Marshall-Foundation-Seite nennt dazu nichts Abgerufenes; vor Veröffentlichung ggf. mit history.state.gov abgleichen. Keine amtliche deutsche Übersetzung abgerufen.
+- id: churchill-iron-curtain
+  seite: null
+  text: From Stettin in the Baltic to Trieste in the Adriatic, an iron curtain has descended across the Continent.
+  kontext: From Stettin in the Baltic to Trieste in the Adriatic, an iron curtain has descended across the Continent. Behind that line lie all the capitals of the ancient states of Central and Eastern Europe. Warsaw, Berlin, Prague, Vienna, Budapest, Belgrade, Bucharest and Sofia, all these famous cities and the populations around them lie in what I must call the Soviet sphere, and all are subject in one form or another, not only to Soviet influence but to a very high and, in many cases, increasing measure of control from Moscow.
+  autor: Winston S. Churchill
+  werk_anlass: ‚The Sinews of Peace‘ (‚Iron Curtain Speech‘), Westminster College, Fulton, Missouri
+  datum: '1946-03-05'
+  quelle: https://www.nationalchurchillmuseum.org/sinews-of-peace-iron-curtain-speech.html
+  lizenz: "Zitatrecht (§ 51 UrhG) – nicht gemeinfrei: © Chartwell Trust / Curtis Brown (Churchill † 1965); nur kurzes Zitat verwenden"
+  originalsprache: en
+  uebersetzung: null
+  pruefung: "Auftraggeber-Satz stimmt exakt; Satz in zwei unabhängigen Quellen per Skript gefunden: nationalchurchillmuseum.org und winstonchurchill.org (International Churchill Society, https://winstonchurchill.org/resources/speeches/1946-1963-elder-statesman/the-sinews-of-peace/)."
+  hinweis: "Urheberrecht: ICS-Seite nennt „© Chartwell Trust, Reprinted by kind permission of Curtis Brown, London“. Churchill-Urheberrechtsschutz in Deutschland bis 70 Jahre nach 1965; deshalb kein Volltext, nur Zitat mit Quellenangabe. kontext = ganzer Absatz. Keine amtliche deutsche Übersetzung abgerufen."
+- id: potsdam-entmilitarisierung
+  seite: null
+  text: |-
+    3. The purposes of the occupation of Germany by which the Control Council shall be guided are:
+    (i) The complete disarmament and demilitarization of Germany and the elimination or control of all German industry that could be used for military production. To these ends:—
+    (a) All German land, naval and air forces, the S. S., S. A., S. D. and Gestapo, with all their organizations, staffs and institutions, including the General Staff, the Officers’ Corps, Reserve Corps, military schools, war veterans’ organizations and all other military and quasi-military organizations, together with all clubs and associations which serve to keep alive the military tradition in Germany, shall be completely and finally abolished in such manner as permanently to prevent the revival or reorganization of German militarism and Nazism;
+    (b) All arms, ammunition and implements of war and all specialized facilities for their production shall be held at the disposal of the Allies or destroyed. The maintenance and production of all aircraft and all arms, ammunition and implements of war shall be prevented.
+  werk_anlass: Potsdamer Abkommen (Protocol of the Proceedings / Report on the Tripartite Conference of Berlin), Abschn. II.A.3(i) – Entmilitarisierung
+  quelle: https://history.state.gov/historicaldocuments/frus1945Berlinv02/d1383
+  pruefung: "Kein Auftraggebersatz zu prüfen; Passage per Skript zwischen FRUS und Avalon abgeglichen: gleich bis auf die im Hinweis genannten Stellen."
+  hinweis: "Text nach FRUS (History Office, Dok. 1383; Fußnotenverweise/Seitenmarker entfernt, Zeilenumbruch vor den Unterpunkten ergänzt, Listenmarke „(1)“ des FRUS-Drucks als „(i)“ gesetzt – FRUS-Fn. 17: in Stage 3 so korrigiert). Achtung: FRUS druckt „quasi-military“ (Stage 1/2); die Schlussfassung (Stage 3, FRUS-Fn. 18; so auch Avalon) lautet „semi-military“. Avalon-Text wegen OCR-/Satzzeichenfehlern („arms. ammunition“) nicht verwendet. Englisches Original, kein deutscher Amtstext abgerufen (documentarchiv.de/GHDI nicht erreichbar). Gegenquelle: https://avalon.law.yale.edu/20th_century/decade17.asp; Abschnittsnummerierung variiert je Edition (siehe potsdam-oder-neisse)."
+  autor: Truman, Stalin, Attlee (Dreimächtekonferenz von Berlin/Potsdam)
+  datum: '1945-08-02'
+  originalsprache: en
+  uebersetzung: null
+  lizenz: US-Regierungswerk PD (amtliche Veröffentlichung des US State Department)
+- id: potsdam-entnazifizierung
+  seite: null
+  text: (iii) To destroy the National Socialist Party and its affiliated and supervised organizations, to dissolve all Nazi institutions, to ensure that they are not revived in any form, and to prevent all Nazi and militarist activity or propaganda.
+  werk_anlass: Potsdamer Abkommen, Abschn. II.A.3(iii) – Entnazifizierung
+  quelle: https://avalon.law.yale.edu/20th_century/decade17.asp
+  pruefung: "Kein Auftraggebersatz; Abgleich Avalon↔FRUS: wortgleich (Skript, Ähnlichkeit 1,0)."
+  hinweis: "Englisches Original, kein deutscher Amtstext abgerufen. Weitere einschlägige Stellen: II.A.4–6 (Nazi-Gesetze, Kriegsverbrecher, Entfernung aus Ämtern) nicht aufgenommen. FRUS: https://history.state.gov/historicaldocuments/frus1945Berlinv02/d1383"
+  autor: Truman, Stalin, Attlee (Dreimächtekonferenz von Berlin/Potsdam)
+  datum: '1945-08-02'
+  originalsprache: en
+  uebersetzung: null
+  lizenz: US-Regierungswerk PD (amtliche Veröffentlichung des US State Department)
+- id: potsdam-reparationen
+  seite: null
+  text: |-
+    1. Reparation claims of the U. S. S. R. shall be met by removals from the zone of Germany occupied by the U. S. S. R., and from appropriate German external assets.
+    2. The U. S. S. R. undertakes to settle the reparation claims of Poland from its own share of reparations.
+    3. The reparation claims of the United States, the United Kingdom and other countries entitled to reparations shall be met from the Western Zones and from appropriate German external assets.
+  werk_anlass: Potsdamer Abkommen, Abschn. III (Reparations from Germany), Ziff. 1–3
+  quelle: https://avalon.law.yale.edu/20th_century/decade17.asp
+  pruefung: "Kein Auftraggebersatz; Abgleich Avalon↔FRUS: nur „the U.S.S.R.“ (Avalon, Schlusstext) vs. „U. S. S. R.“ und „reparation“ vs. „reparations“ (FRUS Stage 1/2; FRUS-Fn. bestätigt Änderungen in Stage 3)."
+  hinweis: "Englisches Original, kein deutscher Amtstext abgerufen. Ziff. 4–9 (Anteile aus den Westzonen, Zehn-/Fünfzehn-Prozent-Regel) nicht aufgenommen. FRUS: https://history.state.gov/historicaldocuments/frus1945Berlinv02/d1383"
+  autor: Truman, Stalin, Attlee (Dreimächtekonferenz von Berlin/Potsdam)
+  datum: '1945-08-02'
+  originalsprache: en
+  uebersetzung: null
+  lizenz: US-Regierungswerk PD (amtliche Veröffentlichung des US State Department)
+- id: potsdam-oder-neisse
+  seite: null
+  text: |-
+    In conformity with the agreement on Poland reached at the Crimea Conference the three Heads of Government have sought the opinion of the Polish Provisional Government of National Unity in regard to the accession of territory in the north and west which Poland should receive. The President of the National Council of Poland and members of the Polish Provisional Government of National Unity have been received at the Conference and have fully presented their views. The three Heads of Government reaffirm their opinion that the final delimitation of the western frontier of Poland should await the peace settlement.
+    The three Heads of Government agree that, pending the final determination of Poland’s western frontier, the former German territories east of a line running from the Baltic Sea immediately west [of] Swinemunde, and thence along the Oder River to the confluence of the western Neisse River and along the western Neisse to the Czechoslovak frontier, including that portion of East Prussia not placed under the administration of the Union of Soviet Socialist Republics in accordance with the understanding reached at this conference and including the area of the former free city of Danzig, shall be under the administration of the Polish State and for such purposes should not be considered as part of the Soviet zone of occupation in Germany.
+  werk_anlass: Potsdamer Abkommen, Abschn. IX.B (Western Frontier of Poland) – Nummerierung nach FRUS; Avalon/Decade-Edition zählt VIII.B
+  quelle: https://history.state.gov/historicaldocuments/frus1945Berlinv02/d1383
+  pruefung: "Auftraggeber-Angabe „Abschnitt IX“ stimmt für die FRUS-Fassung (IX Poland); in der Avalon-Edition (Decade of American Foreign Policy) heißt derselbe Abschnitt VIII. Zentrale Formulierung: „pending the final determination of Poland’s western frontier“ und „the final delimitation … should await the peace settlement“ (= ‚vorläufig‘)."
+  hinweis: "Text nach FRUS (History Office, Dok. 1383), Fußnotenverweise und Seitenmarker „[Page …]“ entfernt; „[of]“ ist redaktionelle Ergänzung der FRUS-Herausgeber im Original so gedruckt. Avalon-Text wegen OCR-Fehlern („cast“, „Swinamunde“) nicht verwendet; Abgleich ergab sonst nur Groß-/Kleinschreibung „Western/western Neisse“. Englisches Original, kein deutscher Amtstext abgerufen. Gegenquelle: https://avalon.law.yale.edu/20th_century/decade17.asp"
+  autor: Truman, Stalin, Attlee (Dreimächtekonferenz von Berlin/Potsdam)
+  datum: '1945-08-02'
+  originalsprache: en
+  uebersetzung: null
+  lizenz: US-Regierungswerk PD (amtliche Veröffentlichung des US State Department)
+- id: potsdam-umsiedlung
+  seite: null
+  text: |-
+    The Three Governments, having considered the question in all its aspects, recognize that the transfer to Germany of German populations, or elements thereof, remaining in Poland, Czechoslovakia and Hungary, will have to be undertaken. They agree that any transfers that take place should be effected in an orderly and humane manner.
+    Since the influx of a large number of Germans into Germany would increase the burden already resting on the occupying authorities, they consider that the Control Council in Germany should in the first instance examine the problem, with special regard to the question of the equitable distribution of these Germans among the several zones of occupation. They are accordingly instructing their respective representatives on the Control Council to report to their Governments as soon as possible the extent to which such persons have already entered Germany from Poland, Czechoslovakia and Hungary, to submit an estimate of the time and rate at which further transfers could be carried out having regard to the present situation in Germany.
+    The Czechoslovak Government, the Polish Provisional Government and the Control Council in Hungary are at the same time being informed of the above and are being requested meanwhile to suspend further expulsions pending an examination by the Governments concerned of the report from their representatives on the Control Council.
+  werk_anlass: Potsdamer Abkommen, Abschn. XIII (Orderly Transfer of German Populations) – Nummerierung nach FRUS; Avalon zählt XII
+  quelle: https://history.state.gov/historicaldocuments/frus1945Berlinv02/d1383
+  pruefung: "Auftraggeber-Angabe „Abschnitt XIII“ stimmt für FRUS-Fassung (XIII); Avalon/Decade zählt XII. Abgleich Avalon↔FRUS: Abweichungen nur „recognize/recognise“, in FRUS zusätzlich „Allied“ vor „Control Council“ (FRUS-Fn.: in Stage 3 gestrichen) und „and to submit“ statt „to submit“."
+  hinweis: Text nach Avalon (Schlusstext, https://avalon.law.yale.edu/20th_century/decade17.asp), gegengeprüft mit FRUS. Englisches Original, kein deutscher Amtstext abgerufen. Quelle-Feld nennt FRUS als amtliche Referenz.
+  autor: Truman, Stalin, Attlee (Dreimächtekonferenz von Berlin/Potsdam)
+  datum: '1945-08-02'
+  originalsprache: en
+  uebersetzung: null
+  lizenz: US-Regierungswerk PD (amtliche Veröffentlichung des US State Department)
+- id: gg-art-1-abs-1
+  seite: null
+  text: Die Würde des Menschen ist unantastbar. Sie zu achten und zu schützen ist Verpflichtung aller staatlichen Gewalt.
+  autor: Parlamentarischer Rat / Bundesgesetzgeber (Grundgesetz vom 23. Mai 1949)
+  werk_anlass: Grundgesetz für die Bundesrepublik Deutschland, Art. 1 Abs. 1
+  datum: '1949-05-23'
+  quelle: https://www.gesetze-im-internet.de/gg/art_1.html
+  lizenz: § 5 UrhG (amtliches Werk)
+  originalsprache: de
+  uebersetzung:
+    sprache: en
+    bezeichnung: Offizielle englische Übersetzung des BMJ/Sprachendienst des Deutschen Bundestages (keine eigene Übersetzung)
+    uebersetzer: Prof. Christian Tomuschat, Prof. David P. Currie, Prof. Donald P. Kommers, Raymond Kerr, in Zusammenarbeit mit dem Sprachendienst des Deutschen Bundestages
+    stand: Übersetzung berücksichtigt die Änderung(en) durch Artikel 1 des Gesetzes vom 22. März 2025 (BGBl. 2025 I Nr. 94); Abruf 2026-12-21
+    quelle: https://www.gesetze-im-internet.de/englisch_gg/englisch_gg.html
+    hinweis: "Übersetzungsnote der Quelle: Nutzungsbedingungen siehe Seite ‚Translations‘ (gesetze-im-internet.de/Teilliste_translations.html)"
+    text: Human dignity shall be inviolable. To respect and protect it shall be the duty of all state authority.
+    artikel: Article 1(1)
+  pruefung: Kein Auftraggebersatz; Wortlaut direkt von gesetze-im-internet.de abgerufen (Einzelnorm-Seite) und per Skript extrahiert.
+  hinweis: "Datum = Verkündung/Ausfertigung des GG; geltender Wortlaut der Norm laut Abruf 2026-12-21. Die Einzelnormseite trägt keinen eigenen Stand-Vermerk; der Gesamtgesetz-Link (BJNR000010949.html) war nicht abrufbar. Zum Stand: englische BMJ-Übersetzung berücksichtigt Änderung durch Art. 1 G v. 22.3.2025 (BGBl. 2025 I Nr. 94)."
+- id: gg-art-3-abs-1
+  seite: null
+  text: Alle Menschen sind vor dem Gesetz gleich.
+  autor: Parlamentarischer Rat / Bundesgesetzgeber (Grundgesetz vom 23. Mai 1949)
+  werk_anlass: Grundgesetz für die Bundesrepublik Deutschland, Art. 3 Abs. 1
+  datum: '1949-05-23'
+  quelle: https://www.gesetze-im-internet.de/gg/art_3.html
+  lizenz: § 5 UrhG (amtliches Werk)
+  originalsprache: de
+  uebersetzung:
+    sprache: en
+    bezeichnung: Offizielle englische Übersetzung des BMJ/Sprachendienst des Deutschen Bundestages (keine eigene Übersetzung)
+    uebersetzer: Prof. Christian Tomuschat, Prof. David P. Currie, Prof. Donald P. Kommers, Raymond Kerr, in Zusammenarbeit mit dem Sprachendienst des Deutschen Bundestages
+    stand: Übersetzung berücksichtigt die Änderung(en) durch Artikel 1 des Gesetzes vom 22. März 2025 (BGBl. 2025 I Nr. 94); Abruf 2026-12-21
+    quelle: https://www.gesetze-im-internet.de/englisch_gg/englisch_gg.html
+    hinweis: "Übersetzungsnote der Quelle: Nutzungsbedingungen siehe Seite ‚Translations‘ (gesetze-im-internet.de/Teilliste_translations.html)"
+    text: All persons shall be equal before the law.
+    artikel: Article 3(1)
+  pruefung: Kein Auftraggebersatz; Wortlaut direkt von gesetze-im-internet.de abgerufen (Einzelnorm-Seite) und per Skript extrahiert.
+  hinweis: "Datum = Verkündung/Ausfertigung des GG; geltender Wortlaut der Norm laut Abruf 2026-12-21. Die Einzelnormseite trägt keinen eigenen Stand-Vermerk; der Gesamtgesetz-Link (BJNR000010949.html) war nicht abrufbar. Zum Stand: englische BMJ-Übersetzung berücksichtigt Änderung durch Art. 1 G v. 22.3.2025 (BGBl. 2025 I Nr. 94)."
+- id: gg-art-20-abs-1-2
+  seite: null
+  text: |-
+    (1) Die Bundesrepublik Deutschland ist ein demokratischer und sozialer Bundesstaat.
+    (2) Alle Staatsgewalt geht vom Volke aus. Sie wird vom Volke in Wahlen und Abstimmungen und durch besondere Organe der Gesetzgebung, der vollziehenden Gewalt und der Rechtsprechung ausgeübt.
+  autor: Parlamentarischer Rat / Bundesgesetzgeber (Grundgesetz vom 23. Mai 1949)
+  werk_anlass: Grundgesetz für die Bundesrepublik Deutschland, Art. 20 Abs. 1–2
+  datum: '1949-05-23'
+  quelle: https://www.gesetze-im-internet.de/gg/art_20.html
+  lizenz: § 5 UrhG (amtliches Werk)
+  originalsprache: de
+  uebersetzung: null
+  pruefung: Kein Auftraggebersatz; Wortlaut direkt von gesetze-im-internet.de abgerufen (Einzelnorm-Seite) und per Skript extrahiert.
+  hinweis: "Datum = Verkündung/Ausfertigung des GG; geltender Wortlaut der Norm laut Abruf 2026-12-21. Die Einzelnormseite trägt keinen eigenen Stand-Vermerk; der Gesamtgesetz-Link (BJNR000010949.html) war nicht abrufbar. Zum Stand: englische BMJ-Übersetzung berücksichtigt Änderung durch Art. 1 G v. 22.3.2025 (BGBl. 2025 I Nr. 94)."
+- id: gg-art-79-abs-3
+  seite: null
+  text: Eine Änderung dieses Grundgesetzes, durch welche die Gliederung des Bundes in Länder, die grundsätzliche Mitwirkung der Länder bei der Gesetzgebung oder die in den Artikeln 1 und 20 niedergelegten Grundsätze berührt werden, ist unzulässig.
+  autor: Parlamentarischer Rat / Bundesgesetzgeber (Grundgesetz vom 23. Mai 1949)
+  werk_anlass: Grundgesetz für die Bundesrepublik Deutschland, Art. 79 Abs. 3
+  datum: '1949-05-23'
+  quelle: https://www.gesetze-im-internet.de/gg/art_79.html
+  lizenz: § 5 UrhG (amtliches Werk)
+  originalsprache: de
+  uebersetzung: null
+  pruefung: Kein Auftraggebersatz; Wortlaut direkt von gesetze-im-internet.de abgerufen (Einzelnorm-Seite) und per Skript extrahiert.
+  hinweis: "Datum = Verkündung/Ausfertigung des GG; geltender Wortlaut der Norm laut Abruf 2026-12-21. Die Einzelnormseite trägt keinen eigenen Stand-Vermerk; der Gesamtgesetz-Link (BJNR000010949.html) war nicht abrufbar. Zum Stand: englische BMJ-Übersetzung berücksichtigt Änderung durch Art. 1 G v. 22.3.2025 (BGBl. 2025 I Nr. 94)."
