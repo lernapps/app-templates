@@ -162,6 +162,10 @@ Ein Issue, ein Repo, eine Session. Diese Runde baut **alle Kapitel der Stufen 5-
   (`gh api repos/lernapps/<repo>/commits/<sha>/check-runs`). Häufige Falle: Bei 360 px darf keine Seite seitwärts
   scrollen. G-01 aus `vorgaben` hat den Fix für Balkennamen am rechten Rand (`zs-name-rechts`).
 
+- **Gerüst vom Orchestrator:** In den neuen Repos liegt `lernapps init` schon auf `work` (der Auto-Modus sperrt es in
+  Sessions). Der Plan dort enthält Zeilen mit dem Platzhalter `<archetype>`. Lass sie im Wortlaut stehen und hake sie ab;
+  die echten Zeilen ergänzt du mit `lernapps plan add`. So lässt der Plan-Hook den Commit durch.
+
 *NS-Zeit, Krieg und Holocaust (#521, #522, #523, auch #520, #524):*
 - **Opfer zuerst.** Verfolgte erscheinen mit Namen und eigener Lebensgeschichte, wo Quellen sie belegen (Gedenkbücher,
   Stolpersteine, Yad Vashem, USHMM, Arolsen Archives). Keine erfundenen Opfer- oder Täterfiguren, die sprechen.
