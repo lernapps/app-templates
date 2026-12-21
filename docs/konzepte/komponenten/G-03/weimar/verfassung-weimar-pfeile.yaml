@@ -1,0 +1,26 @@
+# Verfassungsschaubild der Weimarer Republik (Reichsverfassung vom 11. August 1919), Daten für SchaubildAnzeige (G-03).
+# Angelegt in lernapps/geschichte-weimarer-republik (#520); #521 und #524 übernehmen die drei Dateien verfassung-weimar-*.yaml.
+- von: volk
+  nach: reichstag
+  verb: waehlt
+- von: volk
+  nach: praesident
+  verb: waehlt
+- von: praesident
+  nach: kanzler
+  verb: ernennt
+- von: praesident
+  nach: kanzler
+  verb: entlaesst
+- von: reichstag
+  nach: kanzler
+  verb: stuerzt
+- von: praesident
+  nach: reichstag
+  verb: loest-auf
+- von: praesident
+  nach: notverordnung
+  verb: erlaesst
+- von: reichstag
+  nach: notverordnung
+  verb: hebt-auf

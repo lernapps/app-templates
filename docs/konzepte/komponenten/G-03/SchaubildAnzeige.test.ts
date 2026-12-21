@@ -49,6 +49,13 @@ test("Sätze: Nominativ vorn, Akkusativ hinten; verlorene Pfeile nennen das Datu
   ]);
 });
 
+test("Sätze: ein Partikel steht hinter dem Objekt (Erweiterung #520)", () => {
+  const v = [...verben, { id: "loest-auf", text: "löst", mehr: "lösen", partikel: "auf" }];
+  expect(saetze(kaesten, [{ von: "volk", nach: "rat", verb: "loest-auf" }], v, texte)).toEqual([
+    "Die Bürger lösen den Rat auf.",
+  ]);
+});
+
 test("Fehler der Daten: fehlender Kasten, Verb ohne Text, zwei Kästen auf einem Platz", () => {
   expect(fehler(kaesten, [{ von: "volk", nach: "rat", verb: "waehlt" }], verben)).toEqual([]);
   expect(fehler(kaesten, [{ von: "volk", nach: "nix", verb: "waehlt" }], verben)[0]).toContain("Kasten fehlt");

@@ -55,6 +55,7 @@ const props = defineProps<{
     text: string;
     mehr?: string;
     dativ?: boolean;
+    partikel?: string;
   }[];
   /** Die Satzvorlagen und die Namen der Kastenarten für die Legende. */
   texte: {

@@ -1,0 +1,60 @@
+# Verfassungsschaubild der Weimarer Republik (Reichsverfassung vom 11. August 1919), Daten für SchaubildAnzeige (G-03).
+# Angelegt in lernapps/geschichte-weimarer-republik (#520); #521 und #524 übernehmen die drei Dateien verfassung-weimar-*.yaml.
+- id: waehlt
+  text:
+    de: wählt
+    en: elects
+  mehr:
+    de: wählen
+    en: elect
+- id: ernennt
+  text:
+    de: ernennt
+    en: appoints
+  mehr:
+    de: ernennen
+    en: appoint
+- id: entlaesst
+  text:
+    de: entlässt
+    en: dismisses
+  mehr:
+    de: entlassen
+    en: dismiss
+- id: stuerzt
+  text:
+    de: stürzt
+    en: topples
+  mehr:
+    de: stürzen
+    en: topple
+  partikel:
+    de: (Art. 54)
+    en: (Art. 54)
+- id: loest-auf
+  text:
+    de: löst
+    en: dissolves
+  mehr:
+    de: lösen
+    en: dissolve
+  partikel:
+    de: auf (Art. 25)
+    en: (Art. 25)
+- id: erlaesst
+  text:
+    de: erlässt
+    en: issues
+  mehr:
+    de: erlassen
+    en: issue
+- id: hebt-auf
+  text:
+    de: hebt
+    en: cancels
+  mehr:
+    de: heben
+    en: cancel
+  partikel:
+    de: auf (Art. 48)
+    en: (Art. 48)

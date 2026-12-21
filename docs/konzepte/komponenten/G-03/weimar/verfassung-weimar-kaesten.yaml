@@ -1,0 +1,79 @@
+# Verfassungsschaubild der Weimarer Republik (Reichsverfassung vom 11. August 1919), Daten für SchaubildAnzeige (G-03).
+# Angelegt in lernapps/geschichte-weimarer-republik (#520); #521 und #524 übernehmen die drei Dateien verfassung-weimar-*.yaml.
+- id: volk
+  art: volk
+  platz: unten
+  name:
+    de: Wahlberechtigte
+    en: Voters
+  zeile:
+    de: Männer und Frauen ab 20 Jahren
+    en: men and women from age 20
+  satzVon:
+    de: Die Wahlberechtigten
+    en: The voters
+  satzNach:
+    de: die Wahlberechtigten
+    en: the voters
+  mehrzahl: true
+- id: reichstag
+  art: versammlung
+  platz: links
+  name:
+    de: Reichstag
+    en: Reichstag
+  zeile:
+    de: Parlament, Wahl alle 4 Jahre
+    en: parliament, elected every 4 years
+  satzVon:
+    de: Der Reichstag
+    en: The Reichstag
+  satzNach:
+    de: den Reichstag
+    en: the Reichstag
+- id: praesident
+  art: herrscher
+  platz: oben
+  name:
+    de: Reichspräsident
+    en: Reich President
+  zeile:
+    de: Wahl alle 7 Jahre
+    en: elected every 7 years
+  satzVon:
+    de: Der Reichspräsident
+    en: The Reich President
+  satzNach:
+    de: den Reichspräsidenten
+    en: the Reich President
+- id: kanzler
+  art: amt
+  platz: rechts
+  name:
+    de: Reichskanzler
+    en: Chancellor
+  zeile:
+    de: und die Minister
+    en: and the ministers
+  satzVon:
+    de: Der Reichskanzler
+    en: The Chancellor
+  satzNach:
+    de: den Reichskanzler
+    en: the Chancellor
+- id: notverordnung
+  art: amt
+  platz: mitte
+  name:
+    de: Notverordnungen
+    en: Emergency decrees
+  zeile:
+    de: Artikel 48
+    en: Article 48
+  satzVon:
+    de: Notverordnungen
+    en: Emergency decrees
+  satzNach:
+    de: Notverordnungen
+    en: emergency decrees
+  mehrzahl: true

@@ -1,0 +1,413 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: Präsidialkabinette
+  en: Presidential cabinets
+description:
+  de: Wie ab 1930 mit Notverordnungen ohne den Reichstag regiert wurde.
+  en: How from 1930 governments ruled with emergency decrees without the Reichstag.
+competencies:
+  - praesidialkabinette
+blocks:
+  - type: section
+    id: einstieg
+    title:
+      de: Regieren ohne den Reichstag
+      en: Governing without the Reichstag
+    blocks:
+      - type: text
+        text:
+          de: |
+            **Leitfrage: Wie konnte die Demokratie ausgehöhlt werden, ohne dass jemand die Verfassung abschaffte?**
+
+            Am Ende dieser Seite kannst du erklären, wie die Demokratie ab 1930 mit Präsidialkabinetten und Notverordnungen ausgehöhlt wurde. Du kennst Artikel 48 aus der Verfassung und die Not der Weltwirtschaftskrise.
+          en: |
+            **Key question: How could democracy be hollowed out without anyone abolishing the constitution?**
+
+            At the end of this page you can explain how democracy was hollowed out from 1930 by presidential cabinets and emergency decrees. You know Article 48 from the constitution and the hardship of the Great Depression.
+      - type: vue-component
+        component: ZeitstrahlAnzeige
+        props:
+          massstab: gross
+          abschnitt:
+            von: 1930
+            bis: 1933
+            name:
+              de: Kabinette
+              en: Cabinets
+          frueher:
+            - name:
+                de: Börsenkrach
+                en: Stock crash
+              jahr: 1929
+          ereignisse:
+            - name:
+                de: Brüning
+                en: Brüning
+              jahr: 1930
+            - name:
+                de: Papen
+                en: Papen
+              jahr: 1932
+          texte:
+            ur:
+              de: Ur­ge­schich­te
+              en: Pre­his­tory
+            antike:
+              de: Antike
+              en: Ancient times
+            mittelalter:
+              de: Mittel­alter
+              en: Middle Ages
+            neuzeit:
+              de: Neuzeit
+              en: Modern times
+            schrift:
+              de: ca. 3000 v. Chr.
+              en: about 3000 BC
+            christi:
+              de: Christi Geburt
+              en: Birth of Christ
+            heute:
+              de: heute
+              en: today
+            vChr:
+              de: v. Chr.
+              en: BC
+            ereignisse:
+              de: "Eingetragen:"
+              en: "Marked:"
+            davor:
+              de: "Davor schon eingetragen:"
+              en: "Already marked before:"
+            massstab:
+              de: "Maßstab: große Zeitleiste"
+              en: "Scale: big timeline"
+            kaestchen:
+              de: Ein Kästchen ist ein Jahrzehnt.
+              en: One box is a decade.
+            satz:
+              de: "Zeitstrahl: die Jahre 1930 bis 1933 der Weimarer Republik."
+              en: "Timeline: the years 1930 to 1933 of the Weimar Republic."
+        nojs:
+          de: Zeitstrahl der Neuzeit mit dem Abschnitt 1930 bis 1933.
+          en: Timeline of modern times with the section 1930 to 1933.
+  - type: section
+    id: weg
+    title:
+      de: Der Weg über Artikel 48
+      en: The route through Article 48
+    blocks:
+      - type: text
+        text:
+          de: |
+            Im März 1930 zerbrach die letzte Regierung, die eine Mehrheit im Reichstag hatte. Die Parteien stritten über die Arbeitslosenversicherung und fanden keinen Kompromiss. Reichspräsident Hindenburg ernannte Heinrich Brüning zum Kanzler. Brüning hatte keine Mehrheit. Er regierte mit **Notverordnungen**, die der Reichspräsident nach Artikel 48 erließ. Eine solche Regierung heißt **Präsidialkabinett**.
+
+            Im Juli 1930 hob der Reichstag eine Notverordnung auf, so wie es Artikel 48 erlaubte. Darauf löste Hindenburg den Reichstag auf. Bei der Neuwahl im September 1930 wurde die NSDAP die zweitstärkste Partei. Brünings Sparpolitik machte die Not größer. Im Mai 1932 entließ Hindenburg ihn und ernannte Franz von Papen, dann im Dezember Kurt von Schleicher. Der Reichstag spielte kaum noch eine Rolle.
+          en: |
+            In March 1930 the last government with a majority in the Reichstag broke apart. The parties argued about unemployment insurance and found no compromise. Reich President Hindenburg appointed Heinrich Brüning as chancellor. Brüning had no majority. He governed with **emergency decrees** that the Reich President issued under Article 48. Such a government is called a **presidential cabinet**.
+
+            In July 1930 the Reichstag cancelled an emergency decree, as Article 48 allowed. Hindenburg then dissolved the Reichstag. In the new election in September 1930 the Nazi Party became the second-strongest party. Brüning's policy of cuts made the hardship worse. In May 1932 Hindenburg dismissed him and appointed Franz von Papen, then in December Kurt von Schleicher. The Reichstag hardly mattered any more.
+      - type: vue-component
+        component: SchaubildAnzeige
+        props:
+          kaesten:
+            data: verfassung-weimar-kaesten
+          pfeile:
+            data: verfassung-weimar-pfeile
+          verben:
+            data: verfassung-weimar-verben
+          texte:
+            amt:
+              de: Amt
+              en: Office
+            herrscher:
+              de: Staatsoberhaupt
+              en: Head of state
+            liste:
+              de: "Die Pfeile als Sätze:"
+              en: "The arrows as sentences:"
+            satz:
+              de: "{von} {verb} {nach}."
+              en: "{von} {verb} {nach}."
+            titel:
+              de: "Schaubild: Verfassung von Weimar 1919"
+              en: "Diagram: the Weimar constitution of 1919"
+            versammlung:
+              de: Versammlung
+              en: Assembly
+            volk:
+              de: Volk
+              en: People
+            weg:
+              de: bis
+              en: until
+            wegSatz:
+              de: "{satz} (Nicht mehr seit {datum}.)"
+              en: "{satz} (No longer since {datum}.)"
+        nojs:
+          de: "Schaubild der Weimarer Verfassung: Der Reichspräsident ernennt und entlässt den Reichskanzler, löst den
+            Reichstag auf und erlässt Notverordnungen nach Artikel 48. Der Reichstag kann den Kanzler stürzen und Notverordnungen
+            aufheben."
+          en: "Diagram of the Weimar constitution: the Reich President appoints and dismisses the Chancellor, dissolves
+            the Reichstag and issues emergency decrees under Article 48. The Reichstag can topple the Chancellor and
+            cancel emergency decrees."
+      - &id001
+        type: quote
+        text:
+          de: Die Maßnahmen sind auf Verlangen des Reichstags außer Kraft zu setzen.
+          en: The measures must be cancelled at the request of the Reichstag.
+        origin:
+          author: Weimarer Reichsverfassung
+          work:
+            de: Artikel 48, Absatz 3
+            en: Article 48, paragraph 3
+          year: 1919
+        source:
+          de: "Reichs-Gesetzblatt 1919, S. 1383; englisch: eigene Übersetzung"
+          en: "Reichs-Gesetzblatt 1919, p. 1383; English: own translation"
+        licence: gemeinfrei
+      - type: definition
+        term:
+          de: Präsidialkabinett
+          en: Presidential cabinet
+        explanation:
+          de: Eine Regierung, die sich nicht auf eine Mehrheit im Reichstag stützt, sondern auf das Vertrauen des Reichspräsidenten.
+          en: A government that does not rest on a majority in the Reichstag but on the confidence of the Reich President.
+      - type: table
+        caption:
+          de: Gesetze und Notverordnungen (ungefähre Zahlen)
+          en: Laws and emergency decrees (approximate figures)
+        rowHeaders: true
+        header:
+          - de: Frage
+            en: Question
+          - de: Antwort
+            en: Answer
+        rows:
+          - - de: "1930"
+              en: "1930"
+            - de: etwa 98 Gesetze, etwa 5 Notverordnungen
+              en: about 98 laws, about 5 emergency decrees
+          - - de: "1931"
+              en: "1931"
+            - de: etwa 34 Gesetze, etwa 44 Notverordnungen
+              en: about 34 laws, about 44 emergency decrees
+          - - de: "1932"
+              en: "1932"
+            - de: etwa 5 Gesetze, etwa 66 Notverordnungen
+              en: about 5 laws, about 66 emergency decrees
+  - type: section
+    id: kurve
+    title:
+      de: "Die Fieberkurve: 1930"
+      en: "The fever chart: 1930"
+    blocks:
+      - type: vue-component
+        component: VerlaufskurveAnzeige
+        props:
+          stufen:
+            - de: stabil
+              en: stable
+            - de: angespannt
+              en: tense
+            - de: Krise
+              en: crisis
+            - de: große Krise
+              en: major crisis
+            - de: schwere Krise
+              en: severe crisis
+          punkte:
+            - jahr: 1918
+              name:
+                de: Revolution
+                en: Revolution
+              stufe: 4
+            - jahr: 1919
+              name:
+                de: Verfassung
+                en: Constitution
+              stufe: 3
+            - jahr: 1920
+              name:
+                de: Kapp-Putsch
+                en: Kapp putsch
+              stufe: 4
+            - jahr: 1923
+              name:
+                de: Krisenjahr
+                en: Crisis year
+              stufe: 5
+            - jahr: 1924
+              name:
+                de: Dawes-Plan
+                en: Dawes Plan
+              stufe: 2
+            - jahr: 1926
+              name:
+                de: Völkerbund
+                en: League of Nations
+              stufe: 1
+            - jahr: 1929
+              name:
+                de: Börsenkrach
+                en: Stock crash
+              stufe: 4
+          offen:
+            jahr: 1930
+            name:
+              de: Brüning
+              en: Brüning
+          texte:
+            titel:
+              de: Fieberkurve der Republik
+              en: Fever chart of the republic
+            satz:
+              de: Kurve der Lage der Weimarer Republik, fünf Stufen von stabil bis schwere Krise.
+              en: Chart of the situation of the Weimar Republic, five levels from stable to severe crisis.
+            offen:
+              de: "Als Nächstes:"
+              en: "Next:"
+            figuren:
+              de: "Die Figuren:"
+              en: "The figures:"
+        nojs:
+          de: Fieberkurve bis 1929 große Krise. Offen ist 1930, Brüning.
+          en: Fever chart up to 1929 major crisis. Open is 1930, Brüning.
+      - type: text
+        text:
+          de: |
+            Die Kurve zeigt die Jahre bis 1929. Schätze jetzt 1930.
+          en: |
+            The chart shows the years up to 1929. Now estimate 1930.
+  - type: section
+    id: uebung
+    title:
+      de: Übung
+      en: Practice
+    blocks:
+      - type: number
+        id: verhaeltnis
+        text:
+          de: 1932 gab es etwa 5 Gesetze und etwa 66 Notverordnungen. Wie viele Notverordnungen kamen auf ein Gesetz?
+            Runde auf eine Stelle nach dem Komma.
+          en: In 1932 there were about 5 laws and about 66 emergency decrees. How many emergency decrees came for each
+            law? Round to one decimal place.
+        answer: 13.2
+        tolerance: 0.3
+        mistakes:
+          - answer: 0.08
+            message:
+              de: de
+              en: en
+        explanation:
+          de: 66 geteilt durch 5 ist 13,2. Die Regierung entschied meist ohne den Reichstag.
+          en: 66 divided by 5 is 13.2. The government mostly decided without the Reichstag.
+      - type: single-choice
+        id: hohl
+        text:
+          de: Welcher Satz beschreibt am besten, wie die Demokratie ausgehöhlt wurde?
+          en: Which sentence best describes how democracy was hollowed out?
+        material:
+          - *id001
+        options:
+          - text:
+              de: Die Verfassung galt weiter, aber Kanzler regierten mit Notverordnungen des Präsidenten statt mit dem
+                Reichstag.
+              en:
+                The constitution still applied, but chancellors governed with the President's emergency decrees instead
+                of the Reichstag.
+            correct: true
+            info:
+              de: "Genau das ist das Aushöhlen: Die Form blieb, die Beteiligung des Parlaments schwand."
+              en: "That is the hollowing out: the form remained, parliament's role faded."
+          - text:
+              de: Die Verfassung wurde 1930 offiziell abgeschafft, und der Reichstag aufgelöst.
+              en: The constitution was officially abolished in 1930 and the Reichstag dissolved for good.
+            correct: false
+            info:
+              de: Die Verfassung blieb bis 1933 in Kraft.
+              en: The constitution remained in force until 1933.
+          - text:
+              de: Der Reichstag beschloss selbst, keine Gesetze mehr zu machen.
+              en: The Reichstag itself decided to make no more laws.
+            correct: false
+            info:
+              de: Der Reichstag tagte, wurde aber umgangen.
+              en: The Reichstag met but was bypassed.
+          - text:
+              de: Das Volk wählte Hindenburg ab, und Brüning wurde Präsident.
+              en: The people voted Hindenburg out and Brüning became president.
+            correct: false
+            info:
+              de: Brüning war Kanzler und wurde vom Präsidenten ernannt.
+              en: Brüning was chancellor and was appointed by the President.
+        explanation:
+          de: Ein Mittel der Verfassung wurde zum Normalfall.
+          en: A means of the constitution became the normal case.
+      - type: matching
+        id: namen
+        text:
+          de: Ordne die Kanzler der Präsidialkabinette ihrer Amtszeit zu.
+          en: Match the chancellors of the presidential cabinets to their time in office.
+        pairs:
+          - left:
+              de: Heinrich Brüning
+              en: Heinrich Brüning
+            right:
+              de: Von März 1930 bis Mai 1932
+              en: From March 1930 to May 1932
+          - left:
+              de: Franz von Papen
+              en: Franz von Papen
+            right:
+              de: Von Juni bis November 1932
+              en: From June to November 1932
+          - left:
+              de: Kurt von Schleicher
+              en: Kurt von Schleicher
+            right:
+              de: Von Dezember 1932 bis Januar 1933
+              en: From December 1932 to January 1933
+        distractors:
+          - de: Von 1919 bis 1920
+            en: From 1919 to 1920
+        explanation:
+          de: "Drei Kanzler in drei Jahren: Keiner hatte eine Mehrheit im Reichstag."
+          en: "Three chancellors in three years: none had a majority in the Reichstag."
+      - type: single-choice
+        id: stufe-1930
+        text:
+          de: Wie ernst war die Lage 1930? Schätze den offenen Punkt der Fieberkurve.
+          en: How serious was the situation in 1930? Estimate the open point on the fever chart.
+        options:
+          - text:
+              de: "große Krise: Die Wirtschaft litt, und die Regierung regierte schon ohne Mehrheit."
+              en: "major crisis: the economy suffered and the government already governed without a majority."
+            correct: true
+            info:
+              de: Die Krise wurde politisch. Die schwerste Stufe kam 1932.
+              en: The crisis became political. The severest level came in 1932.
+          - text:
+              de: "stabil: Die Verfassung galt ja weiter, also war alles in Ordnung."
+              en: "stable: the constitution still applied, so everything was in order."
+            correct: false
+            info:
+              de: Die Form stimmte, die Praxis nicht.
+              en: The form was right, the practice was not.
+          - text:
+              de: "angespannt: Nur die Parteien stritten, die Menschen merkten nichts."
+              en: "tense: only the parties quarrelled, people noticed nothing."
+            correct: false
+            info:
+              de: Millionen waren arbeitslos.
+              en: Millions were unemployed.
+          - text:
+              de: "schwere Krise: Die Republik hatte 1930 keine Regierung mehr."
+              en: "severe crisis: the republic had no government any more in 1930."
+            correct: false
+            info:
+              de: Es gab eine Regierung, nur ohne Mehrheit.
+              en: There was a government, just without a majority.
+        explanation:
+          de: Die Stufe ist ein Urteil. Du begründest sie mit dem Weg über Artikel 48.
+          en: The level is a judgement. You give reasons from the route through Article 48.

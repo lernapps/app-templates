@@ -21,7 +21,8 @@ export type Kasten = {
 };
 export type Pfeil = { von: string; nach: string; verb: string; weg?: string };
 /** Ein Verb: im Bild steht text, im Satz mit einem Namen in der Mehrzahl mehr (sonst auch text). */
-export type Verb = { id: string; text: string; mehr?: string; dativ?: boolean };
+/** `partikel`: Wortteil nach dem Objekt („löst den Reichstag auf“), Erweiterung aus #520. */
+export type Verb = { id: string; text: string; mehr?: string; dativ?: boolean; partikel?: string };
 export type Texte = {
   /** Satzvorlage mit {von}, {verb} und {nach}. */
   satz: string;
@@ -229,7 +230,9 @@ export function saetze(kaesten: Kasten[], pfeile: Pfeil[], verben: Verb[], texte
     const satz = fuelle(texte.satz, {
       von: von?.satzVon ?? p.von,
       verb: verbText(verben, p.verb, von?.mehrzahl === true),
-      nach: (verben.find((v) => v.id === p.verb)?.dativ ? nach?.satzDat : undefined) ?? nach?.satzNach ?? p.nach,
+      nach:
+        ((verben.find((v) => v.id === p.verb)?.dativ ? nach?.satzDat : undefined) ?? nach?.satzNach ?? p.nach) +
+        (verben.find((v) => v.id === p.verb)?.partikel ? ` ${verben.find((v) => v.id === p.verb)?.partikel}` : ""),
     });
     return p.weg ? fuelle(texte.wegSatz, { satz, datum: p.weg }) : satz;
   });
