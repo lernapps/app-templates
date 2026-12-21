@@ -1,0 +1,71 @@
+# Quellentexte für geschichte-zweiter-weltkrieg. Wortlaut nur aus abgerufenen Quellen übernommen.
+- id: muenchner-abkommen-1938
+  wortlaut: |
+    GERMANY, the United Kingdom, France and Italy, taking into consideration the agreement, which has been already reached in principle for the cession to Germany of the Sudeten German territory, have agreed on the following terms and conditions governing the said cession and the measures consequent thereon, and by this agreement they each hold themselves responsible for the steps necessary to secure its fulfilment:
+    (1) The evacuation will begin on 1st October.
+    (2) The United Kingdom, France and Italy agree that the evacuation of the territory shall be completed by the 10th October, without any existing installations having been destroyed, and that the Czechoslovak Government will be held responsible for carrying out the evacuation without damage to the said installations.
+  sprache: "Englisch (Übersetzung; das deutsche Original wurde nicht abgerufen)"
+  autor: "Deutschland, Vereinigtes Königreich, Frankreich, Italien (Abkommen von München)"
+  jahr: 1938
+  quelle: https://avalon.law.yale.edu/imt/munich1.asp
+  lizenz: "gemeinfrei (amtlicher Vertragstext, Autoren 1938 Staatsorgane); Wiedergabe der Avalon Project (Yale Law School)"
+  hinweis: "Abkommen vom 29. September 1938 (unterzeichnet in der Nacht zum 30.9.). Ziffer (1) und (2) im Wortlaut der Avalon-Übersetzung; Einleitungssatz („Agreement concluded at Munich …“) weggelassen. Die Tschechoslowakei war nicht beteiligt."
+- id: geheimes-zusatzprotokoll-1939-art2
+  wortlaut: |
+    2. In the event of a territorial and political rearrangement of the areas belonging to the Polish state the spheres of influence of Germany and the U.S.S.R. shall be bounded approximately by the line of the rivers Narew, Vistula, and San. The question of whether the interests of both parties make desirable the maintenance of an independent Polish state and how such a state should be bounded can only be definitely determined in the course of further political developments. In any event both Governments will resolve this question by means of a friendly agreement.
+  sprache: "Englisch (Übersetzung)"
+  autor: "Joachim von Ribbentrop, Wjatscheslaw Molotow (Unterzeichner)"
+  jahr: 1939
+  quelle: https://avalon.law.yale.edu/20th_century/addsepro.asp
+  lizenz: "gemeinfrei (amtlicher Vertragstext); Wiedergabe der Avalon Project (Yale Law School)"
+  hinweis: "Geheimes Zusatzprotokoll zum deutsch-sowjetischen Nichtangriffsvertrag, Moskau, 23. August 1939, Ziffer 2. Das Protokoll endet: „This protocol shall be treated by both parties as strictly secret.“ Ein zweites Protokoll vom 28.9.1939 verschob die Linie."
+- id: chamberlain-1938-peace-for-our-time
+  wortlaut: |
+    My good friends, this is the second time in our history that there has come back from Germany to Downing Street peace with honour. I believe it is peace for our time.
+  sprache: "Englisch (Originalsprache; Mitschnitt/Zitat)"
+  autor: Neville Chamberlain
+  jahr: 1938
+  quelle: https://emersonkent.com/speeches/peace_in_our_time.htm
+  lizenz: "gemeinfrei (Autor †1940); kurzes Zitat"
+  hinweis: "Rede vor 10 Downing Street am Abend des 30.9.1938, nicht der Auftritt in Heston. Zweitquelle; der Satz „I believe it is peace for our time“ wird von USHMM (https://encyclopedia.ushmm.org/content/en/timeline-event/chamberlains-peace-for-our-time-speech) bestätigt. Fordham-Sourcebook (nach Shirer) gibt „peace in our time“ und „honor“ an; die Rede selbst sagt „for our time“. Das Zitat sollte an der Tonaufnahme (Reuters/Screenocean) gegengeprüft werden."
+- id: hitler-reichstag-1939-09-01
+  wortlaut: |
+    Polen hat nun heute nacht zum erstenmal auf unserem eigenen Territorium auch durch reguläre Soldaten geschossen. Seit 5 Uhr 45 wird jetzt zurückgeschossen!
+  sprache: Deutsch
+  autor: Adolf Hitler
+  jahr: 1939
+  quelle: https://www.reichstagsprotokolle.de/Blatt2_n4_bsb00000613_00046.html
+  lizenz: "gemeinfrei (Stenographischer Bericht des Reichstags; Autor †1945)"
+  hinweis: "Reichstagssitzung am 1. September 1939, Stenographischer Bericht, gedruckte Seite 47 (Scan 48, rechte Spalte; Wortlaut am Scan geprüft; im Bericht „Seit 5 Uhr 45“, gebräuchlich „5.45 Uhr“). Die Behauptung ist falsch: Der Überfall war inszeniert (Überfall auf den Sender Gleiwitz) und der Angriff begann früher."
+- id: barbarossa-erlass-1941-zivilbevoelkerung
+  wortlaut: |
+    Das ist nur möglich, wenn die Truppe selbst sich gegen jede Bedrohung durch die feindliche Zivilbevölkerung schonungslos zur Wehr setzt.
+    2. Freischärler sind durch die Truppe im Kampf oder auf der Flucht schonungslos zu erledigen.
+    3. Auch alle anderen Angriffe feindlicher Zivilpersonen gegen die Wehrmacht, ihre Angehörigen und das Gefolge sind von der Truppe auf der Stelle mit den äußersten Mitteln bis zur Vernichtung des Angreifers niederzukämpfen.
+  sprache: Deutsch
+  autor: "Oberkommando der Wehrmacht (Wilhelm Keitel) im Auftrag Hitlers"
+  jahr: 1941
+  quelle: https://www.bpb.de/system/files/apuz_files/1957-27/APuZ_1957_27.pdf
+  lizenz: "gemeinfrei (amtlicher Erlass, § 5 UrhG); Abdruck in APuZ 1957/27, Dokument 22 (NOKW 3357)"
+  hinweis: "Erlass über die Ausübung der Kriegsgerichtsbarkeit im Gebiet „Barbarossa“ vom 13. Mai 1941. Der erste Satz steht in der Präambel, die Sätze 2 und 3 sind Abschnitt I, Ziffer 2 und 3. Abschrift aus OCR-Text des PDFs; Ziffer 1 („Kriegsgerichte und … Standgerichte“) wegen OCR-Unsicherheit weggelassen. Zivilisten wurden damit der Gerichtsbarkeit entzogen, Straftaten von Soldaten gegen Zivilisten blieben straffrei (Abschnitt II)."
+- id: weizsaecker-1985-tag-der-befreiung
+  wortlaut: |
+    Der 8. Mai war ein Tag der Befreiung. Er hat uns alle befreit von dem menschenverachtenden System der nationalsozialistischen Gewaltherrschaft. […] Wir dürfen den 8. Mai 1945 nicht vom 30. Januar 1933 trennen.
+  sprache: Deutsch
+  autor: Richard von Weizsäcker
+  jahr: 1985
+  quelle: https://www.chronik-der-mauer.de/system/files/dokument_pdf/57369_cdm-850508-weizsaecker-rede.pdf
+  lizenz: "Zitat (kurz) nach § 51 UrhG; Rede nicht gemeinfrei"
+  hinweis: "Rede zum 40. Jahrestag der Beendigung des Zweiten Weltkrieges im Bundestag, 8. Mai 1985; Abschrift der Chronik der Mauer. Auslassung […] markiert die Sätze zu den Leiden nach dem 8. Mai. Die offizielle Seite bundespraesident.de war nicht erreichbar."
+- id: zeugnis-feldpostbrief
+  wortlaut: null
+  grund: "Nicht gefunden: Kein Feldpostbrief mit klarer freier Lizenz im Wortlaut aus den erreichbaren Quellen belegt (Zeitlimit)."
+- id: zeugnis-bombenkrieg-kollwitz
+  wortlaut: null
+  grund: "Käthe Kollwitz (†1945) ist gemeinfrei, aber eine online greifbare, verlässliche Wortlaut-Fassung des Tagebuchs 1943 (Edition Bohnke-Kollwitz, 1989, urheberrechtlich geschützt) wurde nicht gefunden; nicht aus dem Gedächtnis abgeschrieben."
+- id: zeugnis-besatzung-polen
+  wortlaut: null
+  grund: "Nicht gefunden: Kein Zeugnis einer polnischen Person unter Besatzung mit klaren Rechten im Wortlaut recherchiert (Zeitlimit)."
+- id: zeugnis-flucht-1945
+  wortlaut: null
+  grund: "Nicht gefunden: Kein Flüchtlingsbericht 1945 mit klaren Rechten im Wortlaut recherchiert (Zeitlimit)."

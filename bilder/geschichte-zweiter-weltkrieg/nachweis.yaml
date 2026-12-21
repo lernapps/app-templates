@@ -1,0 +1,73 @@
+- datei: uss-arizona-pearl-harbor-1941.jpg
+  seite: pazifik   # Auftrag 4A
+  zeigt: "Wrack des Schlachtschiffs USS Arizona (BB-39) nach dem Angriff auf Pearl Harbor, Hawaii; Aufbauten und Kran ragen aus dem Wasser, keine Menschen sichtbar"
+  urheber: "US Navy (amtliches Foto, Official U.S. Navy photograph Nr. 8967)"
+  jahr: "7. Dezember 1941 (Datierung laut Library of Congress)"
+  quelle: https://www.loc.gov/pictures/item/2002719512/
+  lizenz: "PD (gemeinfrei, US-Bundesbehörde)"
+  hinweis: "Library of Congress, Prints & Photographs Division, LC-USZ62-132048; Rechtevermerk der LoC: No known restrictions on publication. Foto-Rand und Archivnummer abgeschnitten, in Graustufen, verkleinert. Namensnennung: U.S. Navy / Library of Congress."
+  alt: "Schwarzweißfoto: verbogene Stahlaufbauten und ein Ladekran des versenkten Schlachtschiffs USS Arizona ragen aus dem Hafenwasser von Pearl Harbor."
+- datei: genbaku-dom-hiroshima-2023.jpg
+  seite: pazifik   # Auftrag 4B
+  zeigt: "Atombombenkuppel (Genbaku-Dom, Hiroshima Peace Memorial) heute, gesehen durch den Bogen des Cenotaphs im Friedenspark Hiroshima; Blumen im Vordergrund"
+  urheber: "Petty Officer 2nd Class Ange-Olivier Clement, U.S. Navy (Fleet Public Affairs Center Yokosuka)"
+  jahr: "24. November 2023"
+  quelle: https://www.dvidshub.net/image/8185692/hiroshima-peace-memorial
+  lizenz: "PD (gemeinfrei, Werk von US-Bundespersonal; DVIDS: PUBLIC DOMAIN)"
+  hinweis: "DVIDS-Foto 231124-N-DM318-2864, Original 3964x5549 px, auf 1143x1600 px verkleinert (Hochformat). Die Kuppel ist klein im Bildmittel; ggf. beschneiden. Rechtevermerk auf der Quellseite: 'PUBLIC DOMAIN'. Namensnennung: U.S. Navy photo by MC2 Ange-Olivier Clement."
+  alt: "Die Ruine der Atombombenkuppel von Hiroshima mit freiliegendem Kuppelgerüst, gerahmt vom Bogen des Friedensdenkmals, davor Blumen."
+- datei: potsdam-konferenztisch-1945.jpg
+  seite: potsdam   # Auftrag 8
+  zeigt: "Die Delegationen der „Großen Drei“ (Truman, Churchill, Stalin) mit ihren Beratern am runden Konferenztisch im Schloss Cecilienhof, Potsdam, Blick von oben vor Sitzungsbeginn"
+  urheber: "U.S. Army Signal Corps (Aufnahme-Nr. SC 209235-S)"
+  jahr: "Juli 1945 (Truman Library: 25. Juli 1945)"
+  quelle: https://www.trumanlibrary.gov/photograph-records/63-1453-7
+  lizenz: "PD (gemeinfrei, US-Bundesbehörde)"
+  hinweis: "Harry S. Truman Library & Museum, Accession 63-1453-7, NAID 348307141; Rechtevermerk der Bibliothek: Public Domain, Credit: U.S. Army Signal Corps. Die Personen sind auf dem Foto klein; Truman mit dem Rücken zur Kamera. Graustufen, 800x642 px (unverändert groß)."
+  alt: "Schwarzweißfoto: Politiker und Militärs sitzen an einem großen runden Tisch in einem holzgetäfelten Saal, im Hintergrund hohe Fenster."
+# --- nicht abgelegt (kein Bild) ---
+- datei: null
+  seite: weg/muenchen   # Auftrag 1A
+  zeigt: Unterzeichner/Teilnehmer des Münchner Abkommens, 29./30.9.1938 (Bundesarchiv Bild 183-R69173)
+  grund: "Auf bild.bundesarchiv.de ist das Bild als „Kostenfrei: NEIN“ geführt, eine CC-BY-SA-3.0-de-Ausweisung steht auf der Quellseite nicht; sie wäre nur über Wikimedia Commons belegbar (dort wegen 429 gesperrt, nicht umgangen). Alternative Library of Congress 2002712483 (Göring-Album): „Rights status not evaluated“."
+  quelle: https://bild.bundesarchiv.de/dba/de/search/?query=Bild%20183-R69173
+- datei: null
+  seite: weg/muenchen   # Auftrag 1B
+  zeigt: Chamberlain mit dem Papier, Heston 30.9.1938
+  grund: "Keine frei lizenzierte Quelle gefunden (Foto IWM HU 4255 nur mit IWM-Lizenz; IWM-Seite hier nicht erreichbar; Reuters/Screenocean-Film nicht frei)."
+  quelle: https://encyclopedia.ushmm.org/content/en/timeline-event/chamberlains-peace-for-our-time-speech
+- datei: null
+  seite: weg/hitler-stalin-pakt   # Auftrag 2
+  zeigt: Ribbentrop und Stalin, 23.8.1939 (Bundesarchiv Bild 183-H27337)
+  grund: "Wie 1A: Bundesarchiv-Portal weist keine freie Lizenz aus (alle Treffer „Kostenfrei: NEIN“). LoC 2007678966 (Pressefoto „Molotov signing Russo-German pact“) hat „Rights status not evaluated“, Fotograf unbekannt."
+  quelle: https://www.loc.gov/pictures/item/2007678966/
+- datei: null
+  seite: verlauf/kriegsbeginn-und-ausdehnung   # Auftrag 3
+  zeigt: Heimatfront-Plakat bzw. zerstörte Stadt ohne Menschen (Rotterdam/Warschau/Coventry)
+  grund: "Nicht rechtssicher gefunden. LoC 92504896 (Warschau, Ruinen) ohne Rechtevermerk; LoC 2003690086 (Coventry) „Publication may be restricted“."
+  quelle: https://www.loc.gov/pictures/item/92504896/
+- datei: null
+  seite: bombenkrieg   # Auftrag 5
+  zeigt: Blick vom Rathausturm auf das zerstörte Dresden 1945 (Richard Peter sen., Deutsche Fotothek, df_ps_0000010)
+  grund: "Die Objektseite der Deutschen Fotothek nennt „License: All rights reserved“ (nicht CC BY-SA 3.0); gilt auch für die geprüften weiteren Peter-Aufnahmen (88950111, 88950459, 71301497 u. a.). Eine CC-Lizenz wäre nur über Commons belegbar (gesperrt). LoC-Scans der Peter-Bilder (92514928 u. a.) ohne freie Lizenz."
+  quelle: https://www.deutschefotothek.de/documents/obj/88950028
+- datei: null
+  seite: kriegsende   # Auftrag 6A
+  zeigt: Kapitulation in Karlshorst 8./9.5.1945 (Keitel)
+  grund: "Keine Quelle mit freier Lizenz erreichbar (Bundesarchiv-Portal weist keine aus)."
+  quelle: https://www.bundesarchiv.de/
+- datei: null
+  seite: kriegsende   # Auftrag 6B
+  zeigt: Museum Berlin-Karlshorst heute
+  grund: "Nur über Commons frei lizenziert auffindbar (gesperrt); keine andere freie Quelle gefunden."
+  quelle: https://de.wikipedia.org/wiki/Museum_Berlin-Karlshorst
+- datei: null
+  seite: kriegsende   # Auftrag 6C
+  zeigt: Ruinen Berlins 1945 ohne Tote
+  grund: "Kandidaten Truman Library 96-246-01 (Reichstag, ca. Juli 1945) und 2007-50 nur mit „Library is unaware of any copyright claims; use at your own risk“, keine PD-Ausweisung; 63-438/63-424 „Copyrighted“. LoC Badekow-Archiv ohne Freigabe."
+  quelle: https://www.trumanlibrary.gov/photograph-records/96-246-01
+- datei: null
+  seite: flucht-und-vertreibung   # Auftrag 7A–7C
+  zeigt: Flüchtlingstreck Frisches Haff 1945 (A), Flüchtlingsausweis/Registrierkarte/Friedland (B), Gedenkort heute (C)
+  grund: "Nicht bearbeitet bzw. keine freie Quelle gefunden (Bundesarchiv-Portal ohne freie Lizenz; LoC ohne Treffer; Zeitlimit)."
+  quelle: https://bild.bundesarchiv.de/dba/de/
