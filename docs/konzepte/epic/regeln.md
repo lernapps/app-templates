@@ -29,6 +29,20 @@ Ein Issue, ein Repo, eine Session. Diese Runde baut **alle Kapitel der Stufen 5-
 | 2 | #518 | `geschichte-imperialismus` (nur Kapitel 1) | |
 | 2 | #519 | `geschichte-erster-weltkrieg` | |
 
+**Runde 2 (ab 2026-12-21, Nachtrag 5): Stufe 9-10.**
+
+| Schicht | Issue | Repo | baut zuerst |
+|---|---|---|---|
+| 3 | #520 | `geschichte-weimarer-republik` | Verfassungsschaubild Weimar (G-03), Fieberkurve (G-04) |
+| 3 | #522 | `geschichte-zweiter-weltkrieg` | Karte Europa in Etappen 1938–1945 (G-02 `europa`) |
+| 3 | #523 | `geschichte-holocaust` | |
+| 3 | #525 | `geschichte-kalter-krieg` | Weltkarte in zwei Farben (G-02 `welt`) |
+| 4 | #521 | `geschichte-ns-diktatur` | Treppe in die Diktatur; nutzt das Verfassungsschaubild aus #520 |
+| 4 | #524 | `geschichte-neubeginn-und-teilung` | Karte vier Zonen (G-02 `deutschland`); Grundgesetz neben Weimar aus #520 |
+| 4 | #527 | `geschichte-zwei-deutsche-staaten` | |
+| 4 | #517 | `geschichte-einheit-und-freiheit`, Kapitel 4 | Inkrement |
+| 4 | #518 | `geschichte-imperialismus`, Kapitel 2 | Inkrement |
+
 - Was ein Kapitel aus einem anderen Explainer braucht, wiederholst du kompakt auf einer Wiederholung (`recap`) am
   Anfang des Kapitels. Du baust es nicht nach.
 - **Ändere die Lernlandkarte nicht.** Funde meldest du dem Orchestrator.
@@ -139,3 +153,40 @@ Ein Issue, ein Repo, eine Session. Diese Runde baut **alle Kapitel der Stufen 5-
   (Ordner `bilder/`). Du baust sie mit dem Nachweis aus `nachweis.yaml` ein (`figure` mit `source`, `author`, `licence`).
 - Findet die Bilder-Session kein freies Original, meldet sie das. Dann zeigt die App kein Bild, sondern beschreibt
   das Werk im Text und nennt, wo man es sieht (Museum, Link).
+
+**5 · 2026-12-21 · Stufe 9-10: Weimar bis Einheit, NS-Zeit und Holocaust (Mensch, Orchestrator)**
+- Neue Runde: alle Kapitel der Stufe 9-10 (Tabelle in Abschnitt 1). Die Stufe nennst du weiter nirgends.
+- **Inkremente** (#517 Kapitel 4, #518 Kapitel 2): Branch `increment/9-10` von `work`, Pull Request
+  `increment/9-10` → `main`, nicht mergen. `work` und PR #1 bleiben unverändert.
+- **CI grün vor „PR fertig“.** Warte, bis die Checks `app` und `preview` des PR grün sind
+  (`gh api repos/lernapps/<repo>/commits/<sha>/check-runs`). Häufige Falle: Bei 360 px darf keine Seite seitwärts
+  scrollen. G-01 aus `vorgaben` hat den Fix für Balkennamen am rechten Rand (`zs-name-rechts`).
+
+*NS-Zeit, Krieg und Holocaust (#521, #522, #523, auch #520, #524):*
+- **Opfer zuerst.** Verfolgte erscheinen mit Namen und eigener Lebensgeschichte, wo Quellen sie belegen (Gedenkbücher,
+  Stolpersteine, Yad Vashem, USHMM, Arolsen Archives). Keine erfundenen Opfer- oder Täterfiguren, die sprechen.
+  Erfundene Figuren nur für Alltag und Mitläufer, gestützt auf Quellen und als erfunden gekennzeichnet.
+- **Zeugnisse nur im Wortlaut** aus veröffentlichten Quellen (Tagebuch, Brief, Interview) mit Nachweis. Kein
+  erfundenes Zitat, keine Paraphrase als Zitat.
+- **Sprache der Täter** steht in Anführungszeichen und wird erklärt („Volksgemeinschaft“, „Endlösung“, „Arier“).
+  Eigene Texte nutzen sie nie unmarkiert.
+- **Propaganda nur als Quelle**: mit Quellenkärtchen, Absicht und Einordnung auf derselben Seite, nie als Schmuck.
+  NS-Symbole erscheinen nur in historischen Quellen, die eingeordnet werden, nie in eigenen Grafiken, Icons oder Titeln.
+- **Bilder:** keine Fotos von Toten, Gewaltakten, nackten oder erniedrigten Menschen; keine Täterfotos, die Opfer
+  vorführen (z. B. Stroop-Bericht, „Rassenkunde“-Aufnahmen). Stattdessen: Dokumente (Kennkarte mit „J“, Judenstern,
+  Deportationsliste), Porträts aus der Zeit vor der Verfolgung, Orte damals und heute, Gedenkorte. Jedes Bild hat im PR
+  einen Satz, warum es nötig ist. Bundesarchiv-Bilder auf Commons (CC-BY-SA 3.0 de) mit Namensnennung.
+- **Hinweis am Kapitelanfang**, wenn das Kapitel Gewalt und Mord behandelt: ein Satz, worum es geht, ohne Drama.
+- **Übungen:** kein Rollenspiel als Opfer oder Täter („Stell dir vor, du bist im Lager“), keine Spielelemente,
+  kein Witz in Rückmeldungen. Erlaubt und erwünscht: Quellen einordnen, Stufen der Entrechtung ordnen, Handlungsräume
+  von Mitläufern und Helfern beurteilen, Perspektiven vergleichen. Rückmeldungen sachlich.
+- **Zahlen** mit Quelle und Spanne, wo die Forschung eine nennt (etwa sechs Millionen ermordete Jüdinnen und Juden).
+  Nichts relativieren; Vergleiche mit anderen Verbrechen nur, um Unterschiede zu zeigen. Leugner werden nicht zitiert.
+- **Gegenwartsbezug** über Gedenkorte, Stolpersteine, Grundgesetz Artikel 1 und 3. Keine Parteipolitik von heute.
+
+*DDR, Mauer, Kalter Krieg (#524, #525, #527):*
+- Dieselben Bildregeln für Gewalt (keine Fotos von Maueropfern im Sterben). Quellen der SED und der Stasi tragen ein
+  Kärtchen wie jede Quelle. Ost- und Westsicht stehen nebeneinander.
+- Fotos von Privatpersonen nach 1960 nur, wenn die Lizenz die Abgebildeten deckt (Bundesarchiv, Commons mit
+  Personenhinweis); Personen der Zeitgeschichte sind erlaubt.
+
