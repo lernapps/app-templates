@@ -221,3 +221,45 @@
   quelle: https://germanhistorydocs.org/de/deutschland-nationalsozialismus-1933-1945/ghdi:document-1501
   lizenz: gemeinfrei (Ley † 1945; amtliches/parteiinternes Schriftstück)
   hinweis: 'Ersatz für Schutzhaft-Erlass bzw. ADGB-Aufruf zum 1. Mai (beide nicht als verlässlicher Wortlaut gefunden). Vier Auszüge, durch […] getrennt; Anführungszeichen und Interpunktion wie in der GHDI-Wiedergabe. Fundstelle: Beweisstück US-326, in: Der Prozess gegen die Hauptkriegsverbrecher vor dem Internationalen Militärgerichtshof, Nürnberg 1945–46 (GHDI-Dokument 1501). Einordnung: Täterquelle, die die Besetzung der Gewerkschaftshäuser und die „Schutzhaft“ am 2.5.1933 plant; sie zeigt auch den Plan, die Aktion dem Mitglied gegenüber als „nicht gegen ihn“ gerichtet darzustellen.'
+- id: wrv-art-53
+  wortlaut: |-
+    Der Reichskanzler und auf seinen Vorschlag die Reichsminister werden vom Reichspräsidenten ernannt und entlassen.
+  autor: Nationalversammlung / Reichsregierung (Verfassung des Deutschen Reichs, „Weimarer Reichsverfassung“)
+  jahr: 11. August 1919
+  quelle: http://www.documentarchiv.de/wr/wrv.html
+  lizenz: gemeinfrei (amtliches Werk, § 5 UrhG)
+  hinweis: 'Artikel 53 der Weimarer Reichsverfassung (einziger Satz, im Original ohne Absatzzählung; die „(1)“ der Quelle documentArchiv ist weggelassen). Fundstelle: Reichsgesetzblatt 1919, S. 1383 ff., Art. 53 auf S. 1393 (Seitenzählung nach den Seitenmarken der Wikisource-Transkription, nicht am Digitalisat des RGBl. geprüft). Wortlaut nach documentArchiv.de (Stand der Seite 2004; abgerufen am 21.12.2026) und per Skript Zeichen für Zeichen (nach Normalisierung der Leerzeichen) mit der Wikisource-Transkription https://de.wikisource.org/wiki/Weimarer_Reichsverfassung abgeglichen: identisch. verfassungen.de lieferte HTTP 403 und wurde nicht genutzt. Einordnung: Der Reichspräsident ernannte den Reichskanzler – Grundlage der Ernennung Hitlers am 30.1.1933.'
+- id: wrv-art-48-abs-1-3
+  wortlaut: |-
+    (1) Wenn ein Land die ihm nach der Reichsverfassung oder den Reichsgesetzen obliegenden Pflichten nicht erfüllt, kann der Reichspräsident es dazu mit Hilfe der bewaffneten Macht anhalten.
+
+    (2) Der Reichspräsident kann, wenn im Deutschen Reiche die öffentliche Sicherheit und Ordnung erheblich gestört oder gefährdet wird, die zur Wiederherstellung der öffentlichen Sicherheit und Ordnung nötigen Maßnahmen treffen, erforderlichenfalls mit Hilfe der bewaffneten Macht einschreiten. Zu diesem Zwecke darf er vorübergehend die in den Artikeln 114, 115, 117, 118, 123, 124 und 153 festgesetzten Grundrechte ganz oder zum Teil außer Kraft setzen.
+
+    (3) Von allen gemäß Abs. 1 oder Abs. 2 dieses Artikels getroffenen Maßnahmen hat der Reichspräsident unverzüglich dem Reichstag Kenntnis zu geben. Die Maßnahmen sind auf Verlangen des Reichstags außer Kraft zu setzen.
+  autor: Nationalversammlung / Reichsregierung (Verfassung des Deutschen Reichs, „Weimarer Reichsverfassung“)
+  jahr: 11. August 1919
+  quelle: http://www.documentarchiv.de/wr/wrv.html
+  lizenz: gemeinfrei (amtliches Werk, § 5 UrhG)
+  hinweis: 'Artikel 48 Abs. 1 bis 3 (Abs. 4 und 5 weggelassen). Fundstelle: Reichsgesetzblatt 1919, S. 1383 ff., Art. 48 Abs. 1–3 auf S. 1392 (Abs. 4 beginnt laut Wikisource-Seitenmarke auf S. 1393; Seitenzahl nicht am RGBl.-Digitalisat geprüft). Wortlaut nach documentArchiv.de (abgerufen am 21.12.2026; alte Rechtschreibung „muß“ o. ä. wie in der Quelle) und per Skript mit der Wikisource-Transkription https://de.wikisource.org/wiki/Weimarer_Reichsverfassung abgeglichen (Absatzzahlen dort nicht vorhanden, Text sonst identisch). Einordnung: Notverordnungsrecht, auf dem u. a. die Reichstagsbrandverordnung vom 28.2.1933 beruht (Grundrechte nach Art. 114, 115, 117, 118, 123, 124, 153 außer Kraft setzbar).'
+- id: gg-art-1-abs-1
+  wortlaut: (1) Die Würde des Menschen ist unantastbar. Sie zu achten und zu schützen ist Verpflichtung aller staatlichen Gewalt.
+  autor: Parlamentarischer Rat (Grundgesetz für die Bundesrepublik Deutschland)
+  jahr: Fassung abgerufen 21.12.2026
+  quelle: https://www.gesetze-im-internet.de/gg/art_1.html
+  lizenz: 'gemeinfrei (amtliches Werk, § 5 UrhG); Quelle: Bundesministerium der Justiz / Bundesamt für Justiz, gesetze-im-internet.de'
+  hinweis: 'Art. 1 Abs. 1 GG, aktuelle Fassung laut gesetze-im-internet.de, Abruf 21.12.2026. Fundstelle: gesetze-im-internet.de (Einzelnorm); Stand der Gesamtnorm laut Seite: zuletzt geändert durch Art. 1 G v. 22.3.2025 I Nr. 94. Wortlaut per Skript aus dem abgerufenen HTML extrahiert (Seite ISO-8859-1, HTML-Entities aufgelöst).'
+- id: gg-art-3-abs-3
+  wortlaut: (3) Niemand darf wegen seines Geschlechtes, seiner Abstammung, seiner Rasse, seiner Sprache, seiner Heimat und Herkunft, seines Glaubens, seiner religiösen oder politischen Anschauungen benachteiligt oder bevorzugt werden. Niemand darf wegen seiner Behinderung benachteiligt werden.
+  autor: Parlamentarischer Rat (Grundgesetz für die Bundesrepublik Deutschland)
+  jahr: Fassung abgerufen 21.12.2026
+  quelle: https://www.gesetze-im-internet.de/gg/art_3.html
+  lizenz: 'gemeinfrei (amtliches Werk, § 5 UrhG); Quelle: Bundesministerium der Justiz / Bundesamt für Justiz, gesetze-im-internet.de'
+  hinweis: 'Art. 3 Abs. 3 GG (Sätze 1 und 2), aktuelle Fassung laut gesetze-im-internet.de, Abruf 21.12.2026. Fundstelle: gesetze-im-internet.de (Einzelnorm); Stand der Gesamtnorm laut Seite: zuletzt geändert durch Art. 1 G v. 22.3.2025 I Nr. 94. Wortlaut per Skript aus dem abgerufenen HTML extrahiert.'
+- id: opfer-aronstein-philipp
+  wortlaut: null
+  text: 'Philipp Aronstein wurde am 4. Dezember 1862 in Halver (Westfalen) in eine jüdische Familie geboren, promovierte 1891 und unterrichtete seit 1907 in Berlin Englisch und Französisch (seit 1920 als Studienrat); als Anglist veröffentlichte er 14 Bücher und über 60 Fachartikel, darunter 1921 den ersten Band seiner „Methodik des neusprachlichen Unterrichts“. Zu seinem 70. Geburtstag 1932 erhielt er viele Ehrungen von Fachkollegen im In- und Ausland. Ab 1933 wurde er schrittweise aus der Öffentlichkeit verdrängt: Er wurde aus den wissenschaftlichen Vereinigungen ausgeschlossen und durfte nicht mehr publizieren; erscheinen konnten nur noch Lesehefte für den Englischunterricht an jüdischen Schulen (1934 bis 1938, im Auftrag der Reichsvereinigung). Seinen Lehrauftrag für Englisch bei der Berliner Addass-Jisroel-Gemeinde, den er seit 1928 hatte, behielt er bis 1935. Allen vier Kindern gelang nach 1933 die Emigration (England, Palästina, Schweden); die Eltern entschlossen sich erst spät zur Auswanderung, und die Rettung gelang nicht mehr – 1938 bezogen sie ihre letzte Wohnung in der Solinger Straße 7 in Berlin-Moabit. Am 8. September 1942 wurden Philipp und Luise Aronstein nach Theresienstadt deportiert; er starb dort am 23. September 1942 im Alter von 79 Jahren.'
+  autor: Eigene Zusammenfassung nach der biografischen Zusammenstellung von Reiner Lehberger und Helga Gläser, Stolpersteine Berlin (kein Zitat)
+  jahr: 1862–1942; Verfolgung 1933–1942
+  quelle: https://www.stolpersteine-berlin.de/de/solinger-str/7/philipp-aronstein
+  lizenz: 'Quelltext urheberrechtlich geschützt (Rechte bei den Autoren, Impressum Koordinierungsstelle Stolpersteine Berlin) – deshalb NICHT wörtlich übernommen; nur Tatsachen in eigenen Worten, mit Quellenangabe kennzeichnen („Quelle: Stolpersteine Berlin, Biografie Philipp Aronstein“). Fotos der Seite (Rechte Reiner Lehberger / OTFW) nicht verwendet.'
+  hinweis: 'Nicht im Widerstand: Studienrat, Anglist, jüdischer Herkunft; Entrechtung 1933–38 (Ausschluss aus Vereinigungen, Publikationsverbot), Deportation 1942. Alle Daten per Skript im abgerufenen Seitentext gefunden (abgerufen am 21.12.2026); die Jahreszahl 1921/der Buchtitel stammen vom Titelblatt (siehe nachweis.yaml: aronstein-methodik-titelblatt-1921.jpg). Gedenkbuch des Bundesarchivs (apps.bundesarchiv.de/gedenkbuch) nicht abgefragt: Suche ist ein zustandsbehaftetes JSF-Formular, kein direkter Abruf gelungen; gedenkbuch.bundesarchiv.de nicht erreichbar (HTTP 502). Daher Einzelquelle Stolpersteine Berlin; Gegenprüfung im Gedenkbuch/Arolsen wäre ein sinnvoller nächster Schritt.'

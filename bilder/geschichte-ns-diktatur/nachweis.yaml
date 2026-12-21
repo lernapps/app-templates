@@ -178,3 +178,12 @@
   lizenz: null
   hinweis: Kein freies Bild gefunden. LoC enthält nur eine Pressemeldungs-Karte 1939 zum Attentäter (Rechte unklar, Täter-/Fahndungsbild).
   update: 'Zweiter Durchgang: Europeana, museum-digital, Smithsonian ohne freies Bild.'
+- datei: aronstein-methodik-titelblatt-1921.jpg
+  nr: Nachtrag 5 (Opfer zuerst)
+  seite: opfer/aronstein
+  zeigt: 'Titelblatt „Methodik des neusprachlichen Unterrichts, Erster Band: Die Grundlagen“ von Philipp Aronstein, Verlag B. G. Teubner, Leipzig/Berlin 1921 – Dokument zur Person aus der Zeit vor der Verfolgung (kein Porträt gefunden)'
+  urheber: 'Philipp Aronstein (Autor, 1862–1942); B. G. Teubner (Verlag); Digitalisat: Hochschul- und Landesbibliothek Fulda (fuldig)'
+  jahr: '1921'
+  quelle: 'https://nbn-resolving.de/urn:nbn:de:hebis:66:fuldig-10181392 (über Europeana: https://www.europeana.eu/item/2048437/item_JNT3PB7BFZTAEWYBCIJWVRXCRQVIQ5SM)'
+  lizenz: PD (Public Domain Mark 1.0 laut Europeana-Metadaten, Datenanbieter Hochschul- und Landesbibliothek Fulda; Autor † 1942)
+  hinweis: 'Bilddatei Seite 5 des Digitalisats PPN495288675, unverändert, 800×1183 px, 97 kB (abgerufen 21.12.2026 über die Europeana-API, Filter reusability=open). Gehört zu texte.yaml: opfer-aronstein-philipp. alt: Gedrucktes Titelblatt auf vergilbtem Papier: „Methodik des neusprachlichen Unterrichts, Erster Band, Die Grundlagen, von Philipp Aronstein“, unten Verlagssignet und „Verlag und Druck von B. G. Teubner, Leipzig · Berlin 1921“.'
