@@ -1,0 +1,221 @@
+# Wortlaute für Kapitel 2 „Deutsche Kolonien“ (Epic Geschichte, Explainer geschichte-imperialismus)
+# Alle wortlaut_original-Texte sind am heruntergeladenen Volltext der angegebenen Quelle geprüft (Stand 21.12.2026).
+# seite = Arbeits-Slug (noch keine festen Seiten-IDs im Repo); bitte bei der Seitenplanung anpassen.
+# Kürzungen sind im Wortlaut mit […] markiert und im Feld kuerzungen benannt.
+# Umgang mit dem Völkermord: Stimmen der Betroffenen zuerst; Täter-Sprache nur mit Einordnung (hinweis).
+
+- id: maharero-leutwein-1904
+  seite: herero-nama
+  sprecher: Samuel Maharero
+  rolle: Oberhaupt (Paramount Chief) der Herero
+  jahr: 1904 (6. März)
+  werk: Brief an Gouverneur Theodor Leutwein
+  quelle: https://germanhistorydocs.org/de/das-wilhelminische-kaiserreich-und-der-erste-weltkrieg-1890-1918/schreiben-des-oberhaeuptlings-samuel-maharero-an-gouverneur-theodor-leutwein-ueber-die-ursachen-des-aufstandes-6-maerz-1904
+  lizenz: "Original 1904, Verfasser 1923 †, gemeinfrei; deutscher Text der GHDI-Edition (Abdruck nach Gründer 1999). Herausgeberapparat CC BY-NC-ND 4.0 – nicht übernommen."
+  originalsprache: Herero/Deutsch (Brief heute nur in zeitgenössischer deutscher Übertragung überliefert)
+  wortlaut_original: |
+    Der Anfang des Krieges ist nicht jetzt in diesem Jahr durch mich begonnen worden, sondern er ist begonnen worden von den Weißen; wie Du weißt, wie viele Hereros durch die weißen Leute, besonders Händler, mit Gewehren und in Gefängnissen getötet sind. Und immer, wenn ich diese Sache nach Windhuk brachte, immer kostete das Blut meiner Leute [nicht mehr, als] einige [Stück] Kleinvieh, nämlich fünfzig oder fünfzehn. Die Händler vermehrten die Not noch in der Weise, daß sie aus sich selbst meinen Leuten auf Borg gaben. Nachdem sie so getan, raubten sie sie aus, bis sie soweit gingen, sich bezahlen zu lassen, indem sie für 1 Pfund [Sterling] Schuld zwei oder drei Rinder gewaltsam wegnahmen. Diese Dinge sind es, die den Krieg in diesem Lande erweckt haben.
+  deutsch: null
+  kuerzungen: "Auszug = erster Absatz des Briefs ab „Der Anfang des Krieges …“; Anrede, Eingangssatz und alles ab „Und jetzt in diesen Tagen …“ fehlen (hier ohne […], weil am Rand gekürzt)."
+  hinweis: "Eckige Klammern stammen von den Herausgebern der Edition (Ergänzungen zur Verständlichkeit), nicht von Maharero. Der Brief wurde in der Herero-Sprache bzw. durch Übersetzer verfasst und ist nur in deutscher Übertragung erhalten. Der Brief ist an Leutwein gerichtet, nicht an Hendrik Witbooi – zu dessen Brief siehe Eintrag maharero-witbooi-1904."
+
+- id: herero-1907-ursprung-des-krieges
+  seite: herero-nama
+  sprecher: Ein Herero (Name nicht überliefert), zum Christentum übergetreten
+  rolle: Zeuge; Aussage aufgezeichnet vom Missionar Joh. Neitz (Vereinigte Evangelische Mission Wuppertal)
+  jahr: 1907 (8. November)
+  werk: Aufgezeichnete Aussage (Missionsbericht)
+  quelle: https://germanhistorydocs.org/de/das-wilhelminische-kaiserreich-und-der-erste-weltkrieg-1890-1918/ein-herero-ueber-die-urspruenge-des-krieges-1907
+  lizenz: "Aufzeichnung 1907, Archiv der VEM Wuppertal A/k 5, zitiert nach Gründer 1999; Quelltext gemeinfrei (Verfasser des Berichts †). Nachweis der Edition angeben."
+  originalsprache: Herero (aufgezeichnet auf Deutsch)
+  wortlaut_original: |
+    Der Krieg ist von ganz kleinen Dingen gekommen, und hätte nicht [zu] kommen brauchen. Einmal waren es die „Stuurmann“ [Kaufleute] mit ihrem schrecklichen Wucher und eigenmächtigem, gewaltsamen Eintreiben. Für 1 sh Schuld wollten sie nach Jahresfrist 5 sh und für 1 L [Pfund] nach 12 Monaten 5 L Zinsen haben, und wer nicht zahlen wollte oder konnte, den verfolgten und plagten sie. Dann ist es der Branntwein gewesen, der die Leute schlecht und gewissenlos gemacht hat. […]
+  deutsch: null
+  kuerzungen: "Der Schluss der Aussage (ab „Aber das schlimmste Übel …“, sexualisierte Gewalt durch Weiße) ist am Ende mit […] weggelassen; er braucht eine Einordnung und ist vollständig unter der Quelle nachlesbar."
+  hinweis: "Zeugnis eines Herero über die Ursachen des Krieges von 1904, drei Jahre danach einem Missionar gesagt; deutsche Fassung ist die Niederschrift des Missionars. Eckige Klammern stammen von den Herausgebern."
+
+- id: trotha-aufruf-1904
+  seite: herero-nama
+  sprecher: Lothar von Trotha
+  rolle: Generalleutnant, Oberbefehlshaber der Schutztruppe in Deutsch-Südwestafrika
+  jahr: 1904 (2. Oktober)
+  werk: Aufruf an das Volk der Herero und Zusatzbefehl an die Truppe (sog. „Vernichtungsbefehl“)
+  quelle: https://germanhistorydocs.org/de/das-wilhelminische-kaiserreich-und-der-erste-weltkrieg-1890-1918/lothar-von-trothas-vernichtungsbefehl-2-oktober-1904
+  lizenz: "Amtliches Schriftstück 1904 (Bundesarchiv, RKA 10.01 2089, Bl. 23, handschriftliche Abschrift); Verfasser † 1920, gemeinfrei. Deutscher Text der GHDI-Edition."
+  originalsprache: Deutsch
+  wortlaut_original: |
+    Ich der große General der Deutschen Soldaten sende diesen Brief an das Volk der Herero.
+
+    Die Herero sind nicht mehr Deutsche Untertanen. […] Das Volk der Herero muß jedoch das Land verlassen. Wenn das Volk dies nicht tut, so werde ich es mit dem Groot Rohr [kapholländisch, Geschütz, Kanone] dazu zwingen.
+
+    Innerhalb der Deutschen Grenze wird jeder Herero mit oder ohne Gewehr, mit oder ohne Vieh erschossen, ich nehme keine Weiber und keine Kinder mehr auf, treibe sie zu ihrem Volke zurück oder lasse auch auf sie schießen.
+
+    Dies sind meine Worte an das Volk der Herero.
+  deutsch: null
+  kuerzungen: "Im ersten Absatz sind Vorwürfe an die Herero und das ausgesetzte Kopfgeld auf Anführer durch […] ersetzt; der Zusatzbefehl an die Truppe am Ende fehlt. Die Auslassung ändert den Kern des Aufrufs (Vertreibung, Schießbefehl) nicht."
+  hinweis: "Täter-Sprache. Einordnen: Befehl eines Militärs, kein Gesetz; er richtete sich an eine ganze Bevölkerung einschließlich Frauen und Kinder und kündigte an, sie aus dem Land zu treiben oder zu erschießen. Wilhelm II. hob den Aufruf später offiziell auf (laut GHDI-Kurzbeschreibung); zu dem Zeitpunkt waren die Herero bereits stark dezimiert. Seit 2021 erkennt die Bundesregierung diese Politik als Völkermord an. Zuerst die Stimmen der Herero (maharero-leutwein-1904, herero-1907-ursprung-des-krieges) zeigen, dann diesen Text. Nur zeigen, was zum Verständnis nötig ist; keine Einzelheiten der Gewalt."
+
+- id: bismarck-reichstag-1884
+  seite: wie-erwarb-das-reich-kolonien
+  sprecher: Otto von Bismarck
+  rolle: Reichskanzler
+  jahr: 1884 (26. Juni)
+  werk: Rede im Reichstag zur Kolonialfrage
+  quelle: https://germanhistorydocs.org/de/reichsgruendung-bismarcks-deutschland-1866-1890/bismarck-zur-pragmatischen-kolonisierung-26-juni-1884
+  lizenz: "Rede 1884, Verfasser † 1898, gemeinfrei; Abdruck nach Bismarck, Werke in Auswahl (Hg. Rein/Milatz), Bd. 7, WBG 2001, S. 167, 169–70, durch GHDI."
+  originalsprache: Deutsch
+  wortlaut_original: |
+    Etwas ganz anderes ist die Frage, ob es zweckmäßig, und zweitens, ob es die Pflicht des Deutschen Reiches ist, denjenigen seiner Untertanen, die solchen Unternehmungen im Vertrauen auf des Reiches Schutz sich hingeben, diesen Reichsschutz zu gewähren und ihnen gewisse Beihilfen in ihren Kolonialbestrebungen zu leisten […]. Und das bejahe ich, allerdings mit weniger Sicherheit vom Standpunkte der Zweckmäßigkeit – ich kann nicht voraussehen, was daraus wird – aber mit unbedingter Sicherheit vom Standpunkte der staatlichen Pflicht.
+  deutsch: null
+  kuerzungen: "Mitte des Satzes („und denjenigen Gebilden, die aus den überschüssigen Säften des gesamten deutschen Körpers naturgemäß herauswachsen, …“) durch […] ersetzt; Zwischenruf „Sehr richtig! rechts.“ weggelassen."
+  hinweis: "Zeigt: Die Kolonialpolitik begann mit Handelsfirmen (Reichsschutz für Unternehmen, vgl. Lüderitz in Südwestafrika), nicht mit einem Plan für Siedlungskolonien; die Menschen vor Ort kommen im Text nicht vor. Die Bearbeiter der Edition weisen darauf hin, dass auch Wahlkampf-Überlegungen eine Rolle spielten."
+
+- id: schutzbrief-peters-1885
+  seite: wie-erwarb-das-reich-kolonien
+  sprecher: Wilhelm I. (gegengezeichnet von Bismarck)
+  rolle: Deutscher Kaiser
+  jahr: 1885 (27. Februar)
+  werk: Kaiserlicher Schutzbrief für die Gesellschaft für deutsche Kolonisation (Carl Peters), Ostafrika
+  quelle: https://germanhistorydocs.org/de/reichsgruendung-bismarcks-deutschland-1866-1890/kaiserlicher-schutzbrief-fuer-carl-peters-gesellschaft-fuer-deutsche-kolonisation-27-februar-1885
+  lizenz: "Amtliche Urkunde 1885, gemeinfrei (amtliches Werk, Verfasser † 1888); deutscher Text der GHDI-Edition."
+  originalsprache: Deutsch
+  wortlaut_original: |
+    Wir Wilhelm, von Gottes Gnaden deutscher Kaiser und König von Preußen, thun kund und fügen hiermit zu wissen:
+
+    Nachdem die derzeitigen Vorsitzenden der Gesellschaft für deutsche Kolonisation, Dr. Carl Peters und Unser Kammerherr Felix, Graf Behr-Bandelin, Unsern Schutz für die Gebietserwerbungen der Gesellschaft in Ostafrika, westlich von dem Reiche des Sultans von Zanzibar, außerhalb der Oberhoheit anderer Mächte, nachgesucht und Uns die von besagtem Dr. Carl Peters zunächst mit den Herrschern von Usagara, Nguru, Useguba und Ukami im November und Dezember vorigen Jahres abgeschlossenen Verträge, durch welche ihm diese Gebiete für die deutsche Kolonisations-Gesellschaft mit den Rechten der Landeshoheit abgetreten worden sind, mit dem Ansuchen vorgelegt haben, diese Gebiete unter Unsere Oberhoheit zu stellen, so bestätigen Wir hiermit, daß Wir diese Oberhoheit angenommen und die betr. Gebiete […] unter Unseren Kaiserlichen Schutz gestellt haben.
+  deutsch: null
+  kuerzungen: "Nur der Eingang und der erste Satz des Hauptteils; die Verleihung der Rechte an die Gesellschaft und die Schlussformel fehlen. […] steht so schon in der GHDI-Fassung."
+  hinweis: "Beispiel für das Verfahren: Eine Handelsgesellschaft schließt „Verträge“ mit lokalen Herrschern, danach stellt der Kaiser die Gebiete unter „Schutz“. Die Angabe, die Verträge seien von den Herrschern mit Kreuzen unterzeichnet worden, steht in der GHDI-Einleitung, nicht im Wortlaut. Betrifft Ostafrika (Deutsch-Ostafrika), nicht Südwestafrika."
+
+- id: buelow-reichstag-1906
+  seite: herero-nama
+  sprecher: Bernhard von Bülow
+  rolle: Reichskanzler
+  jahr: 1906 (13. Dezember)
+  werk: Rede im Reichstag zur Auflösung wegen der Kolonialfrage
+  quelle: https://germanhistorydocs.org/de/das-wilhelminische-kaiserreich-und-der-erste-weltkrieg-1890-1918/bernhard-von-buelow-loest-aufgrund-der-kolonialen-streitfrage-den-reichstag-auf-13-dezember-1906
+  lizenz: "Rede 1906, Verfasser † 1929, gemeinfrei; deutscher Text der GHDI-Edition."
+  originalsprache: Deutsch
+  wortlaut_original: |
+    Es handelt sich hier nicht um die Frage, ob für unsere Kolonien einige Millionen mehr oder weniger bewilligt werden sollen. Es handelt sich, wie Ihnen der Herr Vertreter des Generalstabs soeben überzeugend dargelegt hat, um die Frage, ob wir unsere Kolonie behaupten wollen oder nicht.
+  deutsch: null
+  kuerzungen: "Erster Absatz der Rede, nur zwei Sätze; Rest weggelassen."
+  hinweis: "Täter-Seite (Regierung). Einordnen: Der Reichstag hatte zusätzliche Mittel für den Krieg in Südwestafrika abgelehnt; Bülow löste ihn deshalb auf (die „Hottentottenwahl“ von 1907). Die Herero und Nama kommen in der Rede als Menschen nicht vor."
+
+- id: witbooi-gespraech-1892
+  seite: herero-nama
+  sprecher: Hendrik Witbooi
+  rolle: Kaptein (Oberhaupt) der Witbooi-Nama in Hoornkrans
+  jahr: 1892 (9. Juni)
+  werk: Aufgezeichnetes Gespräch mit dem deutschen Kommissar (Hauptmann), das Witbooi in sein Tagebuch aufnahm (Nr. 59)
+  quelle: "https://www.dbnl.org/tekst/witb002dagb01_01/witb002dagb01_01_0001.php (Volltext: https://www.dbnl.org/nieuws/text.php?id=witb002dagb01)"
+  lizenz: "Original von 1892, Verfasser † 1905, gemeinfrei. Textgrundlage: Die dagboek van Hendrik Witbooi, Van Riebeeck Society, Kapstadt 1929, diplomatische Wiedergabe durch DBNL (dort „mogelijk auteursrechtelijk beschermd“ wegen der Edition: nur den Witbooi-Text selbst übernehmen, nicht Einleitung oder Anmerkungen)."
+  originalsprache: Niederländisch (Kapholländisch/Nama-Einfluss, Originalschreibweise der Edition)
+  wortlaut_original: |
+    Het is my onmogelyk, en wonderlyk, ik kan het niet verstaan, dat een hoofd, wat ook een zelfstandige hoof is, over zyn eigen volk en land, want ieder hoof is hoof over zyn volk en land, […] want hy staat onder, en al wat onderstaan, is maar een onderdaan, van dien, die hem bescherm, want die staat boven, en wat boven staat, is de Heer, en baas en hoof van alles, […] en deze Afrika is een land van ons rooi hoofden
+  deutsch: null
+  kuerzungen: "Zwei Auslassungen (Satzmitte), durch […] markiert; der Satz bricht in der Edition selbst ab (Satzbau des Originals). Seitenmarken der Edition entfernt. Es ist Witboois Antwort Nr. 6 im Gespräch."
+  hinweis: "Grund für null bei deutsch: Eine deutsche Übersetzung aus einer Edition konnte ich nicht abrufen und prüfen; eine eigene Übersetzung wurde nicht erstellt. Die Stelle ist Witboois Antwort auf das Angebot des deutschen „Schutzes“: Ein Häuptling, der sich unter den Schutz eines anderen stellt, ist kein selbstständiger Häuptling mehr. Der Gesprächspartner ist im Text nur als „Hoofman“ (Hauptmann) des Kaiserlichen Kommissars genannt. Witbooi lehnte das Schutzangebot 1892 ab; Leutwein bekämpfte ihn 1893/94. Schwierig lesbar für Schüler: Für den Explainer eine geprüfte deutsche Edition suchen oder die Stelle als Bildzitat mit Erläuterung zeigen."
+
+- id: witbooi-leutwein-1904
+  seite: herero-nama
+  sprecher: Hendrik Witbooi
+  rolle: Kapitän der Witbooi-Nama
+  jahr: 1904 (Oktober, Antwort auf Leutweins Brief vom 1. Oktober)
+  werk: Brief an Oberst Theodor Leutwein, abgedruckt in dessen Buch
+  quelle: https://www.gutenberg.org/ebooks/59088 (Theodor Leutwein, Elf Jahre Gouverneur in Deutsch-Südwestafrika, Berlin 1906; Volltext https://www.gutenberg.org/cache/epub/59088/pg59088.txt)
+  lizenz: "Brief 1904, Witbooi † 1905; Buch 1906, Leutwein † 1921 – beide gemeinfrei. Projekt Gutenberg: Text frei nutzbar."
+  originalsprache: Niederländisch/Nama (nur in der deutschen Übersetzung bei Leutwein überliefert)
+  wortlaut_original: |
+    Die Ursache liegt weit zurück. Sie haben mir gesagt, daß Sie den Brief an Hermanus van Wyk gelesen haben, so haben Sie gesehen, wovon mein Herz voll ist. Wie Sie in Ihrem Briefe schreiben, habe ich zehn Jahre in Ihrem Gesetz, hinter Ihrem Gesetz und unter Ihrem Gesetz gestanden, und nicht ich allein, sondern alle Häuptlinge von Afrika. So fürchte ich Gott den Vater. Die Seelen (Leute), die in den zehn Jahren ausgefallen sind von allen Nationen in Afrika und bei allen Häuptlingen ohne Schuld und Ursache und ohne wirklichen Krieg im Frieden und im Vertrag vom Frieden (der Kapitän will wohl sagen: »lasten schwer auf mir«.)
+  deutsch: null
+  kuerzungen: "Brief beginnt davor mit „Ich habe Ihren Brief vom 1. Oktober gelesen …“; Auszug = Absatz 1 ab „Die Ursache liegt weit zurück“. Rest des Briefs weggelassen (kein […] nötig, da am Rand)."
+  hinweis: "Die Klammer „(der Kapitän will wohl sagen: …)“ stammt von Leutwein, nicht von Witbooi. Leutwein bietet nur den „ungefähren“ Text in eigener Übersetzung; es ist ein Brief, den der Gegner veröffentlicht hat. Im Brief beschreibt Witbooi zehn Jahre unter deutscher Herrschaft als Zeit des Verlusts."
+
+- id: maharero-witbooi-1904
+  seite: herero-nama
+  sprecher: Samuel Maharero
+  rolle: Oberhaupt der Herero
+  jahr: 1904 (Januar, undatierter zweiter Brief)
+  werk: Brief an Hendrik Witbooi (kam nie bei ihm an), abgedruckt bei Leutwein
+  quelle: https://www.gutenberg.org/ebooks/59088 (Theodor Leutwein, Elf Jahre Gouverneur in Deutsch-Südwestafrika, Berlin 1906; Volltext https://www.gutenberg.org/cache/epub/59088/pg59088.txt)
+  lizenz: "Brief 1904, Maharero † 1923; Buch 1906, Leutwein † 1921 – gemeinfrei. Projekt Gutenberg."
+  originalsprache: Herero/Niederländisch (nur in der deutschen Übersetzung bei Leutwein überliefert)
+  wortlaut_original: |
+    Laß uns lieber zusammen sterben und nicht sterben durch Mißhandlung, Gefängnis oder auf allerlei andere Weise. Weiter mache es allen Kapitänen da unten bekannt, daß sie aufstehen und arbeiten.
+  deutsch: null
+  kuerzungen: "Leutwein druckt nur Teile des Briefs („in dem unter anderem ausgeführt ist“); das Zitat ist der Anfang des Abdrucks."
+  hinweis: "Der Brief erreichte Witbooi nach Leutwein nicht (der Bastardkapitän übergab ihn der deutschen Station Rehoboth). Zeigt: Die Herero suchten ein Bündnis aller Kolonisierten. Leutwein druckt auch einen Brief an den Bastardkapitän; bei Wortlaut „Lasst uns …“ siehe hier. Der Satz „Let us die fighting“ in englischen Darstellungen (Drechsler) ist eine englische Fassung derselben Stelle."
+
+- id: kariko-bluebook-1918
+  seite: herero-nama
+  sprecher: Daniel Kariko
+  rolle: Unterhäuptling (Under-Chief) der Herero von Omaruru
+  jahr: "1918 veröffentlicht (eidesstattliche Aussage, früher aufgenommen)"
+  werk: Aussage (im Bericht als Teil der eidesstattlichen Aussagen) im „Blue Book“ – Report on the Natives of South-West Africa and Their Treatment by Germany (HMSO, London 1918), Kapitel „Statements by Hereros“, S. 63 f.
+  quelle: "https://archive.org/details/b32172266 (Volltext: https://archive.org/download/b32172266/b32172266_djvu.txt)"
+  lizenz: "Britischer amtlicher Regierungsbericht von 1918 (Archive.org-Digitalisat; Rechtefeld dort nicht gesetzt); Alter der Veröffentlichung über 100 Jahre, Zitatrecht § 51 UrhG ergänzend. Urheberrechtsstatus (Crown copyright) vor Veröffentlichung noch prüfen."
+  originalsprache: Herero (aufgenommen und im Bericht auf Englisch abgedruckt)
+  wortlaut_original: |
+    After the fight at Waterberg we asked for peace; but von Trotha said there would only be peace when we were all dead, as he intended to exterminate us. I fled to the desert with a few remnants of my stock and managed more dead than alive to get away far north.
+  deutsch: null
+  kuerzungen: "Auszug aus der Mitte der Aussage; davor der Satz zur Zahl der Opfer, danach die Flucht nach Norden und die Rückkehr 1915 (hier weggelassen, ohne […], da am Rand). Texterkennungsfehler im Volltext (ein „|“ nach „be“) stillschweigend entfernt – vor Druck am Faksimile (PDF S. 63/64) gegenprüfen."
+  hinweis: "Opferstimme zur Flucht in die Wüste (Omaheke). Quelle einordnen: Der Bericht wurde 1918 von der britischen Regierung (Her Majesty’s Stationery Office) im Ersten Weltkrieg veröffentlicht; als Quelle aus der Kriegszeit hat er auch politische Absichten – das ist im Unterricht zu nennen und mit weiterer Literatur abzugleichen. Es gibt keine geprüfte deutsche Edition; keine eigene Übersetzung erstellt. Der Bericht enthält sehr detaillierte Gewaltschilderungen – für Schüler nur diesen Auszug verwenden."
+
+- id: steinmeier-songea-2023
+  seite: heute
+  sprecher: Frank-Walter Steinmeier
+  rolle: Bundespräsident
+  jahr: 2023 (1. November)
+  werk: Rede/Ansprache beim Besuch des Maji-Maji-Museums in Songea, Tansania
+  quelle: https://www.bundespraesident.de/SharedDocs/Reden/DE/Frank-Walter-Steinmeier/Reden/2023/11/231101-Songea-Maji-Maji-Museum.html
+  lizenz: "Amtlicher Text (§ 5 Abs. 2 UrhG, Rede des Bundespräsidenten); Quellenangabe bundespraesident.de."
+  originalsprache: Deutsch
+  wortlaut_original: |
+    Ich trauere mit Ihnen um Chief Songea und um die anderen Hingerichteten. Ich verneige mich vor den Opfern der deutschen Kolonialherrschaft. Und als deutscher Bundespräsident möchte ich um Verzeihung bitten für das, was Deutsche hier Ihren Vorfahren angetan haben.
+  deutsch: null
+  kuerzungen: "Keine innerhalb des Auszugs; ein Absatz der Rede ohne […] ausgewählt."
+  hinweis: "Bezug zur Maji-Maji-Erhebung (1905–07): Chief Songea Mbano, Anführer der Ngoni, wurde nach der Rede am 7. Februar 1906 hingerichtet; die Rede nennt Einzelheiten der Hinrichtung, die hier nicht zitiert sind. Kein Zeugnis eines Beteiligten – dazu siehe maji-maji-zeugnis."
+
+- id: steinmeier-windhuk-2024
+  seite: heute
+  sprecher: Frank-Walter Steinmeier
+  rolle: Bundespräsident
+  jahr: 2024 (24. Februar)
+  werk: Rede bei der Trauerfeier für den namibischen Präsidenten Hage Geingob, Windhuk
+  quelle: https://www.bundespraesident.de/SharedDocs/Reden/DE/Frank-Walter-Steinmeier/Reden/2024/02/240224-Trauerfeier-Geingob-Namibia.html
+  lizenz: "Amtlicher Text (§ 5 Abs. 2 UrhG, Rede des Bundespräsidenten); Quellenangabe bundespraesident.de."
+  originalsprache: Deutsch (amtliche deutsche Fassung der Rede)
+  wortlaut_original: |
+    Versöhnung bedeutet nicht, die Vergangenheit hinter sich zu lassen, sondern Verantwortung für die eigene Vergangenheit zu übernehmen – und Versöhnung bedeutet auch, gemeinsam für eine bessere Zukunft einzutreten. Hoffentlich kann ich sehr bald und unter anderen Umständen nach Namibia zurückkehren, denn ich bin davon überzeugt, dass es an der Zeit ist, das namibische Volk um Entschuldigung zu bitten.
+  deutsch: null
+  kuerzungen: "Zwei aufeinanderfolgende Sätze aus dem Absatz; keine Auslassung innerhalb."
+  hinweis: "Die Rede nennt den Völkermord an den Ovaherero und Nama ausdrücklich („Gräueltaten, die … in dem Völkermord an den Gemeinschaften der Ovaherero und Nama vor 120 Jahren mündeten“)."
+
+- id: maji-maji-zeugnis
+  seite: maji-maji
+  sprecher: Beteiligte am Maji-Maji-Krieg (1905–07)
+  rolle: Kämpfer, Zeugen
+  jahr: 1905–1907
+  werk: Zeugnis / Aufruf eines Beteiligten
+  quelle: https://www.dhm.de/lemo/kapitel/kaiserreich/aussenpolitik/maji-maji-krieg.html
+  lizenz: unbekannt
+  originalsprache: Kiswahili und andere Sprachen
+  wortlaut_original: null
+  grund: "Kein Wortlaut eines Beteiligten im Volltext gefunden und geprüft. Die Aussagen liegen in den Interviews des Maji Maji Research Project (Gilbert Gwassa/John Iliffe, 1968–69; Papiere nur in Bibliotheken, Edition Gwassa/Apelt, Köln 2005), in übersetzten amtlichen Berichten (John W. East, „The Causes of the 1905 Maji Maji Rebellion“, 2019) und im deutschen Bericht Götzens (1909, Digitalisat SUUB Bremen: https://brema.suub.uni-bremen.de/dsdk/download/pdf/1794732) – alle nicht frei als Volltext prüfbar oder nur aus Täter-Sicht. Aus Gedächtnis habe ich nichts zitiert."
+  link: https://brema.suub.uni-bremen.de/dsdk/download/pdf/1794732
+  hinweis: "Ersatz: steinmeier-songea-2023 (Gedenken an Chief Songea). Für einen Beteiligten-Wortlaut eine Edition (Gwassa/Apelt 2005 oder Iliffe) beschaffen."
+
+- id: gemeinsame-erklaerung-2021
+  seite: heute
+  sprecher: Bundesregierung und Regierung der Republik Namibia
+  rolle: Staaten (Verhandlungsführer 2015–2021)
+  jahr: 2021 (paraphiert 15. Mai 2021)
+  werk: Gemeinsame Erklärung „Vereint im Gedenken an unsere koloniale Vergangenheit, vereint in unserem Willen zur Versöhnung, vereint in unserer Vision für die Zukunft“
+  quelle: https://www.auswaertiges-amt.de/en/newsroom/news/namibia-declaration-2463598
+  lizenz: Amtlicher Text (§ 5 Abs. 2 UrhG) – nicht abgerufen.
+  originalsprache: Englisch
+  wortlaut_original: null
+  grund: "Die Seite des Auswärtigen Amts lieferte beim Abruf nur HTTP 400 bzw. eine Browser-Verifikation („Rate-Limit“); die Sperre habe ich nicht umgangen. Der Wortlaut war damit nicht am Volltext prüfbar; Zitate aus Suchergebnissen oder dem Gedächtnis sind ausgeschlossen. Hinweis zur Einordnung: Die Erklärung wurde nicht ratifiziert und wird von Vertretern der Herero und Nama kritisiert, weil sie nicht ausreichend beteiligt waren (Quelle zur Einordnung: https://www.bundesregierung.de/breg-de/aktuelles/gedenken-voelkermord-herero-nama-2350762)."
+  link: https://www.auswaertiges-amt.de/en/newsroom/news/namibia-declaration-2463598
+  hinweis: "Ersatz in diesem Stand: steinmeier-windhuk-2024 (nennt die Gemeinsame Erklärung)."
