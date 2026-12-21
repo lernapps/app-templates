@@ -85,3 +85,139 @@
   quelle: null
   lizenz: null
   hinweis: 'Kein verlässlicher, frei zitierbarer Wortlaut gefunden (Zeitlimit); nichts aus dem Gedächtnis ergänzt. Vorschlag: Zeitzeugen-Berichte über das Portal „Zeitzeugen“ von LeMO/Zeitzeugenportal oder GHDI prüfen und Lizenz klären.'
+- id: nsdap-programm-1920-punkt-4-6
+  wortlaut: |-
+    4. Staatsbürger kann nur sein, wer Volksgenosse ist. Volksgenosse kann nur sein, wer deutschen Blutes ist, ohne Rücksichtnahme auf Konfession. Kein Jude kann daher Volksgenosse sein.
+
+    5. Wer nicht Staatsbürger ist, soll nur als Gast in Deutschland leben können und muß unter Fremdengesetzgebung stehen.
+
+    6. Das Recht, über Führung und Gesetze des Staates zu bestimmen, darf nur dem Staatsbürger zustehen. Daher fordern wir, daß jedes öffentliche Amt, gleichgültig welcher Art, gleich ob im Reich, Land oder Gemeinde, nur durch Staatsbürger bekleidet werden darf.
+
+    Wir bekämpfen die korrumpierende Parlamentswirtschaft einer Stellenbesetzung nur nach Parteigesichtspunkten ohne Rücksicht auf Charakter und Fähigkeiten.
+  autor: NSDAP (Programm der Nationalsozialistischen Deutschen Arbeiterpartei, 25 Punkte)
+  jahr: 24. Februar 1920
+  quelle: https://germanhistorydocs.org/de/die-weimarer-republik-1918-1933/programm-der-nationalsozialistischen-deutschen-arbeiterpartei-1920
+  lizenz: gemeinfrei (Parteiprogramm von 1920; GHDI nennt keine eigene Lizenz, © DHI Washington betrifft nur die Seite)
+  hinweis: 'Punkte 4 bis 6 mit dem Anschlusssatz zu Punkt 6. Der Wortlaut folgt der Wiedergabe der Seite (alte Rechtschreibung „daß“); die Zeilenumbrüche der Vorlage sind zu Absätzen zusammengezogen. Fundstelle: Wolfgang Treue (Hrsg.), Deutsche Parteiprogramme 1861–1954, Quellensammlung zur Kulturgeschichte Bd. 3, Göttingen/Frankfurt/Berlin 1955, S. 143–46 (GHDI-Dokument 4625). Einordnung: Das Programm wurde in der Diktatur nie umgesetzt „wie geschrieben“, aber Punkt 4 liefert die Grundlage der späteren Ausgrenzung („Volksgenosse“); nicht gegen das Originalprogramm abgeglichen.'
+- id: goebbels-rundfunk-1933
+  wortlaut: |-
+    Ich halte den Rundfunk für das allermodernste und für das allerwichtigste Massenbeeinflussungsinstrument, das es überhaupt gibt. Ich bin auch der Meinung, daß – man soll das nicht laut sagen –, ich bin der Meinung, daß der Rundfunk auf die Dauer die Zeitung verdrängen wird.
+
+    […]
+
+    Ich lege Ihnen eine große Verantwortung in Ihre Hand, denn Sie halten in dieser Hand das modernste Massenbeeinflussungsinstrument, was es überhaupt gibt. Mit diesem Instrument machen Sie öffentliche Meinung. Machen Sie das gut, dann werden wir das Volk gewinnen, und machen Sie das schlecht, dann wird das Volk am Ende von uns wieder weglaufen.
+  autor: Joseph Goebbels (Reichsminister für Volksaufklärung und Propaganda), Ansprache an die Intendanten und Direktoren der Rundfunkgesellschaften, Haus des Rundfunks Berlin
+  jahr: 25. März 1933
+  quelle: https://germanhistorydocs.org/de/deutschland-nationalsozialismus-1933-1945/joseph-goebbels-zwei-reden-ueber-die-aufgaben-des-reichsministeriums-fuer-volksaufklaerung-und-propaganda-15-25-maerz-1933
+  lizenz: gemeinfrei (Goebbels † 1945); Kurzauszug. Edition Heiber 1971 und GHDI-Seite nicht übernommen, nur Rede-Wortlaut
+  hinweis: 'NICHT die Funkausstellungsrede vom 18.8.1933 (deren deutscher Wortlaut wurde nicht verlässlich gefunden), sondern die belegte Ansprache vom 25.3.1933. Zwei Auszüge, durch […] getrennt; alte Rechtschreibung, Interpunktion der Vorlage. Fundstelle: Deutsches Rundfunk Archiv (DRA), Nr. C 1117 (77’ 50”); abgedruckt in Helmut Heiber (Hrsg.), Goebbels-Reden, Bd. I, 1931–1939, Düsseldorf 1971, S. 90, 94, 95, 106–07 (GHDI-Dokument 1579). Es ist eine Tonaufzeichnung in Abschrift, nicht gegen die Aufnahme geprüft. Einordnung: zeigt offen, dass der Rundfunk als Mittel der Meinungsmache gedacht war.'
+- id: gesetz-neubildung-parteien-1933
+  wortlaut: |-
+    Gesetz gegen die Neubildung von Parteien.
+    Vom 14. Juli 1933.
+
+    Die Reichsregierung hat das folgende Gesetz beschlossen, das hiermit verkündet wird:
+
+    § 1
+    In Deutschland besteht als einzige politische Partei die Nationalsozialistische Deutsche Arbeiterpartei.
+
+    § 2
+    Wer es unternimmt, den organisatorischen Zusammenhalt einer anderen politischen Partei aufrechtzuerhalten oder eine neue politische Partei zu bilden, wird, sofern nicht die Tat nach anderen Vorschriften mit einer höheren Strafe bedroht ist, mit Zuchthaus bis zu drei Jahren oder mit Gefängnis von sechs Monaten bis zu drei Jahren bestraft.
+  autor: Reichsregierung (Hitler, Frick, Gürtner)
+  jahr: 14. Juli 1933
+  quelle: https://de.wikisource.org/wiki/Gesetz_gegen_die_Neubildung_von_Parteien
+  lizenz: gemeinfrei (amtliches Werk, § 5 UrhG)
+  hinweis: 'Titel, Eingangsformel, § 1 und § 2 (ohne Unterschriften). Fundstelle: Reichsgesetzblatt 1933 Teil I, Nr. 81, S. 479 (verkündet 15.7.1933). Transkription Wikisource nach RGBl.; nicht gegen das Digitalisat abgeglichen.'
+- id: gesetz-staatsoberhaupt-1934
+  wortlaut: |-
+    Gesetz über das Staatsoberhaupt des Deutschen Reichs.
+    Vom 1. August 1934.
+
+    Die Reichsregierung hat das folgende Gesetz beschlossen, das hiermit verkündet wird:
+
+    § 1
+    Das Amt des Reichspräsidenten wird mit dem des Reichskanzlers vereinigt. Infolgedessen gehen die bisherigen Befugnisse des Reichspräsidenten auf den Führer und Reichskanzler Adolf Hitler über. Er bestimmt seinen Stellvertreter.
+
+    § 2
+    Dieses Gesetz tritt mit Wirkung von dem Zeitpunkt des Ablebens des Reichspräsidenten von Hindenburg in Kraft.
+  autor: Reichsregierung (Hitler und Reichskabinett)
+  jahr: 1. August 1934
+  quelle: https://de.wikisource.org/wiki/Gesetz_%C3%BCber_das_Staatsoberhaupt_des_Deutschen_Reichs
+  lizenz: gemeinfrei (amtliches Werk, § 5 UrhG)
+  hinweis: 'Das Gesetz kennt „§“ statt „Artikel“. Titel, Eingangsformel, § 1 und § 2 (ohne Unterschriften). Fundstelle: Reichsgesetzblatt 1934 Teil I, Nr. 89, S. 747 (verkündet 2.8.1934). Transkription Wikisource nach RGBl.; nicht gegen das Digitalisat abgeglichen. Hindenburg starb am 2.8.1934.'
+- id: gleichschaltung-laender-1933-par1
+  wortlaut: |-
+    Vorläufiges Gesetz zur Gleichschaltung der Länder mit dem Reich.
+    Vom 31. März 1933.
+
+    Die Reichsregierung hat das folgende Gesetz beschlossen, das hiermit verkündet wird:
+
+    Vereinfachung der Landesgesetzgebung
+
+    § 1
+    (1) Die Landesregierungen sind ermächtigt, außer in den in den Landesverfassungen vorgesehenen Verfahren Landesgesetze zu beschließen. Dies gilt auch für Gesetze, die den in Artikel 85 Abs. 2 und 87 der Reichsverfassung bezeichneten Gesetzen entsprechen.
+    (2) Über Ausfertigung und Verkündung der von den Landesregierungen beschlossenen Gesetze treffen die Landesregierungen Bestimmung.
+  autor: Reichsregierung (Hitler, Frick u. a.)
+  jahr: 31. März 1933
+  quelle: https://de.wikisource.org/wiki/Vorl%C3%A4ufiges_Gesetz_zur_Gleichschaltung_der_L%C3%A4nder_mit_dem_Reich
+  lizenz: gemeinfrei (amtliches Werk, § 5 UrhG)
+  hinweis: 'Titel, Eingangsformel, Zwischenüberschrift und § 1. Fundstelle: Reichsgesetzblatt 1933 Teil I, Nr. 29, S. 153 f. (verkündet 2.4.1933). Transkription Wikisource nach RGBl.; nicht gegen das Digitalisat abgeglichen.'
+- id: hj-gesetz-1936
+  wortlaut: |-
+    Gesetz über die Hitler-Jugend (1. Dezember 1936)
+
+    Von der Jugend hängt die Zukunft des deutschen Volkes ab. Die gesamte deutsche Jugend muß deshalb auf ihre künftigen Pflichten vorbereitet werden. Die Reichsregierung hat daher das folgende Gesetz beschlossen, das hiermit verkündet wird:
+
+    § 1
+    Die gesamte deutsche Jugend innerhalb des Reichsgebietes ist in der Hitler-Jugend zusammengefaßt.
+
+    § 2
+    Die gesamte deutsche Jugend ist außer in Elternhaus und Schule in der Hitler-Jugend körperlich, geistig und sittlich im Geiste des Nationalsozialismus zum Dienst am Volk und zur Volksgemeinschaft zu erziehen.
+  autor: Reichsregierung (Hitler, Lammers)
+  jahr: 1. Dezember 1936
+  quelle: https://germanhistorydocs.org/de/deutschland-nationalsozialismus-1933-1945/gesetz-ueber-die-hitler-jugend-1-dezember-1936
+  lizenz: gemeinfrei (amtliches Werk, § 5 UrhG)
+  hinweis: 'Ersatz für das nicht gefundene BDM/HJ-Zeitzeugnis (Eintrag bdm-hj-zeitzeugnis-alltag bleibt offen): Rechtstext zur Jugend im NS-Alltag, Eingangsformel, § 1 und § 2 (§§ 3 und 4 weggelassen). Fundstelle: Reichsgesetzblatt 1936 Teil I, Nr. 113, S. 993; abgedruckt bei Paul Meier-Benneckenstein (Hrsg.), Dokumente der deutschen Politik (GHDI-Edition). Die „Jugenddienstpflicht“ wurde erst 1939 per Verordnung verschärft. Wortlaut nach GHDI, nicht gegen RGBl. abgeglichen.'
+- id: weisse-rose-flugblatt-5
+  wortlaut: |-
+    Aufruf an alle Deutsche!
+
+    Der Krieg geht seinem sicheren Ende entgegen. Wie im Jahre 1918 versucht die deutsche Regierung alle Aufmerksamkeit auf die wachsende U-Boot-Gefahr zu lenken, während im Osten die Armeen unaufhörlich zurückströmen, im Westen die Invasion erwartet wird. Die Rüstung Amerikas hat ihren Höhepunkt noch nicht erreicht, aber heute schon übertrifft sie alles in der Geschichte seither Dagewesene. Mit mathematischer Sicherheit führt Hitler das deutsche Volk in den Abgrund. Hitler kann den Krieg nicht gewinnen, nur noch verlängern! Seine und seiner Helfer Schuld hat jedes Maß unendlich überschritten. Die gerechte Strafe rückt näher und näher!
+
+    Was aber tut das deutsche Volk? Es sieht nicht und es hört nicht. Blindlings folgt es seinen Verführern ins Verderben. Sieg um jeden Preis! haben sie auf ihre Fahne geschrieben. Ich kämpfe bis zum letzten Mann, sagt Hitler – indes ist der Krieg bereits verloren.
+
+    […]
+
+    Freiheit der Rede, Freiheit des Bekenntnisses, Schutz des einzelnen Bürgers vor der Willkür verbrecherischer Gewaltstaaten, das sind die Grundlagen des neuen Europa.
+
+    Unterstützt die Widerstandsbewegung, verbreitet die Flugblätter!
+  autor: Weiße Rose (Entwurf von Hans Scholl und Alexander Schmorell, mit Korrekturen von Kurt Huber)
+  jahr: Januar 1943
+  quelle: https://germanhistorydocs.org/de/deutschland-nationalsozialismus-1933-1945/ghdi:document-1515
+  lizenz: gemeinfrei (Autoren † 1943)
+  hinweis: 'Auszug aus Flugblatt V („Aufruf an alle Deutsche!“), Auslassung durch […] markiert (u. a. Absätze zu „Untermenschentum“ und zur Nachkriegsordnung). Fundstelle: Inge Scholl, Die Weiße Rose, Frankfurt am Main/Hamburg 1955, S. 147–50 (GHDI-Dokument 1515). Quellenkritik: Wortlaut nach späterer Edition, kein Faksimile des Originals. Ergänzt weisse-rose-flugblatt-1 (Flugblatt I).'
+- id: ley-rundschreiben-gewerkschaften-1933
+  wortlaut: |-
+    Rundschreiben Nr. 6/33
+
+    Dienstag, den 2. Mai 1933, vormittags 10 Uhr, beginnt die Gleichschaltungsaktion gegen die Freien Gewerkschaften.
+
+    […]
+
+    SA bzw. SS ist zur Besetzung der Gewerkschaftshäuser und der Inschutzhaftnahme der in Frage kommenden Persönlichkeiten einzusetzen.
+
+    […]
+
+    In Schutzhaft werden genommen:
+    alle Verbandsvorsitzenden;
+    die Bezirkssekretäre und
+    die Filialleiter der „Bank der Arbeiter, Angestellten und Beamten AG."
+
+    […]
+
+    Die Übernahme der Freien Gewerkschaften muß in der Form vor sich gehen, daß dem Arbeiter und Angestellten das Gefühl gegeben wird, daß diese Aktion sich nicht gegen ihn, sondern gegen ein überaltertes und mit den Interessen der deutschen Nation nicht übereinstimmendes System richtet.
+  autor: Dr. Robert Ley (Stabsleiter der Politischen Organisation der NSDAP)
+  jahr: 21. April 1933
+  quelle: https://germanhistorydocs.org/de/deutschland-nationalsozialismus-1933-1945/ghdi:document-1501
+  lizenz: gemeinfrei (Ley † 1945; amtliches/parteiinternes Schriftstück)
+  hinweis: 'Ersatz für Schutzhaft-Erlass bzw. ADGB-Aufruf zum 1. Mai (beide nicht als verlässlicher Wortlaut gefunden). Vier Auszüge, durch […] getrennt; Anführungszeichen und Interpunktion wie in der GHDI-Wiedergabe. Fundstelle: Beweisstück US-326, in: Der Prozess gegen die Hauptkriegsverbrecher vor dem Internationalen Militärgerichtshof, Nürnberg 1945–46 (GHDI-Dokument 1501). Einordnung: Täterquelle, die die Besetzung der Gewerkschaftshäuser und die „Schutzhaft“ am 2.5.1933 plant; sie zeigt auch den Plan, die Aktion dem Mitglied gegenüber als „nicht gegen ihn“ gerichtet darzustellen.'

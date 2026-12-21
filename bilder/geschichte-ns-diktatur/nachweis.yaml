@@ -79,15 +79,16 @@
   quelle: https://www.loc.gov/pictures/item/2008678843/
   lizenz: null
   hinweis: 'Plakat nicht gefunden. Verwandt: LoC „13. Große deutsche Rundfunkausstellung“ 1936 (Rechte nicht bewertet, nur Vorschau). Ersatz: Foto des Volksempfängers (nr. 13).'
-- datei: null
-  nr: 9
+  update: 'Zweiter Durchgang: Europeana (open), DDB-nah, museum-digital, Smithsonian erneut durchsucht; Plakat weiterhin nicht frei gefunden.'
+- datei: winterhilfswerk-postkarte-1938.jpg
+  nr: 9 (Ersatz)
   seite: weltbild/propaganda
-  zeigt: Winterhilfswerk-/Eintopfsonntag-Plakat
-  urheber: null
-  jahr: null
-  quelle: https://global.museum-digital.org/object/3745648
-  lizenz: null
-  hinweis: 'Gefunden: Handzettel „Aufruf zum Eintopfsonntag“ (Stadtmuseum Halle), aber Lizenz CC BY-NC-SA (nicht-kommerziell), daher nicht abgelegt.'
+  zeigt: Sonderpostkarte der Deutschen Reichspost „Winterhilfswerk des deutschen Volkes 1938/39“, Motiv Oktober (Bäuerin mit Getreidegarben, Reichsadler mit Hakenkreuz); Ausschnitt der Bildseite
+  urheber: 'Deutsche Reichspost (Herausgeber); Foto/Digitalisat: Landesgeschichtliche Vereinigung für die Mark Brandenburg e.V., Archiv'
+  jahr: '1938'
+  quelle: https://berlin.museum-digital.de/object/244474
+  lizenz: 'CC BY 4.0 (Rechtefeld museum-digital: „CC BY“; Rechteinhaber Landesgeschichtliche Vereinigung für die Mark Brandenburg e.V.)'
+  hinweis: 'ERSATZ für das gewünschte Winterhilfswerk-/Eintopfsonntag-Plakat (nicht frei gefunden). Nur als Propaganda-Quelle einordnen: Das WHW sammelte Spenden, diente aber auch der Kontrolle und Mobilisierung der „Volksgemeinschaft“. Auf die linke Kartenhälfte zugeschnitten, weil rechts Anschrift und Stempel einer Privatperson stehen; verkleinert auf 1052×1500 px, sonst unverändert. Namensnennung: Landesgeschichtliche Vereinigung für die Mark Brandenburg e.V., Archiv, CC BY. alt: Braun gedruckte Zeichnung einer lächelnden Frau mit Kopftuch und Getreidegarben, unten ein Reichsadler mit Hakenkreuz und die Schrift „Winterhilfswerk des deutschen Volkes 1938/39, Oktober“.'
 - datei: null
   nr: 10
   seite: weltbild/propaganda
@@ -97,6 +98,7 @@
   quelle: https://www.loc.gov/pictures/item/2008680196/
   lizenz: null
   hinweis: Kein Treffer mit freier Lizenz. LoC „Hört den Hitlerjugend-Funk“ (Rehse-Archiv, „No known restrictions in the U.S.“, aber Hinweis „use elsewhere may be restricted“, nur Vorschau-Bild) nicht abgelegt.
+  update: 'Zweiter Durchgang: museum-digital-Treffer zu HJ/BDM (Halle, Sindelfingen, Karlshorst, Spielzeug Berlin) nur CC BY-NC-SA; Schülerzeitung „Hilf mit!“ (Roscheider Hof) Bildrechte „RR-F“. Europeana ohne freies Plakat.'
 - datei: null
   nr: 11
   seite: diktatur/terror
@@ -106,6 +108,7 @@
   quelle: null
   lizenz: null
   hinweis: Kein freies Bild gefunden (LoC-Dachau-Treffer sind Aufnahmen von 1945/47 (Befreiung/Nachkriegszeit, Opferdarstellung nicht ausgeschlossen, nicht gesichtet) und deshalb nicht verwendet; Europeana ohne Treffer).
+  update: 'Zweiter Durchgang: Europeana/museum-digital/Smithsonian ohne freies Bild von Lagertor oder Lageplan.'
 - datei: null
   nr: 12
   seite: diktatur/terror
@@ -115,15 +118,16 @@
   quelle: https://blha-recherche.brandenburg.de/detail.aspx?ID=1996671
   lizenz: null
   hinweis: Europeana-Treffer (Brandenburgisches Landeshauptarchiv, CC0) ist laut Beschreibung eine Vermögensakte des Oberfinanzpräsidenten, kein Porträt; Porträtfotos nur bei Bundesarchiv/Commons.
-- datei: null
-  nr: 14
+  update: 'Zweiter Durchgang: Europeana-Treffer (Brandenburgisches Landeshauptarchiv, CC0) bleibt die Vermögensakte, kein Porträt; sonst nichts Freies.'
+- datei: stimmzettel-reichstagswahl-1933-potsdam.jpg
+  nr: 14 (Ersatz)
   seite: diktatur/alltag
-  zeigt: Stimmzettel Volksabstimmung 1934/1938
-  urheber: null
-  jahr: null
-  quelle: null
-  lizenz: null
-  hinweis: Kein Treffer mit freier Lizenz (Europeana/museum-digital).
+  zeigt: Stimmzettel zur Reichstagswahl am 5. März 1933, Wahlkreis Potsdam I (10 Listen, Kreuz bei Liste 1 NSDAP)
+  urheber: 'Amtlicher Stimmzettel; Digitalisat: Landesgeschichtliche Vereinigung für die Mark Brandenburg e.V., Archiv'
+  jahr: '1933'
+  quelle: https://berlin.museum-digital.de/object/119399
+  lizenz: 'CC BY 4.0 (Rechtefeld museum-digital: „CC BY“; Rechteinhaber Landesgeschichtliche Vereinigung für die Mark Brandenburg e.V.)'
+  hinweis: 'ERSATZ für den gewünschten Stimmzettel der Volksabstimmung 1934/1938 (keiner frei gefunden); zeigt die letzte Reichstagswahl mit mehreren Parteien, gut geeignet zum Kontrast mit der Einheitsliste. Verkleinert auf 928×1500 px, keine Bearbeitung. Namensnennung: Landesgeschichtliche Vereinigung für die Mark Brandenburg e.V., Archiv, CC BY. alt: Hellbrauner Stimmzettel in Frakturschrift „Reichstagswahl 1933, Wahlkreis Potsdam I“ mit zehn Parteilisten untereinander und je einem Kreis; im Kreis der Liste 1 (NSDAP) ist ein Kreuz.'
 - datei: null
   nr: 15
   seite: diktatur/widerstand
@@ -133,6 +137,7 @@
   quelle: null
   lizenz: null
   hinweis: 'Kein freies Porträt gefunden (Quellen LoC, Europeana, museum-digital ohne Treffer; Commons gesperrt). Hinweis: Weiße Rose Stiftung bzw. Bundesarchiv nicht frei.'
+  update: 'Zweiter Durchgang: Europeana, museum-digital, Smithsonian ohne freies Porträt.'
 - datei: null
   nr: 16
   seite: diktatur/widerstand
@@ -142,6 +147,7 @@
   quelle: null
   lizenz: null
   hinweis: Kein freies Digitalisat gefunden. Wortlaut von Flugblatt I steht in texte.yaml.
+  update: 'Zweiter Durchgang: kein freies Digitalisat. Wortlaut von Flugblatt I und V in texte.yaml.'
 - datei: null
   nr: 17
   seite: diktatur/widerstand
@@ -151,6 +157,7 @@
   quelle: null
   lizenz: null
   hinweis: Kein Treffer mit freier Lizenz außerhalb von Commons (gesperrt).
+  update: 'Zweiter Durchgang: kein freies Foto des Denkmals außerhalb Commons gefunden.'
 - datei: null
   nr: 18
   seite: diktatur/widerstand
@@ -160,6 +167,7 @@
   quelle: null
   lizenz: null
   hinweis: Kein freies Porträt gefunden (LoC, Europeana, museum-digital ohne Treffer; Commons gesperrt).
+  update: 'Zweiter Durchgang: Europeana, museum-digital, Smithsonian ohne freies Porträt.'
 - datei: null
   nr: 19
   seite: diktatur/widerstand
@@ -169,3 +177,4 @@
   quelle: https://www.loc.gov/pictures/item/91721902/
   lizenz: null
   hinweis: Kein freies Bild gefunden. LoC enthält nur eine Pressemeldungs-Karte 1939 zum Attentäter (Rechte unklar, Täter-/Fahndungsbild).
+  update: 'Zweiter Durchgang: Europeana, museum-digital, Smithsonian ohne freies Bild.'
