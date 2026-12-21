@@ -1,0 +1,174 @@
+# Wortlaute Kapitel 4 "Gleiche Rechte für alle?" (nur abgerufene und abgeglichene Texte)
+# Stand: Helfer-Lauf 21.12.2026. Nur abgerufene Texte; nr = Nummer im Auftrag.
+eintraege:
+  - id: judenedikt-1812-par1
+    nr: 7
+    seite: juden-im-19-jahrhundert
+    text: |
+      § 1. Die in Unsern Staaten jetzt wohnhaften, mit General-Privilegien, Naturalisations-Patenten, Schutzbriefen und Konzessionen versehenen Juden und deren Familien sind für Einländer und Preußische Staatsbürger zu achten.
+    autor: Friedrich Wilhelm III., König von Preußen
+    werk: "Edikt, betreffend die bürgerlichen Verhältnisse der Juden in dem Preußischen Staate (Emanzipationsedikt)"
+    jahr: 1812 (11. März)
+    quelle: "Gesetz-Sammlung für die Königlichen Preußischen Staaten 1812, Berlin: Decker, S. 17-22; online: German History in Documents and Images (GHDI), Dok. 3650, https://germanhistorydocs.org/de/das-heilige-roemische-reich-1648-1815/friedrich-wilhelm-iii-koenig-von-preussen-edikt-betreffend-die-buergerlichen-verhaeltnisse-der-juden-in-dem-preussischen-staate-11-maerz-1812"
+    lizenz: "gemeinfrei (amtliches Werk, § 5 UrhG; Autor/Gesetzgeber 1812)"
+    hinweis: "Wortlaut von § 1 vollständig, Schreibweise der GHDI-Wiedergabe. Das Edikt betraf nur die bereits geschützten Juden Preußens (Gebietsstand vor 1772) und knüpfte die Staatsbürgerschaft an Auflagen (feste Familiennamen, deutsche Geschäftssprache, § 2-3). § 7: 'gleiche bürgerliche Rechte und Freiheiten mit den Christen'; Staatsämter blieben offen (§ 9)."
+
+  - id: konfessionen-gesetz-1869
+    nr: 8
+    seite: juden-im-19-jahrhundert
+    text: |
+      Einziger Artikel.
+      Alle noch bestehenden, aus der Verschiedenheit des religiösen Bekenntnisses hergeleiteten Beschränkungen der bürgerlichen und staatsbürgerlichen Rechte werden hierdurch aufgehoben. Insbesondere soll die Befähigung zur Theilnahme an der Gemeinde- und Landesvertretung und zur Bekleidung öffentlicher Ämter vom religiösen Bekenntniß unabhängig sein.
+    autor: Norddeutscher Bund (Bundesrat und Reichstag)
+    werk: "Gesetz betreffend die Gleichberechtigung der Konfessionen in bürgerlicher und staatsbürgerlicher Beziehung"
+    jahr: 1869 (3. Juli)
+    quelle: "Bundesgesetzblatt des Norddeutschen Bundes 1869, S. 292; online: GHDI Dok. 598, https://germanhistorydocs.org/de/reichsgruendung-bismarcks-deutschland-1866-1890/gesetz-ueber-die-religionsfreiheit-3-juli-1869 (nach Huber, Dokumente zur Deutschen Verfassungsgeschichte, Bd. 2, 1986, S. 312)"
+    lizenz: "gemeinfrei (amtliches Werk, § 5 UrhG)"
+    hinweis: "Vollständiger Wortlaut. 1871 wurde das Gesetz als Reichsgesetz übernommen."
+
+  - id: paulskirche-1849-par146
+    nr: 9
+    seite: juden-im-19-jahrhundert
+    text: |
+      § 146. Durch das religiöse Bekenntniß wird der Genuß der bürgerlichen und staatsbürgerlichen Rechte weder bedingt noch beschränkt. Den staatsbürgerlichen Pflichten darf dasselbe keinen Abbruch thun.
+    autor: Frankfurter Nationalversammlung (Paulskirche)
+    werk: "Verfassung des deutschen Reiches (Paulskirchenverfassung), Abschnitt VI Die Grundrechte des deutschen Volkes, Artikel VI"
+    jahr: 1849 (28. März)
+    quelle: "Reichs-Gesetz-Blatt 1849, S. 101-147 (Textwiedergabe nach verfassungen.de, Digitalisat: https://e-archiv.li/files/1849_03_28_Verfassung_des_deutschen_Reiches.pdf)"
+    lizenz: "gemeinfrei (amtliches Werk, § 5 UrhG)"
+    hinweis: "Wortlaut vollständig. Die Grundrechte waren bereits am 27.12.1848 als Gesetz verkündet worden; die Verfassung trat wegen der Ablehnung durch Preußen und andere Staaten nicht in Kraft. In der Fundstelle (Zeilenumbruch-Trennung 'kei-nen') wurde die Silbentrennung aufgelöst."
+
+  - id: treitschke-1879
+    nr: 11
+    seite: juden-im-19-jahrhundert
+    text: |
+      […] Täuschen wir uns nicht: die Bewegung ist sehr tief und stark; einige Scherze über die Weisheitssprüche christlich-socialer Stump-Redner genügen nicht sie zu bezwingen. Bis in die Kreise der höchsten Bildung hinauf, unter Männern, die jeden Gedanken kirchlicher Unduldsamkeit oder nationalen Hochmuths mit Abscheu von sich weisen würden, ertönt es heute wie aus einem Munde: die Juden sind unser Unglück!
+
+      Von einer Zurücknahme oder auch nur einer Schmälerung der vollzogenen Emancipation kann unter Verständigen gar nicht die Rede sein; sie wäre ein offenbares Unrecht […]
+    autor: Heinrich von Treitschke
+    werk: "Unsere Aussichten, in: Preußische Jahrbücher 44, Heft 5 (November 1879)"
+    jahr: 1879
+    quelle: "Preußische Jahrbücher 44 (1879), S. 559-576, hier S. 572-576; Auszug online: GHDI Dok. 1799, https://germanhistorydocs.org/de/reichsgruendung-bismarcks-deutschland-1866-1890/heinrich-von-treitschke-verkuendet-die-juden-sind-unser-unglueck-15-november-1879 (nach K. Krieger, Hrsg., Der 'Berliner Antisemitismusstreit' 1879-1881, München: Saur 2003-2004, Teil 1, S. 10-16)"
+    lizenz: "gemeinfrei (Autor † 1896); Auszug aus der Edition Krieger/GHDI mit deren Genehmigung wiedergegeben, daher kurz halten"
+    hinweis: "Antisemitismus-Quelle (Täterperspektive), kein Zeugnis zur Wahrheit. Treitschke, Historiker und Reichstagsabgeordneter, gibt hier eine judenfeindliche Stimmung als 'Instinkt der Massen' aus und macht sie salonfähig; der Satz wurde in den Folgejahren massenhaft wiederholt. Auslöser des Berliner Antisemitismusstreits 1879-1881. Auch dieser Text lehnt zwar die Rücknahme der Emanzipation ab, verlangt aber Assimilation; er zeigt, dass rechtliche Gleichheit (1869) gesellschaftliche Ausgrenzung nicht verhinderte. Im Satzzusammenhang gibt Treitschke den Ruf zunächst als Stimme 'bis in die Kreise der höchsten Bildung hinauf' wieder und macht ihn sich damit zu eigen."
+
+  - id: volksbeauftragte-1918
+    nr: 6
+    seite: frauenbewegung
+    text: |
+      Alle Wahlen zu öffentlichen Körperschaften sind fortan nach dem gleichen, geheimen, direkten, allgemeinen Wahlrecht auf Grund des proportionalen Wahlsystems für alle mindestens 20 Jahre alten männlichen und weiblichen Personen zu vollziehen.
+    autor: Rat der Volksbeauftragten (Ebert, Haase, Scheidemann, Landsberg, Dittmann, Barth)
+    werk: "Aufruf an das deutsche Volk"
+    jahr: 1918 (12. November)
+    quelle: "Bundesarchiv, Dokumente zur Zeitgeschichte: https://www.bundesarchiv.de/themen-entdecken/online-entdecken/dokumente-zur-zeitgeschichte/aufruf-an-das-deutsche-volk/"
+    lizenz: "gemeinfrei (amtliches Werk, § 5 UrhG)"
+    hinweis: "Kernsatz aus dem Aufruf. Die Chronik-Wiedergabe der Friedrich-Ebert-Stiftung (https://library.fes.de/fulltext/bibliothek/chronik/band2/e235f4.html) lässt das Wort 'geheimen' aus; hier gilt der Wortlaut des Bundesarchivs (Abgleich mit Reichsanzeiger 14.11.1918 steht aus). Rechtlich verbindlich wurde das Frauenwahlrecht durch die Verordnung über die Wahl zur verfassunggebenden Nationalversammlung vom 30.11.1918."
+
+  - id: otto-frauenzeitung-1849-wahlspruch
+    nr: 1
+    seite: frauenbewegung
+    text: |
+      Motto: Dem Reich der Freiheit werb' ich Bürgerinnen.
+    autor: Louise Otto (später Otto-Peters)
+    werk: "Frauen-Zeitung. Ein Organ für die höheren weiblichen Interessen, Titelkopf von Nr. 1 (Großenhain/Sachsen, Sonnabend, 21. April 1849)"
+    jahr: 1849
+    quelle: "Frauen-Zeitung, 1. Jg. 1849, Nr. 1; abgedruckt in Margrit Twellmann, Die Deutsche Frauenbewegung im Spiegel repräsentativer Frauenzeitschriften, 1843-1889, Meisenheim: Hain 1972, S. 34-35; online: GHDI Dok. 459, https://germanhistorydocs.org/de/vom-vormaerz-bis-zur-preussischen-vorherrschaft-1815-1866/ghdi:document-459"
+    lizenz: "gemeinfrei (Autorin † 1895)"
+    hinweis: "Wahlspruch auf dem Titelkopf. GHDI schreibt 'werb‘ ich' mit typografischem Apostroph; hier ASCII-Apostroph. Andere Quellen setzen am Ende ein Ausrufezeichen (nach dem Umzug nach Gera 1851 entfallen) - die GHDI-Wiedergabe hat keines."
+
+  - id: otto-frauenzeitung-1849-programm
+    nr: "2 (Ersatz, Bildung/Mündigkeit)"
+    seite: frauenbewegung
+    text: |
+      Wir wollen unser Teil fordern:
+      das Recht, das Rein-Menschliche in uns in freier Entwicklung aller unserer Kräfte auszubilden, und das Recht der Mündigkeit und Selbständigkeit im Staat.
+    autor: Louise Otto (später Otto-Peters)
+    werk: "Programm, in: Frauen-Zeitung, Nr. 1"
+    jahr: 1849 (21. April)
+    quelle: "wie otto-frauenzeitung-1849-wahlspruch (GHDI Dok. 459; Twellmann 1972, S. 34-35)"
+    lizenz: "gemeinfrei (Autorin † 1895)"
+    hinweis: "Ersatz für Nr. 2 (Bildung/Mündigkeit); Erwerb: siehe otto-peters-1866-erwerb. Folgesatz im Programm: 'Wir wollen unser Teil verdienen: [...]'. Kürzung: Absatz davor ausgelassen."
+
+  - id: dohm-1876-menschenrechte
+    nr: 3
+    seite: frauenbewegung
+    text: |
+      So sind auch die Frauen frei, weil in einem Staate freier Menschen es keine Unfreien geben kann. Die Menschenrechte haben kein Geschlecht.
+    autor: Hedwig Dohm
+    werk: "Der Frauen Natur und Recht. Zur Frauenfrage. Zwei Abhandlungen über Eigenschaften und Stimmrecht der Frauen, Schluss der zweiten Abhandlung ('Das Stimmrecht der Frauen')"
+    jahr: 1876
+    quelle: "Berlin: Wedekind & Schwieger 1876; Textwiedergabe Projekt Gutenberg-DE: https://projekt-gutenberg.org/authors/hedwig-dohm/books/hedwig-dohm-der-frauen-natur-und-recht"
+    lizenz: "gemeinfrei (Autorin † 1919)"
+    hinweis: "Wortlaut nach Projekt Gutenberg-DE; Abgleich mit dem BSB-Digitalisat (bsb11127057) steht aus. Der Satz 'Menschenrechte haben kein Geschlecht' ist also bei Dohm 1876 'Die Menschenrechte haben kein Geschlecht.' (mit Artikel); er steht nicht in 'Die wissenschaftliche Emancipation der Frau' (1874). Der Satz davor spielt auf den Fall Somerset (Lord Mansfield) an: 'weil in England kein Mensch ein Sklave sein könne'."
+
+  - id: reichsvereinsgesetz-1908-par1
+    nr: "4b"
+    seite: frauenbewegung
+    text: |
+      § 1. Alle Reichsangehörigen haben das Recht, zu Zwecken, die den Strafgesetzen nicht zuwiderlaufen, Vereine zu bilden und sich zu versammeln. Dieses Recht unterliegt polizeilich nur den in diesem Gesetz und anderen Reichsgesetzen enthaltenen Beschränkungen.
+    autor: Deutsches Reich (Kaiser Wilhelm II., Bundesrat, Reichstag)
+    werk: "Vereinsgesetz (Reichsvereinsgesetz)"
+    jahr: 1908 (19. April)
+    quelle: "Reichsgesetzblatt 1908, Nr. 18, S. 151-157 (Nr. 3449); Transkription: Wikisource, https://de.wikisource.org/wiki/Reichsvereinsgesetz"
+    lizenz: "gemeinfrei (amtliches Werk, § 5 UrhG)"
+    hinweis: "Das Gesetz enthält keine ausdrückliche Aufhebung des Frauenverbots und keinen Hinweis auf das Geschlecht; die Öffnung für Frauen ergibt sich daraus, dass das Reichsrecht allen 'Reichsangehörigen' das Vereins- und Versammlungsrecht gibt und die landesrechtlichen Verbote (z. B. Preußen 1850) verdrängt. Diese Einordnung ist nicht an einem Kommentar geprüft. § 3 des Gesetzes regelt nur Satzung/Vorstandsanzeige 'politischer Vereine'. Der Wortlaut des preußischen Verbots (4a) fehlt, siehe dort."
+
+  - id: bgb-1900-par1354
+    nr: 5
+    seite: frauenbewegung
+    text: |
+      § 1354. Dem Manne steht die Entscheidung in allen das gemeinschaftliche eheliche Leben betreffenden Angelegenheiten zu; er bestimmt insbesondere Wohnort und Wohnung.
+      Die Frau ist nicht verpflichtet, der Entscheidung des Mannes Folge zu leisten, wenn sich die Entscheidung als Mißbrauch seines Rechtes darstellt.
+    autor: Deutsches Reich (Gesetzgeber)
+    werk: "Bürgerliches Gesetzbuch, Viertes Buch (Familienrecht), Fünfter Titel 'Wirkungen der Ehe im Allgemeinen', § 1354 (alte Fassung)"
+    jahr: "1896 verkündet, 1900 (1. Januar) in Kraft"
+    quelle: "Bürgerliches Gesetzbuch vom 18. August 1896 (Reichsgesetzblatt); Transkription: Wikisource, https://de.wikisource.org/wiki/B%C3%BCrgerliches_Gesetzbuch._Viertes_Buch._Familienrecht"
+    lizenz: "gemeinfrei (amtliches Werk, § 5 UrhG)"
+    hinweis: "In der Wikisource-Transkription endet Absatz 1 mit einem Komma ('Wohnung,'); hier redaktionell zum Punkt korrigiert, Abgleich mit dem Faksimile steht aus. Zeitpunkt der Aufhebung (nach 1949) nicht an einer Quelle geprüft, daher nicht genannt. Schreibweise 'Mißbrauch' wie in der Vorlage."
+
+  - id: riesser-1831-vertheidigung
+    nr: 10
+    seite: juden-im-19-jahrhundert
+    text: |
+      Die Religion hat ihren Glauben, der Staat hat seine Gesetze; das Bekenntniß des Glaubens führt zur Religion; der Gehorsam gegen die Gesetze macht zum Bürger des Staates; die Verwirrung beider aber führt zur Verkennung beider, zum Leichtsinn und zur Lüge.
+    autor: Gabriel Riesser
+    werk: "Vertheidigung der bürgerlichen Gleichstellung der Juden gegen die Einwürfe des Herrn Dr. H. E. G. Paulus: den gesetzgebenden Versammlungen Deutschlands gewidmet"
+    jahr: 1831
+    quelle: "Altona: Johann Friedrich Hammerich 1831, hier S. 53-54 (Auszug Nr. 9 der GHDI-Wiedergabe); Digitalisat BSB: http://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10571144-0; Auszug online: GHDI Dok. 341, https://germanhistorydocs.org/de/vom-vormaerz-bis-zur-preussischen-vorherrschaft-1815-1866/auszuege-aus-der-flugschrift-von-gabriel-riesser-zur-emanzipation-der-juden-1831"
+    lizenz: "gemeinfrei (Autor † 1863)"
+    hinweis: "Es handelt sich um die Replik auf den Heidelberger Theologen H. E. G. Paulus, nicht um die gleichzeitige Schrift 'Ueber die Stellung der Bekenner des mosaischen Glaubens in Deutschland' (die nicht abgerufen wurde). Alternativsatz (S. 56-57): 'Es giebt nur eine Taufe, die zur Nationalität einweihte: das ist die Taufe des Bluts in dem gemeinsamen Kampf für Freiheit und Vaterland!' Schreibweise der GHDI-Wiedergabe; Abgleich mit dem BSB-Digitalisat nicht erfolgt."
+
+  - id: otto-peters-1866-erwerb
+    nr: 2
+    seite: frauenbewegung
+    text: |
+      Die Frauen, welche für den Tagelohn die gröbsten Arbeiten verrichten, bekommen einen geringeren Tagelohn als die Männer, welche ebenfalls auf Tagelohn arbeiten. […] Denn das ist auch herkömmlich, daß der Reiche nie von sich auf den Armen schließt, sondern daß er diesen geradezu als ein anderes Wesen, eine andere menschliche Gattung betrachtet, als sich.
+    autor: Louise Otto-Peters
+    werk: "Das Recht der Frauen auf Erwerb. Blicke auf das Frauenleben der Gegenwart"
+    jahr: 1866
+    quelle: "Hamburg: Hoffmann und Campe 1866, S. 19-20, 23-24; abgedruckt in Brandt/Grothe (Hrsg.), Quellen zur Alltagsgeschichte der Deutschen 1815-1870, Darmstadt 2005, S. 106-108; online: GHDI Dok. 1751, https://germanhistorydocs.org/de/reichsgruendung-bismarcks-deutschland-1866-1890/louise-otto-peters-das-recht-der-frauen-auf-erwerb-1866"
+    lizenz: "gemeinfrei (Autorin † 1895)"
+    hinweis: "Der abgerufene Auszug beschreibt die Lage erwerbstätiger Frauen (Lohn, Strick-/Näh-/Klöppelarbeit), enthält aber keinen programmatischen Satz zum 'Recht auf Erwerb' oder zur Bildung; der Titel des Werks trägt die Forderung. Die zwei Sätze stammen aus S. 19-20 bzw. S. 23-24 und sind mit […] verbunden. Der Gründungsaufruf des ADF 1865 wurde nicht abgerufen. Als Bildungs-/Mündigkeitsaussage steht ersatzweise der Eintrag otto-frauenzeitung-1849-programm."
+
+  - id: loevinson-1924-erinnerungen
+    nr: 12
+    seite: juden-im-19-jahrhundert
+    text: |
+      Besonders ging auch uns Juden der Umschwung der inneren Verhältnisse lebhaft an. Durch das Gesetz über die Gleichberechtigung der Bekenntnisse vom Jahre 1869 waren in ganz Deutschland nunmehr die Schranken gefallen, die in den Gesetzen gegen den Zugang zu Ämtern für sie aufgerichtet waren; man konnte nicht ahnen, daß die Gesellschaft und die Praxis der Behörden noch lange diese Schranken beachten und neue aufrichten würden. […] So war denn auch in unsern Kreisen die Freude und Hoffnung eine fast unbeschreibliche. Nicht, daß nun jeder Jude eine Staatsstellung ersehnt hätte; aber daß das Gefühl der grundsätzlichen Entrechtung, eines Helotentums, von uns genommen schien, das hob den Sinn und spornte zu Leistungen im Dienste des Vaterlandes nunmehr auch auf den Gebieten der friedlichen Entwicklung an.
+    autor: Martin Lövinson (1859-1930), Justizrat in Berlin
+    werk: "Geschichte meines Lebens, Teil I: Die goldene Jugendzeit (Erinnerungen an die Jahre 1865-1871)"
+    jahr: 1924
+    quelle: "Berlin 1924; abgedruckt in Monika Richarz (Hrsg.), Jüdisches Leben in Deutschland. Selbstzeugnisse zur Sozialgeschichte 1780-1871, Bd. 1, Stuttgart: DVA 1976, S. 248-256; online: GHDI Dok. 1795, https://germanhistorydocs.org/de/reichsgruendung-bismarcks-deutschland-1866-1890/martin-loevinson-erinnert-sich-an-die-judenemanzipation-und-die-begeisterung-fuer-die-deutschen-einigungskriege-fruehe-1870er-jahre"
+    lizenz: "gemeinfrei (Autor † 1930); Auszugauswahl nach Richarz/GHDI, Wortlaut daher kurz halten und die Edition nennen"
+    hinweis: "Beleg der Familie (nach GHDI-Einleitung): Vater Siegfried Lövinson, wohlhabender Danziger Kaufmann, gründete 1858 in Berlin eine Fabrik für geschnitzte Eichenmöbel; 1865 Umzug der Familie in den Vorort Charlottenburg (Haus-Synagoge); Firma 1863 auf der Weltausstellung in London, 1867 in Paris vertreten. Sohn Martin (1859-1930) wurde Jurist und Justizrat. Kürzung mit […] zwischen zwei Absätzen (ausgelassen: Beispiele jüdischer Offiziere, Verwandte mit Eisernem Kreuz). Erinnerung aus der Rückschau von 1924: Der Text zeigt Aufstieg und Hoffnung 1869-71, benennt aber selbst, dass Gesellschaft und Behörden 'noch lange' Schranken beachteten - passt zu Treitschke 1879 (nr 11). Wortlaut der GHDI-Wiedergabe, nicht am Erstdruck abgeglichen."
+
+  - id: preussen-vereinsverordnung-1850
+    nr: "4a"
+    seite: frauenbewegung
+    text: null
+    autor: Preußische Regierung (König Friedrich Wilhelm IV.)
+    werk: "Verordnung über die Verhütung eines die gesetzliche Freiheit und Ordnung gefährdenden Mißbrauchs des Versammlungs- und Vereinigungsrechts (Preußisches Vereinsgesetz)"
+    jahr: 1850 (11. März)
+    quelle: "Gesetz-Sammlung für die Königlichen Preußischen Staaten 1850, S. 277 (Verzeichnis: https://www.verfassungen.de/preussen/gesetze/leiste1850-1859.htm)"
+    lizenz: "gemeinfrei (amtliches Werk, § 5 UrhG)"
+    hinweis: "KEIN WORTLAUT: Die Wikisource-Seite (https://de.wikisource.org/wiki/Verordnung_%C3%BCber_die_Verh%C3%BCtung_eines_die_gesetzliche_Freiheit_und_Ordnung_gef%C3%A4hrdenden_Mi%C3%9Fbrauchs_des_Versammlungs-_und_Vereinigungsrechts) ist ein leerer Stub, verfassungen.de führt den Titel nur ohne Volltext-Link; ein Digitalisat der Gesetz-Sammlung 1850 (BSB/Digitale Sammlungen, S. 277) wurde nicht abgerufen. Nach Sekundärliteratur (Suchergebnisse, nicht am Text geprüft) ist es § 8, der politischen Vereinen die Aufnahme von 'Frauenspersonen, Schülern und Lehrlingen' verbietet. Diesen Wortlaut nicht ungeprüft verwenden."
