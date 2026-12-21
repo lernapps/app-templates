@@ -58,14 +58,38 @@
   lizenz: "Zitat (kurz) nach § 51 UrhG; Rede nicht gemeinfrei"
   hinweis: "Rede zum 40. Jahrestag der Beendigung des Zweiten Weltkrieges im Bundestag, 8. Mai 1985; Abschrift der Chronik der Mauer. Auslassung […] markiert die Sätze zu den Leiden nach dem 8. Mai. Die offizielle Seite bundespraesident.de war nicht erreichbar."
 - id: zeugnis-feldpostbrief
-  wortlaut: null
-  grund: "Nicht gefunden: Kein Feldpostbrief mit klarer freier Lizenz im Wortlaut aus den erreichbaren Quellen belegt (Zeitlimit)."
-- id: zeugnis-bombenkrieg-kollwitz
-  wortlaut: null
-  grund: "Käthe Kollwitz (†1945) ist gemeinfrei, aber eine online greifbare, verlässliche Wortlaut-Fassung des Tagebuchs 1943 (Edition Bohnke-Kollwitz, 1989, urheberrechtlich geschützt) wurde nicht gefunden; nicht aus dem Gedächtnis abgeschrieben."
+  wortlaut: |
+    Leider war es kein schönes Weihnachtsfest, von dem ich Dir berichten muß, aber wir hatten es recht gemütlich warm. Unsere Stellung liegt direkt an der Wolga. Wir haben Rum erwischt, er war etwas dünn, hat aber vortrefflich geschmeckt. […] Viermal habe ich jetzt schon Weihnachten im Kriege gefeiert, aber dieses Mal war es das traurigste Fest. Das muß alles nachgeholt werden, wenn der Krieg aus ist, und hoffentlich können wir das nächste Jahr Weihnachten zu Hause feiern.
+  sprache: Deutsch
+  autor: "Anonym (deutscher Soldat im Kessel von Stalingrad; Absender von der Zensur entfernt)"
+  jahr: 1942
+  quelle: https://www.bpb.de/system/files/apuz_files/1955-52/APuZ_1955_52.pdf
+  lizenz: "Brief eines Gefallenen/Vermissten, Verfasser anonym, Erstveröffentlichung 1950 (§ 66 UrhG: 70 Jahre nach Veröffentlichung abgelaufen); Abdruck in APuZ B 52/1955 „mit freundlicher Genehmigung“ des Verlags C. Bertelsmann. Eine freie Lizenz der Ausgabe ist NICHT belegt; hilfsweise kurzes Zitat (§ 51 UrhG)."
+  hinweis: "Brief Nr. 13 aus „Letzte Briefe aus Stalingrad“ (Gütersloh: C. Bertelsmann, „Das kleine Buch“ Nr. 60), abgedruckt in Aus Politik und Zeitgeschichte, Beilage B LII/55 vom 28.12.1955, S. 796 (rechte Spalte; Wortlaut am Seitenscan geprüft). Geschrieben nach Weihnachten 1942 an der Wolga. Auslassung […] markiert weggelassene Sätze zum Essen (Schinken, Pfannkuchen) im selben Absatz. Quellenkritik: Die Briefe wurden im Januar 1943 beschlagnahmt, Anschrift und Absender entfernt; Auswahl und Redaktion durch die Herausgeber, Echtheit/Bearbeitung ist in der Forschung umstritten und hier nicht geprüft. Kein Feldpost-Original, sondern Abschrift."
+- id: zeugnis-bombenkrieg-wolff-moenckeberg
+  wortlaut: |
+    In der Nacht vom Dienstag auf Mittwoch war nämlich wieder ein ganz schwerer Terrorangriff, mir schien er noch viel fürchterlicher als der am Sonnabend. […] Das Licht ging sofort aus, und wir saßen erst im Dunkeln, dann bei einem flackernden Lichtchen, alle mit nassen Tüchern um Nase und Mund, und das Getöse war derartig, die Einschläge so unausgesetzt, daß das ganze Haus wackelte und Mörtel herunterrieselte und Scheiben klirrten. […] Ich habe noch nie solche richtige Todesangst empfunden, solche Todesnähe.
+  sprache: "Deutsch (Originaltext des Briefs laut GHDI-Abdruck)"
+  autor: Mathilde Wolff-Mönckeberg
+  jahr: 1943
+  quelle: https://germanhistorydocs.org/de/deutschland-nationalsozialismus-1933-1945/ghdi:document-1588
+  lizenz: "Autorin † 1958, NICHT gemeinfrei (bis 2028 geschützt); Ausgabe 1980 geschützt. Nur kurzes Zitat (§ 51 UrhG) mit Quellenangabe; keine freie Lizenz belegt. Vor Veröffentlichung Rechte bzw. GHDI-Nutzungsbedingungen (Allgemeine Geschäftsbedingungen) prüfen."
+  hinweis: "Brief an ihre fünf erwachsenen Kinder, laut GHDI vom 24. August 1943 (nie abgeschickt). Quelle: Mathilde Wolff-Mönckeberg, Briefe, die sie nicht erreichten, hg. von Ruth Evans, Hamburg: Hoffmann und Campe 1980, S. 91–92 (Seitenzahl laut GHDI-Quellenangabe). Die Angabe „Nacht von Dienstag auf Mittwoch“ passt vermutlich zum 27./28. Juli 1943 (Feuersturm), das Datum des Briefs steht dagegen bei 24. August; Zuordnung nicht geprüft. „Terrorangriff“ ist die zeitgenössische Wortwahl der Briefschreiberin. Auslassungen […] markieren übersprungene Sätze desselben Absatzes. Ersatz für den bisherigen Eintrag zeugnis-bombenkrieg-kollwitz (Kollwitz-Tagebuch blieb unzugänglich)."
 - id: zeugnis-besatzung-polen
-  wortlaut: null
-  grund: "Nicht gefunden: Kein Zeugnis einer polnischen Person unter Besatzung mit klaren Rechten im Wortlaut recherchiert (Zeitlimit)."
+  wortlaut: |
+    On October 17, 1939, at 8 a.m. I heard someone knocking at the door of my flat. […] I found there two German gendarmes, who roughly told me that in a few hours I had to be ready to travel with my children and everybody in the house. When I said that I had small children, that my husband was a prisoner of war, and that I could not get ready to travel in so short a time, the gendarmes answered that not only must I be ready, but that the flat must be swept, the plates and dishes washed and the keys left in the cupboards, so that the Germans who were to live in my house should have no trouble. […] Then they took us to the railway station, but only in the evening did they pack us into filthy goods trucks, the doors of which were then bolted and sealed. In these trucks, most of which were packed with forty people, we spent three days, without any possibility of getting out.
+  sprache: "Englisch (zeitgenössische Übersetzung der Aussage; polnisches Original nicht abgerufen)"
+  autor: "Frau J. K. aus Gdynia (anonymisierte Zeugenaussage)"
+  jahr: 1939
+  quelle: https://archive.org/details/TheBlackBookOfPoland
+  lizenz: "Anonyme Aussage, Buch 1942 erschienen (Verfasserschutz abgelaufen); Archive.org-Digitalisat mit Public Domain Mark (CC PDM 1.0) beim Item; kurzes Zitat."
+  hinweis: "Aussage „One of a hundred thousand“ (Deposition by Mrs. J. K., of Gdynia), in: The Black Book of Poland, New York: G. P. Putnam's Sons 1942, S. 184 (Seitenzahl nach Archive.org-OCR; Wortlaut am OCR-Text geprüft, Silbentrennung „gend-armes“ aufgelöst). Räumung von Gdynia, 17. Oktober 1939; die Familie wurde nach Częstochowa verschleppt. Quellenkritik: Sammlung der polnischen Exilregierung (Kriegspropaganda-Kontext, 1942), Aussage nicht unabhängig geprüft. Nichtjüdische Besatzungsopfer. Auslassungen […]: Wartezeit vor dem Haus und die Ankunft in Częstochowa samt Beschimpfung durch deutsche Soldaten am Schluss der Aussage wurden weggelassen."
 - id: zeugnis-flucht-1945
-  wortlaut: null
-  grund: "Nicht gefunden: Kein Flüchtlingsbericht 1945 mit klaren Rechten im Wortlaut recherchiert (Zeitlimit)."
+  wortlaut: |
+    On the 21. January 1945 Lyck had to be evacuated. My mother, my sister and I took a sad farewell from my father, who had been called up to the Volkssturm, and also from my grandparents. […] We reached the shore of the Frisches Haff, took a breathing space of a few minutes and then proceeded on our march to the Nehrung on the other side. The ice was breaking and at some places we had to drag ourselves with pains through water 25 centimetres deep. We continually tried the surface with sticks.
+  sprache: "Englisch (Übersetzung aus dem Deutschen; deutsches Original vom 9.11.1951 nicht abgerufen)"
+  autor: "M. M. aus Lyck, Ostpreußen (anonymisierter Augenzeugenbericht eines Abiturienten bzw. einer Abiturientin)"
+  jahr: 1945
+  quelle: https://archive.org/details/documents-on-the-expulsion-of-the-german-population-from-the-territories-east-of
+  lizenz: "Anonymer Bericht; Edition Bonn 1960 (Bundesministerium für Vertriebene) mit Übersetzung von V. Stranders – NICHT als frei lizenziert belegt. Archive.org-Item trägt eine Public Domain Mark, gesetzt vom Uploader (nicht belastbar). Hilfsweise kurzes Zitat (§ 51 UrhG); Rechte vor Veröffentlichung klären."
+  hinweis: "Bericht Nr. 20 „Flight over the Haff to the west of the Reich“, in: The Expulsion of the German Population from the Territories East of the Oder-Neisse-Line (Auswahl und Übersetzung aus: Dokumentation der Vertreibung der Deutschen aus Ost-Mitteleuropa, Bd. I,1 und I,2, hg. von Theodor Schieder), Bonn 1960, S. 133–134 (Seitenzahl nach OCR-Text, am Scan nicht geprüft). Flucht von Lyck über das Frische Haff im Januar/Februar 1945. Auslassung […] markiert den Weg von Lyck über Rastenburg, Bartenstein und Braunsberg bis zum Frischen Haff. Quellenkritik: Staatlich herausgegebene Dokumentation (Bundesvertriebenenministerium), Bericht 1951 niedergeschrieben. Sätze über Leichen und Verzweiflungstaten im weiteren Bericht wurden bewusst nicht übernommen."

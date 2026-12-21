@@ -71,3 +71,22 @@
   zeigt: Flüchtlingstreck Frisches Haff 1945 (A), Flüchtlingsausweis/Registrierkarte/Friedland (B), Gedenkort heute (C)
   grund: "Nicht bearbeitet bzw. keine freie Quelle gefunden (Bundesarchiv-Portal ohne freie Lizenz; LoC ohne Treffer; Zeitlimit)."
   quelle: https://bild.bundesarchiv.de/dba/de/
+- datei: fluechtlingstransporte-liste-1946.jpg
+  seite: flucht-und-vertreibung   # Auftrag 7B (Dokument zum Flüchtlingswesen)
+  zeigt: "Behördliche Übersichtsliste (Stuttgart, 6.11.1946) über Flüchtlingszüge („Streuzüge“) aus Österreich mit Reichsdeutschen, April–Oktober 1946: Ankunftsdaten, Transportnummern und Personenzahlen für Württemberg und Baden; Schreibmaschinenschrift mit handschriftlichen Anmerkungen. Keine Personen, keine Fotos"
+  urheber: "Staatskommissar für das Flüchtlingswesen, Stuttgart (Behördenschriftgut); Digitalisat Landesarchiv Baden-Württemberg"
+  jahr: "6. November 1946"
+  quelle: https://www.landesarchiv-bw.de/plink/?f=2-5675295
+  lizenz: "CC BY 3.0 (Europeana-Rechteangabe des Landesarchivs Baden-Württemberg; Namensnennung nötig)"
+  hinweis: "Landesarchiv Baden-Württemberg, Abt. Staatsarchiv Ludwigsburg, FL 20/11 Bü 3304 (Landratsamt Leonberg, Lager Malmsheim), Titel „Listen und Aufschlüsselung der gesamten Flüchtlingstransporte nach Nordwürttemberg“. Gefunden über die Europeana-API (api2demo, reusability=open), Item https://www.europeana.eu/item/542/item_OXO7TWN25OSPJXJ4C2TGPTNAZSAGF5LH. Datei nur 400x560 px (Europeana-Vorschaubild; der Originalserver landesarchiv-bw.de ist über den Proxy nicht erreichbar), Zahlen daher kaum lesbar. Es geht um Transporte Reichsdeutscher aus Österreich, nicht um den Treck aus dem Osten. Namensnennung: Landesarchiv Baden-Württemberg, Staatsarchiv Ludwigsburg FL 20/11 Bü 3304, CC BY 3.0."
+  alt: "Maschinengeschriebene Tabelle auf vergilbtem Papier mit Ankunftsdaten und Zugnummern von Flüchtlingstransporten 1946, darunter Summen von 1472, 742 und 2214 Personen; am Rand rote Anmerkungen."
+- datei: null
+  seite: weg/muenchen   # Auftrag Zusatz: Münchner-Abkommen-Foto (zweiter Durchgang)
+  zeigt: Foto der Konferenzteilnehmer, München 29./30.9.1938
+  grund: "Europeana (api2demo, reusability=open, media=true): Suchen „Münchner Abkommen 1938“, „Munich Agreement 1938“, „Chamberlain“, „Mnichov 1938“ ergaben kein Foto der Konferenz (nur Landkarte, Zeitschriften, Porträts). Wikimedia Commons gesperrt, nicht umgangen; Bundesarchiv ohne ausgewiesene freie Lizenz. LoC/NARA/Smithsonian im zweiten Durchgang nicht erneut geprüft."
+  quelle: https://api.europeana.eu/record/v2/search.json
+- datei: null
+  seite: flucht-und-vertreibung   # Auftrag Zusatz: Gedenkort/Friedland (zweiter Durchgang)
+  zeigt: Gedenkort Flucht/Vertreibung oder Lager Friedland
+  grund: "Europeana (open): „Grenzdurchgangslager Friedland“ ohne Treffer, „Friedland Lager“ nur Landesarchiv-BW-Foto „Ellershausen: Turm Lager Friedland“ 1958 (CC BY 3.0), aber nur als 400-px-Vorschau erreichbar und durch ein Zugfenster unscharf, nicht brauchbar; „Vertreibung Gedenkstein“, „Mahnmal Flucht Vertreibung“, „Flüchtlingstreck“, „Flüchtlingsausweis“ ohne passende Treffer. DDB-Objektseiten sind JavaScript-basiert, daher DDB-PDM-Suche nicht ausgewertet."
+  quelle: https://www.europeana.eu/item/542/item_LFXVBQG7TS33IJCBP3DHVK7QFK4RC43W
