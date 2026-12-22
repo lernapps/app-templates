@@ -9,6 +9,7 @@
 // Browser-safe: render.ts writes the markup at build, explainer.ts starts the buttons in the browser.
 import type { Block, BlockOf, SelfTestOption, Text } from "./content.ts";
 import { escape } from "../shared/html.ts";
+import { choiceOrder } from "../shared/questions/question.ts";
 import { message } from "./messages.ts";
 
 /** How a page turns the texts of the block into HTML: restricted Markdown without a paragraph. */
@@ -30,15 +31,18 @@ export function renderSelfTest(context: SelfTestContext, block: BlockOf<"self-te
   const id = idOf(JSON.stringify(block.question));
   const right = inline(block.right ?? message(lang, "selfTestRight"));
   const wrong = inline(block.wrong ?? message(lang, "selfTestWrong"));
-  const options = block.options
+  // mixed like the options of a choice (question.ts); data-index keeps the place as written
+  const order = choiceOrder(block.options.length, id);
+  const shown = order.map((index) => [block.options[index]!, index] as const);
+  const options = shown
     .map(
-      (option, index) =>
+      ([option, index]) =>
         `<li class="explainer-selftest-option" data-index="${index}"><button type="button" class="explainer-selftest-pick" hidden>${inline(option.text)}</button><span class="explainer-selftest-text">${inline(option.text)}</span></li>`,
     )
     .join("");
-  const reasons = block.options
+  const reasons = shown
     .map(
-      (option, index) =>
+      ([option, index]) =>
         `<li data-index="${index}" data-correct="${option.correct}"><strong>${inline(option.text)}</strong> (${escape(message(lang, option.correct ? "selfTestRightOption" : "selfTestWrongOption"))}): <span class="explainer-selftest-reason">${inline(option.info)}</span></li>`,
     )
     .join("");
