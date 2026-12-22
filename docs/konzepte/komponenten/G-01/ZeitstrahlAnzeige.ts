@@ -80,3 +80,45 @@ export function kaestchen(massstab: "leben" | "familie", von: number, bis: numbe
   }
   return liste;
 }
+
+const SCHRITTE = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000];
+
+export type Ausschnitt = {
+  ticks: { x: number; jahr: number }[];
+  pins: { x: number; nr: number; jahr: number; name: string; reihe: number }[];
+  reihen: number;
+};
+
+/**
+ * The zoomed axis under the large beam: a linear scale from the section (and its events) with round years as ticks
+ * and numbered pins for the events. Pins that would touch go to another row.
+ */
+export function ausschnitt(von: number, bis: number, ereignisse: { jahr: number; name: string }[]): Ausschnitt {
+  const jahre = ereignisse.map((e) => e.jahr);
+  const min = Math.min(von, ...jahre);
+  const max = Math.max(bis, ...jahre);
+  const rand = Math.max(1, (max - min) * 0.04);
+  const a = min - rand;
+  const b = max + rand;
+  const x = (jahr: number) => ((jahr - a) / (b - a)) * 100;
+  const schritt = SCHRITTE.find((s) => (max - min) / s <= 6) ?? SCHRITTE[SCHRITTE.length - 1]!;
+  const ticks: { x: number; jahr: number }[] = [];
+  for (let jahr = Math.ceil(min / schritt) * schritt; jahr <= max; jahr += schritt) ticks.push({ x: x(jahr), jahr });
+  if (ticks.length === 0) ticks.push({ x: x(min), jahr: min }, { x: x(max), jahr: max });
+  const belegt: number[][] = [];
+  const pins = [...ereignisse]
+    .sort((p, q) => p.jahr - q.jahr)
+    .map((e, i) => {
+      let reihe = 0;
+      while ((belegt[reihe] ?? []).some((px) => Math.abs(px - x(e.jahr)) < 9)) reihe++;
+      (belegt[reihe] ??= []).push(x(e.jahr));
+      return { x: x(e.jahr), nr: i + 1, jahr: e.jahr, name: e.name, reihe };
+    });
+  return { ticks, pins, reihen: Math.max(1, ...pins.map((p) => p.reihe + 1)) };
+}
+
+/** Where the label of the highlighted bar sits so that it stays inside the beam: left, centre or right. */
+export function balkenAnker(links: number, breite: number): "links" | "mitte" | "rechts" {
+  const mitte = links + breite / 2;
+  return mitte < 20 ? "links" : mitte > 80 ? "rechts" : "mitte";
+}

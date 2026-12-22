@@ -3,7 +3,7 @@
 // the beam, a bar over the section of the explainer. Scales: leben (a box a year), familie (a box a decade), gross.
 // Origin: lernapps/geschichte-zeit-und-quellen, src/components/ZeitstrahlAnzeige.vue (first built there, #497).
 import { computed } from "vue";
-import { EPOCHEN, jahrText, kaestchen, marken, xVonJahr } from "./ZeitstrahlAnzeige.ts";
+import { EPOCHEN, ausschnitt, balkenAnker, jahrText, kaestchen, marken, xVonJahr } from "./ZeitstrahlAnzeige.ts";
 
 type Texte = {
   /** The name of the scale above the beam, for example "Maßstab: große Zeitleiste". */
@@ -24,6 +24,8 @@ type Texte = {
   davor: string;
   /** What a box means on the scales leben and familie, for example "Ein Kästchen ist ein Jahr.". */
   kaestchen: string;
+  /** The title of the zoomed axis under the beam, for example "Ausschnitt". Optional. */
+  ausschnitt?: string;
   /** One sentence for screen readers that says what the beam shows. */
   satz: string;
 };
@@ -54,6 +56,13 @@ const felder = computed(() =>
         (props.ereignisse ?? []).map((e) => e.jahr),
       ),
 );
+// the zoomed axis shows the events of the section linearly; the large beam is too coarse for a few decades
+const detail = computed(() =>
+  props.massstab === "gross" && props.ereignisse?.length
+    ? ausschnitt(props.abschnitt.von, props.abschnitt.bis, props.ereignisse)
+    : undefined,
+);
+const anker = computed(() => balkenAnker(links.value, breite.value));
 const spalten = computed(() => Math.min(felder.value.length, 12));
 const eintrag = (e: { name: string; jahr: number }) => `${jahrText(e.jahr, props.texte.vChr)} ${e.name}`;
 </script>
@@ -75,11 +84,12 @@ const eintrag = (e: { name: string; jahr: number }) => `${jahrText(e.jahr, props
           <span class="zs-bruch">≈</span>
         </div>
         <div class="zs-spanne" aria-hidden="true">
-          <span class="zs-balken" :style="{ left: `${links}%`, width: `${breite}%` }"
-            ><span class="zs-balkenname" :class="{ 'zs-name-rechts': links > 50 }">{{ abschnitt.name }}</span></span
-          >
-          <span v-for="e in ereignisse ?? []" :key="e.name" class="zs-pin" :style="{ left: `${xVonJahr(e.jahr)}%` }"
-            >◆</span
+          <span class="zs-balken" :style="{ left: `${links}%`, width: `${breite}%` }"></span>
+          <span
+            class="zs-balkenname"
+            :class="`zs-anker-${anker}`"
+            :style="anker === 'mitte' ? { left: `${links + breite / 2}%` } : {}"
+            >{{ abschnitt.name }}</span
           >
         </div>
         <div class="zs-marken" :style="{ height: `${1.6 + reihen * 1.5}rem` }" aria-hidden="true">
@@ -92,6 +102,33 @@ const eintrag = (e: { name: string; jahr: number }) => `${jahrText(e.jahr, props
             >{{ m.text }}</span
           >
         </div>
+        <div v-if="detail" class="zs-detail" aria-hidden="true">
+          <p class="zs-detail-titel">
+            {{ texte.ausschnitt ? `${texte.ausschnitt}: ` : "" }}{{ jahrText(abschnitt.von, texte.vChr) }} –
+            {{ jahrText(abschnitt.bis, texte.vChr) }}
+          </p>
+          <div class="zs-achse" :style="{ height: `${detail.reihen * 1.7 + 1.9}rem` }">
+            <span class="zs-linie" :style="{ top: `${detail.reihen * 1.7}rem` }"></span>
+            <span
+              v-for="t in detail.ticks"
+              :key="t.jahr"
+              class="zs-dtick"
+              :style="{ left: `${t.x}%`, top: `${detail.reihen * 1.7}rem` }"
+              >{{ jahrText(t.jahr, texte.vChr) }}</span
+            >
+            <span
+              v-for="p in detail.pins"
+              :key="p.nr"
+              class="zs-dpin"
+              :style="{
+                left: `${p.x}%`,
+                top: `${(detail.reihen - 1 - p.reihe) * 1.7}rem`,
+                height: `${(p.reihe + 1) * 1.7}rem`,
+              }"
+              ><span class="zs-dnr">{{ p.nr }}</span></span
+            >
+          </div>
+        </div>
       </template>
       <template v-else>
         <div class="zs-felder" :style="{ gridTemplateColumns: `repeat(${spalten}, 1fr)` }" aria-hidden="true">
@@ -102,9 +139,19 @@ const eintrag = (e: { name: string; jahr: number }) => `${jahrText(e.jahr, props
       </template>
     </div>
     <p v-if="massstab !== 'gross'" class="zs-hinweis">{{ texte.kaestchen }}</p>
-    <p v-if="ereignisse?.length" class="zs-liste">
-      <strong>{{ texte.ereignisse }}</strong> {{ ereignisse.map(eintrag).join(" · ") }}
-    </p>
+    <template v-if="ereignisse?.length">
+      <p v-if="!detail" class="zs-liste">
+        <strong>{{ texte.ereignisse }}</strong> {{ ereignisse.map(eintrag).join(" · ") }}
+      </p>
+      <template v-else>
+        <p class="zs-liste">
+          <strong>{{ texte.ereignisse }}</strong>
+        </p>
+        <ol class="zs-nummern">
+          <li v-for="p in detail.pins" :key="p.nr">{{ eintrag(p) }}</li>
+        </ol>
+      </template>
+    </template>
     <p v-if="frueher?.length" class="zs-liste">
       <strong>{{ texte.davor }}</strong> {{ frueher.map(eintrag).join(" · ") }}
     </p>
@@ -237,47 +284,116 @@ const eintrag = (e: { name: string; jahr: number }) => `${jahrText(e.jahr, props
 
 .zs-spanne {
   position: relative;
-  height: 2rem;
+  height: 2.5rem;
   margin-top: 0.3rem;
 }
 
 .zs-balken {
   position: absolute;
   top: 0;
-  height: 1.5rem;
+  height: 0.7rem;
+  min-width: 1rem;
+  background: var(--page-text);
   box-sizing: border-box;
   border: 3px solid var(--page-text);
   border-radius: 999px;
-  background: var(--page-background);
 }
 
 .zs-balkenname {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
+  top: 1.05rem;
   white-space: nowrap;
-  padding: 0 0.3rem;
-  background: var(--page-background);
   color: var(--page-text);
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
-.zs-name-rechts {
-  left: auto;
-  right: 0;
-  transform: translateY(-50%);
+.zs-anker-links {
+  left: 0;
 }
 
-.zs-pin {
-  position: absolute;
-  top: 1.4rem;
+.zs-anker-mitte {
   transform: translateX(-50%);
-  font-size: 0.6rem;
+}
+
+.zs-anker-rechts {
+  right: 0;
+}
+
+.zs-detail {
+  margin-top: 0.3rem;
+  padding: 0.4rem 0.5rem 0.2rem;
+  border: 1px dashed var(--page-border);
+  border-radius: 0.3rem;
+}
+
+.zs-detail-titel {
+  margin: 0 0 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.zs-achse {
+  position: relative;
+  margin: 0 0.8rem;
+  font-size: 0.68rem;
+  color: var(--page-muted);
+}
+
+.zs-linie {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 3px solid var(--page-text);
+}
+
+.zs-dtick {
+  position: absolute;
+  transform: translateX(-50%);
+  padding-top: 0.3rem;
+  white-space: nowrap;
+}
+
+.zs-dtick::before {
+  content: "";
+  position: absolute;
+  top: -0.2rem;
+  left: 50%;
+  height: 0.5rem;
+  border-left: 2px solid var(--page-text);
+}
+
+.zs-dpin {
+  position: absolute;
+  width: 0;
+  border-left: 2px solid var(--page-text);
+}
+
+.zs-dnr {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateX(-50%);
+  width: 1.4rem;
+  height: 1.4rem;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--page-text);
+  border-radius: 999px;
+  background: var(--zs-ereignis-bg);
+  color: var(--zs-ereignis);
+  font-size: 0.75rem;
+  font-weight: 700;
   line-height: 1;
-  color: var(--page-text);
+}
+
+.zs-nummern {
+  margin: 0.2rem 0 0;
+  padding-left: 1.4rem;
+  font-size: 0.85rem;
+  color: var(--page-muted);
 }
 
 .zs-marken {

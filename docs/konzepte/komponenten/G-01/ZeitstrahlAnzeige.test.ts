@@ -1,5 +1,5 @@
 import { expect, test } from "vite-plus/test";
-import { jahrText, kaestchen, marken, xVonJahr } from "./ZeitstrahlAnzeige.ts";
+import { ausschnitt, balkenAnker, jahrText, kaestchen, marken, xVonJahr } from "./ZeitstrahlAnzeige.ts";
 
 test("the epoch boundaries sit where the beam draws them", () => {
   expect(xVonJahr(-3000)).toBeCloseTo(20);
@@ -54,4 +54,34 @@ test("familie: a box a decade, an event belongs to its decade", () => {
   expect(felder.map((f) => f.jahr)).toEqual([1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020]);
   expect(felder.filter((f) => f.ereignis).map((f) => f.jahr)).toEqual([1950, 1990]);
   expect(felder.map((f) => f.text)[5]).toBe("2000");
+});
+
+test("the zoomed axis puts events in order, numbers them and spreads pins that would touch", () => {
+  const a = ausschnitt(1948, 1990, [
+    { jahr: 1968, name: "c" },
+    { jahr: 1948, name: "a" },
+    { jahr: 1949, name: "b" },
+  ]);
+  expect(a.pins.map((p) => [p.nr, p.jahr])).toEqual([
+    [1, 1948],
+    [2, 1949],
+    [3, 1968],
+  ]);
+  expect(a.pins[0]?.reihe).not.toBe(a.pins[1]?.reihe);
+  expect(a.reihen).toBe(2);
+  expect(a.ticks.map((t) => t.jahr)).toEqual([1950, 1960, 1970, 1980, 1990]);
+  for (const p of a.pins) expect(p.x).toBeGreaterThan(0);
+  for (const p of a.pins) expect(p.x).toBeLessThan(100);
+});
+
+test("the axis also holds events before Christ and a single event", () => {
+  const rom = ausschnitt(-753, 476, [{ jahr: -753, name: "x" }]);
+  expect(rom.ticks.some((t) => t.jahr === 0)).toBe(true);
+  expect(ausschnitt(1500, 1500, [{ jahr: 1500, name: "x" }]).ticks).toHaveLength(1);
+});
+
+test("the label of the bar stays inside the beam", () => {
+  expect(balkenAnker(0, 10)).toBe("links");
+  expect(balkenAnker(40, 12)).toBe("mitte");
+  expect(balkenAnker(90, 10)).toBe("rechts");
 });
