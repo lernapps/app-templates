@@ -204,6 +204,13 @@ Ein Issue, ein Repo, eine Session. Diese Runde baut **alle Kapitel der Stufen 5-
   Gegenbeispiel: „In den 1950er-Jahren wollten viele einen Schlussstrich ziehen. Nicht wenige frühere
   Nationalsozialisten arbeiteten wieder in Behörden. Das war auch Wiedergutmachung: …“ – Was hat das eine mit dem
   anderen zu tun? Wie passt das Arbeiten in Behörden zur Wiedergutmachung?
+- **Positivbeispiel (#527, vom Menschen abgenommen):** „**Westen: Überprüfung und Schlussstrich.** … In den
+  1950er-Jahren wollten viele Deutsche davon nichts mehr hören. Manche hatten selbst mitgemacht. Viele wollten nach
+  vorn schauen und ihr Land wieder aufbauen. Sie forderten einen Schlussstrich. **Westen: Alte Nationalsozialisten in
+  neuen Ämtern.** Auch deshalb durften nicht wenige frühere Nationalsozialisten wieder in Behörden arbeiten. … **Westen:
+  Geld für Opfer.** Trotzdem übernahm die Bundesrepublik Verantwortung … Die Regierung wollte auch zeigen, dass man der
+  Bundesrepublik wieder vertrauen konnte.“ – Jeder Absatz hat ein Thema, die Übergänge (auch deshalb, trotzdem) sagen,
+  wie die Absätze zusammenhängen, und die Motive stehen dabei.
 - **Motive zeigen.** Wo mehrere Parteien an einem Ereignis beteiligt sind, erklärt der Text für jede: Wie war ihre Lage,
   was wollten sie, was trieb sie zu ihrem Handeln? Erst daraus wird Geschichte verständlich.
 - **Ein Gedanke je Absatz**, eingeleitet mit dem, worum es geht. Merksätze und Hervorhebungen fassen zusammen, was
@@ -222,4 +229,6 @@ Ein Issue, ein Repo, eine Session. Diese Runde baut **alle Kapitel der Stufen 5-
   Bilder. Neu dazu kommen nur Sätze zu Motiven und die offene Aufgabe am Kapitelende.
 - **Ein Subagent je Kapitel** formuliert um (Deutsch und Englisch gleich). Danach `lernapps check`, Prüfer in der Rolle
   der Lernenden (markiert jede Stelle mit „Wieso?“, „Was hat das damit zu tun?“, „Was heißt das?“), Funde einarbeiten.
-- Branch wie bisher (`work`, bei Inkrementen `increment/9-10`), Push, `app` grün, kurz melden.
+- Nutzt die App G-01, kopiere die neue Vorlage `konzepte/komponenten/G-01/ZeitstrahlAnzeige.*` nach `src/components/`
+  und setze `texte.ausschnitt` („Ausschnitt“ / „Close-up“) – die einzige Ausnahme von „nur YAML“.
+- Branch wie bisher (`work`, bei Inkrementen zusätzlich `increment/9-10`), Push, `app` grün, kurz melden.
