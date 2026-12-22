@@ -141,6 +141,9 @@ Ein Issue, ein Repo, eine Session. Diese Runde baut **alle Kapitel der Stufen 5-
 - Der Prüfer in der Rolle der Lernenden prüft das ausdrücklich: Er versucht jede Übung ohne den Seitentext zu lösen
   und meldet jede, die das zulässt.
 
+- **Antwortreihenfolge (Ergänzung 22.12.):** Auf den Seiten mischt die App Einfach- und Mehrfachwahl nicht. Die
+  richtige Option steht an wechselnden Stellen, nicht immer oben (aus #506).
+
 **4 · 2026-12-20 · Originalbilder statt Nachzeichnungen (Mensch)**
 - **Berühmte Gemälde, Porträts, Fotos, Karikaturen, Flugblätter, Münzen und Funde zeigt die App im Original**, nicht als
   Strichzeichnung. Eine gezeichnete Figur, die eine historische Person darstellen soll, ist nicht erlaubt.
