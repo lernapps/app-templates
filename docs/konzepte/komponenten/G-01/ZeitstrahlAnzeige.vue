@@ -2,6 +2,7 @@
 // G-01 ZeitstrahlAnzeige: a horizontal timeline that only shows. Epochs as coloured and patterned sections, marks under
 // the beam, a bar over the section of the explainer. Scales: leben (a box a year), familie (a box a decade), gross.
 // Origin: lernapps/geschichte-zeit-und-quellen, src/components/ZeitstrahlAnzeige.vue (first built there, #497).
+// Changed here (#499): longer list of tick steps and grouped thousands, for spans of millions of years.
 import { computed } from "vue";
 import { EPOCHEN, ausschnitt, balkenAnker, jahrText, kaestchen, marken, xVonJahr } from "./ZeitstrahlAnzeige.ts";
 

@@ -14,7 +14,7 @@ gebauten Komponenten. **Maßgeblich ist das Repo, das sie zuerst gebaut hat**; d
 | `pyramide/` | `lernapps/geschichte-aegypten`, Branch `work` | 8022147 | `gesellschaftspyramide-<n>.svg` → `src/images/`; Nutzung in `beschreibung.md`, Beispiel `pharao-und-gesellschaft.yaml`; `pyramide.py` erzeugt die SVG |
 | `konventionen/` | `lernapps/geschichte-zeit-und-quellen`, Branch `work` | 50847d2 | Vorbilder, nicht kopieren: Quellenkärtchen und Quelle/Darstellung in `quelle-und-darstellung.yaml`; Leitfrage in `vergangenheit.yaml`, `spuren.yaml`; Urteil und Gegenwartsbezug in `epochen.yaml`, `archaeologie.yaml` |
 | `G-04/` | `lernapps/geschichte-aufklaerung-revolution`, Branch `work` | 33928fc | `VerlaufskurveAnzeige.*` → `src/components/` |
-| `G-01/` | `lernapps/geschichte-zeit-und-quellen`, Branch `work` | 1a525eb + steinzeit 8984942 (Ausschnitt-Achse, Schritte bis 2 000 000, Tausendertrennung) | `ZeitstrahlAnzeige.*` → `src/components/`; `vergangenheit.yaml` ist nur ein Beispiel für die Nutzung |
+| `G-01/` | `lernapps/geschichte-zeit-und-quellen`, Branch `work` | 1a525eb + steinzeit 7f78c98 (Ausschnitt-Achse, Schritte bis 2 000 000, Tausendertrennung) | `ZeitstrahlAnzeige.*` → `src/components/`; `vergangenheit.yaml` ist nur ein Beispiel für die Nutzung |
 
 Beim Kopieren den Dateikopf mit der Herkunft behalten.
 
