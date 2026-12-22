@@ -194,3 +194,26 @@ Ein Issue, ein Repo, eine Session. Diese Runde baut **alle Kapitel der Stufen 5-
 - Fotos von Privatpersonen nach 1960 nur, wenn die Lizenz die Abgebildeten deckt (Bundesarchiv, Commons mit
   Personenhinweis); Personen der Zeitgeschichte sind erlaubt.
 
+**6 · 2026-12-22 · Verständlich vor knapp (Mensch)**
+- **Einfache Sprache heißt nicht knappe Sprache.** Ein Text ist gut, wenn ein Kind ihn ohne Vorwissen versteht, nicht
+  wenn er kurz ist. Lieber zwei klare Sätze mehr als ein dichter Satz, der Zusammenhänge verschluckt.
+- **Zusammenhänge ausschreiben.** Stehen zwei Aussagen nebeneinander, sagt der Text, wie sie zusammenhängen (weil,
+  deshalb, trotzdem, gleichzeitig, das führte dazu …). Eine Liste loser Fakten ist keine Erklärung.
+  Gegenbeispiel: „In den 1950er-Jahren wollten viele einen Schlussstrich ziehen. Nicht wenige frühere
+  Nationalsozialisten arbeiteten wieder in Behörden. Das war auch Wiedergutmachung: …“ – Der Leser fragt: Was hat das
+  eine mit dem anderen zu tun? Wie passt das Arbeiten in Behörden zur Wiedergutmachung?
+- **Ein Gedanke je Absatz**, eingeleitet mit dem, worum es geht. Merksätze und Hervorhebungen fassen zusammen, was
+  vorher erklärt wurde; sie bringen nichts Neues und keine Andeutungen („blieb etwas ungesagt“).
+- **Tabellen, Schaubilder, Karten bekommen einen Satz Kontext davor:** Welche Frage beantwortet die Tabelle? Beispiel
+  statt „Vergleichstabelle Ost – West: Wirtschaft“: „Wie kamen die Waren und Dienstleistungen zustande, die man
+  kaufen konnte? Die Tabelle vergleicht Ost und West.“ Zeilen- und Spaltenköpfe sind verständliche Wörter, keine
+  Kürzel.
+- **„Darstellung“ nur, wo es etwas unterscheidet.** Das Wort steht neben einer Quelle, damit Kinder Quelle und
+  Darstellung auseinanderhalten (Nachtrag 2). Vor normalen Erklärtexten, Tabellen und Übersichten der App steht es
+  nicht. Eine Übersicht heißt, was sie ist: „In diesem Kapitel geht es darum, wie Ost und West mit der NS-Vergangenheit
+  umgingen.“ – nicht „Darstellung: … (eine Zusammenfassung dieser App)“.
+- **Genau statt verkürzt.** Wer, wann, wo, wie viele: lieber nennen als andeuten. Eine Verkürzung, die fachlich schief
+  wird, ist ein Fehler.
+- **Prüfung:** Der Prüfer in der Rolle der Lernenden liest jeden Text laut vor und markiert jede Stelle, an der er
+  fragt „Wieso?“, „Was hat das damit zu tun?“ oder „Was heißt das?“. Jede markierte Stelle wird ausgeschrieben.
+
