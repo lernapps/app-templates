@@ -101,9 +101,12 @@ export function ausschnitt(von: number, bis: number, ereignisse: { jahr: number;
   const a = min - rand;
   const b = max + rand;
   const x = (jahr: number) => ((jahr - a) / (b - a)) * 100;
-  const schritt = SCHRITTE.find((s) => (max - min) / s <= 6) ?? SCHRITTE[SCHRITTE.length - 1]!;
+  const schritt = SCHRITTE.find((s) => (max - min) / s <= 4.5) ?? SCHRITTE[SCHRITTE.length - 1]!;
   const ticks: { x: number; jahr: number }[] = [];
-  for (let jahr = Math.ceil(min / schritt) * schritt; jahr <= max; jahr += schritt) ticks.push({ x: x(jahr), jahr });
+  for (let jahr = Math.ceil(min / schritt) * schritt; jahr <= max; jahr += schritt) {
+    // There is no year zero.
+    if (jahr !== 0) ticks.push({ x: x(jahr), jahr });
+  }
   if (ticks.length === 0) ticks.push({ x: x(min), jahr: min }, { x: x(max), jahr: max });
   const belegt: number[][] = [];
   const pins = [...ereignisse]

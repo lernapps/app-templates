@@ -76,7 +76,7 @@ test("the zoomed axis puts events in order, numbers them and spreads pins that w
 
 test("the axis also holds events before Christ and a single event", () => {
   const rom = ausschnitt(-753, 476, [{ jahr: -753, name: "x" }]);
-  expect(rom.ticks.some((t) => t.jahr === 0)).toBe(true);
+  expect(rom.ticks.map((t) => t.jahr)).toEqual([-500]);
   expect(ausschnitt(1500, 1500, [{ jahr: 1500, name: "x" }]).ticks).toHaveLength(1);
 });
 
