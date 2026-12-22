@@ -232,3 +232,9 @@ Ein Issue, ein Repo, eine Session. Diese Runde baut **alle Kapitel der Stufen 5-
 - Nutzt die App G-01, kopiere die neue Vorlage `konzepte/komponenten/G-01/ZeitstrahlAnzeige.*` nach `src/components/`
   und setze `texte.ausschnitt` („Ausschnitt“ / „Close-up“) – die einzige Ausnahme von „nur YAML“.
 - Branch wie bisher (`work`, bei Inkrementen zusätzlich `increment/9-10`), Push, `app` grün, kurz melden.
+
+**7 · 2026-12-22 · Kontext klein, Prüfer frisch (Mensch)**
+- Die Session arbeitet als Koordinatorin: Jedes Kapitel baut oder überarbeitet ein eigener Subagent. Die Session liest
+  die Kapiteldateien nicht selbst ein.
+- Jeder Review läuft als neuer Agent mit frischem Kontext, ohne den Verlauf des Schreibenden. Das gilt für alle Prüfer.
+
