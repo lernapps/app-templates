@@ -194,26 +194,32 @@ Ein Issue, ein Repo, eine Session. Diese Runde baut **alle Kapitel der Stufen 5-
 - Fotos von Privatpersonen nach 1960 nur, wenn die Lizenz die Abgebildeten deckt (Bundesarchiv, Commons mit
   Personenhinweis); Personen der Zeitgeschichte sind erlaubt.
 
-**6 · 2026-12-22 · Verständlich vor knapp (Mensch)**
-- **Einfache Sprache heißt nicht knappe Sprache.** Ein Text ist gut, wenn ein Kind ihn ohne Vorwissen versteht, nicht
-  wenn er kurz ist. Lieber zwei klare Sätze mehr als ein dichter Satz, der Zusammenhänge verschluckt.
-- **Zusammenhänge ausschreiben.** Stehen zwei Aussagen nebeneinander, sagt der Text, wie sie zusammenhängen (weil,
-  deshalb, trotzdem, gleichzeitig, das führte dazu …). Eine Liste loser Fakten ist keine Erklärung.
+**6 · 2026-12-22 · Verständlich und folgerichtig (Mensch)**
+- **Maßstab: gutes Deutsch nach Wolf Schneider.** Kurze Sätze, starke Verben, konkrete Wörter, kein Füllstoff.
+  Oberstes Kriterium sind **Verständlichkeit und Konsistenz**: Ein Kind versteht den Text ohne Vorwissen, und dieselbe
+  Sache heißt auf allen Seiten gleich. Einfach heißt nicht knapp: Lieber zwei klare Sätze mehr als ein dichter Satz,
+  der den Zusammenhang verschluckt.
+- **Zusammenhänge statt Datenmenge.** Genau heißt: Der Zusammenhang stimmt. Es heißt nicht, viele Zahlen und Namen zu
+  nennen. Stehen zwei Aussagen nebeneinander, sagt der Text, wie sie zusammenhängen (weil, deshalb, trotzdem, dabei).
   Gegenbeispiel: „In den 1950er-Jahren wollten viele einen Schlussstrich ziehen. Nicht wenige frühere
-  Nationalsozialisten arbeiteten wieder in Behörden. Das war auch Wiedergutmachung: …“ – Der Leser fragt: Was hat das
-  eine mit dem anderen zu tun? Wie passt das Arbeiten in Behörden zur Wiedergutmachung?
+  Nationalsozialisten arbeiteten wieder in Behörden. Das war auch Wiedergutmachung: …“ – Was hat das eine mit dem
+  anderen zu tun? Wie passt das Arbeiten in Behörden zur Wiedergutmachung?
+- **Motive zeigen.** Wo mehrere Parteien an einem Ereignis beteiligt sind, erklärt der Text für jede: Wie war ihre Lage,
+  was wollten sie, was trieb sie zu ihrem Handeln? Erst daraus wird Geschichte verständlich.
 - **Ein Gedanke je Absatz**, eingeleitet mit dem, worum es geht. Merksätze und Hervorhebungen fassen zusammen, was
   vorher erklärt wurde; sie bringen nichts Neues und keine Andeutungen („blieb etwas ungesagt“).
-- **Tabellen, Schaubilder, Karten bekommen einen Satz Kontext davor:** Welche Frage beantwortet die Tabelle? Beispiel
-  statt „Vergleichstabelle Ost – West: Wirtschaft“: „Wie kamen die Waren und Dienstleistungen zustande, die man
-  kaufen konnte? Die Tabelle vergleicht Ost und West.“ Zeilen- und Spaltenköpfe sind verständliche Wörter, keine
-  Kürzel.
-- **„Darstellung“ nur, wo es etwas unterscheidet.** Das Wort steht neben einer Quelle, damit Kinder Quelle und
-  Darstellung auseinanderhalten (Nachtrag 2). Vor normalen Erklärtexten, Tabellen und Übersichten der App steht es
-  nicht. Eine Übersicht heißt, was sie ist: „In diesem Kapitel geht es darum, wie Ost und West mit der NS-Vergangenheit
-  umgingen.“ – nicht „Darstellung: … (eine Zusammenfassung dieser App)“.
-- **Genau statt verkürzt.** Wer, wann, wo, wie viele: lieber nennen als andeuten. Eine Verkürzung, die fachlich schief
-  wird, ist ein Fehler.
-- **Prüfung:** Der Prüfer in der Rolle der Lernenden liest jeden Text laut vor und markiert jede Stelle, an der er
-  fragt „Wieso?“, „Was hat das damit zu tun?“ oder „Was heißt das?“. Jede markierte Stelle wird ausgeschrieben.
+- **Tabellen, Schaubilder, Karten bekommen einen Satz Kontext:** Welche Frage beantworten sie? Statt „Vergleichstabelle
+  Ost – West: Wirtschaft“: „Wie kamen die Waren und Dienstleistungen zustande, die man kaufen konnte?“
+- **„Darstellung“ nur neben einer Quelle** (Nachtrag 2), nie vor Erklärtexten, Tabellen oder Übersichten. Eine
+  Übersicht sagt, was sie ist: „In diesem Kapitel geht es darum, wie Ost und West mit der NS-Vergangenheit umgingen.“
+- **Offene Aufgabe am Kapitelende**, wo mehrere Parteien handeln: „Beschreibe in eigenen Worten, wie die Lage
+  <in der Situation> war und was die Menschen dazu brachte, <ihre Handlung>.“ In den Apps der Runde 9-10 zusätzlich:
+  „Was hätte sich von außen ändern müssen, damit die Menschen anders gehandelt hätten?“ Musterantwort mit den
+  Gründen aus dem Kapitel.
 
+*Vorgehen für diesen Nachtrag:*
+- Nur die YAML-Dateien unter `src/` werden bearbeitet. Die Inhalte bleiben: keine neuen Seiten, Quellen, Fakten oder
+  Bilder. Neu dazu kommen nur Sätze zu Motiven und die offene Aufgabe am Kapitelende.
+- **Ein Subagent je Kapitel** formuliert um (Deutsch und Englisch gleich). Danach `lernapps check`, Prüfer in der Rolle
+  der Lernenden (markiert jede Stelle mit „Wieso?“, „Was hat das damit zu tun?“, „Was heißt das?“), Funde einarbeiten.
+- Branch wie bisher (`work`, bei Inkrementen `increment/9-10`), Push, `app` grün, kurz melden.
