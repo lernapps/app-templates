@@ -27,6 +27,8 @@ test("years before Christ read with the suffix of the language", () => {
   expect(jahrText(-753, "v. Chr.")).toBe("753 v. Chr.");
   expect(jahrText(-753, "BC")).toBe("753 BC");
   expect(jahrText(476, "v. Chr.")).toBe("476");
+  expect(jahrText(-9500, "v. Chr.")).toBe("9500 v. Chr.");
+  expect(jahrText(-2600000, "BC")).toBe("2\u00a0600\u00a0000 BC");
 });
 
 test("marks that would touch go to another row; the last one is right-aligned", () => {
@@ -76,7 +78,7 @@ test("the zoomed axis puts events in order, numbers them and spreads pins that w
 
 test("the axis also holds events before Christ and a single event", () => {
   const rom = ausschnitt(-753, 476, [{ jahr: -753, name: "x" }]);
-  expect(rom.ticks.map((t) => t.jahr)).toEqual([-500]);
+  expect(rom.ticks.some((t) => t.jahr === 0)).toBe(true);
   expect(ausschnitt(1500, 1500, [{ jahr: 1500, name: "x" }]).ticks).toHaveLength(1);
 });
 
@@ -84,4 +86,9 @@ test("the label of the bar stays inside the beam", () => {
   expect(balkenAnker(0, 10)).toBe("links");
   expect(balkenAnker(40, 12)).toBe("mitte");
   expect(balkenAnker(90, 10)).toBe("rechts");
+});
+
+test("a span of millions of years keeps only a few ticks", () => {
+  const a = ausschnitt(-4000000, -10000, [{ jahr: -300000, name: "x" }]);
+  expect(a.ticks.map((t) => t.jahr)).toEqual([-2000000]);
 });

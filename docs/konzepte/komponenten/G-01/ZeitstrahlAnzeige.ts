@@ -32,7 +32,10 @@ export function xVonJahr(jahr: number): number {
 
 /** A year as text: "753 v. Chr." or "476"; the suffix comes from the texts of the language. */
 export function jahrText(jahr: number, vChr: string): string {
-  return jahr < 0 ? `${-jahr} ${vChr}` : String(jahr);
+  // from five digits on, groups of three with a non-breaking space, which reads in German and English alike
+  const zahl =
+    Math.abs(jahr) < 10000 ? String(Math.abs(jahr)) : String(Math.abs(jahr)).replace(/\B(?=(\d{3})+$)/g, "\u00a0");
+  return jahr < 0 ? `${zahl} ${vChr}` : zahl;
 }
 
 export type Marke = { x: number; text: string; fett: boolean; reihe: number; rechts: boolean };
@@ -81,7 +84,10 @@ export function kaestchen(massstab: "leben" | "familie", von: number, bis: numbe
   return liste;
 }
 
-const SCHRITTE = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000];
+const SCHRITTE = [
+  1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000, 1000000,
+  2000000,
+];
 
 export type Ausschnitt = {
   ticks: { x: number; jahr: number }[];
@@ -101,13 +107,13 @@ export function ausschnitt(von: number, bis: number, ereignisse: { jahr: number;
   const a = min - rand;
   const b = max + rand;
   const x = (jahr: number) => ((jahr - a) / (b - a)) * 100;
-  const schritt = SCHRITTE.find((s) => (max - min) / s <= 4.5) ?? SCHRITTE[SCHRITTE.length - 1]!;
+  // years of five digits and more are wide labels: fewer of them, and none at the edges, so that they stay apart at 360 px
+  const lang = Math.max(Math.abs(min), Math.abs(max)) >= 10000;
+  const schritt = SCHRITTE.find((s) => (max - min) / s <= (lang ? 2 : 6)) ?? SCHRITTE[SCHRITTE.length - 1]!;
   const ticks: { x: number; jahr: number }[] = [];
-  for (let jahr = Math.ceil(min / schritt) * schritt; jahr <= max; jahr += schritt) {
-    // There is no year zero.
-    if (jahr !== 0) ticks.push({ x: x(jahr), jahr });
-  }
+  for (let jahr = Math.ceil(min / schritt) * schritt; jahr <= max; jahr += schritt) ticks.push({ x: x(jahr), jahr });
   if (ticks.length === 0) ticks.push({ x: x(min), jahr: min }, { x: x(max), jahr: max });
+  if (lang) ticks.splice(0, ticks.length, ...ticks.filter((t) => t.x > 15 && t.x < 85));
   const belegt: number[][] = [];
   const pins = [...ereignisse]
     .sort((p, q) => p.jahr - q.jahr)
