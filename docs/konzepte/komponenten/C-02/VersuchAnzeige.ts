@@ -128,7 +128,7 @@ export function ablesungen(geraete: readonly Geraet[], schritt: Schritt, texte: 
   if (hat("glimmspan") && stand.span !== undefined) {
     zeilen.push({ glimmt: texte.spanGlimmt, flammt: texte.spanFlammt, aus: texte.spanAus }[stand.span]);
   }
-  if (hat("kalkwasser")) zeilen.push(inhalt.trueb ? texte.trueb : texte.klar);
+  if (hat("kalkwasser")) zeilen.push(stand.gas ? texte.gas : undefined, inhalt.trueb ? texte.trueb : texte.klar);
   if (hat("knallgas") && stand.knall) zeilen.push(texte.knall);
   return zeilen.filter((z): z is string => z !== undefined && z !== "");
 }

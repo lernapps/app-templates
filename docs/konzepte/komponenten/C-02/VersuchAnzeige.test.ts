@@ -74,6 +74,13 @@ test("a screen reader reads each device that is there, and no other", () => {
   expect(ablesungen(["glimmspan"], schritt({ span: "glimmt" }), texte)).toEqual([]);
 });
 
+test("a screen reader reads the gas from the delivery tube, in German and English", () => {
+  for (const [gas, klar] of [["Gas", "klar"], ["Gas", "clear"]] as const) {
+    expect(ablesungen(["kalkwasser"], schritt({ gas: true }), { ...texte, gas, klar })).toEqual([gas, klar]);
+    expect(ablesungen(["kalkwasser"], schritt({ gas: false }), { ...texte, gas, klar })).toEqual([klar]);
+  }
+});
+
 test("every safety sign has paths", () => {
   for (const z of Object.values(zeichen)) expect(z.pfade.length).toBeGreaterThan(0);
 });

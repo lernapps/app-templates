@@ -1,10 +1,9 @@
 # Kopiervorlage C-02 Versuch (`VersuchAnzeige`)
 
-Herkunft: lernapps/chemie-stoffe, Commit c1cda9f (Branch `work`): `src/components/` und `komponenten/versuch-anzeige/`.
+Herkunft: lernapps/chemie-stoffe, Commit 9bc18a6 (Branch `work`): `src/components/` und `komponenten/versuch-anzeige/`.
 
 - **Waage und Ballon fehlen.** #419 ergänzt sie.
 - **Der GESTIS-Abgleich ist offen**, auch für die Versuche der Demo.
-- Den Gasstrom aus dem Rohr (`stand.gas`) liest der Screenreader nicht als Gerätestand. Der Satz muss ihn nennen.
 
 Die Demo liegt hier in `demo/`. Ihre Pfade gelten für die Herkunft: Zum Starten die Komponente nach `src/components/`
 und die Demo nach `komponenten/versuch-anzeige/` legen. Die Prüfung braucht auch `axe-core`.
