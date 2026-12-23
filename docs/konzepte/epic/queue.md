@@ -1,0 +1,44 @@
+# Deutsch-Epic: Warteschlange (Orchestrator)
+
+Regeln des Creators (2026-12-23): Timer alle 5 h 1 min weckt Sessions. Nach den Fable-Prüfungen von Welle 1 alle restlichen Explainer starten, nie mehr als vier gleichzeitig (Sonnet). Sind alle erledigt, Timer löschen.
+"Erledigt" für eine Session = am Checkpoint „Veröffentlichen“ (Vorschau-PR grün, wartet auf Freigabe des Creators). Merge nur nach Ja des Creators.
+Timer: trig_01GetACC2QBWnoaKKiuDkmjK (fällig 2026-12-24T03:15Z)
+
+## Fable-Prüfung Welle 1
+| App | Session | Stand |
+|---|---|---|
+| E01 Wortarten | session_016Nmpwaxgc39CEhUbKQgTr4 | läuft |
+| E02 Sätze bauen | session_016NmpwZWFbZRoPcAyqeLHpB | läuft |
+| E03 Zeitformen | session_016NmpwZyFoMZDDgakrcqcYM | läuft |
+| E04 Satzzeichen | session_016NmpwZFHCKCvDZxfdRgbgv | läuft |
+| E15 Märchen | session_016NmpwacXuJLxmr6zH4UNuf | Checkpoint, PR #7 grün |
+
+## Warteschlange (Reihenfolge = Start)
+| Issue | Repo | Session | Stand |
+|---|---|---|---|
+| #1480 Silben und Laute | deutsch-silben-und-laute | – | wartet |
+| #1481 Verwandte Wörter, Großschreibung, Nachschlagen | deutsch-verwandte-woerter-grossschreibung | – | wartet |
+| #1482 Wörter und Sprachebenen | deutsch-woerter-und-sprachebenen | – | wartet |
+| #1483 Miteinander sprechen und überzeugen | deutsch-miteinander-sprechen-und-ueberzeugen | – | wartet |
+| #1484 Vortragen und Szenen spielen | deutsch-vortragen-und-szenen-spielen | – | wartet |
+| #1485 Schreiben planen, beschreiben, berichten | deutsch-schreiben-planen-beschreiben | – | wartet |
+| #1486 Eine Erzählung schreiben | deutsch-eine-erzaehlung-schreiben | – | wartet |
+| #1487 Lesestrategien | deutsch-lesestrategien | – | wartet |
+| #1488 Medien entdecken | deutsch-medien-entdecken | – | wartet |
+| #1489 Geschichten verstehen | deutsch-geschichten-verstehen | – | wartet |
+| #1491 Gedichte | deutsch-gedichte | – | wartet |
+| #1492 Satz und Verb | deutsch-satz-und-verb | – | wartet |
+| #1493 Schwierige Fälle: Komma und Rechtschreibung | deutsch-schwierige-faelle | – | wartet |
+| #1494 Sprache in Gebrauch | deutsch-sprache-in-gebrauch | – | wartet |
+| #1495 Sachlich schreiben | deutsch-sachlich-schreiben | – | wartet |
+| #1496 Figuren und innere Welt | deutsch-figuren-und-innere-welt | – | wartet |
+| #1497 Erzähler, Kurzgeschichte, Ballade | deutsch-erzaehler-kurzgeschichte-ballade | – | wartet |
+| #1498 Argumentieren und diskutieren | deutsch-argumentieren-und-diskutieren | – | wartet |
+| #1499 Recherchieren, Interview, Referat, tiefer lesen | deutsch-recherche-referat-lesen | – | wartet |
+| #1500 Zeitung, Reportage, Werbung, Film, Theater | deutsch-zeitung-werbung-film-theater | – | wartet |
+| #1501 Sprache und Wirkung | deutsch-sprache-und-wirkung | – | wartet |
+| #1502 Schule und Beruf | deutsch-schule-und-beruf | – | wartet |
+| #1503 Texte und Quellen | deutsch-texte-und-quellen | – | wartet |
+| #1504 Erörtern, debattieren, Argumentation untersuchen | deutsch-eroertern-debattieren | – | wartet |
+| #1505 Erzähltexte deuten | deutsch-erzaehltexte-deuten | – | wartet |
+| #1506 Gedichte, Novelle, Drama analysieren | deutsch-gedichte-novelle-drama | – | wartet |
