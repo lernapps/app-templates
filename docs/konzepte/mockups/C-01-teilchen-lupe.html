@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teilchen-Lupe – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style></style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · C-01 · Komponente <code>TeilchenAnzeige</code> · vorab · nutzen #418–#422, #424–#426</p>
+  <h1>Teilchen-Lupe</h1>
+  <p class="hinweis">Ein Kasten zeigt, was die Lupe im Stoff sieht. Das Modell wird genauer: erst ein Kugeltyp je Stoff, dann ein Kugeltyp je Element mit Symbol, dann Ionen mit Ladung. Der Satz darunter sagt dasselbe in Worten.</p>
+  <h2>Modell <code>kugel</code>: ein Kugeltyp je Stoff (#418)</h2>
+  <div class="anzeige"><span class="ebene t">Teilchen</span> <div class="wahl" role="radiogroup" id="zustand" aria-label="Zustand"><button type="button" role="radio" data-wert="fest" aria-checked="true">fest</button><button type="button" role="radio" data-wert="fluessig" aria-checked="false">flüssig</button><button type="button" role="radio" data-wert="gas" aria-checked="false">gasförmig</button></div>
+    <svg id="k1" viewBox="0 0 360 220" role="img" aria-labelledby="s1"></svg><p class="satz" id="s1" aria-live="polite"></p></div>
+  <h2>Modell <code>atom</code>: Atome mit Symbol (#420, #421)</h2>
+  <div class="anzeige"><span class="ebene t">Teilchen</span> <div class="wahl" role="radiogroup" id="reaktion" aria-label="Zeitpunkt"><button type="button" role="radio" data-wert="vor" aria-checked="true">vor der Reaktion</button><button type="button" role="radio" data-wert="nach" aria-checked="false">nach der Reaktion</button></div>
+    <svg id="k2" viewBox="0 0 360 200" role="img" aria-labelledby="s2"></svg><p class="satz" id="s2" aria-live="polite"></p></div>
+  <h2>Modell <code>ion</code>: Ionen mit Ladung (#422, #424, #426)</h2>
+  <div class="anzeige"><span class="ebene t">Teilchen</span> <div class="wahl" role="radiogroup" id="salz" aria-label="Salz"><button type="button" role="radio" data-wert="kristall" aria-checked="true">Salzkristall</button><button type="button" role="radio" data-wert="loesung" aria-checked="false">in Wasser gelöst</button></div>
+    <svg id="k3" viewBox="0 0 360 240" role="img" aria-labelledby="s3"></svg><p class="satz" id="s3" aria-live="polite"></p></div>
+
+  <h2>Offene Punkte</h2>
+  <ul class="offen">
+    <li><b>Bewegung:</b> Die Kugeln zittern, gleiten oder fliegen. Wer im Gerät „weniger Bewegung“ einstellt, sieht ein stehendes Bild. Reicht das, oder soll es zusätzlich einen Pause-Knopf geben?</li>
+    <li><b>Symbol auf jeder Kugel:</b> hilft bei Farbenschwäche, macht das Bild aber voller. Vorschlag: immer zeigen.</li>
+    <li><b>Maßstab:</b> Größen und Abstände sind nicht maßstäblich. Ein Satz dazu steht einmal je Explainer auf der ersten Seite mit der Lupe.</li>
+  </ul>
+  <p class="mini"><a href="index.html">Zur Übersicht</a></p>
+</div>
+</main>
+<script src="mockup.js"></script>
+<script>
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let z = 'fest', t = 0;
+const P = { fest: [], fluessig: [], gas: [] };
+for (let i = 0; i < 24; i++) { const s = i % 8, r = Math.floor(i / 8);
+  P.fest.push([96 + s * 24, 206 - r * 24]);
+  P.fluessig.push([24 + (i % 12) * 28 + (i > 11 ? 13 : 0), 206 - Math.floor(i / 12) * 23]);
+  P.gas.push([25 + (i * 137) % 310, 22 + (i * 83) % 178]); }
+// Gas: Abstände weit und unregelmäßig, keine Überlappung
+P.gas = []; for (let i = 0, k = 1; P.gas.length < 24 && k < 9999; k++) { const p = [18 + (k * 197) % 324, 18 + (k * 131) % 184];
+  if (P.gas.every(q => Math.hypot(p[0] - q[0], p[1] - q[1]) > 38)) P.gas.push(p); }
+const v = P.gas.map((_, i) => [Math.cos(i * 2.4) * 2.6, Math.sin(i * 2.4) * 2.6]), g = P.gas.map(p => [...p]);
+const S1 = { fest: 'Die Teilchen liegen eng und geordnet. Jedes bleibt an seinem Platz und schwingt ein wenig.',
+  fluessig: 'Die Teilchen liegen eng, aber ungeordnet. Sie gleiten aneinander vorbei.',
+  gas: 'Die Teilchen sind weit voneinander entfernt. Sie fliegen frei durch den ganzen Raum. Dazwischen ist nichts.' };
+function male1() { k1.replaceChildren(el('rect', { x: 2, y: 2, width: 356, height: 216, rx: 6, fill: 'none', stroke: 'var(--glas)', 'stroke-width': 2 }));
+  P[z].forEach((p, i) => { let [x, y] = p;
+    if (z === 'gas') [x, y] = g[i];
+    else if (z === 'fest') { x += Math.sin(t * .9 + i * 1.7) * .9; y += Math.cos(t * .8 + i) * .9; }
+    else { x += Math.sin(t * .12 + i * 1.3) * 5; y += Math.sin(t * .15 + i * 2.1) * 2 - 1; }
+    k1.append(el('circle', { cx: x, cy: y, r: 11, fill: '#5b8def', stroke: 'var(--rand)', 'stroke-width': 1.5 })); }); s1.textContent = S1[z]; }
+zustand.addEventListener('wahl', e => { z = e.detail; male1(); });
+if (!ruhig) setInterval(() => { t++; g.forEach((p, i) => [0, 1].forEach(a => { p[a] += v[i][a]; const m = a ? 205 : 345;
+  if (p[a] < 14 || p[a] > m) { v[i][a] *= -1; p[a] = Math.max(14, Math.min(m, p[a])); } })); male1(); }, 60);
+male1();
+function male2(w) { k2.replaceChildren(el('rect', { x: 2, y: 2, width: 356, height: 196, rx: 6, fill: 'none', stroke: 'var(--glas)', 'stroke-width': 2 }));
+  (w === 'vor' ? [['H2', 60, 45], ['H2', 170, 85], ['H2', 290, 40], ['H2', 80, 150], ['O2', 250, 130], ['O2', 170, 165]]
+    : [['H2O', 70, 50], ['H2O', 190, 70], ['H2O', 290, 45], ['H2O', 130, 145]].concat([]))
+    .forEach(([n, x, y]) => k2.append(teilchen(x, y, n)));
+  s2.textContent = w === 'vor' ? '4 Wasserstoff-Moleküle und 2 Sauerstoff-Moleküle: zusammen 8 H-Atome und 4 O-Atome.'
+    : '4 Wasser-Moleküle: zusammen 8 H-Atome und 4 O-Atome. Die Atome sind neu verbunden. Keines ist verschwunden.'; }
+reaktion.addEventListener('wahl', e => male2(e.detail)); male2('vor');
+function wasser(x, y, w, zuO) { // zuO: O zeigt zum Mittelpunkt (Na+), sonst zeigt ein H dorthin (Cl-)
+  const g2 = el('g', { transform: `translate(${x} ${y}) rotate(${w + (zuO ? 0 : 180 - 52)})` });
+  g2.append(el('circle', { cx: -4, cy: -8, r: 5, fill: '#fff', stroke: 'var(--rand)' }), el('circle', { cx: -4, cy: 8, r: 5, fill: '#fff', stroke: 'var(--rand)' }),
+    el('circle', { cx: 2, cy: 0, r: 7.5, fill: '#c62828', stroke: 'var(--rand)' })); return g2; }
+function male3(w) { k3.replaceChildren(el('rect', { x: 2, y: 2, width: 356, height: 236, rx: 6, fill: 'none', stroke: 'var(--glas)', 'stroke-width': 2 }));
+  if (w === 'kristall') { for (let i = 0; i < 24; i++) { const x = i % 6, y = Math.floor(i / 6);
+      k3.append((x + y) % 2 ? kugel(103 + x * 31, 75 + y * 31, 'Cl', '⁻') : kugel(103 + x * 31, 75 + y * 31, 'Na', '⁺')); }
+    s3.textContent = 'Natrium-Ionen (Na⁺) und Chlorid-Ionen (Cl⁻) wechseln sich ab. Jedes Ion hält seine Nachbarn mit entgegengesetzter Ladung fest.'; }
+  else { [[90, 65, 'Na', '⁺'], [265, 65, 'Cl', '⁻'], [95, 175, 'Cl', '⁻'], [265, 175, 'Na', '⁺']].forEach(([x, y, s, l]) => {
+      for (let i = 0; i < 6; i++) { const a = i * 60; k3.append(wasser(x + Math.cos(a * Math.PI / 180) * 33, y + Math.sin(a * Math.PI / 180) * 33, a + 180, s === 'Na')); }
+      k3.append(kugel(x, y, s, l)); });
+    s3.textContent = 'Wasser-Moleküle umhüllen jedes Ion. Zum Natrium-Ion zeigt ihr Sauerstoff-Atom, zum Chlorid-Ion ein Wasserstoff-Atom.'; } }
+salz.addEventListener('wahl', e => male3(e.detail)); male3('kristall');
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pH-Skala – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style></style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · C-05 · Komponente <code>PhSkalaAnzeige</code> · baut zuerst #424 · nutzt #426</p>
+  <h1>pH-Skala</h1>
+  <p class="hinweis">Ein Farbband von 0 bis 14 mit den Farben zweier Indikatoren. Der Regler wählt den pH-Wert. Der Satz nennt Farbe, Bereich und die Ionen.</p>
+  <div class="anzeige"><span class="ebene s">Stoff</span>
+    <svg id="p" viewBox="0 0 360 215" role="img" aria-labelledby="ps"></svg>
+    <label>pH-Wert <input id="r" type="range" min="0" max="14" step="1" value="3"></label>
+    <p class="satz" id="ps" aria-live="polite"></p>
+    <span class="ebene t">Teilchen</span><p class="satz" id="pi" aria-live="polite"></p></div>
+
+  <h2>Offene Punkte</h2>
+  <ul class="offen">
+    <li><b>Farben:</b> Je nach Hersteller weicht der Universalindikator ab, Rotkohlsaft je nach Zubereitung. Die Farbnamen stehen deshalb immer dabei. Die Werte sind Näherungen; #424 belegt sie mit Quelle.</li>
+    <li><b>Haushaltsstoffe</b> auf der Skala kommen als Daten dazu (Zitronensaft, Seifenlauge, Leitungswasser), mit Quelle und Spanne.</li>
+    <li><b>Verdünnen:</b> Zehnfach verdünnen hebt den pH-Wert einer sauren Lösung um etwa 1, höchstens bis 7.</li>
+  </ul>
+  <p class="mini"><a href="index.html">Zur Übersicht</a></p>
+</div>
+</main>
+<script src="mockup.js"></script>
+<script>
+const U = [['#d7191c', 'rot'], ['#e34a24', 'rot'], ['#f07c2c', 'orange'], ['#f59d3a', 'orange'], ['#fbc34a', 'gelborange'], ['#fbe04d', 'gelb'], ['#d5e04f', 'gelbgrün'], ['#5fb551', 'grün'], ['#2f9e77', 'blaugrün'], ['#2b8a9b', 'blaugrün'], ['#2b6cb0', 'blau'], ['#2f55a4', 'blau'], ['#3d3f98', 'blauviolett'], ['#4c2f8c', 'violett'], ['#4c2f8c', 'violett']];
+const B = [['#d81e4a', 'rot'], ['#d81e4a', 'rot'], ['#d92f6b', 'rot'], ['#d0478c', 'rosa'], ['#b8559f', 'rosaviolett'], ['#9a5bb0', 'violett'], ['#7d5fbd', 'violett'], ['#5f62bd', 'blauviolett'], ['#3f73b8', 'blau'], ['#2f8a9a', 'blaugrün'], ['#2f9a74', 'grün'], ['#4fa650', 'grün'], ['#8fb63f', 'gelbgrün'], ['#d3c93a', 'gelb'], ['#e6d23a', 'gelb']];
+const hoch = n => String(n).replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+function male() { const v = +r.value; p.replaceChildren(); const x = i => 15 + i * 22;
+  const t = (a, b, s, o = {}) => p.append(el('text', { x: a, y: b, 'font-size': 13, fill: 'var(--page-text)', ...o }, s));
+  t(15, 40, 'Universalindikator'); t(15, 112, 'Rotkohlsaft');
+  for (let i = 0; i < 15; i++) { [[U, 48], [B, 120]].forEach(([f, y]) => p.append(el('rect', { x: x(i), y, width: 22, height: 34, fill: f[i][0], stroke: 'var(--page-background)' }))); t(x(i) + 11, 172, i, { 'text-anchor': 'middle', 'font-weight': i === v ? 700 : 400 }); }
+  [46, 118].forEach(y => p.append(el('rect', { x: x(v), y, width: 22, height: 38, fill: 'none', stroke: 'var(--page-text)', 'stroke-width': 3, rx: 3 })));
+  p.append(
+    el('path', { d: 'M15 182 V188 H168 V182 M170 182 V188 H190 V182 M192 182 V188 H345 V182', stroke: 'var(--page-muted)', fill: 'none', 'stroke-width': 2 }));
+  t(91, 206, 'sauer', { 'text-anchor': 'middle' }); t(180, 206, 'neutral', { 'text-anchor': 'middle' }); t(268, 206, 'alkalisch', { 'text-anchor': 'middle' });
+  ps.textContent = `pH ${v}: ${v < 7 ? 'sauer' : v > 7 ? 'alkalisch' : 'neutral'}. Der Universalindikator wird ${U[v][1]}, Rotkohlsaft wird ${B[v][1]}.`;
+  const d = Math.abs(14 - 2 * v); pi.textContent = v === 7 ? 'Oxonium-Ionen (H₃O⁺) und Hydroxid-Ionen (OH⁻) sind gleich viele, von beiden nur sehr wenige.'
+    : `Es gibt mehr ${v < 7 ? 'Oxonium-Ionen (H₃O⁺) als Hydroxid-Ionen (OH⁻)' : 'Hydroxid-Ionen (OH⁻) als Oxonium-Ionen (H₃O⁺)'}, und zwar 10${hoch(d)}-mal so viele. Ein Schritt auf der Skala ändert die Konzentration der Oxonium-Ionen um das Zehnfache.`; }
+r.oninput = male; male();
+</script>
+</body>
+</html>

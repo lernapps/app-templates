@@ -1,0 +1,24 @@
+# Farben der Atomkugeln, gleich in allen Chemie-Explainern (C-01, C-04, Bilder). Angelehnt an die Farben der
+# Molekülbaukästen (H weiß, C schwarz, N blau, O rot, S gelb, Cl grün); Metalle frei gewählt.
+# Die Farbe steht nie allein: Jede Atomkugel trägt ihr Symbol. schrift: Farbe des Symbols, Kontrast mindestens 4,5 : 1.
+# groesse: 1 bis 4, grobe Stufe für die Zeichnung (r = 9 + 2 x groesse), kein Maßstab. Rand immer #333333.
+- { symbol: { de: "H", en: "H" }, farbe: "#ffffff", schrift: "#111111", groesse: 1 }
+- { symbol: { de: "C", en: "C" }, farbe: "#3f3f46", schrift: "#ffffff", groesse: 2 }
+- { symbol: { de: "N", en: "N" }, farbe: "#2f5fb3", schrift: "#ffffff", groesse: 2 }
+- { symbol: { de: "O", en: "O" }, farbe: "#c62828", schrift: "#ffffff", groesse: 2 }
+- { symbol: { de: "F", en: "F" }, farbe: "#b7e08a", schrift: "#111111", groesse: 2 }
+- { symbol: { de: "Na", en: "Na" }, farbe: "#7e57c2", schrift: "#ffffff", groesse: 3 }
+- { symbol: { de: "Mg", en: "Mg" }, farbe: "#4b7f52", schrift: "#ffffff", groesse: 3 }
+- { symbol: { de: "Al", en: "Al" }, farbe: "#b0b7c3", schrift: "#111111", groesse: 3 }
+- { symbol: { de: "P", en: "P" }, farbe: "#e07b24", schrift: "#111111", groesse: 3 }
+- { symbol: { de: "S", en: "S" }, farbe: "#f2d230", schrift: "#111111", groesse: 3 }
+- { symbol: { de: "Cl", en: "Cl" }, farbe: "#2e7d32", schrift: "#ffffff", groesse: 3 }
+- { symbol: { de: "K", en: "K" }, farbe: "#a78bda", schrift: "#111111", groesse: 4 }
+- { symbol: { de: "Ca", en: "Ca" }, farbe: "#8fa3b8", schrift: "#111111", groesse: 4 }
+- { symbol: { de: "Fe", en: "Fe" }, farbe: "#8d5a3b", schrift: "#ffffff", groesse: 3 }
+- { symbol: { de: "Cu", en: "Cu" }, farbe: "#d08850", schrift: "#111111", groesse: 3 }
+- { symbol: { de: "Zn", en: "Zn" }, farbe: "#7a93ac", schrift: "#111111", groesse: 3 }
+- { symbol: { de: "Br", en: "Br" }, farbe: "#7f1d1d", schrift: "#ffffff", groesse: 4 }
+- { symbol: { de: "Ag", en: "Ag" }, farbe: "#d7dbe2", schrift: "#111111", groesse: 4 }
+- { symbol: { de: "I", en: "I" }, farbe: "#5b2a86", schrift: "#ffffff", groesse: 4 }
+- { symbol: { de: "Pb", en: "Pb" }, farbe: "#4a5568", schrift: "#ffffff", groesse: 4 }

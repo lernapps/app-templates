@@ -1,0 +1,350 @@
+# Stoffe, die in mehreren Chemie-Explainern vorkommen. Grundlage für Steckbrief, Vorher-Nachher-Tafel und Versuche.
+# Quelle: de.wikipedia.org, Infobox des Artikels zum Stoff, abgerufen am 2026-12-23, gerundet; Schmelz- und Siedetemperatur
+# von Kupfer, Eisen, Sauerstoff und Stickstoff aus anorganische-chemie, src/data/stoffe.yaml (gleiche Quelle, 2026-10-18).
+# zustand bei 20 °C. dichte in g/cm³ (Gase bei 0 °C und 1013 hPa). schmelz, siede in °C bei 1013 hPa; fehlt, wo der Stoff
+# sich vorher zersetzt oder die Quelle keinen brauchbaren Wert nennt. loeslich: in Wasser bei 20 °C.
+# leitet: ja, nein, kaum, geloest (nur in Wasser gelöst, nicht als Feststoff). Grundwissen, nicht aus der Infobox:
+#   Der fachliche Prüfer jedes Explainers prüft die Werte, die er nutzt.
+# ghs: Nummern der Piktogramme (daten/piktogramme/ghs<nn>.svg) für den reinen Stoff in kompakter Form. Verdünnte Lösungen
+#   sind oft anders gekennzeichnet: Für den Versuch gilt die Konzentration im Versuch. Sicherheit immer mit GESTIS abgleichen.
+- id: wasser
+  name: { de: "Wasser", en: "Water" }
+  formel: "H2O"
+  zustand: { de: flüssig, en: liquid }
+  aussehen: { de: "klar, farblos", en: "clear, colourless" }
+  dichte: 0.998
+  schmelz: 0
+  siede: 100
+  leitet: kaum
+- id: zucker
+  name: { de: "Zucker (Saccharose)", en: "Sugar (sucrose)" }
+  formel: "C12H22O11"
+  zustand: { de: fest, en: solid }
+  aussehen: { de: "weiße Kristalle", en: "white crystals" }
+  dichte: 1.57
+  schmelz: 185
+  loeslich: { de: "sehr gut", en: "very well" }
+  leitet: "nein"
+  hinweis: "zersetzt sich ab etwa 160 °C (wird braun)"
+- id: kochsalz
+  name: { de: "Kochsalz (Natriumchlorid)", en: "Table salt (sodium chloride)" }
+  formel: "NaCl"
+  zustand: { de: fest, en: solid }
+  aussehen: { de: "weiße Kristalle", en: "white crystals" }
+  dichte: 2.16
+  schmelz: 801
+  siede: 1461
+  loeslich: { de: "gut (358 g/L)", en: "well (358 g/L)" }
+  leitet: geloest
+- id: gips
+  name: { de: "Gips (Calciumsulfat-Dihydrat)", en: "Gypsum (calcium sulfate dihydrate)" }
+  formel: "CaSO4*2H2O"
+  zustand: { de: fest, en: solid }
+  aussehen: { de: "weißes Pulver", en: "white powder" }
+  dichte: 2.31
+  loeslich: { de: "schlecht (2,4 g/L)", en: "poorly (2.4 g/L)" }
+  leitet: "nein"
+- id: ethanol
+  name: { de: "Ethanol (Alkohol, Hauptteil von Spiritus)", en: "Ethanol (alcohol, main part of spirit)" }
+  formel: "C2H5OH"
+  zustand: { de: flüssig, en: liquid }
+  aussehen: { de: "klar, farblos", en: "clear, colourless" }
+  dichte: 0.789
+  schmelz: -114.5
+  siede: 78
+  loeslich: { de: "beliebig", en: "in any amount" }
+  leitet: "nein"
+  ghs: ["02", "07"]
+- id: kupfer
+  name: { de: "Kupfer", en: "Copper" }
+  formel: "Cu"
+  zustand: { de: fest, en: solid }
+  aussehen: { de: "rötlich glänzend", en: "reddish, shiny" }
+  dichte: 8.96
+  schmelz: 1085
+  siede: 2595
+  loeslich: { de: "nicht", en: "not" }
+  leitet: "ja"
+  hinweis: "Pulver: GHS02, GHS09"
+- id: eisen
+  name: { de: "Eisen", en: "Iron" }
+  formel: "Fe"
+  zustand: { de: fest, en: solid }
+  aussehen: { de: "grau glänzend", en: "grey, shiny" }
+  dichte: 7.87
+  schmelz: 1539
+  siede: 3070
+  loeslich: { de: "nicht", en: "not" }
+  leitet: "ja"
+  hinweis: "fein verteilt brennbar"
+- id: zink
+  name: { de: "Zink", en: "Zinc" }
+  formel: "Zn"
+  zustand: { de: fest, en: solid }
+  aussehen: { de: "bläulich grau", en: "bluish grey" }
+  dichte: 7.14
+  schmelz: 420
+  siede: 907
+  loeslich: { de: "nicht", en: "not" }
+  leitet: "ja"
+  hinweis: "Pulver: GHS02, GHS09"
+- id: magnesium
+  name: { de: "Magnesium", en: "Magnesium" }
+  formel: "Mg"
+  zustand: { de: fest, en: solid }
+  aussehen: { de: "silbrig weiß", en: "silvery white" }
+  dichte: 1.74
+  schmelz: 650
+  siede: 1110
+  loeslich: { de: "nicht", en: "not" }
+  leitet: "ja"
+  hinweis: "Pulver: GHS02; Band brennt mit grellem Licht"
+- id: schwefel
+  name: { de: "Schwefel", en: "Sulfur" }
+  formel: "S"
+  zustand: { de: fest, en: solid }
+  aussehen: { de: "gelbes Pulver", en: "yellow powder" }
+  dichte: 2.07
+  schmelz: 115
+  siede: 445
+  loeslich: { de: "nicht", en: "not" }
+  leitet: "nein"
+  ghs: ["07"]
+- id: kohlenstoff
+  name: { de: "Kohlenstoff (Graphit)", en: "Carbon (graphite)" }
+  formel: "C"
+  zustand: { de: fest, en: solid }
+  aussehen: { de: "schwarz", en: "black" }
+  dichte: 2.26
+  loeslich: { de: "nicht", en: "not" }
+  leitet: "ja"
+- id: iod
+  name: { de: "Iod", en: "Iodine" }
+  formel: "I2"
+  zustand: { de: fest, en: solid }
+  aussehen: { de: "grauviolett glänzend", en: "grey-violet, shiny" }
+  dichte: 4.94
+  schmelz: 114
+  siede: 184
+  loeslich: { de: "kaum", en: "hardly" }
+  leitet: "nein"
+  ghs: ["07", "08", "09"]
+  hinweis: "Dampf violett"
+- id: wasserstoff
+  name: { de: "Wasserstoff", en: "Hydrogen" }
+  formel: "H2"
+  zustand: { de: gasförmig, en: gas }
+  aussehen: { de: "farblos", en: "colourless" }
+  dichte: 0.00009
+  schmelz: -259
+  siede: -252
+  loeslich: { de: "kaum", en: "hardly" }
+  leitet: "nein"
+  ghs: ["02", "04"]
+  hinweis: "Nachweis: Knallgasprobe"
+- id: sauerstoff
+  name: { de: "Sauerstoff", en: "Oxygen" }
+  formel: "O2"
+  zustand: { de: gasförmig, en: gas }
+  aussehen: { de: "farblos", en: "colourless" }
+  dichte: 0.00143
+  schmelz: -218
+  siede: -183
+  loeslich: { de: "kaum", en: "hardly" }
+  leitet: "nein"
+  ghs: ["03", "04"]
+  hinweis: "Nachweis: Glimmspanprobe"
+- id: stickstoff
+  name: { de: "Stickstoff", en: "Nitrogen" }
+  formel: "N2"
+  zustand: { de: gasförmig, en: gas }
+  aussehen: { de: "farblos", en: "colourless" }
+  dichte: 0.00125
+  schmelz: -210
+  siede: -196
+  loeslich: { de: "kaum", en: "hardly" }
+  leitet: "nein"
+  ghs: ["04"]
+- id: kohlenstoffdioxid
+  name: { de: "Kohlenstoffdioxid", en: "Carbon dioxide" }
+  formel: "CO2"
+  zustand: { de: gasförmig, en: gas }
+  aussehen: { de: "farblos", en: "colourless" }
+  dichte: 0.00198
+  loeslich: { de: "wenig (1,7 g/L)", en: "a little (1.7 g/L)" }
+  leitet: "nein"
+  ghs: ["04"]
+  hinweis: "Nachweis: Kalkwasserprobe; wird bei Normaldruck aus fest direkt gasförmig"
+- id: kupferoxid
+  name: { de: "Kupfer(II)-oxid", en: "Copper(II) oxide" }
+  formel: "CuO"
+  zustand: { de: fest, en: solid }
+  aussehen: { de: "schwarzes Pulver", en: "black powder" }
+  dichte: 6.48
+  schmelz: 1326
+  loeslich: { de: "nicht", en: "not" }
+  leitet: "nein"
+  ghs: ["09"]
+- id: kupfersulfid
+  name: { de: "Kupfer(I)-sulfid", en: "Copper(I) sulfide" }
+  formel: "Cu2S"
+  zustand: { de: fest, en: solid }
+  aussehen: { de: "blaugrau bis schwarz", en: "blue-grey to black" }
+  dichte: 5.6
+  schmelz: 1100
+  loeslich: { de: "nicht", en: "not" }
+- id: eisenoxid
+  name: { de: "Eisen(III)-oxid", en: "Iron(III) oxide" }
+  formel: "Fe2O3"
+  zustand: { de: fest, en: solid }
+  aussehen: { de: "rotbraun bis schwarz", en: "red-brown to black" }
+  dichte: 5.25
+  schmelz: 1539
+  loeslich: { de: "nicht", en: "not" }
+  leitet: "nein"
+- id: magnesiumoxid
+  name: { de: "Magnesiumoxid", en: "Magnesium oxide" }
+  formel: "MgO"
+  zustand: { de: fest, en: solid }
+  aussehen: { de: "weißes Pulver", en: "white powder" }
+  dichte: 3.58
+  schmelz: 2800
+  siede: 3600
+  loeslich: { de: "kaum", en: "hardly" }
+  leitet: "nein"
+- id: kupfersulfat
+  name: { de: "Kupfersulfat (wasserfrei)", en: "Copper sulfate (anhydrous)" }
+  formel: "CuSO4"
+  zustand: { de: fest, en: solid }
+  aussehen: { de: "weißes bis graues Pulver", en: "white to grey powder" }
+  dichte: 3.6
+  loeslich: { de: "gut (203 g/L), Lösung blau", en: "well (203 g/L), blue solution" }
+  leitet: geloest
+  ghs: ["07", "09"]
+- id: kupfersulfat-hydrat
+  name: { de: "Kupfersulfat-Pentahydrat", en: "Copper sulfate pentahydrate" }
+  formel: "CuSO4*5H2O"
+  zustand: { de: fest, en: solid }
+  aussehen: { de: "blaue Kristalle", en: "blue crystals" }
+  dichte: 2.286
+  loeslich: { de: "gut (317 g/L), Lösung blau", en: "well (317 g/L), blue solution" }
+  leitet: geloest
+  ghs: ["05", "07", "09"]
+- id: natron
+  name: { de: "Natron (Natriumhydrogencarbonat)", en: "Baking soda (sodium hydrogencarbonate)" }
+  formel: "NaHCO3"
+  zustand: { de: fest, en: solid }
+  aussehen: { de: "weißes Pulver", en: "white powder" }
+  dichte: 2.22
+  loeslich: { de: "mäßig (93 g/L)", en: "moderately (93 g/L)" }
+  leitet: geloest
+  hinweis: "zersetzt sich ab etwa 100 °C"
+- id: citronensaeure
+  name: { de: "Citronensäure", en: "Citric acid" }
+  formel: "C6H8O7"
+  zustand: { de: fest, en: solid }
+  aussehen: { de: "weiße Kristalle", en: "white crystals" }
+  dichte: 1.665
+  schmelz: 153
+  loeslich: { de: "sehr gut", en: "very well" }
+  leitet: geloest
+  ghs: ["07"]
+  hinweis: "Lösung sauer"
+- id: essigsaeure
+  name: { de: "Essigsäure", en: "Acetic acid" }
+  formel: "CH3COOH"
+  zustand: { de: flüssig, en: liquid }
+  aussehen: { de: "klar, farblos, riecht stechend", en: "clear, colourless, pungent" }
+  dichte: 1.05
+  schmelz: 17
+  siede: 118
+  loeslich: { de: "beliebig", en: "in any amount" }
+  leitet: geloest
+  ghs: ["02", "05"]
+  hinweis: "Haushaltsessig ist stark verdünnt"
+- id: natriumhydroxid
+  name: { de: "Natriumhydroxid", en: "Sodium hydroxide" }
+  formel: "NaOH"
+  zustand: { de: fest, en: solid }
+  aussehen: { de: "weiße Plätzchen", en: "white pellets" }
+  dichte: 2.13
+  schmelz: 323
+  siede: 1390
+  loeslich: { de: "gut (1090 g/L)", en: "well (1090 g/L)" }
+  leitet: geloest
+  ghs: ["05"]
+  hinweis: "Lösung heißt Natronlauge"
+- id: calciumhydroxid
+  name: { de: "Calciumhydroxid", en: "Calcium hydroxide" }
+  formel: "Ca(OH)2"
+  zustand: { de: fest, en: solid }
+  aussehen: { de: "weißes Pulver", en: "white powder" }
+  dichte: 2.24
+  loeslich: { de: "schlecht (1,7 g/L)", en: "poorly (1.7 g/L)" }
+  leitet: geloest
+  ghs: ["05", "07"]
+  hinweis: "klare Lösung heißt Kalkwasser"
+- id: ammoniumchlorid
+  name: { de: "Ammoniumchlorid", en: "Ammonium chloride" }
+  formel: "NH4Cl"
+  zustand: { de: fest, en: solid }
+  aussehen: { de: "weiße Kristalle", en: "white crystals" }
+  dichte: 1.52
+  loeslich: { de: "gut (372 g/L), Lösung wird kalt", en: "well (372 g/L), solution gets cold" }
+  leitet: geloest
+  ghs: ["07"]
+- id: calciumchlorid
+  name: { de: "Calciumchlorid (wasserfrei)", en: "Calcium chloride (anhydrous)" }
+  formel: "CaCl2"
+  zustand: { de: fest, en: solid }
+  aussehen: { de: "weiße Kristalle", en: "white crystals" }
+  dichte: 2.15
+  schmelz: 772
+  siede: 1670
+  loeslich: { de: "gut (740 g/L), Lösung wird warm", en: "well (740 g/L), solution gets warm" }
+  leitet: geloest
+  ghs: ["07"]
+- id: methan
+  name: { de: "Methan", en: "Methane" }
+  formel: "CH4"
+  zustand: { de: gasförmig, en: gas }
+  aussehen: { de: "farblos", en: "colourless" }
+  dichte: 0.00072
+  schmelz: -182
+  siede: -162
+  loeslich: { de: "kaum", en: "hardly" }
+  leitet: "nein"
+  ghs: ["02", "04"]
+- id: ethan
+  name: { de: "Ethan", en: "Ethane" }
+  formel: "C2H6"
+  zustand: { de: gasförmig, en: gas }
+  aussehen: { de: "farblos", en: "colourless" }
+  dichte: 0.00136
+  schmelz: -183.3
+  siede: -88.6
+  loeslich: { de: "kaum", en: "hardly" }
+  leitet: "nein"
+  ghs: ["02", "04"]
+- id: propan
+  name: { de: "Propan", en: "Propane" }
+  formel: "C3H8"
+  zustand: { de: gasförmig, en: gas }
+  aussehen: { de: "farblos", en: "colourless" }
+  dichte: 0.00201
+  schmelz: -187.7
+  siede: -42.1
+  loeslich: { de: "kaum", en: "hardly" }
+  leitet: "nein"
+  ghs: ["02", "04"]
+- id: butan
+  name: { de: "Butan", en: "Butane" }
+  formel: "C4H10"
+  zustand: { de: gasförmig, en: gas }
+  aussehen: { de: "farblos", en: "colourless" }
+  dichte: 0.00271
+  schmelz: -138.3
+  siede: -0.5
+  loeslich: { de: "kaum", en: "hardly" }
+  leitet: "nein"
+  ghs: ["02", "04"]

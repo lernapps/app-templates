@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versuch – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>.sicher{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;font-size:.9rem}.sicher img{width:44px;height:44px}.sicher span{display:flex;gap:.3rem;align-items:center}</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · C-02 · Komponente <code>VersuchAnzeige</code> · vorab · nutzen #418, #419, #422, #424–#427</p>
+  <h1>Versuch</h1>
+  <p class="hinweis">Ein Versuch läuft in Schritten ab. Das Kind schaltet weiter und beobachtet: Farbe, Blasen, Flamme, Messgeräte. Der Satz darunter nennt nur, <b>was man sieht</b>. Die Deutung folgt später auf der Seite.</p>
+  <div class="anzeige"><span class="ebene s">Stoff</span>
+    <div class="wahl" role="radiogroup" id="versuch" aria-label="Versuch"><button type="button" role="radio" data-wert="wasser" aria-checked="true">Wasser erhitzen</button><button type="button" role="radio" data-wert="salz" aria-checked="false">Leitet Salz?</button><button type="button" role="radio" data-wert="wolle" aria-checked="false">Stahlwolle verbrennen</button><button type="button" role="radio" data-wert="brause" aria-checked="false">Brausetablette</button></div>
+    <div class="sicher" id="sicher"></div>
+    <svg id="v" viewBox="0 0 360 260" role="img" aria-labelledby="satz"></svg>
+    <p class="satz" aria-live="polite"><b id="nr"></b> <span id="satz"></span></p>
+    <div class="wahl schritt"><button type="button" id="zurueck">Zurück</button><button type="button" class="primaer" id="weiter">Nächster Schritt</button></div>
+  </div>
+  <h2>Baukasten</h2>
+  <ul class="mini"><li><b>Gefäße:</b> Becherglas, Erlenmeyerkolben (offen oder mit Ballon), Reagenzglas, Schale</li>
+  <li><b>Wärme:</b> Gasbrenner, Eisbad</li>
+  <li><b>Messgeräte:</b> Thermometer, Waage, Leitfähigkeitsprüfer (Lampe), Voltmeter, Stoppuhr</li>
+  <li><b>Im Gefäß:</b> Flüssigkeit mit Farbe und Höhe, Feststoff am Boden, Blasen, Niederschlag</li></ul>
+
+  <h2>Offene Punkte</h2>
+  <ul class="offen">
+    <li><b>Waage mit Ziffern:</b> Die Physik-Regel verlangt Zeiger und Skala, damit Kinder selbst ablesen. Thermometer und Voltmeter folgen ihr. Laborwaagen zeigen aber Ziffern. Vorschlag: Die Waage ist die Ausnahme.</li>
+    <li><b>Wahl statt Rezept:</b> Die Issues sprechen davon, dass Kinder Geräte wählen. Vorschlag: Die Wahl ist eine Übung vor dem Versuch (<code>single-choice</code>: „Womit prüfst du …?“). Der Versuch selbst läuft fest ab.</li>
+    <li><b>Zwei Gefäße mit Draht</b> (Daniell-Element, Elektrolyse) ergänzt #425.</li>
+  </ul>
+  <p class="mini"><a href="index.html">Zur Übersicht</a></p>
+</div>
+</main>
+<script src="mockup.js"></script>
+<script>
+const S = { schutzbrille: ['schutzbrille', 'Schutzbrille tragen'], '02': ['ghs02', 'entzündbar'] };
+const V = {
+ wasser: { sicher: ['schutzbrille'], schritte: [
+  { s: 'Im Becherglas ist Eis. Das Thermometer zeigt −10 °C.', f: '#dbeafe', h: 60, eis: 1, th: -10 },
+  { s: 'Der Brenner ist an. Das Eis schmilzt. Das Thermometer bleibt bei 0 °C stehen.', f: '#93c5fd', h: 55, eis: .5, th: 0, flamme: 1 },
+  { s: 'Alles ist flüssig. Das Thermometer steigt auf 50 °C.', f: '#93c5fd', h: 55, th: 50, flamme: 1 },
+  { s: 'Im Wasser steigen große Blasen auf. Das Thermometer bleibt bei 100 °C stehen.', f: '#93c5fd', h: 45, th: 100, flamme: 1, blasen: 1 }] },
+ salz: { sicher: ['schutzbrille'], schritte: [
+  { s: 'Beide Stäbe stecken in trockenem Salz. Die Lampe bleibt aus.', boden: ['#f8fafc', 34], lampe: 0 },
+  { s: 'Beide Stäbe stecken in reinem Wasser. Die Lampe bleibt aus.', f: '#bfdbfe', h: 70, lampe: 0 },
+  { s: 'Das Salz ist im Wasser gelöst. Die Lampe leuchtet.', f: '#bfdbfe', h: 72, lampe: 1 }] },
+ wolle: { sicher: ['schutzbrille'], schritte: [
+  { s: 'Graue Stahlwolle liegt in der Schale. Die Waage zeigt 5,0 g.', schale: ['#9ca3af', 0], waage: '5,0 g' },
+  { s: 'Die Stahlwolle glüht. Funken laufen hindurch.', schale: ['#9ca3af', 1], waage: '5,3 g' },
+  { s: 'Zurück bleibt ein blauschwarzer, spröder Stoff. Die Waage zeigt 5,8 g.', schale: ['#1e293b', 0], waage: '5,8 g' }] },
+ brause: { sicher: ['schutzbrille'], schritte: [
+  { s: 'Becherglas mit Wasser und Brausetablette stehen auf der Waage. Sie zeigt 154,0 g.', f: '#bfdbfe', h: 60, waage: '154,0 g', tab: 'neben' },
+  { s: 'Die Tablette liegt im Wasser. Es sprudelt.', f: '#fde68a', h: 62, blasen: 1, tab: 'im', waage: '153,4 g' },
+  { s: 'Die Tablette ist weg. Es sprudelt nicht mehr. Die Waage zeigt 152,9 g.', f: '#fde68a', h: 62, waage: '152,9 g' }] } };
+let wer = 'wasser', n = 0;
+const a = (...x) => v.append(...x), G = 'var(--glas)', T = (x, y, s, o = {}) => el('text', { x, y, 'font-size': 13, fill: 'var(--page-text)', ...o }, s);
+function male() { const d = V[wer], q = d.schritte[n]; v.replaceChildren();
+  const waage = q.waage !== undefined, boden = q.schale ? 206 : waage ? 206 : 180, x0 = 110, x1 = 200;
+  if (waage) { a(el('rect', { x: 80, y: 208, width: 150, height: 34, rx: 5, fill: 'var(--page-surface)', stroke: G, 'stroke-width': 2 }),
+    el('rect', { x: 118, y: 214, width: 74, height: 22, fill: '#e2f0d9', stroke: G }), T(155, 230, q.waage, { 'text-anchor': 'middle', 'font-weight': 700, fill: '#111111' })); }
+  else a(el('path', { d: `M88 184 H222 M100 184 V244 M210 184 V244`, stroke: G, 'stroke-width': 3, fill: 'none' }));
+  if (q.schale) { const [f, glut] = q.schale; a(el('path', { d: 'M105 190 Q155 215 205 190', stroke: G, 'stroke-width': 3, fill: 'none' }));
+    for (let i = 0; i < 9; i++) a(el('path', { d: `M${118 + i * 4} ${188 - i % 3 * 4} q20 -${22 + i} 40 ${i % 4}`, stroke: glut ? (i % 2 ? '#ea580c' : '#facc15') : f, 'stroke-width': 2.5, fill: 'none' }));
+    if (glut) for (let i = 0; i < 6; i++) a(el('circle', { cx: 120 + i * 14, cy: 150 - (i * 17) % 40, r: 2.5, fill: '#ea580c' })); }
+  else {
+    if (q.f) a(el('rect', { x: x0 + 2, y: boden - 2 - q.h, width: x1 - x0 - 4, height: q.h, fill: q.f, opacity: .85 }));
+    if (q.boden) a(el('path', { d: `M${x0 + 2} ${boden - 2} V${boden - 18} Q155 ${boden - 8 - q.boden[1]} ${x1 - 2} ${boden - 18} V${boden - 2} Z`, fill: q.boden[0], stroke: G }));
+    if (q.eis) [[118, 0], [146, 6], [172, 1], [130, 26], [160, 28]].slice(0, q.eis === 1 ? 5 : 2).forEach(([x, y]) => a(el('rect', { x, y: boden - q.h + (q.eis === 1 ? y : y - 4), width: 22, height: 20, rx: 3, fill: '#f8fafc', stroke: '#1e40af', 'stroke-width': 1.5 })));
+    if (q.blasen) for (let i = 0; i < 9; i++) a(el('circle', { cx: 120 + (i * 29) % 70, cy: boden - 8 - (i * 17) % (q.h - 12), r: 2.5 + i % 3, fill: '#ffffff', stroke: '#1e40af' }));
+    if (q.tab) a(el('rect', { x: q.tab === 'im' ? 142 : 204, y: q.tab === 'im' ? boden - 12 : 198, width: 26, height: 9, rx: 3, fill: '#fb923c', stroke: G }));
+    a(el('path', { d: `M${x0 - 6} ${boden - 96} L${x0} ${boden - 90} V${boden} H${x1} V${boden - 96}`, fill: 'none', stroke: G, 'stroke-width': 3, 'stroke-linejoin': 'round' })); }
+  if (wer === 'wasser') { a(el('path', { d: 'M149 244 V222 H161 V244 M138 244 H172', stroke: G, 'stroke-width': 3, fill: 'none' }));
+    if (q.flamme) a(el('path', { d: 'M155 188 Q168 208 155 221 Q142 208 155 188', fill: '#2563eb', stroke: '#1e3a8a' }));
+    a(T(218, 236, q.flamme ? 'Brenner an' : 'Brenner aus')); }
+  if (q.th !== undefined) { const y = w => 172 - (w + 20) * 1.1; a(el('rect', { x: 285, y: 12, width: 12, height: 170, rx: 6, fill: '#ffffff', stroke: G, 'stroke-width': 2 }),
+    el('rect', { x: 288, y: y(q.th), width: 6, height: 184 - y(q.th), fill: '#b91c1c' }), el('circle', { cx: 291, cy: 188, r: 10, fill: '#b91c1c', stroke: G, 'stroke-width': 2 }));
+    for (let w = -20; w <= 120; w += 10) { a(el('path', { d: `M299 ${y(w)} h${w % 20 ? 5 : 9}`, stroke: 'var(--page-text)' })); if (w % 20 === 0) a(T(312, y(w) + 4, w < 0 ? '−' + -w : w)); }
+    a(T(262, 24, '°C'), el('path', { d: 'M281 190 C240 190 230 60 185 66 V168', stroke: G, 'stroke-width': 2, fill: 'none' })); }
+  if (q.lampe !== undefined) { a(el('path', { d: 'M140 150 V52 H285 M170 150 V75 H250 V110 H265 M285 52 V70 M285 110 H265', stroke: 'var(--page-text)', 'stroke-width': 2.5, fill: 'none' }),
+      el('rect', { x: 136, y: 90, width: 8, height: 74, fill: '#52525b' }), el('rect', { x: 166, y: 90, width: 8, height: 74, fill: '#52525b' }),
+      el('circle', { cx: 285, cy: 90, r: 20, fill: q.lampe ? '#fde047' : 'var(--page-surface)', stroke: 'var(--page-text)', 'stroke-width': 2.5 }), el('path', { d: 'M271 76 L299 104 M299 76 L271 104', stroke: q.lampe ? '#111111' : 'var(--page-text)', 'stroke-width': 2 }),
+      el('rect', { x: 190, y: 40, width: 46, height: 24, fill: 'var(--page-background)', stroke: 'var(--page-text)', 'stroke-width': 2 }), T(213, 57, '6 V ~', { 'text-anchor': 'middle' }), T(285, 132, q.lampe ? 'Lampe an' : 'Lampe aus', { 'text-anchor': 'middle' }));
+    if (q.lampe) for (let i = 0; i < 8; i++) { const w = i * Math.PI / 4; a(el('path', { d: `M${285 + Math.cos(w) * 24} ${90 + Math.sin(w) * 24} L${285 + Math.cos(w) * 31} ${90 + Math.sin(w) * 31}`, stroke: '#ca8a04', 'stroke-width': 3 })); } }
+  nr.textContent = `Schritt ${n + 1} von ${d.schritte.length}:`; satz.textContent = q.s; zurueck.disabled = n === 0; weiter.disabled = n === d.schritte.length - 1;
+  sicher.innerHTML = d.sicher.map(k => `<span><img src="../daten/piktogramme/${S[k][0]}.svg" alt="">${S[k][1]}</span>`).join(''); }
+versuch.addEventListener('wahl', e => { wer = e.detail; n = 0; male(); });
+weiter.onclick = () => { n++; male(); }; zurueck.onclick = () => { n--; male(); }; male();
+</script>
+</body>
+</html>

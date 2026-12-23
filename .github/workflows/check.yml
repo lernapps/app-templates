@@ -338,6 +338,12 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
+      - name: Nie mergen (Branch konzepte/chemie)
+        # Dieser Branch sammelt die Beschreibungen, Mockups und Daten der gemeinsamen Komponenten der Chemie-Explainer
+        # (lernapps/apps#428). Er wird nie gemergt: Der Pflicht-Check schlägt hier immer fehl.
+        run: |
+          echo "::error::Branch konzepte/chemie wird nie gemergt (lernapps/apps#428)."
+          exit 1
       - env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |

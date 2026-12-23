@@ -1,0 +1,54 @@
+# C-02 Versuch (`VersuchAnzeige`)
+
+Ein Versuch läuft in Schritten ab. Das Kind schaltet weiter und beobachtet Farbe, Blasen, Flamme und Messgeräte. Das ist
+das „virtuelle Labor“ der Issues. Mockup: [ansehen](mockups/C-02-versuch.html).
+
+## Aussehen und Bedienung
+
+- Oben die Sicherheit (Schutzbrille, Piktogramme, Abzug), immer an derselben Stelle.
+- In der Mitte der Aufbau, darunter „Schritt 2 von 4“ und ein Satz, dann „Zurück“ und „Nächster Schritt“.
+- **Der Satz nennt nur, was man sieht.** „Es sprudelt“, nicht „Kohlenstoffdioxid entsteht“. Die Deutung folgt auf der Seite.
+- Thermometer und Voltmeter haben Zeiger oder Säule und Skala. Nur die Waage zeigt Ziffern, wie im Labor (Vorschlag).
+- Screenreader lesen im Satz auch den Stand der Messgeräte.
+
+## Baukasten
+
+| Teil | Werte |
+|---|---|
+| Gefäß | Becherglas, Erlenmeyerkolben (offen, mit Ballon), Reagenzglas, Schale |
+| Inhalt | Flüssigkeit (Farbe, Höhe), Feststoff, Blasen, Niederschlag, Eis |
+| Wärme | Gasbrenner, Eisbad |
+| Messgerät | Thermometer, Waage, Leitfähigkeitsprüfer (Lampe), Voltmeter, Stoppuhr |
+| Gasnachweis | Glimmspan, Kalkwasser, Knallgasprobe |
+
+Ein Versuch nutzt ein Gefäß und höchstens zwei Messgeräte. Zwei Gefäße mit Draht (Daniell-Element, Elektrolyse) ergänzt #425.
+
+## Props
+
+| Prop | Typ | Bedeutung |
+|---|---|---|
+| `gefaess` | Liste oben | Gefäß des Versuchs |
+| `geraete` | `string[]` | Wärme und Messgeräte |
+| `sicherheit` | `string[]` | `schutzbrille`, `handschuhe`, `abzug`, `ghs01` bis `ghs09` |
+| `schritte` | `{ satz, inhalt, stand }[]` | je Schritt: Satz, Inhalt des Gefäßes, Stand der Geräte |
+
+**Größe:** höchstens 20 kB gzip. Reicht das nicht, werden die Geräte auf zwei Komponenten verteilt. Beim ersten Bau messen.
+
+Zugänglichkeit und Text wie in allen Komponenten: Tastatur, Ziele ab 44 px, Satz unter dem Bild als `aria-live`, nie nur
+Farbe, lesbar bei 360 px und im Dunkelmodus. Alle Texte kommen über Props, je Sprache. `nojs` beschreibt das Bild.
+
+## Sicherheit
+
+- Gefahren gelten für die Konzentration im Versuch, abgeglichen mit GESTIS.
+- Nachmachen zu Hause nur bei harmlosen Versuchen (Rotkohlsaft, Brause, Zitronenbatterie), und dann ausdrücklich so genannt.
+  Thermit, Knallgas, Alkalimetalle und Halogene zeigt die App nur und nennt keine Mengen.
+
+## Üben mit Blöcken
+
+- **Vor dem Versuch:** `single-choice` „Womit prüfst du, ob der Stoff Strom leitet?“. So wählt das Kind Geräte, wie die
+  Issues es wollen.
+- **Nach dem Versuch:** `multiple-choice` „Was davon ist eine Beobachtung?“; Messwerte aus einer `figure` ablesen mit `number`.
+
+## Offen
+
+- Ist die Waage mit Ziffern in Ordnung?

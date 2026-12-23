@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atom-Bilanz – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>.gl{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;justify-content:center;font-size:1.2rem}.gl .st{display:flex;align-items:center;gap:.25rem}.gl .st button{width:44px;height:44px;padding:0;font-size:1.2rem}.gl output{min-width:1.2ch;text-align:center;font-weight:700}td.gleich{background:var(--page-right-background);color:var(--page-right)}td.un{background:var(--page-wrong-background);color:var(--page-wrong)}</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · C-04 · Komponente <code>AtomBilanzAnzeige</code> · baut zuerst #421 · nutzt #425</p>
+  <h1>Atom-Bilanz</h1>
+  <p class="hinweis">Das Kind ändert nur die Zahlen vor den Formeln. Die Kugeln und die Zählleiste zeigen sofort, ob links und rechts gleich viele Atome stehen. Die Formeln selbst sind fest.</p>
+  <div class="anzeige"><span class="ebene f">Formel</span> <div class="wahl" role="radiogroup" id="rk" aria-label="Reaktion"><button type="button" role="radio" data-wert="wasser" aria-checked="true">Wasserstoff verbrennt</button><button type="button" role="radio" data-wert="methan" aria-checked="false">Methan verbrennt</button></div>
+    <div class="gl" id="gl"></div><p style="margin:.8rem 0 0"><span class="ebene t">Teilchen</span></p>
+    <svg id="b" viewBox="0 0 360 230" role="img" aria-label="Kugelbild zur Gleichung"></svg>
+    <table><thead><tr><th>Atomart</th><th>links</th><th>rechts</th><th>Vergleich</th></tr></thead><tbody id="z"></tbody></table>
+    <p class="satz" id="fazit" aria-live="polite"></p></div>
+
+  <h2>Offene Punkte</h2>
+  <ul class="offen">
+    <li><b>Anzeige oder Übung?</b> Vorschlag: Anzeige zum Ausprobieren. Geübt wird mit <code>generated</code> (eine gesuchte Zahl) an anderen Gleichungen.</li>
+    <li><b>Kleinste ganze Zahlen:</b> 4 H₂ + 2 O₂ → 4 H₂O ist ausgeglichen, aber nicht gekürzt. Die Anzeige sagt das.</li>
+    <li>Für das Mol (#421, Kapitel 2) bündelt eine zweite Sicht die Kugeln zu Päckchen. #421 ergänzt sie.</li>
+  </ul>
+  <p class="mini"><a href="index.html">Zur Übersicht</a></p>
+</div>
+</main>
+<script src="mockup.js"></script>
+<script>
+const R = { wasser: [[['H2', { H: 2 }], ['O2', { O: 2 }]], [['H2O', { H: 2, O: 1 }]]], methan: [[['CH4', { C: 1, H: 4 }], ['O2', { O: 2 }]], [['CO2', { C: 1, O: 2 }], ['H2O', { H: 2, O: 1 }]]] };
+let w = 'wasser', k = []; const tief = s => s.replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]); const ggt = (x, y) => y ? ggt(y, x % y) : x;
+function start() { const all = R[w].flat(); k = all.map(() => 1); gl.replaceChildren(); let i = 0;
+  R[w].forEach((seite, s) => { if (s) gl.append(' → '); seite.forEach(([f], j) => { if (j) gl.append(' + '); const n = i++, d = document.createElement('span'); d.className = 'st';
+    d.innerHTML = `<button type="button" aria-label="weniger ${f}">−</button><output>1</output><button type="button" aria-label="mehr ${f}">+</button>${tief(f)}`;
+    const [m, p] = d.querySelectorAll('button'); m.onclick = () => { k[n] = Math.max(1, k[n] - 1); male(); }; p.onclick = () => { k[n] = Math.min(4, k[n] + 1); male(); }; gl.append(d); }); }); male(); }
+function male() { gl.querySelectorAll('output').forEach((o, i) => o.textContent = k[i]); b.replaceChildren(el('path', { d: 'M168 32 H186 M180 25 L188 32 L180 39', stroke: 'var(--page-text)', 'stroke-width': 2.5, fill: 'none' }));
+  const zahl = [{}, {}]; let i = 0;
+  R[w].forEach((seite, s) => { seite.forEach(([f, at], j) => { const n = k[i++]; for (const a in at) zahl[s][a] = (zahl[s][a] || 0) + at[a] * n;
+    for (let q = 0; q < n; q++) b.append(teilchen((s ? 232 : 38) + (seite.length > 1 ? j * 84 : 40), 32 + q * 52, f)); }); });
+  const arten = Object.keys(zahl[0]).sort(); z.innerHTML = arten.map(a => { const [l, r] = [zahl[0][a], zahl[1][a]]; return `<tr><th>${a}</th><td>${l}</td><td>${r}</td><td class="${l === r ? 'gleich' : 'un'}">${l === r ? '= gleich viele' : l < r ? 'links fehlen ' + (r - l) : 'rechts fehlen ' + (l - r)}</td></tr>`; }).join('');
+  const ok = arten.every(a => zahl[0][a] === zahl[1][a]), g = k.reduce(ggt);
+  fazit.textContent = !ok ? 'Noch nicht ausgeglichen. Kein Atom darf verschwinden oder dazukommen.' : g > 1 ? 'Ausgeglichen. Du kannst alle Zahlen noch durch ' + g + ' teilen.' : 'Ausgeglichen: Links und rechts stehen gleich viele Atome jeder Art.'; }
+rk.addEventListener('wahl', e => { w = e.detail; start(); }); start();
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übergabe – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style></style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · C-06 · Komponente <code>UebergabeAnzeige</code> · baut zuerst #425 · nutzt #426</p>
+  <h1>Übergabe</h1>
+  <p class="hinweis">Ein Teilchen gibt etwas ab, ein anderes nimmt es auf. Das Bild bleibt gleich, nur das Übergebene wechselt: Sauerstoff, Elektronen, Protonen. So erkennt das Kind das Muster wieder.</p>
+  <div class="anzeige"><span class="ebene t">Teilchen</span> <div class="wahl" role="radiogroup" id="was" aria-label="Was wird übergeben?"><button type="button" role="radio" data-wert="o" aria-checked="true">Sauerstoff</button><button type="button" role="radio" data-wert="e" aria-checked="false">Elektronen</button><button type="button" role="radio" data-wert="p" aria-checked="false">Protonen</button></div>
+    <div class="wahl" role="radiogroup" id="wann" aria-label="Zeitpunkt"><button type="button" role="radio" data-wert="0" aria-checked="true">vorher</button><button type="button" role="radio" data-wert="1" aria-checked="false">Übergabe</button><button type="button" role="radio" data-wert="2" aria-checked="false">nachher</button></div>
+    <svg id="u" viewBox="0 0 360 170" role="img" aria-labelledby="us"></svg><p class="satz" id="us" aria-live="polite"></p>
+    <span class="ebene f">Formel</span><p id="uf" style="font-size:1.15rem;font-weight:700"></p></div>
+
+  <h2>Offene Punkte</h2>
+  <ul class="offen">
+    <li><b>Wörter:</b> Vorschlag: „gibt ab“ und „nimmt auf“ im Bild, <i>Donator</i> und <i>Akzeptor</i> erst im Text der Stufe, die sie braucht.</li>
+    <li><b>Links gibt immer ab, rechts nimmt immer auf.</b> Das gilt auch, wenn die Gleichung andersherum üblich ist.</li>
+    <li>Für Batterie und Elektrolyse (#425) wandern die Elektronen durch einen Draht. #425 ergänzt diese Form.</li>
+  </ul>
+  <p class="mini"><a href="index.html">Zur Übersicht</a></p>
+</div>
+</main>
+<script src="mockup.js"></script>
+<script>
+const X = { o: { g: ['CuO', 'Cu'], n: ['Fe', 'FeO'], d: 'O', namen: ['Kupferoxid', 'Eisen', 'Kupfer', 'Eisenoxid'], f: 'CuO + Fe → Cu + FeO', s: ['Kupferoxid enthält Sauerstoff. Eisen hat keinen.', 'Kupferoxid gibt Sauerstoff ab. Eisen nimmt ihn auf.', 'Kupfer ist übrig, Eisenoxid ist entstanden. Kupferoxid wurde reduziert, Eisen wurde oxidiert.'] },
+ e: { g: ['Fe', 'Fe²⁺'], n: ['Cu²⁺', 'Cu'], d: '2 e⁻', namen: ['Eisen-Atom', 'Kupfer-Ion', 'Eisen-Ion', 'Kupfer-Atom'], f: 'Fe + Cu²⁺ → Fe²⁺ + Cu', s: ['Ein Eisen-Atom trifft auf ein Kupfer-Ion. Dem Kupfer-Ion fehlen zwei Elektronen.', 'Das Eisen-Atom gibt zwei Elektronen ab. Das Kupfer-Ion nimmt sie auf.', 'Aus dem Eisen-Atom ist ein Ion geworden, aus dem Kupfer-Ion ein Atom. Eisen wurde oxidiert, das Kupfer-Ion wurde reduziert.'] },
+ p: { g: ['H₃O⁺', 'H₂O'], n: ['OH⁻', 'H₂O'], d: 'H⁺', namen: ['Oxonium-Ion', 'Hydroxid-Ion', 'Wasser', 'Wasser'], f: 'H₃O⁺ + OH⁻ → 2 H₂O', s: ['Ein Oxonium-Ion trifft auf ein Hydroxid-Ion.', 'Das Oxonium-Ion gibt ein Proton ab. Das Hydroxid-Ion nimmt es auf.', 'Aus beiden Ionen sind zwei Wasser-Moleküle entstanden.'] } };
+let q = 'o', i = 0;
+function male() { const d = X[q]; u.replaceChildren(); const t = (x, y, s, o = {}) => u.append(el('text', { x, y, 'text-anchor': 'middle', 'font-size': 14, fill: 'var(--page-text)', ...o }, s));
+  [[75, d.g, 'gibt ab', '--rolle-2', ''], [285, d.n, 'nimmt auf', '--rolle-1', '7 4']].forEach(([x, f, r, c, dash], j) => {
+    u.append(el('circle', { cx: x, cy: 82, r: 46, fill: `var(${c}-bg)`, stroke: `var(${c})`, 'stroke-width': 3, 'stroke-dasharray': dash }));
+    t(x, 90, i === 2 ? f[1] : f[0], { 'font-size': 24, 'font-weight': 700 }); t(x, 22, r, { 'font-weight': 700 }); t(x, 152, d.namen[i === 2 ? j + 2 : j]); });
+  u.append(el('path', { d: 'M130 82 H224 M214 73 L227 82 L214 91', stroke: 'var(--page-text)', 'stroke-width': 3, fill: 'none', opacity: i === 1 ? 1 : .3 }));
+  if (i === 1) { u.append(el('rect', { x: 150, y: 42, width: 60, height: 30, rx: 15, fill: 'var(--page-background)', stroke: 'var(--page-text)', 'stroke-width': 2 })); t(180, 62, d.d, { 'font-weight': 700, 'font-size': 16 }); }
+  us.textContent = d.s[i]; uf.textContent = d.f; }
+was.addEventListener('wahl', e => { q = e.detail; male(); }); wann.addEventListener('wahl', e => { i = +e.detail; male(); }); male();
+</script>
+</body>
+</html>

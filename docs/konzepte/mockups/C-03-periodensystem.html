@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Periodensystem – Mockup</title>
+<link rel="stylesheet" href="mockup.css">
+<style>#pse{display:grid;gap:2px}#pse button{padding:0;border:1px solid var(--page-border);border-radius:3px;min-width:0;min-height:44px;color:#111;line-height:1.1;font-weight:700;font-size:.85rem;overflow:hidden}
+#pse button small{display:block;font-weight:400;font-size:.6rem}#pse button[aria-pressed=true]{outline:3px solid var(--page-text);outline-offset:0;z-index:1}#pse .kopf{font-size:.7rem;text-align:center;color:var(--page-muted)}
+#pse .luecke{grid-column:span 1}.m-metall{background:#bcd4f5}.m-nichtmetall{background:#f7d3a6;border-style:dashed!important}.m-grenzfall{background:#c9e8b5;border-style:double!important;border-width:3px!important}.m-unbekannt{background:#e5e7eb}
+.legende span{padding:.1rem .5rem;color:#111;border:1px solid #475569;border-radius:3px}@media(max-width:44rem){#pse small{display:none!important}}@media(max-width:44rem){#pse.alle button{min-height:30px;font-size:.6rem}}</style>
+</head>
+<body>
+<main>
+<div class="blatt">
+  <p class="kennung">Mockup · C-03 · Komponente <code>PeriodensystemAnzeige</code> · baut zuerst #420 (aus <code>PeriodicTable</code> der App anorganische-chemie) · nutzen #421, #422, #425</p>
+  <h1>Periodensystem</h1>
+  <p class="hinweis">Dieselbe Karte in allen Explainern. Umschalten ändert nur, was die Felder zeigen: Art, Atommasse oder Elektronegativität. Ein Tipp auf ein Element öffnet sein Kärtchen.</p>
+  <div class="anzeige"><p class="mini">Was zeigen die Felder?</p><div class="wahl" role="radiogroup" id="sicht" aria-label="Sicht"><button type="button" role="radio" data-wert="art" aria-checked="true">Metall oder Nichtmetall</button><button type="button" role="radio" data-wert="masse" aria-checked="false">Atommasse</button><button type="button" role="radio" data-wert="en" aria-checked="false">Elektronegativität</button></div>
+    <p class="mini">Welche Gruppen?</p><div class="wahl" role="radiogroup" id="teil" aria-label="Gruppen"><button type="button" role="radio" data-wert="haupt" aria-checked="true">nur Hauptgruppen</button><button type="button" role="radio" data-wert="alle" aria-checked="false">mit Nebengruppen</button></div>
+    <div id="pse" role="group" aria-label="Periodensystem"></div><div class="legende" id="leg"></div>
+    <p class="satz" id="karte" aria-live="polite"></p></div>
+
+  <h2>Offene Punkte</h2>
+  <ul class="offen">
+    <li><b>360 px:</b> 18 Spalten sind auf dem Handy zu schmal zum Tippen. Vorschlag: Die Karte startet mit den Hauptgruppen; die Nebengruppen schaltet das Kind zu. Auf dem Handy sind die Felder dann kleiner als 44 px. Ersatz: ein Auswahlfeld mit allen Elementen.</li>
+    <li><b>Zählung:</b> Hauptgruppen I bis VIII, darunter klein die IUPAC-Nummer 1 bis 18, weil Schulbücher beides verwenden.</li>
+    <li><b>Lanthanoide und Actinoide</b> fehlen in der Karte. Kein Explainer braucht sie.</li>
+  </ul>
+  <p class="mini"><a href="index.html">Zur Übersicht</a></p>
+</div>
+</main>
+<script src="mockup.js"></script>
+<script src="elemente.js"></script>
+<script>
+const HG = { 1: 'I', 2: 'II', 13: 'III', 14: 'IV', 15: 'V', 16: 'VI', 17: 'VII', 18: 'VIII' }; let si = 'art', te = 'haupt', wahlE = 'Na';
+const de = x => String(x).replace('.', ',');
+const stufe = w => w == null ? '#e5e7eb' : ['#fff7ed', '#fed7aa', '#fdba74', '#fb923c'][Math.min(3, Math.max(0, Math.floor((w - .7) / .83)))];
+function male() { const sp = te === 'haupt' ? [1, 2, 13, 14, 15, 16, 17, 18] : [...Array(18)].map((_, i) => i + 1);
+  pse.className = te; pse.style.gridTemplateColumns = `repeat(${sp.length}, minmax(0, 1fr))`; pse.replaceChildren();
+  sp.forEach(g => { const k = document.createElement('div'); k.className = 'kopf'; k.innerHTML = te === 'haupt' ? `<b>${HG[g]}</b><br>${g}` : HG[g] ? `<b>${HG[g]}</b>` : g; pse.append(k); });
+  for (let p = 1; p <= 7; p++) sp.forEach((g, i) => { const e = ELEMENTE.find(x => x[3] === p && x[4] === g); if (!e) return;
+    const b = document.createElement('button'); b.type = 'button'; b.style.gridArea = `${p + 1} / ${i + 1}`; b.setAttribute('aria-pressed', e[0] === wahlE); b.setAttribute('aria-label', e[1]);
+    const w = si === 'masse' ? e[5] : si === 'en' ? e[6] : e[2]; b.innerHTML = `${e[0]}<small>${w == null ? '–' : de(w)}</small>`;
+    if (si === 'en') b.style.background = stufe(e[6]); else b.className = 'm-' + e[7];
+    b.onclick = () => { wahlE = e[0]; male(); pse.querySelector('[aria-pressed=true]').focus(); }; pse.append(b); });
+  leg.innerHTML = si === 'en' ? '<span style="background:#fff7ed">klein: zieht Elektronen schwach an</span><span style="background:#fb923c">groß: zieht Elektronen stark an</span><span style="background:#e5e7eb">kein Wert</span>'
+    : '<span class="m-metall">Metall</span><span class="m-nichtmetall">Nichtmetall</span><span class="m-grenzfall">Grenzfall</span>' + (te === 'x' ? '' : '<span class="m-unbekannt">nicht erforscht</span>');
+  const e = ELEMENTE.find(x => x[0] === wahlE);
+  karte.innerHTML = `<b>${e[1]} (${e[0]})</b>: Ordnungszahl ${e[2]}, ${e[3]}. Periode, ${HG[e[4]] ? HG[e[4]] + '. Hauptgruppe' : 'Nebengruppe'}. Atommasse ${e[5] ? de(e[5]) + '\u00a0u' : 'nicht angegeben'}. Elektronegativität ${e[6] == null ? 'nicht angegeben' : de(e[6])}.`; }
+sicht.addEventListener('wahl', e => { si = e.detail; male(); }); teil.addEventListener('wahl', e => { te = e.detail; male(); }); male();
+</script>
+</body>
+</html>
