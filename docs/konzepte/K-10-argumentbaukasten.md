@@ -2,7 +2,7 @@
 
 These, Begründung und Beispiel oder Beleg sind Bausteine, die das Kind zu einem Argument zusammensteckt, und Pro und Contra liegen auf einer Waage.
 
-Zuerst gebaut in: `lernapps/deutsch-miteinander-sprechen-und-ueberzeugen` (E08, #1483), Branch `work`: `Argumentbaukasten.vue/.ts/.test.ts`, Daten `src/data/streitfragen.yaml` und `baukasten-texte.yaml`. Kernmodi `stecken`, `waage`, `pruefen`; Erweiterung `sortieren` (Prop `typen`: These, Begründung, Beispiel oder Grund, Überredung); Props `seiteVorgeben`, `mitStoerer`.
+Zuerst gebaut in: `lernapps/deutsch-miteinander-sprechen-und-ueberzeugen` (E08, #1483), Branch `work`: `Argumentbaukasten.vue/.ts/.test.ts`, Daten `src/data/streitfragen.yaml` und `baukasten-texte.yaml`. Kernmodi `stecken`, `waage`, `pruefen`; Erweiterung `sortieren` (Prop `typen`: These, Begründung, Beispiel oder Grund, Überredung); Props `seiteVorgeben`, `mitStoerer`; Ablege-Knöpfe unter der Karte. Offen: Waage ohne Störer, Stecken mit nur einem Argument.
 
 - Die **These** sagt, was ich meine.
 - Die **Begründung** sagt, warum.
