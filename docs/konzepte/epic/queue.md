@@ -7,10 +7,10 @@ Timer: trig_01GetACC2QBWnoaKKiuDkmjK (fällig 2026-12-24T03:15Z)
 ## Fable-Prüfung Welle 1
 | App | Session | Stand |
 |---|---|---|
-| E01 Wortarten | session_016Nmpwaxgc39CEhUbKQgTr4 | läuft |
-| E02 Sätze bauen | session_016NmpwZWFbZRoPcAyqeLHpB | läuft |
-| E03 Zeitformen | session_016NmpwZyFoMZDDgakrcqcYM | läuft |
-| E04 Satzzeichen | session_016NmpwZFHCKCvDZxfdRgbgv | läuft |
+| E01 Wortarten | session_016Nmpwaxgc39CEhUbKQgTr4 | Checkpoint, PR #7 grün |
+| E02 Sätze bauen | session_016NmpwZWFbZRoPcAyqeLHpB | Checkpoint, PR #7 grün |
+| E03 Zeitformen | session_016NmpwZyFoMZDDgakrcqcYM | Checkpoint, PR #7 grün |
+| E04 Satzzeichen | session_016NmpwZFHCKCvDZxfdRgbgv | Checkpoint, PR #7 grün (Konflikt mit offenem PR #3 Sprachprüfung) |
 | E15 Märchen | session_016NmpwacXuJLxmr6zH4UNuf | Checkpoint, PR #7 grün |
 
 ## Warteschlange (Reihenfolge = Start)
