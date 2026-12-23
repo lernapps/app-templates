@@ -1,0 +1,79 @@
+import { expect, test } from "vite-plus/test";
+import {
+  ablesungen,
+  begrenzt,
+  schrittText,
+  SKALA_OBEN,
+  SKALA_UNTEN,
+  skalaY,
+  skalenstriche,
+  zahl,
+  type Schritt,
+  type Texte,
+} from "./VersuchAnzeige.ts";
+import { zeichen } from "./VersuchZeichen.ts";
+
+const texte: Texte = {
+  bild: "Aufbau",
+  ebene: "Stoff",
+  schritt: "Schritt {n} von {m}:",
+  zurueck: "Zurück",
+  weiter: "Weiter",
+  sicherheit: {},
+  thermometer: "Thermometer: {t} °C",
+  brennerAn: "Brenner an",
+  brennerAus: "Brenner aus",
+  lampeAn: "Lampe an",
+  lampeAus: "Lampe aus",
+  spanFlammt: "Der Span flammt",
+  klar: "klar",
+  trueb: "trüb",
+  knall: "Plopp",
+};
+const schritt = (stand: Schritt["stand"], inhalt: Schritt["inhalt"] = {}): Schritt => ({ satz: "", inhalt, stand });
+
+test("numbers are whole, with the minus sign U+2212", () => {
+  expect(zahl(-10)).toBe("−10");
+  expect(zahl(0)).toBe("0");
+  expect(zahl(-0.4)).toBe("0");
+  expect(zahl(77.6)).toBe("78");
+});
+
+test("the column stands within the scale and rises with the temperature", () => {
+  expect(skalaY(-20)).toBe(SKALA_UNTEN);
+  expect(skalaY(120)).toBe(SKALA_OBEN);
+  expect(skalaY(-300)).toBe(SKALA_UNTEN);
+  expect(skalaY(999)).toBe(SKALA_OBEN);
+  expect(skalaY(100)).toBeLessThan(skalaY(0));
+});
+
+test("the scale names 0 and 100 and stays readable for wide ranges", () => {
+  const zahlen = skalenstriche().flatMap((s) => (s.zahl === undefined ? [] : [s.zahl]));
+  expect(zahlen).toEqual(["−20", "0", "20", "40", "60", "80", "100", "120"]);
+  for (const skala of [{ von: -20, bis: 40 }, { von: 0, bis: 250 }, { von: -200, bis: 900 }]) {
+    expect(skalenstriche(skala).length).toBeLessThanOrEqual(40);
+  }
+});
+
+test("steps stay within their range and are counted from 1", () => {
+  expect(begrenzt(-1, 4)).toBe(0);
+  expect(begrenzt(4, 4)).toBe(3);
+  expect(schrittText(texte.schritt, 1, 4)).toBe("Schritt 2 von 4:");
+});
+
+test("a screen reader reads each device that is there, and no other", () => {
+  expect(ablesungen(["brenner", "thermometer"], schritt({ brenner: true, thermometer: -10, lampe: true }), texte)).toEqual(
+    ["Thermometer: −10 °C", "Brenner an"],
+  );
+  expect(ablesungen(["leitfaehigkeit"], schritt({}), texte)).toEqual(["Lampe aus"]);
+  expect(ablesungen(["glimmspan"], schritt({ span: "flammt" }), texte)).toEqual(["Der Span flammt"]);
+  expect(ablesungen(["kalkwasser"], schritt({}, { trueb: true }), texte)).toEqual(["trüb"]);
+  expect(ablesungen(["knallgas"], schritt({ knall: false }), texte)).toEqual([]);
+  expect(ablesungen(["knallgas"], schritt({ knall: true }), texte)).toEqual(["Plopp"]);
+  // a missing text leaves the device out, never "undefined"
+  expect(ablesungen(["glimmspan"], schritt({ span: "glimmt" }), texte)).toEqual([]);
+});
+
+test("every safety sign has paths", () => {
+  for (const z of Object.values(zeichen)) expect(z.pfade.length).toBeGreaterThan(0);
+});

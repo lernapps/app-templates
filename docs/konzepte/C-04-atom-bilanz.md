@@ -16,7 +16,8 @@ stehen. Baut zuerst: #421. Mockup: [ansehen](mockups/C-04-atom-bilanz.html).
 |---|---|---|
 | `links`, `rechts` | `{ formel, atome: { symbol, anzahl }[] }[]` | Stoffe der Gleichung |
 | `start` | `number[]` | Zahlen am Anfang, meist 1 |
-| `fest` | boolean | nur zeigen, nicht ändern (#425) |
+| `fest` | boolean, optional | nur zeigen, nicht ändern (#425) |
+| `texte` | `{ formel, teilchen, pfeil, weniger, mehr, atomart, links, rechts, vergleich, gleich, linksFehlen, rechtsFehlen, ausgeglichen, unausgeglichen, kuerzbar }`, Pflicht | alle Wörter und Sätze; Platzhalter `{formel}` und `{n}` |
 
 Zugänglichkeit und Text wie in allen Komponenten: Tastatur, Ziele ab 44 px, Satz unter dem Bild als `aria-live`, nie nur
 Farbe, lesbar bei 360 px und im Dunkelmodus. Alle Texte kommen über Props, je Sprache. `nojs` beschreibt das Bild.

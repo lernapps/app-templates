@@ -20,10 +20,11 @@ Baut zuerst: #424. Mockup: [ansehen](mockups/C-05-ph-skala.html).
 
 | Prop | Typ | Bedeutung |
 |---|---|---|
-| `indikatoren` | `{ id, name, farben: { ph, farbe, wort }[] }[]` | Farbbänder |
-| `stoffe` | `{ name, von, bis }[]` | Marken |
-| `ionen` | boolean | zweiten Satz zeigen |
-| `wert` | number | Startwert |
+| `indikatoren` | `{ name, satz, farben: { ph, farbe, wort }[] }[]` | Farbbänder; `satz` mit `{farbe}`, `farbe` als Zahl `0xrrggbb` |
+| `stoffe` | `{ name, von, bis, quelle, url }[]`, optional | Marken |
+| `ionen` | boolean, optional | zweiten Satz zeigen |
+| `wert` | number, optional | Startwert, sonst 7 |
+| `texte` | `{ regler, sauer, neutral, alkalisch, satz, ionenNeutral, ionenSauer, ionenAlkalisch, stoffe, punkt, spanne, quelle, dezimal }`, Pflicht | alle Wörter und Sätze |
 
 Zugänglichkeit und Text wie in allen Komponenten: Tastatur, Ziele ab 44 px, Satz unter dem Bild als `aria-live`, nie nur
 Farbe, lesbar bei 360 px und im Dunkelmodus. Alle Texte kommen über Props, je Sprache. `nojs` beschreibt das Bild.

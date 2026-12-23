@@ -31,6 +31,11 @@ Ein Versuch nutzt ein Gefäß und höchstens zwei Messgeräte. Zwei Gefäße mit
 | `geraete` | `string[]` | Wärme und Messgeräte |
 | `sicherheit` | `string[]` | `schutzbrille`, `handschuhe`, `abzug`, `ghs01` bis `ghs09` |
 | `schritte` | `{ satz, inhalt, stand }[]` | je Schritt: Satz, Inhalt des Gefäßes, Stand der Geräte |
+| `texte` | `{ bild, ebene, schritt, zurueck, weiter, sicherheit, … }`, Pflicht | alle Wörter, auch je Gerät; Liste in der Kopiervorlage |
+| `skala` | `{ von, bis }`, optional | Thermometer, sonst −20 bis 120 °C |
+
+Die [Kopiervorlage](komponenten/C-02/README.md) kann erst `becherglas` und `reagenzglas`; bei `sicherheit` fehlen `ghs01`,
+`ghs04`, `ghs06`, `ghs08` und `ghs09`.
 
 **Größe:** höchstens 20 kB gzip. Reicht das nicht, werden die Geräte auf zwei Komponenten verteilt. Beim ersten Bau messen.
 

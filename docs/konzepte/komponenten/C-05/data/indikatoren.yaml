@@ -1,0 +1,40 @@
+# Farbbänder der pH-Skala (C-05). Farbwörter je pH-Wert nach Quellen, abgerufen 2026-12-23; die Farbtöne (0xrrggbb) sind
+# Näherungen für den Bildschirm. Was in den Quellen steht und wo wir wählen mussten: docs/quellen.md.
+# universal: https://en.wikipedia.org/wiki/Universal_indicator und https://de.wikipedia.org/wiki/Universalindikator
+# rotkohl:   https://www.compoundchem.com/2017/05/18/red-cabbage/ (Grafik mit Farbe je pH-Wert 0 bis 14)
+- name: { de: Universalindikator, en: Universal indicator }
+  satz: { de: "Der Universalindikator wird {farbe}.", en: "Universal indicator turns {farbe}." }
+  farben:
+    - { ph: 0, farbe: 0xd7191c, wort: { de: rot, en: red } }
+    - { ph: 1, farbe: 0xd7191c, wort: { de: rot, en: red } }
+    - { ph: 2, farbe: 0xd7191c, wort: { de: rot, en: red } }
+    - { ph: 3, farbe: 0xd7191c, wort: { de: rot, en: red } }
+    - { ph: 4, farbe: 0xee7427, wort: { de: orange, en: orange } }
+    - { ph: 5, farbe: 0xf7a52f, wort: { de: gelborange, en: yellow-orange } }
+    - { ph: 6, farbe: 0xfbe04d, wort: { de: gelb, en: yellow } }
+    - { ph: 7, farbe: 0x4cab4a, wort: { de: grün, en: green } }
+    - { ph: 8, farbe: 0x2b6cb0, wort: { de: blau, en: blue } }
+    - { ph: 9, farbe: 0x2b6cb0, wort: { de: blau, en: blue } }
+    - { ph: 10, farbe: 0x2b6cb0, wort: { de: blau, en: blue } }
+    - { ph: 11, farbe: 0x443c9a, wort: { de: blauviolett, en: blue-violet } }
+    - { ph: 12, farbe: 0x5b2d8e, wort: { de: violett, en: violet } }
+    - { ph: 13, farbe: 0x5b2d8e, wort: { de: violett, en: violet } }
+    - { ph: 14, farbe: 0x5b2d8e, wort: { de: violett, en: violet } }
+- name: { de: Rotkohlsaft, en: Red cabbage juice }
+  satz: { de: "Rotkohlsaft wird {farbe}.", en: "Red cabbage juice turns {farbe}." }
+  farben:
+    - { ph: 0, farbe: 0xc4161f, wort: { de: rot, en: red } }
+    - { ph: 1, farbe: 0xd1182e, wort: { de: rot, en: red } }
+    - { ph: 2, farbe: 0xe8525f, wort: { de: hellrot, en: light red } }
+    - { ph: 3, farbe: 0xee8aab, wort: { de: rosa, en: pink } }
+    - { ph: 4, farbe: 0xbc6ca2, wort: { de: rosaviolett, en: pink-violet } }
+    - { ph: 5, farbe: 0x8f5a9c, wort: { de: violett, en: violet } }
+    - { ph: 6, farbe: 0x6b589b, wort: { de: violett, en: violet } }
+    - { ph: 7, farbe: 0x5a4a99, wort: { de: violett, en: violet } }
+    - { ph: 8, farbe: 0x1f3e7e, wort: { de: blau, en: blue } }
+    - { ph: 9, farbe: 0x055368, wort: { de: blaugrün, en: blue-green } }
+    - { ph: 10, farbe: 0x29664f, wort: { de: grün, en: green } }
+    - { ph: 11, farbe: 0x6f9569, wort: { de: grün, en: green } }
+    - { ph: 12, farbe: 0xd6c64d, wort: { de: gelb, en: yellow } }
+    - { ph: 13, farbe: 0xd0ba2d, wort: { de: gelb, en: yellow } }
+    - { ph: 14, farbe: 0xe8b445, wort: { de: gelb, en: yellow } }

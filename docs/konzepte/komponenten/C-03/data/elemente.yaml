@@ -1,0 +1,912 @@
+# Elemente der Karte (PeriodensystemAnzeige, C-03): die 90 Einträge mit IUPAC-Gruppe, ohne Lanthanoide und Actinoide
+# (La–Yb, Ac–No). Unverändert übernommen aus lernapps/apps, Branch konzepte/chemie, konzepte/daten/elemente.yaml
+# (2026-12-23). Nicht von Hand ändern: Fehler dem Orchestrator melden.
+# masse: CIAAW, abgekürzte Standard-Atommasse in u (https://www.ciaaw.org/abridged-atomic-weights.htm).
+# en: Pauling-Tabelle (https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page)). Namen: Wikidata.
+- {
+    symbol: { de: "H", en: "H" },
+    name: { de: Wasserstoff, en: Hydrogen },
+    nummer: 1,
+    periode: 1,
+    gruppe: 1,
+    hauptgruppe: 1,
+    masse: 1.0080,
+    en: 2.20,
+    art: { de: nichtmetall, en: nichtmetall },
+  }
+- {
+    symbol: { de: "He", en: "He" },
+    name: { de: Helium, en: Helium },
+    nummer: 2,
+    periode: 1,
+    gruppe: 18,
+    hauptgruppe: 8,
+    masse: 4.0026,
+    art: { de: nichtmetall, en: nichtmetall },
+  }
+- {
+    symbol: { de: "Li", en: "Li" },
+    name: { de: Lithium, en: Lithium },
+    nummer: 3,
+    periode: 2,
+    gruppe: 1,
+    hauptgruppe: 1,
+    masse: 6.94,
+    en: 0.98,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Be", en: "Be" },
+    name: { de: Beryllium, en: Beryllium },
+    nummer: 4,
+    periode: 2,
+    gruppe: 2,
+    hauptgruppe: 2,
+    masse: 9.0122,
+    en: 1.57,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "B", en: "B" },
+    name: { de: Bor, en: Boron },
+    nummer: 5,
+    periode: 2,
+    gruppe: 13,
+    hauptgruppe: 3,
+    masse: 10.81,
+    en: 2.04,
+    art: { de: grenzfall, en: grenzfall },
+  }
+- {
+    symbol: { de: "C", en: "C" },
+    name: { de: Kohlenstoff, en: Carbon },
+    nummer: 6,
+    periode: 2,
+    gruppe: 14,
+    hauptgruppe: 4,
+    masse: 12.011,
+    en: 2.55,
+    art: { de: nichtmetall, en: nichtmetall },
+  }
+- {
+    symbol: { de: "N", en: "N" },
+    name: { de: Stickstoff, en: Nitrogen },
+    nummer: 7,
+    periode: 2,
+    gruppe: 15,
+    hauptgruppe: 5,
+    masse: 14.007,
+    en: 3.04,
+    art: { de: nichtmetall, en: nichtmetall },
+  }
+- {
+    symbol: { de: "O", en: "O" },
+    name: { de: Sauerstoff, en: Oxygen },
+    nummer: 8,
+    periode: 2,
+    gruppe: 16,
+    hauptgruppe: 6,
+    masse: 15.999,
+    en: 3.44,
+    art: { de: nichtmetall, en: nichtmetall },
+  }
+- {
+    symbol: { de: "F", en: "F" },
+    name: { de: Fluor, en: Fluorine },
+    nummer: 9,
+    periode: 2,
+    gruppe: 17,
+    hauptgruppe: 7,
+    masse: 18.998,
+    en: 3.98,
+    art: { de: nichtmetall, en: nichtmetall },
+  }
+- {
+    symbol: { de: "Ne", en: "Ne" },
+    name: { de: Neon, en: Neon },
+    nummer: 10,
+    periode: 2,
+    gruppe: 18,
+    hauptgruppe: 8,
+    masse: 20.180,
+    art: { de: nichtmetall, en: nichtmetall },
+  }
+- {
+    symbol: { de: "Na", en: "Na" },
+    name: { de: Natrium, en: Sodium },
+    nummer: 11,
+    periode: 3,
+    gruppe: 1,
+    hauptgruppe: 1,
+    masse: 22.990,
+    en: 0.93,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Mg", en: "Mg" },
+    name: { de: Magnesium, en: Magnesium },
+    nummer: 12,
+    periode: 3,
+    gruppe: 2,
+    hauptgruppe: 2,
+    masse: 24.305,
+    en: 1.31,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Al", en: "Al" },
+    name: { de: Aluminium, en: Aluminium },
+    nummer: 13,
+    periode: 3,
+    gruppe: 13,
+    hauptgruppe: 3,
+    masse: 26.982,
+    en: 1.61,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Si", en: "Si" },
+    name: { de: Silicium, en: Silicon },
+    nummer: 14,
+    periode: 3,
+    gruppe: 14,
+    hauptgruppe: 4,
+    masse: 28.085,
+    en: 1.90,
+    art: { de: grenzfall, en: grenzfall },
+  }
+- {
+    symbol: { de: "P", en: "P" },
+    name: { de: Phosphor, en: Phosphorus },
+    nummer: 15,
+    periode: 3,
+    gruppe: 15,
+    hauptgruppe: 5,
+    masse: 30.974,
+    en: 2.19,
+    art: { de: nichtmetall, en: nichtmetall },
+  }
+- {
+    symbol: { de: "S", en: "S" },
+    name: { de: Schwefel, en: Sulfur },
+    nummer: 16,
+    periode: 3,
+    gruppe: 16,
+    hauptgruppe: 6,
+    masse: 32.06,
+    en: 2.58,
+    art: { de: nichtmetall, en: nichtmetall },
+  }
+- {
+    symbol: { de: "Cl", en: "Cl" },
+    name: { de: Chlor, en: Chlorine },
+    nummer: 17,
+    periode: 3,
+    gruppe: 17,
+    hauptgruppe: 7,
+    masse: 35.45,
+    en: 3.16,
+    art: { de: nichtmetall, en: nichtmetall },
+  }
+- {
+    symbol: { de: "Ar", en: "Ar" },
+    name: { de: Argon, en: Argon },
+    nummer: 18,
+    periode: 3,
+    gruppe: 18,
+    hauptgruppe: 8,
+    masse: 39.95,
+    art: { de: nichtmetall, en: nichtmetall },
+  }
+- {
+    symbol: { de: "K", en: "K" },
+    name: { de: Kalium, en: Potassium },
+    nummer: 19,
+    periode: 4,
+    gruppe: 1,
+    hauptgruppe: 1,
+    masse: 39.098,
+    en: 0.82,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Ca", en: "Ca" },
+    name: { de: Calcium, en: Calcium },
+    nummer: 20,
+    periode: 4,
+    gruppe: 2,
+    hauptgruppe: 2,
+    masse: 40.078,
+    en: 1.00,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Sc", en: "Sc" },
+    name: { de: Scandium, en: Scandium },
+    nummer: 21,
+    periode: 4,
+    gruppe: 3,
+    masse: 44.956,
+    en: 1.36,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Ti", en: "Ti" },
+    name: { de: Titan, en: Titanium },
+    nummer: 22,
+    periode: 4,
+    gruppe: 4,
+    masse: 47.867,
+    en: 1.54,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "V", en: "V" },
+    name: { de: Vanadium, en: Vanadium },
+    nummer: 23,
+    periode: 4,
+    gruppe: 5,
+    masse: 50.942,
+    en: 1.63,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Cr", en: "Cr" },
+    name: { de: Chrom, en: Chromium },
+    nummer: 24,
+    periode: 4,
+    gruppe: 6,
+    masse: 51.996,
+    en: 1.66,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Mn", en: "Mn" },
+    name: { de: Mangan, en: Manganese },
+    nummer: 25,
+    periode: 4,
+    gruppe: 7,
+    masse: 54.938,
+    en: 1.55,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Fe", en: "Fe" },
+    name: { de: Eisen, en: Iron },
+    nummer: 26,
+    periode: 4,
+    gruppe: 8,
+    masse: 55.845,
+    en: 1.83,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Co", en: "Co" },
+    name: { de: Cobalt, en: Cobalt },
+    nummer: 27,
+    periode: 4,
+    gruppe: 9,
+    masse: 58.933,
+    en: 1.88,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Ni", en: "Ni" },
+    name: { de: Nickel, en: Nickel },
+    nummer: 28,
+    periode: 4,
+    gruppe: 10,
+    masse: 58.693,
+    en: 1.91,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Cu", en: "Cu" },
+    name: { de: Kupfer, en: Copper },
+    nummer: 29,
+    periode: 4,
+    gruppe: 11,
+    masse: 63.546,
+    en: 1.90,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Zn", en: "Zn" },
+    name: { de: Zink, en: Zinc },
+    nummer: 30,
+    periode: 4,
+    gruppe: 12,
+    masse: 65.38,
+    en: 1.65,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Ga", en: "Ga" },
+    name: { de: Gallium, en: Gallium },
+    nummer: 31,
+    periode: 4,
+    gruppe: 13,
+    hauptgruppe: 3,
+    masse: 69.723,
+    en: 1.81,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Ge", en: "Ge" },
+    name: { de: Germanium, en: Germanium },
+    nummer: 32,
+    periode: 4,
+    gruppe: 14,
+    hauptgruppe: 4,
+    masse: 72.630,
+    en: 2.01,
+    art: { de: grenzfall, en: grenzfall },
+  }
+- {
+    symbol: { de: "As", en: "As" },
+    name: { de: Arsen, en: Arsenic },
+    nummer: 33,
+    periode: 4,
+    gruppe: 15,
+    hauptgruppe: 5,
+    masse: 74.922,
+    en: 2.18,
+    art: { de: grenzfall, en: grenzfall },
+  }
+- {
+    symbol: { de: "Se", en: "Se" },
+    name: { de: Selen, en: Selenium },
+    nummer: 34,
+    periode: 4,
+    gruppe: 16,
+    hauptgruppe: 6,
+    masse: 78.971,
+    en: 2.55,
+    art: { de: grenzfall, en: grenzfall },
+  }
+- {
+    symbol: { de: "Br", en: "Br" },
+    name: { de: Brom, en: Bromine },
+    nummer: 35,
+    periode: 4,
+    gruppe: 17,
+    hauptgruppe: 7,
+    masse: 79.904,
+    en: 2.96,
+    art: { de: nichtmetall, en: nichtmetall },
+  }
+- {
+    symbol: { de: "Kr", en: "Kr" },
+    name: { de: Krypton, en: Krypton },
+    nummer: 36,
+    periode: 4,
+    gruppe: 18,
+    hauptgruppe: 8,
+    masse: 83.798,
+    en: 3.00,
+    art: { de: nichtmetall, en: nichtmetall },
+  }
+- {
+    symbol: { de: "Rb", en: "Rb" },
+    name: { de: Rubidium, en: Rubidium },
+    nummer: 37,
+    periode: 5,
+    gruppe: 1,
+    hauptgruppe: 1,
+    masse: 85.468,
+    en: 0.82,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Sr", en: "Sr" },
+    name: { de: Strontium, en: Strontium },
+    nummer: 38,
+    periode: 5,
+    gruppe: 2,
+    hauptgruppe: 2,
+    masse: 87.62,
+    en: 0.95,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Y", en: "Y" },
+    name: { de: Yttrium, en: Yttrium },
+    nummer: 39,
+    periode: 5,
+    gruppe: 3,
+    masse: 88.906,
+    en: 1.22,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Zr", en: "Zr" },
+    name: { de: Zirconium, en: Zirconium },
+    nummer: 40,
+    periode: 5,
+    gruppe: 4,
+    masse: 91.222,
+    en: 1.33,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Nb", en: "Nb" },
+    name: { de: Niob, en: Niobium },
+    nummer: 41,
+    periode: 5,
+    gruppe: 5,
+    masse: 92.906,
+    en: 1.6,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Mo", en: "Mo" },
+    name: { de: Molybdän, en: Molybdenum },
+    nummer: 42,
+    periode: 5,
+    gruppe: 6,
+    masse: 95.95,
+    en: 2.16,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Tc", en: "Tc" },
+    name: { de: Technetium, en: Technetium },
+    nummer: 43,
+    periode: 5,
+    gruppe: 7,
+    en: 1.9,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Ru", en: "Ru" },
+    name: { de: Ruthenium, en: Ruthenium },
+    nummer: 44,
+    periode: 5,
+    gruppe: 8,
+    masse: 101.07,
+    en: 2.2,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Rh", en: "Rh" },
+    name: { de: Rhodium, en: Rhodium },
+    nummer: 45,
+    periode: 5,
+    gruppe: 9,
+    masse: 102.91,
+    en: 2.28,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Pd", en: "Pd" },
+    name: { de: Palladium, en: Palladium },
+    nummer: 46,
+    periode: 5,
+    gruppe: 10,
+    masse: 106.42,
+    en: 2.20,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Ag", en: "Ag" },
+    name: { de: Silber, en: Silver },
+    nummer: 47,
+    periode: 5,
+    gruppe: 11,
+    masse: 107.87,
+    en: 1.93,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Cd", en: "Cd" },
+    name: { de: Cadmium, en: Cadmium },
+    nummer: 48,
+    periode: 5,
+    gruppe: 12,
+    masse: 112.41,
+    en: 1.69,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "In", en: "In" },
+    name: { de: Indium, en: Indium },
+    nummer: 49,
+    periode: 5,
+    gruppe: 13,
+    hauptgruppe: 3,
+    masse: 114.82,
+    en: 1.78,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Sn", en: "Sn" },
+    name: { de: Zinn, en: Tin },
+    nummer: 50,
+    periode: 5,
+    gruppe: 14,
+    hauptgruppe: 4,
+    masse: 118.71,
+    en: 1.96,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Sb", en: "Sb" },
+    name: { de: Antimon, en: Antimony },
+    nummer: 51,
+    periode: 5,
+    gruppe: 15,
+    hauptgruppe: 5,
+    masse: 121.76,
+    en: 2.05,
+    art: { de: grenzfall, en: grenzfall },
+  }
+- {
+    symbol: { de: "Te", en: "Te" },
+    name: { de: Tellur, en: Tellurium },
+    nummer: 52,
+    periode: 5,
+    gruppe: 16,
+    hauptgruppe: 6,
+    masse: 127.60,
+    en: 2.1,
+    art: { de: grenzfall, en: grenzfall },
+  }
+- {
+    symbol: { de: "I", en: "I" },
+    name: { de: Iod, en: Iodine },
+    nummer: 53,
+    periode: 5,
+    gruppe: 17,
+    hauptgruppe: 7,
+    masse: 126.90,
+    en: 2.66,
+    art: { de: nichtmetall, en: nichtmetall },
+  }
+- {
+    symbol: { de: "Xe", en: "Xe" },
+    name: { de: Xenon, en: Xenon },
+    nummer: 54,
+    periode: 5,
+    gruppe: 18,
+    hauptgruppe: 8,
+    masse: 131.29,
+    en: 2.6,
+    art: { de: nichtmetall, en: nichtmetall },
+  }
+- {
+    symbol: { de: "Cs", en: "Cs" },
+    name: { de: Caesium, en: Caesium },
+    nummer: 55,
+    periode: 6,
+    gruppe: 1,
+    hauptgruppe: 1,
+    masse: 132.91,
+    en: 0.79,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Ba", en: "Ba" },
+    name: { de: Barium, en: Barium },
+    nummer: 56,
+    periode: 6,
+    gruppe: 2,
+    hauptgruppe: 2,
+    masse: 137.33,
+    en: 0.89,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Lu", en: "Lu" },
+    name: { de: Lutetium, en: Lutetium },
+    nummer: 71,
+    periode: 6,
+    gruppe: 3,
+    masse: 174.97,
+    en: 1.27,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Hf", en: "Hf" },
+    name: { de: Hafnium, en: Hafnium },
+    nummer: 72,
+    periode: 6,
+    gruppe: 4,
+    masse: 178.49,
+    en: 1.3,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Ta", en: "Ta" },
+    name: { de: Tantal, en: Tantalum },
+    nummer: 73,
+    periode: 6,
+    gruppe: 5,
+    masse: 180.95,
+    en: 1.5,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "W", en: "W" },
+    name: { de: Wolfram, en: Tungsten },
+    nummer: 74,
+    periode: 6,
+    gruppe: 6,
+    masse: 183.84,
+    en: 2.36,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Re", en: "Re" },
+    name: { de: Rhenium, en: Rhenium },
+    nummer: 75,
+    periode: 6,
+    gruppe: 7,
+    masse: 186.21,
+    en: 1.9,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Os", en: "Os" },
+    name: { de: Osmium, en: Osmium },
+    nummer: 76,
+    periode: 6,
+    gruppe: 8,
+    masse: 190.23,
+    en: 2.2,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Ir", en: "Ir" },
+    name: { de: Iridium, en: Iridium },
+    nummer: 77,
+    periode: 6,
+    gruppe: 9,
+    masse: 192.22,
+    en: 2.20,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Pt", en: "Pt" },
+    name: { de: Platin, en: Platinum },
+    nummer: 78,
+    periode: 6,
+    gruppe: 10,
+    masse: 195.08,
+    en: 2.28,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Au", en: "Au" },
+    name: { de: Gold, en: Gold },
+    nummer: 79,
+    periode: 6,
+    gruppe: 11,
+    masse: 196.97,
+    en: 2.54,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Hg", en: "Hg" },
+    name: { de: Quecksilber, en: Mercury },
+    nummer: 80,
+    periode: 6,
+    gruppe: 12,
+    masse: 200.59,
+    en: 2.00,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Tl", en: "Tl" },
+    name: { de: Thallium, en: Thallium },
+    nummer: 81,
+    periode: 6,
+    gruppe: 13,
+    hauptgruppe: 3,
+    masse: 204.38,
+    en: 1.62,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Pb", en: "Pb" },
+    name: { de: Blei, en: Lead },
+    nummer: 82,
+    periode: 6,
+    gruppe: 14,
+    hauptgruppe: 4,
+    masse: 207.2,
+    en: 2.33,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Bi", en: "Bi" },
+    name: { de: Bismut, en: Bismuth },
+    nummer: 83,
+    periode: 6,
+    gruppe: 15,
+    hauptgruppe: 5,
+    masse: 208.98,
+    en: 2.02,
+    art: { de: grenzfall, en: grenzfall },
+  }
+- {
+    symbol: { de: "Po", en: "Po" },
+    name: { de: Polonium, en: Polonium },
+    nummer: 84,
+    periode: 6,
+    gruppe: 16,
+    hauptgruppe: 6,
+    en: 2.0,
+    art: { de: grenzfall, en: grenzfall },
+  }
+- {
+    symbol: { de: "At", en: "At" },
+    name: { de: Astat, en: Astatine },
+    nummer: 85,
+    periode: 6,
+    gruppe: 17,
+    hauptgruppe: 7,
+    en: 2.2,
+    art: { de: grenzfall, en: grenzfall },
+  }
+- {
+    symbol: { de: "Rn", en: "Rn" },
+    name: { de: Radon, en: Radon },
+    nummer: 86,
+    periode: 6,
+    gruppe: 18,
+    hauptgruppe: 8,
+    art: { de: nichtmetall, en: nichtmetall },
+  }
+- {
+    symbol: { de: "Fr", en: "Fr" },
+    name: { de: Francium, en: Francium },
+    nummer: 87,
+    periode: 7,
+    gruppe: 1,
+    hauptgruppe: 1,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Ra", en: "Ra" },
+    name: { de: Radium, en: Radium },
+    nummer: 88,
+    periode: 7,
+    gruppe: 2,
+    hauptgruppe: 2,
+    en: 0.9,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Lr", en: "Lr" },
+    name: { de: Lawrencium, en: Lawrencium },
+    nummer: 103,
+    periode: 7,
+    gruppe: 3,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Rf", en: "Rf" },
+    name: { de: Rutherfordium, en: Rutherfordium },
+    nummer: 104,
+    periode: 7,
+    gruppe: 4,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Db", en: "Db" },
+    name: { de: Dubnium, en: Dubnium },
+    nummer: 105,
+    periode: 7,
+    gruppe: 5,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Sg", en: "Sg" },
+    name: { de: Seaborgium, en: Seaborgium },
+    nummer: 106,
+    periode: 7,
+    gruppe: 6,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Bh", en: "Bh" },
+    name: { de: Bohrium, en: Bohrium },
+    nummer: 107,
+    periode: 7,
+    gruppe: 7,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Hs", en: "Hs" },
+    name: { de: Hassium, en: Hassium },
+    nummer: 108,
+    periode: 7,
+    gruppe: 8,
+    art: { de: metall, en: metall },
+  }
+- {
+    symbol: { de: "Mt", en: "Mt" },
+    name: { de: Meitnerium, en: Meitnerium },
+    nummer: 109,
+    periode: 7,
+    gruppe: 9,
+    art: { de: unbekannt, en: unbekannt },
+  }
+- {
+    symbol: { de: "Ds", en: "Ds" },
+    name: { de: Darmstadtium, en: Darmstadtium },
+    nummer: 110,
+    periode: 7,
+    gruppe: 10,
+    art: { de: unbekannt, en: unbekannt },
+  }
+- {
+    symbol: { de: "Rg", en: "Rg" },
+    name: { de: Roentgenium, en: Roentgenium },
+    nummer: 111,
+    periode: 7,
+    gruppe: 11,
+    art: { de: unbekannt, en: unbekannt },
+  }
+- {
+    symbol: { de: "Cn", en: "Cn" },
+    name: { de: Copernicium, en: Copernicium },
+    nummer: 112,
+    periode: 7,
+    gruppe: 12,
+    art: { de: unbekannt, en: unbekannt },
+  }
+- {
+    symbol: { de: "Nh", en: "Nh" },
+    name: { de: Nihonium, en: Nihonium },
+    nummer: 113,
+    periode: 7,
+    gruppe: 13,
+    hauptgruppe: 3,
+    art: { de: unbekannt, en: unbekannt },
+  }
+- {
+    symbol: { de: "Fl", en: "Fl" },
+    name: { de: Flerovium, en: Flerovium },
+    nummer: 114,
+    periode: 7,
+    gruppe: 14,
+    hauptgruppe: 4,
+    art: { de: unbekannt, en: unbekannt },
+  }
+- {
+    symbol: { de: "Mc", en: "Mc" },
+    name: { de: Moscovium, en: Moscovium },
+    nummer: 115,
+    periode: 7,
+    gruppe: 15,
+    hauptgruppe: 5,
+    art: { de: unbekannt, en: unbekannt },
+  }
+- {
+    symbol: { de: "Lv", en: "Lv" },
+    name: { de: Livermorium, en: Livermorium },
+    nummer: 116,
+    periode: 7,
+    gruppe: 16,
+    hauptgruppe: 6,
+    art: { de: unbekannt, en: unbekannt },
+  }
+- {
+    symbol: { de: "Ts", en: "Ts" },
+    name: { de: Tenness, en: Tennessine },
+    nummer: 117,
+    periode: 7,
+    gruppe: 17,
+    hauptgruppe: 7,
+    art: { de: unbekannt, en: unbekannt },
+  }
+- {
+    symbol: { de: "Og", en: "Og" },
+    name: { de: Oganesson, en: Oganesson },
+    nummer: 118,
+    periode: 7,
+    gruppe: 18,
+    hauptgruppe: 8,
+    art: { de: unbekannt, en: unbekannt },
+  }

@@ -25,6 +25,8 @@ Mockup: [ansehen](mockups/C-06-uebergabe.html).
 | `was` | string | Übergebenes: „O“, „2 e⁻“, „H⁺“ |
 | `saetze` | drei Texte | vorher, Übergabe, nachher |
 | `gleichung` | string | Gleichung darunter |
+| `worte` | `{ geber, nehmer, vorher, uebergabe, nachher, zeitpunkt, teilchen, formel }`, Pflicht | Beschriftungen |
+| `draht` | Text, optional | Das Übergebene läuft durch einen Draht; der Text beschriftet ihn |
 
 Zugänglichkeit und Text wie in allen Komponenten: Tastatur, Ziele ab 44 px, Satz unter dem Bild als `aria-live`, nie nur
 Farbe, lesbar bei 360 px und im Dunkelmodus. Alle Texte kommen über Props, je Sprache. `nojs` beschreibt das Bild.

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>VersuchAnzeige – Demo</title>
+    <style>
+      /* stands in for the variables of the explainer */
+      :root {
+        --page-text: #0f172a;
+        --page-background: #ffffff;
+        --page-border: #64748b;
+        --page-muted: #475569;
+        --page-surface: #f8fafc;
+        --page-accent: #1d4ed8;
+        --page-on-accent: #ffffff;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --page-text: #f8fafc;
+          --page-background: #0f172a;
+          --page-border: #94a3b8;
+          --page-muted: #94a3b8;
+          --page-surface: #1e293b;
+          --page-accent: #60a5fa;
+          --page-on-accent: #0b1120;
+        }
+      }
+      body {
+        max-width: 40rem;
+        margin: 0 auto;
+        padding: 1rem;
+        background: var(--page-background);
+        color: var(--page-text);
+        font: 1.0625rem/1.6 system-ui, sans-serif;
+      }
+      a {
+        color: var(--page-accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main id="demo"></main>
+    <script type="module" src="./demo.js"></script>
+  </body>
+</html>

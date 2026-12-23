@@ -23,6 +23,7 @@ Nebengruppen, Atommasse und Elektronegativität. Mockup: [ansehen](mockups/C-03-
 | `sichten` | `("art" \| "masse" \| "en")[]` | verfügbare Sichten |
 | `nebengruppen` | `"aus" \| "zuschaltbar" \| "an"` | Standard `zuschaltbar` |
 | `auswahl` | string, optional | zuerst gewähltes Element |
+| `texte` | `{ tafel, hinweis, nummer, periode, hauptgruppe, nebengruppe, ohne, komma, metall, nichtmetall, grenzfall, unbekannt, … }`, Pflicht | alle Wörter; die übrigen je nach Sicht und Auswahl, siehe Kopiervorlage |
 
 Zugänglichkeit und Text wie in allen Komponenten: Tastatur, Ziele ab 44 px, Satz unter dem Bild als `aria-live`, nie nur
 Farbe, lesbar bei 360 px und im Dunkelmodus. Alle Texte kommen über Props, je Sprache. `nojs` beschreibt das Bild.

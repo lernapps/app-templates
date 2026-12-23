@@ -1,0 +1,134 @@
+// The types and the pure logic of VersuchAnzeige (C-02): what the step shows, what a screen reader reads of the devices
+// and the scale of the thermometer. A new device: a name in Geraet, its field in Stand, its texts in Texte, a line in
+// ablesungen and a layer in the .vue file.
+import type { Zeichen } from "./VersuchZeichen.ts";
+
+export type Gefaess = "becherglas" | "reagenzglas";
+export type Geraet = "brenner" | "thermometer" | "leitfaehigkeit" | "glimmspan" | "kalkwasser" | "knallgas";
+export type Sicherheit = Zeichen | "abzug";
+export type Farbe = "farblos" | "wasser" | "blau" | "gelb" | "rot" | "violett" | "gruen";
+export type Feststoff = "weiss" | "grau" | "schwarz" | "braun";
+
+export interface Inhalt {
+  /** Level of the liquid, 0 (empty) to 1 (full). */
+  fluessig?: number;
+  farbe?: Farbe;
+  /** A solid at the bottom: the substance before it dissolves, or a precipitate. */
+  feststoff?: Feststoff;
+  eis?: "viel" | "wenig";
+  blasen?: boolean;
+  /** The liquid is cloudy. */
+  trueb?: boolean;
+}
+
+export interface Stand {
+  /** Temperature in °C, whole degrees. */
+  thermometer?: number;
+  brenner?: boolean;
+  lampe?: boolean;
+  span?: "glimmt" | "flammt" | "aus";
+  /** The splint is still above the mouth of the tube. */
+  spanOben?: boolean;
+  /** Gas bubbles out of the delivery tube. */
+  gas?: boolean;
+  knall?: boolean;
+}
+
+export interface Schritt {
+  satz: string;
+  inhalt: Inhalt;
+  stand: Stand;
+}
+
+export interface Texte {
+  bild: string;
+  ebene: string;
+  /** With {n} and {m}. */
+  schritt: string;
+  zurueck: string;
+  weiter: string;
+  sicherheit: {
+    schutzbrille?: string;
+    handschuhe?: string;
+    abzug?: string;
+    ghs02?: string;
+    ghs03?: string;
+    ghs05?: string;
+    ghs07?: string;
+  };
+  /** With {t}. */
+  thermometer?: string;
+  brennerAn?: string;
+  brennerAus?: string;
+  lampeAn?: string;
+  lampeAus?: string;
+  spanGlimmt?: string;
+  spanFlammt?: string;
+  spanAus?: string;
+  kalkwasser?: string;
+  gas?: string;
+  klar?: string;
+  trueb?: string;
+  knall?: string;
+}
+
+export interface Skala {
+  von: number;
+  bis: number;
+}
+
+export const STANDARD_SKALA: Skala = { von: -20, bis: 120 };
+
+/** The y of the lowest and highest mark of the thermometer in the drawing. */
+export const SKALA_UNTEN = 172;
+export const SKALA_OBEN = 30;
+
+/** A number as a learner reads it: whole, with the minus sign U+2212. */
+export function zahl(wert: number): string {
+  const n = Math.round(wert);
+  return n < 0 ? `−${-n}` : String(n);
+}
+
+/** The y of a temperature, kept within the scale. */
+export function skalaY(t: number, skala: Skala = STANDARD_SKALA): number {
+  const anteil = (Math.min(skala.bis, Math.max(skala.von, t)) - skala.von) / (skala.bis - skala.von);
+  return SKALA_UNTEN - anteil * (SKALA_UNTEN - SKALA_OBEN);
+}
+
+/** The marks of the scale: at most about 40, every fourth or fifth with its number. */
+export function skalenstriche(skala: Skala = STANDARD_SKALA): { wert: number; zahl?: string }[] {
+  const spanne = skala.bis - skala.von;
+  const [fein, grob] = spanne <= 60 ? [2, 10] : spanne <= 160 ? [5, 20] : spanne <= 400 ? [10, 50] : [50, 200];
+  const striche: { wert: number; zahl?: string }[] = [];
+  for (let wert = Math.ceil(skala.von / fein) * fein; wert <= skala.bis; wert += fein) {
+    striche.push(wert % grob === 0 ? { wert, zahl: zahl(wert) } : { wert });
+  }
+  return striche;
+}
+
+/** The index within 0 … anzahl - 1. */
+export function begrenzt(index: number, anzahl: number): number {
+  return Math.max(0, Math.min(anzahl - 1, index));
+}
+
+export function schrittText(vorlage: string, index: number, anzahl: number): string {
+  return vorlage.replace("{n}", String(index + 1)).replace("{m}", String(anzahl));
+}
+
+/** What the devices of a step show, in words, for screen readers. A device without a text is left out. */
+export function ablesungen(geraete: readonly Geraet[], schritt: Schritt, texte: Texte): string[] {
+  const { stand, inhalt } = schritt;
+  const hat = (g: Geraet): boolean => geraete.includes(g);
+  const zeilen: (string | undefined)[] = [];
+  if (hat("thermometer") && stand.thermometer !== undefined) {
+    zeilen.push(texte.thermometer?.replace("{t}", zahl(stand.thermometer)));
+  }
+  if (hat("brenner")) zeilen.push(stand.brenner ? texte.brennerAn : texte.brennerAus);
+  if (hat("leitfaehigkeit")) zeilen.push(stand.lampe ? texte.lampeAn : texte.lampeAus);
+  if (hat("glimmspan") && stand.span !== undefined) {
+    zeilen.push({ glimmt: texte.spanGlimmt, flammt: texte.spanFlammt, aus: texte.spanAus }[stand.span]);
+  }
+  if (hat("kalkwasser")) zeilen.push(inhalt.trueb ? texte.trueb : texte.klar);
+  if (hat("knallgas") && stand.knall) zeilen.push(texte.knall);
+  return zeilen.filter((z): z is string => z !== undefined && z !== "");
+}

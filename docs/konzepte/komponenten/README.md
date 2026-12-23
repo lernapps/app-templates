@@ -1,4 +1,10 @@
 # Kopiervorlagen der Komponenten
 
-Noch leer. C-01 und C-02 kommen aus #418 hierher, C-03 aus #420, die übrigen aus dem Repo, das
-sie zuerst baut, mit Herkunft und Commit.
+Vorhanden, je mit Herkunft und Commit in der README des Ordners:
+
+- [C-01 Teilchen-Lupe](C-01/README.md), nur Modell `kugel`
+- [C-02 Versuch](C-02/README.md), ohne Waage und Ballon
+- [C-03 Periodensystem](C-03/README.md)
+- [C-04 Atom-Bilanz](C-04/README.md)
+- [C-05 pH-Skala](C-05/README.md)
+- [C-06 Übergabe](C-06/README.md)

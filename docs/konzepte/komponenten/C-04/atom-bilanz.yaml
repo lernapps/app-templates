@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+# A trial page for the component C-04 only; the first real chapter replaces it.
+title: { de: Atom-Bilanz, en: Atom count }
+description:
+  de: Ändere die Zahlen vor den Formeln und zähle die Atome.
+  en: Change the numbers before the formulas and count the atoms.
+blocks:
+  - type: section
+    id: ausprobieren
+    title: { de: Ausprobieren, en: Try it }
+    blocks:
+      - type: vue-component
+        id: wasser
+        component: AtomBilanzAnzeige
+        props:
+          links:
+            - formel: { de: H2, en: H2 }
+              atome: [{ symbol: { de: H, en: H }, anzahl: 2 }]
+            - formel: { de: O2, en: O2 }
+              atome: [{ symbol: { de: O, en: O }, anzahl: 2 }]
+          rechts:
+            - formel: { de: H2O, en: H2O }
+              atome: [{ symbol: { de: H, en: H }, anzahl: 2 }, { symbol: { de: O, en: O }, anzahl: 1 }]
+          start: [1, 1, 1]
+          texte: &texte
+            formel: { de: Formel, en: Formula }
+            teilchen: { de: Teilchen, en: Particles }
+            pfeil: { de: reagiert zu, en: reacts to form }
+            weniger: { de: "weniger {formel}", en: "fewer {formel}" }
+            mehr: { de: "mehr {formel}", en: "more {formel}" }
+            atomart: { de: Atomart, en: Atom }
+            links: { de: links, en: left }
+            rechts: { de: rechts, en: right }
+            vergleich: { de: Vergleich, en: Comparison }
+            gleich: { de: gleich viele, en: equal }
+            linksFehlen: { de: "links fehlen {n}", en: "left is short {n}" }
+            rechtsFehlen: { de: "rechts fehlen {n}", en: "right is short {n}" }
+            ausgeglichen:
+              de: "Ausgeglichen: Links und rechts stehen gleich viele Atome jeder Art."
+              en: "Balanced: there are equally many atoms of each kind left and right."
+            unausgeglichen:
+              de: Noch nicht ausgeglichen. Kein Atom darf verschwinden oder dazukommen.
+              en: Not balanced yet. No atom may disappear or appear.
+            kuerzbar:
+              de: "Du kannst alle Zahlen noch durch {n} teilen."
+              en: "You can still divide all numbers by {n}."
+        nojs:
+          de: |
+            Wasserstoff verbrennt: H₂ + O₂ → H₂O. Jedes H₂ ist ein Paar aus zwei H-Atomen, jedes O₂ ein Paar aus
+            zwei O-Atomen, jedes H₂O ein O-Atom mit zwei H-Atomen. Mit je einem Teilchen stehen links 2 O-Atome und
+            rechts nur 1. Ausgeglichen ist 2 H₂ + O₂ → 2 H₂O: links und rechts je 4 H-Atome und 2 O-Atome.
+          en: |
+            Hydrogen burns: H₂ + O₂ → H₂O. Each H₂ is a pair of two H atoms, each O₂ a pair of two O atoms, each H₂O
+            one O atom with two H atoms. With one particle each there are 2 O atoms on the left and only 1 on the right.
+            Balanced is 2 H₂ + O₂ → 2 H₂O: 4 H atoms and 2 O atoms on each side.
+      - type: vue-component
+        id: methan
+        component: AtomBilanzAnzeige
+        props:
+          links:
+            - formel: { de: CH4, en: CH4 }
+              atome: [{ symbol: { de: C, en: C }, anzahl: 1 }, { symbol: { de: H, en: H }, anzahl: 4 }]
+            - formel: { de: O2, en: O2 }
+              atome: [{ symbol: { de: O, en: O }, anzahl: 2 }]
+          rechts:
+            - formel: { de: CO2, en: CO2 }
+              atome: [{ symbol: { de: C, en: C }, anzahl: 1 }, { symbol: { de: O, en: O }, anzahl: 2 }]
+            - formel: { de: H2O, en: H2O }
+              atome: [{ symbol: { de: H, en: H }, anzahl: 2 }, { symbol: { de: O, en: O }, anzahl: 1 }]
+          start: [1, 1, 1, 1]
+          texte: *texte
+        nojs:
+          de: |
+            Methan verbrennt. Ausgeglichen ist CH₄ + 2 O₂ → CO₂ + 2 H₂O: links und rechts je 1 C-Atom, 4 H-Atome und
+            4 O-Atome.
+          en: |
+            Methane burns. Balanced is CH₄ + 2 O₂ → CO₂ + 2 H₂O: 1 C atom, 4 H atoms and 4 O atoms on each side.
+  - type: section
+    id: uebung
+    title: { de: Aufgabe, en: Task }
+    blocks:
+      - type: single-choice
+        id: was-aendern
+        text:
+          de: Die Atome sind links und rechts nicht gleich viele. Was darfst du ändern?
+          en: The atoms left and right are not equally many. What may you change?
+        options:
+          - text: { de: Die kleine Zahl in der Formel, en: The small number in the formula }
+            correct: false
+            info:
+              de: Die kleine Zahl gehört zum Stoff. Änderst du sie, steht dort ein anderer Stoff.
+              en: The small number belongs to the substance. If you change it, you write a different substance.
+          - text: { de: Die Zahl vor der Formel, en: The number before the formula }
+            correct: true
+            info:
+              de: Sie sagt, wie viele Teilchen es sind. Der Stoff bleibt derselbe.
+              en: It says how many particles there are. The substance stays the same.
+        explanation:
+          de: Zum Ausgleichen änderst du die Anzahl der Teilchen, nicht ihren Bau.
+          en: To balance an equation you change the number of particles, not their structure.
