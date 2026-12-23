@@ -3,8 +3,8 @@
 // ablesungen and a layer in the .vue file.
 import type { Zeichen } from "./VersuchZeichen.ts";
 
-export type Gefaess = "becherglas" | "reagenzglas";
-export type Geraet = "brenner" | "thermometer" | "leitfaehigkeit" | "glimmspan" | "kalkwasser" | "knallgas";
+export type Gefaess = "becherglas" | "reagenzglas" | "erlenmeyerkolben";
+export type Geraet = "brenner" | "thermometer" | "leitfaehigkeit" | "glimmspan" | "kalkwasser" | "knallgas" | "waage";
 export type Sicherheit = Zeichen | "abzug";
 export type Farbe = "farblos" | "wasser" | "blau" | "gelb" | "rot" | "violett" | "gruen";
 export type Feststoff = "weiss" | "grau" | "schwarz" | "braun";
@@ -19,6 +19,8 @@ export interface Inhalt {
   blasen?: boolean;
   /** The liquid is cloudy. */
   trueb?: boolean;
+  /** The solid glows, e.g. burning steel wool. */
+  glut?: boolean;
 }
 
 export interface Stand {
@@ -32,6 +34,10 @@ export interface Stand {
   /** Gas bubbles out of the delivery tube. */
   gas?: boolean;
   knall?: boolean;
+  /** What the balance shows, in grams; shown with one decimal. */
+  waage?: number;
+  /** A balloon closes the mouth: slack or blown up. Without it the vessel is open. Not on a beaker. */
+  ballon?: "schlaff" | "prall";
 }
 
 export interface Schritt {
@@ -70,6 +76,14 @@ export interface Texte {
   klar?: string;
   trueb?: string;
   knall?: string;
+  /** With {m}. */
+  waage?: string;
+  /** The decimal sign of the balance: "," (default) or ".". */
+  dezimal?: string;
+  /** Read for an Erlenmeyer flask without a balloon. */
+  offen?: string;
+  ballonSchlaff?: string;
+  ballonPrall?: string;
 }
 
 export interface Skala {
@@ -87,6 +101,12 @@ export const SKALA_OBEN = 30;
 export function zahl(wert: number): string {
   const n = Math.round(wert);
   return n < 0 ? `−${-n}` : String(n);
+}
+
+/** A mass as the balance shows it: one decimal, with the language's decimal sign. */
+export function masse(gramm: number, dezimal = ","): string {
+  const zehntel = Math.round(gramm * 10);
+  return `${zehntel < 0 ? "−" : ""}${(Math.abs(zehntel) / 10).toFixed(1).replace(".", dezimal)}`;
 }
 
 /** The y of a temperature, kept within the scale. */
@@ -116,13 +136,24 @@ export function schrittText(vorlage: string, index: number, anzahl: number): str
 }
 
 /** What the devices of a step show, in words, for screen readers. A device without a text is left out. */
-export function ablesungen(geraete: readonly Geraet[], schritt: Schritt, texte: Texte): string[] {
+export function ablesungen(
+  geraete: readonly Geraet[],
+  schritt: Schritt,
+  texte: Texte,
+  gefaess?: Gefaess,
+): string[] {
   const { stand, inhalt } = schritt;
   const hat = (g: Geraet): boolean => geraete.includes(g);
   const zeilen: (string | undefined)[] = [];
   if (hat("thermometer") && stand.thermometer !== undefined) {
     zeilen.push(texte.thermometer?.replace("{t}", zahl(stand.thermometer)));
   }
+  if (hat("waage") && stand.waage !== undefined) {
+    zeilen.push(texte.waage?.replace("{m}", masse(stand.waage, texte.dezimal)));
+  }
+  if (stand.ballon !== undefined && gefaess !== "becherglas") {
+    zeilen.push(stand.ballon === "prall" ? texte.ballonPrall : texte.ballonSchlaff);
+  } else if (gefaess === "erlenmeyerkolben") zeilen.push(texte.offen);
   if (hat("brenner")) zeilen.push(stand.brenner ? texte.brennerAn : texte.brennerAus);
   if (hat("leitfaehigkeit")) zeilen.push(stand.lampe ? texte.lampeAn : texte.lampeAus);
   if (hat("glimmspan") && stand.span !== undefined) {

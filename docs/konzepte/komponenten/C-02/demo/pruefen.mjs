@@ -52,6 +52,18 @@ for (const lang of ["de", "en"])
           }
         }
 
+        // balance and balloon: digits in the language's form, and open or closed read out
+        const zu = page.locator("#stahlwolle-zu .versuch");
+        await page.reload();
+        await zu.locator(".v-ziffern").waitFor();
+        assert.equal((await zu.locator(".v-ziffern").textContent()).trim(), lang === "de" ? "121,5 g" : "121.5 g", name);
+        assert.equal(await zu.locator(".v-ballon").count(), 1, `${name}: balloon`);
+        const gelesen = await zu.locator(".versuch-nur-vorlesen").textContent();
+        assert.match(gelesen, lang === "de" ? /121,5 g.*schlaff/ : /121\.5 g.*limp/, name);
+        const offen = page.locator("#stahlwolle-offen .versuch");
+        assert.equal(await offen.locator(".v-ballon").count(), 0, `${name}: open`);
+        assert.match(await offen.locator(".versuch-nur-vorlesen").textContent(), lang === "de" ? /offen/ : /open/, name);
+
         // every text of every drawing lies inside its picture
         const outside = await page.locator(".versuch-bild").evaluateAll((svgs) =>
           svgs.flatMap((svg) => {

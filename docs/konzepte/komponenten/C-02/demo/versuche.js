@@ -29,6 +29,11 @@ export const texte = {
   klar: t("Die Flüssigkeit ist klar", "The liquid is clear"),
   trueb: t("Die Flüssigkeit ist trüb", "The liquid is cloudy"),
   knall: t("Plopp!", "Pop!"),
+  waage: t("Die Waage zeigt {m} g", "The balance shows {m} g"),
+  dezimal: t(",", "."),
+  offen: t("Der Kolben ist offen", "The flask is open"),
+  ballonSchlaff: t("Der Ballon ist schlaff", "The balloon is limp"),
+  ballonPrall: t("Der Ballon ist aufgeblasen", "The balloon is blown up"),
 };
 
 const s = (de, en, inhalt, stand) => ({ satz: t(de, en), inhalt, stand });
@@ -63,5 +68,15 @@ export const versuche = [
   v("knallgas", "Knallgasprobe", "Squeaky pop test", "reagenzglas", ["brenner", "knallgas"], ["schutzbrille", "ghs02"], [
     s("Das Reagenzglas mit dem Gas zeigt mit der Öffnung nach unten.", "The test tube with the gas points its mouth downwards.", {}, { brenner: false }),
     s("Die Öffnung ist an der Flamme. Du hörst einen Knall.", "The mouth is at the flame. You hear a bang.", {}, { brenner: true, knall: true }),
+  ]),
+  v("stahlwolle-offen", "Stahlwolle verbrennt: offen", "Burning steel wool: open", "erlenmeyerkolben", ["waage"], ["schutzbrille"], [
+    s("Im offenen Kolben liegt graue Stahlwolle. Die Waage zeigt 120,0 g.", "Grey steel wool lies in the open flask. The balance shows 120.0 g.", { feststoff: "grau" }, { waage: 120 }),
+    s("Die Stahlwolle glüht.", "The steel wool glows.", { feststoff: "grau", glut: true }, { waage: 120.2 }),
+    s("Die Stahlwolle ist jetzt schwarz. Die Waage zeigt 120,4 g.", "The steel wool is now black. The balance shows 120.4 g.", { feststoff: "schwarz" }, { waage: 120.4 }),
+  ]),
+  v("stahlwolle-zu", "Stahlwolle verbrennt: geschlossen", "Burning steel wool: closed", "erlenmeyerkolben", ["waage"], ["schutzbrille"], [
+    s("Ein Ballon verschließt den Kolben mit der Stahlwolle. Die Waage zeigt 121,5 g.", "A balloon closes the flask with the steel wool. The balance shows 121.5 g.", { feststoff: "grau" }, { waage: 121.5, ballon: "schlaff" }),
+    s("Die Stahlwolle glüht. Der Ballon bläht sich auf.", "The steel wool glows. The balloon blows up.", { feststoff: "grau", glut: true }, { waage: 121.5, ballon: "prall" }),
+    s("Alles ist abgekühlt. Die Stahlwolle ist schwarz. Die Waage zeigt wieder 121,5 g.", "Everything has cooled down. The steel wool is black. The balance shows 121.5 g again.", { feststoff: "schwarz" }, { waage: 121.5, ballon: "schlaff" }),
   ]),
 ];

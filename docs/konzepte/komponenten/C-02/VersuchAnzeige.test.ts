@@ -2,6 +2,7 @@ import { expect, test } from "vite-plus/test";
 import {
   ablesungen,
   begrenzt,
+  masse,
   schrittText,
   SKALA_OBEN,
   SKALA_UNTEN,
@@ -29,6 +30,10 @@ const texte: Texte = {
   klar: "klar",
   trueb: "trüb",
   knall: "Plopp",
+  waage: "Die Waage zeigt {m} g",
+  offen: "Offen",
+  ballonSchlaff: "Ballon schlaff",
+  ballonPrall: "Ballon prall",
 };
 const schritt = (stand: Schritt["stand"], inhalt: Schritt["inhalt"] = {}): Schritt => ({ satz: "", inhalt, stand });
 
@@ -79,6 +84,24 @@ test("a screen reader reads the gas from the delivery tube, in German and Englis
     expect(ablesungen(["kalkwasser"], schritt({ gas: true }), { ...texte, gas, klar })).toEqual([gas, klar]);
     expect(ablesungen(["kalkwasser"], schritt({ gas: false }), { ...texte, gas, klar })).toEqual([klar]);
   }
+});
+
+test("the balance shows one decimal with the language's sign", () => {
+  expect(masse(25)).toBe("25,0");
+  expect(masse(25.44, ".")).toBe("25.4");
+  expect(masse(-0.04)).toBe("0,0");
+  expect(masse(-1.26)).toBe("−1,3");
+});
+
+test("a screen reader reads the balance and whether the vessel is open or closed", () => {
+  const lies = (stand: Schritt["stand"], gefaess: "erlenmeyerkolben" | "reagenzglas" | "becherglas") =>
+    ablesungen(["waage"], schritt(stand), texte, gefaess);
+  expect(lies({ waage: 120 }, "erlenmeyerkolben")).toEqual(["Die Waage zeigt 120,0 g", "Offen"]);
+  expect(lies({ waage: 120, ballon: "prall" }, "erlenmeyerkolben")).toEqual(["Die Waage zeigt 120,0 g", "Ballon prall"]);
+  expect(lies({ ballon: "schlaff" }, "reagenzglas")).toEqual(["Ballon schlaff"]);
+  // a beaker takes no balloon, and only the flask is read as open
+  expect(lies({ ballon: "prall" }, "becherglas")).toEqual([]);
+  expect(lies({}, "reagenzglas")).toEqual([]);
 });
 
 test("every safety sign has paths", () => {
