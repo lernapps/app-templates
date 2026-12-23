@@ -16,12 +16,12 @@ Timer: trig_01GetACC2QBWnoaKKiuDkmjK (fällig 2026-12-24T03:15Z)
 ## Warteschlange (Reihenfolge = Start)
 | Issue | Repo | Session | Stand |
 |---|---|---|---|
-| #1480 Silben und Laute | deutsch-silben-und-laute | session_016NmpwcMTqbp5scTv6ajGrZ | läuft |
+| #1480 Silben und Laute | deutsch-silben-und-laute | session_016NmpwcMTqbp5scTv6ajGrZ | Checkpoint, PR #1 grün |
 | #1481 Verwandte Wörter, Großschreibung, Nachschlagen | deutsch-verwandte-woerter-grossschreibung | session_016NmpwaX2G2bgGKGHr717o9 | läuft |
 | #1482 Wörter und Sprachebenen | deutsch-woerter-und-sprachebenen | session_016NmpwaVtnryijumncv288c | läuft |
 | #1483 Miteinander sprechen und überzeugen | deutsch-miteinander-sprechen-und-ueberzeugen | session_016Nmpwau1Lsm23Unm5L3Z5d | Checkpoint, PR #1 grün |
 | #1484 Vortragen und Szenen spielen | deutsch-vortragen-und-szenen-spielen | session_016NmpwZRFxzhHsNzSyTM4zE | läuft |
-| #1485 Schreiben planen, beschreiben, berichten | deutsch-schreiben-planen-beschreiben | – | wartet |
+| #1485 Schreiben planen, beschreiben, berichten | deutsch-schreiben-planen-beschreiben | session_016NmpwaBy2qDqxGytpUUGBg | läuft |
 | #1486 Eine Erzählung schreiben | deutsch-eine-erzaehlung-schreiben | – | wartet |
 | #1487 Lesestrategien | deutsch-lesestrategien | – | wartet |
 | #1488 Medien entdecken | deutsch-medien-entdecken | – | wartet |
