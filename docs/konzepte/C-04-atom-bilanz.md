@@ -5,7 +5,10 @@ stehen. Baut zuerst: #421. Mockup: [ansehen](mockups/C-04-atom-bilanz.html).
 
 ## Aussehen und Bedienung
 
-- Oben die Gleichung mit „−“ und „+“ vor jeder Formel (1 bis 6). **Die Formeln sind fest**, nur die Zahlen davor ändern sich.
+- Oben die Gleichung. Jeder Stoff hat ein Kästchen: Die Zahl steht direkt vor der Formel, darunter „−“ und „+“ (1 bis 6).
+  **Die Formeln sind fest**, nur die Zahlen davor ändern sich. Bei `fest` entfallen die Knöpfe und die Zahl 1.
+- Reicht die Breite nicht, rutschen die Produkte samt Pfeil in die nächste Zeile.
+- Das Mockup zeigt noch die alte Anordnung (Knöpfe neben der Formel). Es gilt diese Beschreibung.
 - Darunter die Teilchen (Zeichnung wie C-01, gleiche Farben), dann die Zählleiste: Atomart, links, rechts, Vergleich.
 - „links fehlen 2“ steht als Wort da, nicht nur als Farbe.
 - Ist die Gleichung ausgeglichen, aber kürzbar, sagt der Satz: „Du kannst alle Zahlen noch durch 2 teilen.“

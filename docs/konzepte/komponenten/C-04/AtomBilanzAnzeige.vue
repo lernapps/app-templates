@@ -97,42 +97,46 @@ const stand = computed(() =>
   <div class="atom-bilanz">
     <p class="atom-bilanz-marke atom-bilanz-marke-formel">{{ texte.formel }}</p>
     <div class="atom-bilanz-gleichung">
-      <template v-for="(seite, s) in seiten" :key="s">
+      <!-- a line breaks between the sides first: the arrow stays in front of the products -->
+      <span v-for="(seite, s) in seiten" :key="s" class="atom-bilanz-gruppe">
         <span v-if="s === 1" class="atom-bilanz-zeichen">
           <span aria-hidden="true">→</span><span class="atom-bilanz-leise">{{ texte.pfeil }}</span>
         </span>
         <template v-for="({ stoff, i }, j) in seite.stoffe" :key="i">
           <span v-if="j > 0" class="atom-bilanz-zeichen">+</span>
+          <!-- one box per substance: the number right before its formula, its buttons below -->
           <span class="atom-bilanz-stoff" role="group" :aria-label="formelText(stoff.formel)">
-            <button
-              v-if="!fest"
-              type="button"
-              :aria-label="fuelle(texte.weniger, { formel: formelText(stoff.formel) })"
-              :aria-disabled="zahlen[i] === MIN"
-              @click="aendere(i, -1)"
-            >
-              −
-            </button>
-            <span v-if="!fest || zahlen[i] !== 1" class="atom-bilanz-zahl">{{ zahlen[i] }}</span>
-            <button
-              v-if="!fest"
-              type="button"
-              :aria-label="fuelle(texte.mehr, { formel: formelText(stoff.formel) })"
-              :aria-disabled="zahlen[i] === MAX"
-              @click="aendere(i, 1)"
-            >
-              +
-            </button>
-            <span class="atom-bilanz-formel">
-              <template v-for="(teil, t) in formelTeile(stoff.formel)" :key="t">
-                <sub v-if="teil.art === 'tief'">{{ teil.text }}</sub>
-                <sup v-else-if="teil.art === 'hoch'">{{ teil.text }}</sup>
-                <span v-else>{{ teil.text }}</span>
-              </template>
+            <span class="atom-bilanz-kopf">
+              <span v-if="!fest || zahlen[i] !== 1" class="atom-bilanz-zahl">{{ zahlen[i] }}</span>
+              <span class="atom-bilanz-formel">
+                <template v-for="(teil, t) in formelTeile(stoff.formel)" :key="t">
+                  <sub v-if="teil.art === 'tief'">{{ teil.text }}</sub>
+                  <sup v-else-if="teil.art === 'hoch'">{{ teil.text }}</sup>
+                  <span v-else>{{ teil.text }}</span>
+                </template>
+              </span>
+            </span>
+            <span v-if="!fest" class="atom-bilanz-knoepfe">
+              <button
+                type="button"
+                :aria-label="fuelle(texte.weniger, { formel: formelText(stoff.formel) })"
+                :aria-disabled="zahlen[i] === MIN"
+                @click="aendere(i, -1)"
+              >
+                −
+              </button>
+              <button
+                type="button"
+                :aria-label="fuelle(texte.mehr, { formel: formelText(stoff.formel) })"
+                :aria-disabled="zahlen[i] === MAX"
+                @click="aendere(i, 1)"
+              >
+                +
+              </button>
             </span>
           </span>
         </template>
-      </template>
+      </span>
     </div>
 
     <p class="atom-bilanz-marke atom-bilanz-marke-teilchen">{{ texte.teilchen }}</p>
@@ -223,17 +227,40 @@ const stand = computed(() =>
 .atom-bilanz-gleichung {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 0.5rem;
+  gap: 0.75rem 0.4rem;
   align-items: center;
   justify-content: center;
   font-size: 1.25rem;
 }
 
+.atom-bilanz-gruppe {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 0.4rem;
+  align-items: center;
+  justify-content: center;
+}
+
 .atom-bilanz-stoff {
   display: inline-flex;
+  flex-direction: column;
   gap: 0.25rem;
   align-items: center;
+  padding: 0.25rem;
+  border: 1px solid var(--page-border);
+  border-radius: 0.6rem;
   white-space: nowrap;
+}
+
+.atom-bilanz-kopf {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: baseline;
+}
+
+.atom-bilanz-knoepfe {
+  display: inline-flex;
+  gap: 0.25rem;
 }
 
 .atom-bilanz-stoff button {

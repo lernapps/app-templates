@@ -1,4 +1,7 @@
+/// <reference types="vite-plus/client" />
 import { describe, expect, test } from "vite-plus/test";
+import { createSSRApp, h } from "vue";
+import { renderToString } from "vue/server-renderer";
 import {
   MAX,
   bilanz,
@@ -16,6 +19,10 @@ const stoff = (formel: string, atome: Record<string, number>) => ({
   formel,
   atome: Object.entries(atome).map(([symbol, anzahl]) => ({ symbol, anzahl })),
 });
+// by glob, so that the type check needs no declaration for .vue files
+const AtomBilanzAnzeige = Object.values(
+  import.meta.glob("./AtomBilanzAnzeige.vue", { eager: true, import: "default" }),
+)[0] as Parameters<typeof h>[0];
 const H2 = stoff("H2", { H: 2 });
 const O2 = stoff("O2", { O: 2 });
 const H2O = stoff("H2O", { H: 2, O: 1 });
@@ -122,5 +129,44 @@ describe("balls", () => {
 
   test("the same picture every time (server and browser)", () => {
     expect(teilchenBild(CH4.atome)).toEqual(teilchenBild(CH4.atome));
+  });
+});
+
+describe("the equation", () => {
+  const texte = Object.fromEntries(
+    "formel teilchen pfeil weniger mehr atomart links rechts vergleich gleich linksFehlen rechtsFehlen ausgeglichen unausgeglichen kuerzbar"
+      .split(" ")
+      .map((k) => [k, k === "weniger" || k === "mehr" ? `${k} {formel}` : k]),
+  );
+  const html = (fest: boolean) =>
+    renderToString(
+      createSSRApp(() =>
+        h(AtomBilanzAnzeige as string, {
+          links: [H2, O2],
+          rechts: [H2O],
+          start: [2, 1, 2],
+          fest,
+          texte: texte as never,
+        }),
+      ),
+    ).then((s) => s.replace(/<!--[^>]*-->/g, "").replace(/ data-v-\w+(="")?/g, ""));
+
+  test("per substance: the number right before the formula, then its two buttons", async () => {
+    const stoffe = (await html(false)).split('class="atom-bilanz-stoff"').slice(1);
+    expect(stoffe).toHaveLength(3);
+    for (const teil of stoffe) {
+      expect(teil.indexOf("atom-bilanz-zahl")).toBeLessThan(teil.indexOf("atom-bilanz-formel"));
+      expect(teil.indexOf("atom-bilanz-formel")).toBeLessThan(teil.indexOf("<button"));
+    }
+    expect((await html(false)).match(/<button/g)).toHaveLength(6);
+  });
+
+  test("the arrow stands in the group of the products, shown only: no buttons and no 1", async () => {
+    const gruppen = (await html(true)).split('class="atom-bilanz-gruppe"').slice(1);
+    expect(gruppen).toHaveLength(2);
+    expect(gruppen[0]).not.toContain("→");
+    expect(gruppen[1]).toContain("→");
+    expect(await html(true)).not.toContain("<button");
+    expect((await html(true)).match(/atom-bilanz-zahl/g)).toHaveLength(2);
   });
 });
