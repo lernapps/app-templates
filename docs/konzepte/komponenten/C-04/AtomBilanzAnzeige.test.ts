@@ -5,6 +5,8 @@ import { renderToString } from "vue/server-renderer";
 import {
   MAX,
   bilanz,
+  eineStelle,
+  massen,
   formelTeile,
   formelText,
   fuelle,
@@ -168,5 +170,20 @@ describe("the equation", () => {
     expect(gruppen[1]).toContain("→");
     expect(await html(true)).not.toContain("<button");
     expect((await html(true)).match(/atom-bilanz-zahl/g)).toHaveLength(2);
+  });
+});
+
+describe("packet view", () => {
+  test("mass of each substance and side: n mol times M, equal when balanced", () => {
+    const m = massen([24.3, 32, 40.3], [2, 1, 2], 2);
+    expect(m.stoffe).toEqual([48.6, 32, 80.6]);
+    expect(m.links).toBe(80.6);
+    expect(m.rechts).toBe(80.6);
+    expect(massen([24.3, 32, 40.3], [1, 1, 1], 2).links).not.toBe(40.3);
+  });
+
+  test("one decimal with the decimal sign of the language", () => {
+    expect(eineStelle(80.6, ",")).toBe("80,6");
+    expect(eineStelle(32)).toBe("32.0");
   });
 });

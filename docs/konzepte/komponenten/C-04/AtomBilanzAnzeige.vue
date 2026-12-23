@@ -2,14 +2,17 @@
 // C-04 Atom-Bilanz (konzepte/C-04-atom-bilanz.md): the learner changes the numbers before the formulas; the particles
 // and the counting table show at once whether as many atoms stand left as right. The formulas never change. It is a
 // figure to try out, not an exercise. Copy template: all texts come as props, the colours of the page from its variables.
+// Optional packet view (props `molar`): every picture stands for 1 mol, and the masses n · M of both sides are shown.
 import { computed, ref } from "vue";
 import {
   MAX,
   MIN,
   bilanz,
+  eineStelle,
   formelTeile,
   formelText,
   fuelle,
+  massen,
   schritt,
   startzahlen,
   teilchenBild,
@@ -24,6 +27,8 @@ const props = defineProps<{
   start: number[];
   /** Only show, do not change. */
   fest?: boolean;
+  /** Molar mass in g/mol of each substance, left side first: offers the packet view. */
+  molar?: number[];
   texte: {
     /** The mark of the equation: "Formel". */
     formel: string;
@@ -47,6 +52,18 @@ const props = defineProps<{
     unausgeglichen: string;
     /** "Du kannst alle Zahlen noch durch {n} teilen." */
     kuerzbar: string;
+    /** The texts of the packet view, needed with `molar`. */
+    ansicht?: string;
+    alsTeilchen?: string;
+    alsPaeckchen?: string;
+    /** The mark of the picture in the packet view: "Päckchen: jedes Bild steht für 1 mol". */
+    paeckchen?: string;
+    /** "{formel}: {n} mol · {M} g/mol = {m} g" */
+    masse?: string;
+    /** "Masse links: {links} g, rechts: {rechts} g." */
+    summe?: string;
+    /** The decimal sign. */
+    komma?: string;
   };
 }>();
 
@@ -62,6 +79,20 @@ const seiten = computed(() => {
     { name: props.texte.rechts, stoffe: liste.slice(props.links.length) },
   ];
 });
+
+const paeckchen = ref(false);
+const gewicht = computed(() => massen(props.molar ?? [], zahlen.value, props.links.length));
+const zahl = (wert: number) => eineStelle(wert, props.texte.komma);
+const massenZeilen = computed(() =>
+  stoffe.value.map((stoff, i) =>
+    fuelle(props.texte.masse ?? "", {
+      formel: formelText(stoff.formel),
+      n: zahlen.value[i] ?? MIN,
+      M: zahl(props.molar?.[i] ?? 0),
+      m: zahl(gewicht.value.stoffe[i] ?? 0),
+    }),
+  ),
+);
 
 function aendere(i: number, richtung: 1 | -1): void {
   zahlen.value[i] = schritt(zahlen.value[i] ?? MIN, richtung);
@@ -139,30 +170,42 @@ const stand = computed(() =>
       </span>
     </div>
 
-    <p class="atom-bilanz-marke atom-bilanz-marke-teilchen">{{ texte.teilchen }}</p>
-    <div class="atom-bilanz-bild">
+    <div v-if="molar" class="atom-bilanz-ansicht" role="group" :aria-label="texte.ansicht">
+      <button type="button" :aria-pressed="!paeckchen" @click="paeckchen = false">{{ texte.alsTeilchen }}</button>
+      <button type="button" :aria-pressed="paeckchen" @click="paeckchen = true">{{ texte.alsPaeckchen }}</button>
+    </div>
+    <p class="atom-bilanz-marke atom-bilanz-marke-teilchen">{{ paeckchen ? texte.paeckchen : texte.teilchen }}</p>
+    <div class="atom-bilanz-bild" :class="{ 'atom-bilanz-packs': paeckchen }">
       <template v-for="(seite, s) in seiten" :key="s">
         <span v-if="s === 1" class="atom-bilanz-pfeil" aria-hidden="true">→</span>
         <div class="atom-bilanz-seite" role="img" :aria-label="beschreibung(seite)">
           <div v-for="{ i } in seite.stoffe" :key="i" class="atom-bilanz-haufen">
-            <svg
-              v-for="n in zahlen[i]"
-              :key="n"
-              :width="bilder[i]?.breite"
-              :height="bilder[i]?.hoehe"
-              :viewBox="`0 0 ${bilder[i]?.breite} ${bilder[i]?.hoehe}`"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <g v-for="(k, q) in bilder[i]?.kugeln" :key="q">
-                <circle class="atom-bilanz-hof" :cx="k.x" :cy="k.y" :r="k.r + 1.5" />
-                <circle :cx="k.x" :cy="k.y" :r="k.r" :fill="k.farbe" stroke="#333333" stroke-width="1.5" />
-                <text :x="k.x" :y="k.y" :fill="k.schrift">{{ k.symbol }}</text>
-              </g>
-            </svg>
+            <span v-for="n in zahlen[i]" :key="n" class="atom-bilanz-stueck">
+              <svg
+                :width="bilder[i]?.breite"
+                :height="bilder[i]?.hoehe"
+                :viewBox="`0 0 ${bilder[i]?.breite} ${bilder[i]?.hoehe}`"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <g v-for="(k, q) in bilder[i]?.kugeln" :key="q">
+                  <circle class="atom-bilanz-hof" :cx="k.x" :cy="k.y" :r="k.r + 1.5" />
+                  <circle :cx="k.x" :cy="k.y" :r="k.r" :fill="k.farbe" stroke="#333333" stroke-width="1.5" />
+                  <text :x="k.x" :y="k.y" :fill="k.schrift">{{ k.symbol }}</text>
+                </g>
+              </svg>
+              <span v-if="paeckchen" class="atom-bilanz-mol">1 mol</span>
+            </span>
           </div>
         </div>
       </template>
+    </div>
+
+    <div v-if="molar && paeckchen" class="atom-bilanz-massen" aria-live="polite">
+      <p v-for="(zeile, i) in massenZeilen" :key="i">{{ zeile }}</p>
+      <p>
+        <strong>{{ fuelle(texte.summe ?? "", { links: zahl(gewicht.links), rechts: zahl(gewicht.rechts) }) }}</strong>
+      </p>
     </div>
 
     <table class="atom-bilanz-zaehlung">
@@ -331,6 +374,54 @@ const stand = computed(() =>
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+.atom-bilanz-stueck {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.atom-bilanz-packs .atom-bilanz-stueck {
+  padding: 0.25rem;
+  border: 2px dashed var(--page-muted);
+  border-radius: 0.5rem;
+}
+
+.atom-bilanz-mol {
+  font-size: 0.75rem;
+}
+
+.atom-bilanz-ansicht {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.atom-bilanz-ansicht button {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--page-accent);
+  border-radius: 0.4rem;
+  background: var(--page-background);
+  color: var(--page-accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.atom-bilanz-ansicht button[aria-pressed="true"] {
+  background: var(--page-accent);
+  color: var(--page-on-accent);
+}
+
+.atom-bilanz-ansicht button:focus-visible {
+  outline: 3px solid var(--page-text);
+  outline-offset: 2px;
+}
+
+.atom-bilanz-massen p {
+  margin: 0.25rem 0;
 }
 
 .atom-bilanz-haufen text {

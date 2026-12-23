@@ -71,6 +71,27 @@ export function bilanz(links: readonly Stoff[], rechts: readonly Stoff[], zahlen
   return { zeilen, ausgeglichen, teiler: ausgeglichen ? Math.max(1, ggt(zahlen)) : 1 };
 }
 
+// ---- the packets (mole view) -----------------------------------------------------------------------------------------
+
+/** A mass or amount with one decimal place, written with the decimal sign of the page's language. */
+export function eineStelle(wert: number, komma = "."): string {
+  return (Math.round(wert * 10) / 10).toFixed(1).replace(".", komma);
+}
+
+export interface Massen {
+  /** Mass in g of each substance, left side first: n mol times M. */
+  stoffe: number[];
+  links: number;
+  rechts: number;
+}
+
+/** With one packet per particle standing for 1 mol: the mass of each substance and of each side. */
+export function massen(molar: readonly number[], zahlen: readonly number[], linksAnzahl: number): Massen {
+  const stoffe = zahlen.map((n, i) => n * (molar[i] ?? 0));
+  const summe = (teil: readonly number[]) => Math.round(teil.reduce((a, b) => a + b, 0) * 1000) / 1000;
+  return { stoffe, links: summe(stoffe.slice(0, linksAnzahl)), rechts: summe(stoffe.slice(linksAnzahl)) };
+}
+
 /** `text` with {name} replaced by the value of that name. */
 export function fuelle(text: string, werte: Record<string, string | number>): string {
   return text.replace(/\{(\w+)\}/g, (ganz: string, name: string) => String(werte[name] ?? ganz));

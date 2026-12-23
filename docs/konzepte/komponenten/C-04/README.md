@@ -1,7 +1,8 @@
 # Kopiervorlage C-04 Atom-Bilanz (`AtomBilanzAnzeige`)
 
-Herkunft: lernapps/chemie-gleichungen, Commit 399dcd6 (Branch `work`), bis 463663e unverändert.
-Stand nach dem Lerner-Check: neue Anordnung der Gleichung, Props unverändert.
+Herkunft: lernapps/chemie-gleichungen, Commit 08b4be8 (Branch `work`).
+Stand nach dem Lerner-Check. Neu und freiwillig: `molar` (molare Massen in g/mol, linke Seite zuerst) schaltet eine
+Päckchen-Ansicht zu: Jedes Bild steht für 1 mol, darunter die Massen. Die Texte dazu nennt der Prop-Typ `texte`.
 
 | Datei hier | Pfad in der Herkunft |
 |---|---|
