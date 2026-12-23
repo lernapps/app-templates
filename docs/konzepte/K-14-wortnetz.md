@@ -101,7 +101,7 @@ Lösung.
 - `src/components/Wortnetz.vue` mit `Wortnetz.test.ts`.
 - `src/components/Wortnetz.ts`: `generate`, `check`, `solution`, `wrong`, `reason`, `unanswered`, `describe`, `about`.
   Das Issue E07 nennt das Modul `Wortnetz.ts`; die Runtime verlangt den Namen der Komponente, also `Wortnetz.ts`.
-- `src/components/wortschatz.ts`: die Wortliste. Ein Explainer ergänzt Einträge und Felder, er ändert keine
+- `src/data/wortschatz.yaml`: die Wortliste (Nachtrag 3). Ein Explainer ergänzt Einträge und Felder, er ändert keine
   bestehenden.
 
 ## Bauen und Kopieren

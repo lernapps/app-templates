@@ -16,11 +16,11 @@
   .leiste::before { content: ""; position: absolute; left: .5rem; right: .5rem; top: 50%; border-top: 3px solid var(--page-border-soft); }
   .leiste button { position: relative; padding: .25rem 0; font-weight: 700; }
   .leiste [aria-checked="true"] { background: var(--page-accent); color: var(--page-on-accent); }
-  .leiste [aria-checked="true"]::before { content: "✓"; margin-right: .15rem; }
+  .leiste [aria-checked="true"]::before { content: "➜"; margin-right: .15rem; }
   .enden { display: flex; justify-content: space-between; font-size: .72rem; color: var(--page-muted); margin-top: .15rem; }
   .wahl { display: flex; flex-wrap: wrap; gap: .3rem; }
   .wahl [role="radio"][aria-checked="true"], .schalter [aria-pressed="true"] { background: var(--page-accent); color: var(--page-on-accent); }
-  .wahl [role="radio"][aria-checked="true"]::before, .schalter [aria-pressed="true"]::before { content: "✓ "; }
+  .wahl [role="radio"][aria-checked="true"]::before, .schalter [aria-pressed="true"]::before { content: "➜ "; }
   .fassungen { display: grid; gap: .35rem; }
   .fassungen button { text-align: left; }
   .vorgabe { display: inline-block; font-weight: 700; border: 2px solid var(--page-text); border-radius: .3rem; padding: 0 .4rem; }

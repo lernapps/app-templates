@@ -42,3 +42,10 @@ Timer: trig_01GetACC2QBWnoaKKiuDkmjK (fällig 2026-12-24T03:15Z)
 | #1504 Erörtern, debattieren, Argumentation untersuchen | deutsch-eroertern-debattieren | – | wartet |
 | #1505 Erzähltexte deuten | deutsch-erzaehltexte-deuten | – | wartet |
 | #1506 Gedichte, Novelle, Drama analysieren | deutsch-gedichte-novelle-drama | – | wartet |
+
+## Zuteilung neuer Konzepte
+- K-10 Argumentbaukasten: E08 (#1483) baut.
+- K-14 Wortnetz: E06 (#1481) baut Kern verbinden + Wortfamilie + bauen; E07 (#1482) kopiert nach Commit-Meldung und ergänzt Modi.
+- K-17 SilbenBogen/Wortkasten: E05 (#1480) baut, neu (für E06/E18).
+- K-03: E06 ergänzt Proben verlaengern, ableiten, ersetzen-das (Kopie von wortarten work d3db694).
+- K-01: E08 kopiert von maerchen work (PR #7).

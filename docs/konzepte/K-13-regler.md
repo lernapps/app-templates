@@ -27,7 +27,7 @@ Mockup: [mockups/K-13-regler.html](mockups/K-13-regler.html).
 - Eine waagerechte Leiste. Links und rechts ein Pol mit Namen, darunter je ein Satz Erklärung (aufklappbar).
 - Dazwischen Stufen (Standard: fünf), jede als Kerbe mit Nummer. Die Stufen sind Knöpfe, keine freie Skala.
 - Jede Äußerung steht als Karte über ihrer eigenen kleinen Leiste. Das Kind tippt die Stufe an. Die gewählte Stufe
-  bekommt Rahmen, Häkchen und Nummer, nie nur Farbe. Im Modus `reihe` liegen die Fassungen als Liste mit den Knöpfen
+  bekommt Rahmen, „➜“ und Nummer, nie nur Farbe und nie „✓“. Im Modus `reihe` liegen die Fassungen als Liste mit den Knöpfen
   „nach oben“ und „nach unten“.
 - Tastatur: Die Stufen einer Äußerung sind eine Radiogruppe. Tab springt zur Gruppe, Pfeil links und rechts schiebt
   eine Stufe weiter. Jede Stufe sagt ihren Namen („Stufe 2 von 5, näher an gesprochen“).
@@ -100,7 +100,7 @@ Mitte, also gerader Stufenzahl mit zwei Seiten, 0).
 - `src/components/Regler.vue` mit `Regler.test.ts`.
 - `src/components/Regler.ts`: `generate`, `check`, `solution`, `wrong`, `reason`, `unanswered`, `describe`, `about`.
   Das Issue E07 nennt das Modul `Regler.ts`; die Runtime verlangt den Namen der Komponente, also `Regler.ts`.
-- `src/components/regler-<polpaar>.ts`: je Polpaar eine Datendatei, zum Beispiel `ReglerGesprochenGeschrieben.ts`
+- `src/data/regler-<polpaar>.yaml`: je Polpaar eine Datendatei, zum Beispiel `src/data/regler-gesprochen-geschrieben.yaml` (Nachtrag 3)
   (Name ein Vorschlag).
 
 ## Bauen und Kopieren
