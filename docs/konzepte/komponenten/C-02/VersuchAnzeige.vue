@@ -21,7 +21,7 @@ import { zeichen } from "./VersuchZeichen.ts";
 const props = defineProps<{
   gefaess: "becherglas" | "reagenzglas" | "erlenmeyerkolben";
   geraete: ("brenner" | "thermometer" | "leitfaehigkeit" | "glimmspan" | "kalkwasser" | "knallgas" | "waage")[];
-  sicherheit: ("schutzbrille" | "handschuhe" | "abzug" | "ghs02" | "ghs03" | "ghs05" | "ghs07")[];
+  sicherheit: ("schutzbrille" | "handschuhe" | "abzug" | "ghs02" | "ghs03" | "ghs05" | "ghs07" | "ghs08")[];
   schritte: {
     satz: string;
     inhalt: {
@@ -62,6 +62,7 @@ const props = defineProps<{
       ghs03?: string;
       ghs05?: string;
       ghs07?: string;
+      ghs08?: string;
     };
     thermometer?: string;
     brennerAn?: string;
@@ -442,6 +443,10 @@ const eiswuerfel = computed(() => {
   align-items: center;
   gap: 0.35rem;
   margin: 0;
+}
+/* The signs keep their size next to a long text. */
+.versuch-sicherheit svg {
+  flex-shrink: 0;
 }
 .versuch-abzug {
   fill: none;

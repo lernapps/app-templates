@@ -6,7 +6,7 @@ Herkunft: lernapps/chemie-stoffe, Commit d15effe, zusammengeführt mit lernapps/
   `c02-waage-ballon`, Commit 28214e7, `konzepte/komponenten/C-02/`. chemie-stoffe hat sie noch nicht; wer dort
   weiterbaut, übernimmt sie von hier.
 - **Es fehlen noch:** Schale, Eisbad, Voltmeter, Stoppuhr, Niederschlag und die Zeichen `ghs01`, `ghs04`, `ghs06`,
-  `ghs08`, `ghs09`.
+  `ghs09`.
 - **Der Abgleich mit Sicherheitsdatenblatt, ECHA oder RiSU ist offen**, auch für die Versuche der Demo.
 
 Die Demo liegt hier in `demo/`. Ihre Pfade gelten für die Herkunft: Zum Starten die Komponente nach `src/components/`
@@ -172,7 +172,8 @@ Pfaddaten sind unverändert, nur in TypeScript übertragen:
 [GHS02](https://commons.wikimedia.org/wiki/File:GHS-pictogram-flamme.svg),
 [GHS03](https://commons.wikimedia.org/wiki/File:GHS-pictogram-rondflam.svg),
 [GHS05](https://commons.wikimedia.org/wiki/File:GHS-pictogram-acid.svg),
-[GHS07](https://commons.wikimedia.org/wiki/File:GHS-pictogram-exclam.svg).
+[GHS07](https://commons.wikimedia.org/wiki/File:GHS-pictogram-exclam.svg),
+[GHS08](https://commons.wikimedia.org/wiki/File:GHS-pictogram-silhouette.svg).
 Das Zeichen `abzug` (in `VersuchAnzeige.vue`) ist selbst gezeichnet und kein genormtes Zeichen.
 
 ## Erweitern

@@ -68,6 +68,7 @@ export interface Texte {
     ghs03?: string;
     ghs05?: string;
     ghs07?: string;
+    ghs08?: string;
   };
   /** With {t}. */
   thermometer?: string;

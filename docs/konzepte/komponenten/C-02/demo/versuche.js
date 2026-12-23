@@ -18,6 +18,7 @@ export const texte = {
     ghs03: t("brandfördernd", "oxidising"),
     ghs05: t("ätzend", "corrosive"),
     ghs07: t("reizend", "irritant"),
+    ghs08: t("kann die Gesundheit schwer schädigen", "can seriously damage your health"),
   },
   thermometer: t("Thermometer: {t} °C", "Thermometer: {t} °C"),
   brennerAn: t("Brenner an", "Burner on"),
