@@ -3,7 +3,7 @@
 Ein Wort steht als Knoten in der Mitte, Kandidaten liegen im Kreis darum, und das Kind benennt jede Verbindung:
 Synonym, Gegenwort, Ober- oder Unterbegriff, andere Bedeutung, Wortfamilie oder keine.
 
-Zuerst gebaut in: noch keine App.
+Zuerst gebaut in: `lernapps/deutsch-verwandte-woerter-grossschreibung` (E06, #1481), Branch `work`, Commit `3de8b4a`: `Wortnetz.vue/.ts/.test.ts`, `Zufall.ts`, Daten `src/data/verbindungsarten.yaml` (Verbindungsarten als Daten: `{id, name, muster, probe}`), `meldungen.yaml` (`netz.*`, `art.*`), `wortfamilien.yaml`. Modi als Einträge der Tabelle `MODI`. Format: `{id, kern:{wort,art,artikel?,stamm?}, nachbarn:[{wort,art,verbindungen:[ids]}], bauteile?}`; leere `verbindungen` = keine. Stämme der Kandidaten werden erst nach „Prüfen“ markiert. E07 ergänzt die Modi `bedeutung`, `einsetzen` und die Verbindung `wortfeld`.
 
 Jede Verbindung hat einen Namen, und jeder Name hat eine Probe. Ein Synonym ersetzt das Wort im Satz, ohne dass sich
 der Sinn ändert. Ein Gegenwort dreht den Sinn um. Beim Ober- und Unterbegriff gilt der Satz „Ein X ist ein Y“. Eine
