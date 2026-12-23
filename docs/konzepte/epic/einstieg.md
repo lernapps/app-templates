@@ -23,6 +23,9 @@ Welt und Frage; erfinde keine Geschichte.
 - Ein Gedanke je Satz, höchstens etwa 15 Wörter. Erkläre ein neues Wort in einem eigenen Satz, nicht als Einschub zwischen Kommas.
 - Führ nur ein, was der Einstieg wirklich braucht, höchstens zwei neue Wörter. Der Rest kommt, wenn er dran ist.
 - „Stell dir vor“ steht einmal in der App, auf der ersten Lernseite. Folgeseiten nennen den Ort einfach: „Im Labor steht heute …“
+- Kein Kehrvers: Seiten beginnen nicht alle mit demselben Satz. Fang mit dem konkreten Ding oder Vorgang an, jedes Mal anders.
+  Alltagsdinge brauchen kein Labor.
+- Die Beschreibung in `src/app.yaml` holt ebenso ab und sagt in zwei, drei kurzen Sätzen, was man in der App tut.
 - Streichst du dabei eine Erklärung, die weiter unten gebraucht wird, setz sie dorthin.
 
 | Überladen | In Schritten |
