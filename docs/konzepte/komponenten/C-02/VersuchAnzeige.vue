@@ -354,8 +354,8 @@ const eiswuerfel = computed(() => {
         <text x="338" y="146" text-anchor="end">{{ lampenText(stand.lampe, texte) }}</text>
       </g>
 
-      <!-- label of the sample, between the legs of the tripod -->
-      <text v-if="inhalt.name" x="160" :y="hat('waage') ? 257 : 206" text-anchor="middle">{{ inhalt.name }}</text>
+      <!-- label of the sample, below the stand: long names fit here -->
+      <text v-if="inhalt.name" x="160" y="257" text-anchor="middle">{{ inhalt.name }}</text>
 
       <!-- glowing splint -->
       <g
