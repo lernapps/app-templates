@@ -127,3 +127,12 @@ du selbst und begründest sie im PR.
 - Antwortet eine Quelle mit 401 oder 403, ist sie nicht für uns offen. Nimm eine andere.
 - Gefahren belegst du mit Sicherheitsdatenblättern von Herstellern, der ECHA oder der RiSU der KMK. Das ersetzt „GESTIS“
   überall in diesen Regeln und Beschreibungen. Unbelegtes streichst du oder nennst es im PR.
+
+**3 · 2026-12-23 · Prüfung der Lernbarkeit (Mensch)**
+- Sind alle Kapitel gebaut, prüft ein neuer Agent mit `model: fable` die ganze App auf Lernbarkeit. Sein Auftrag:
+  `konzepte/epic/lernpruefung.md`. Die Prüfung kommt zu den zwei Schlussprüfungen hinzu und liegt nach ihnen.
+- Subagenten beheben alles unter „muss vor dem Merge“. Danach prüft derselbe Prüfer oder ein neuer mit `model: fable` nur die
+  behobenen Stellen. Erst dann meldest du „PR fertig“. Was du nicht behebst, steht mit Grund im PR.
+- Steht `fable` nicht zur Verfügung, nimm kein anderes Modell, sondern melde es.
+- Wer noch baut, achtet gleich darauf: Jedes Kapitel beginnt mit einfachen, aber nicht trivialen Übungen und endet mit
+  schwierigeren.
