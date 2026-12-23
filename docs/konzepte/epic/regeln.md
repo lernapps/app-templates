@@ -119,3 +119,11 @@ du selbst und begründest sie im PR.
   Das gilt für die Haltepunkte Recherche und Plan samt Inhaltsmethode, nicht für Merge und Veröffentlichen.
 - Push Recherche und Plan zusammen auf `work` und melde „Plan bereit“ (Pfad, Commit). Ein frischer Agent prüft sie. Hake den
   Haltepunkt erst nach der Antwort ab und nenne dort den Orchestrator als Genehmiger.
+
+**2 · 2026-12-23 · Keine fremden Zugangsdaten**
+- Die Schnittstelle `gestis-api.dguv.de` ist tabu, ebenso jedes Token, jeder Schlüssel und jedes Passwort, das uns niemand
+  gegeben hat, auch wenn es öffentlich im Netz oder aus Vorwissen bekannt ist. Das gilt auch für Subagenten: Schreib es in
+  ihren Auftrag.
+- Antwortet eine Quelle mit 401 oder 403, ist sie nicht für uns offen. Nimm eine andere.
+- Gefahren belegst du mit Sicherheitsdatenblättern von Herstellern, der ECHA oder der RiSU der KMK. Das ersetzt „GESTIS“
+  überall in diesen Regeln und Beschreibungen. Unbelegtes streichst du oder nennst es im PR.
