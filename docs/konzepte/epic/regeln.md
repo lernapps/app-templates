@@ -1,31 +1,31 @@
 # Gemeinsame Regeln für alle Sessions des Epics Chemie (lernapps/apps#428)
 
-> **Stand: Vorschlag, 2026-12-23.** Gilt für jede Session eines Explainers, sobald der Mensch die Mockups abgenommen hat.
-> Nachträge stehen unten mit Datum; der Orchestrator meldet jeden einmal an alle. Bei Widerspruch gilt diese Liste vor dem
-> Issue. Vieles stammt aus den Epics Geschichte und Physik, damit wir deren Fehler nicht wiederholen.
+> **Stand: gilt seit 2026-12-23.** Nachträge stehen unten mit Datum; der Orchestrator meldet jeden einmal an alle. Bei
+> Widerspruch gilt diese Liste vor dem Issue. Vieles stammt aus den Epics Geschichte und Physik, damit wir deren Fehler
+> nicht wiederholen.
 
 ## 1. Zuschnitt
 
-Ein Issue, ein Repo, eine Session. Erst die Kapitel der Stufe 7-8, dann die Stufe 9-10 als Inkrement im selben Repo.
-Die Reihenfolge folgt den `requires` der Lernlandkarte.
+Ein Issue, ein Repo, eine Session. **Alle zehn laufen gleichzeitig** (Mensch, 2026-12-23), jede baut alle Kapitel ihres Issues.
 
-| Issue | Repo | 7-8, Schritt | 9-10, Schritt | baut zuerst |
-|---|---|---|---|---|
-| #418 | `chemie-stoffe` (neu*) | 1 | – | |
-| #419 | `chemie-reaktionen` (vorhanden) | 2 | 1 | Vorher-Nachher-Tafel |
-| #420 | `anorganische-chemie` (vorhanden) | 3 | 1 | C-03 |
-| #427 | `chemie-energie` (neu*) | 3 | 4 | |
-| #421 | `chemie-gleichungen` (neu*) | 4 | 2 | C-04 |
-| #422 | `chemie-bindung` (neu*) | 4 | 2 | |
-| #425 | `chemie-redox` (neu*) | 5 | 3 | C-06 |
-| #424 | `chemie-ph-wert` (neu*) | – | 1 | C-05 |
-| #423 | `chemie-kohlenstoff` (neu*) | – | 3 | |
-| #426 | `chemie-loesungen` (neu*) | – | 3 | |
+| Issue | Repo | baut zuerst |
+|---|---|---|
+| #418 | `chemie-stoffe` (neu) | C-01 (`kugel`), C-02 |
+| #419 | `chemie-reaktionen` (vorhanden) | Waage in C-02, Vorher-Nachher-Tafel |
+| #420 | `anorganische-chemie` (vorhanden) | C-03, C-01 (`atom`, `ion`) |
+| #421 | `chemie-gleichungen` (neu) | C-04 |
+| #422 | `chemie-bindung` (neu) | |
+| #423 | `chemie-kohlenstoff` (neu) | |
+| #424 | `chemie-ph-wert` (neu) | C-05 |
+| #425 | `chemie-redox` (neu) | C-06 |
+| #426 | `chemie-loesungen` (neu) | |
+| #427 | `chemie-energie` (neu) | |
 
-\* Name ist ein Vorschlag. Das Repo gibt es noch nicht.
-
+- **Wer zuerst baut, baut die Komponente vor den Seiten** und meldet sie sofort. Die anderen warten darauf.
+- **Wer wartet, baut inzwischen alles andere.** Fehlt eine Komponente noch, bleibt die Stelle auf der Seite offen und steht in
+  der eigenen Liste. Niemand baut eine fremde Komponente nach.
 - Was ein Kapitel aus einem anderen Explainer braucht, wiederholt es kompakt auf einer Wiederholung (`recap`).
-- **Ändere die Lernlandkarte nicht.** Funde meldest du dem Orchestrator.
+- **Ändere die Lernlandkarte nicht.** Funde sammelst du im PR.
 
 ### Die vorhandenen Apps (Mensch, 2026-12-23)
 
@@ -87,16 +87,30 @@ Die Reihenfolge folgt den `requires` der Lernlandkarte.
 - Bilder: selbst gezeichnet (SVG) oder frei lizenziert mit Nachweis.
 - Versuche für zu Hause nur, wenn sie harmlos sind. Gefährliche Versuche ohne Mengen und ohne Anleitung.
 
-## 6. Ablauf und Rechte (Vorschlag, noch nicht bestätigt)
+## 6. Ablauf und Rechte
 
-- Neue Repos: Branch `work`. Vorhandene Apps: Branch `increment/7-8` oder `increment/9-10`. Nie auf `main` pushen.
-- Die Session meldet Recherche, Plan, Musterseite und fertigen PR an den Orchestrator. Merge und Katalogeintrag machen
-  Mensch und Orchestrator.
-- Die Session koordiniert. Jedes Kapitel baut ein eigener Subagent. Jede Prüfung läuft als neuer Agent mit frischem Kontext:
-  einer in der Rolle der Lernenden, einer fachlich.
+- **Branch:** `work`, auch in den vorhandenen Apps. Nie auf `main` pushen. Am Ende ein PR `work` → `main` mit allen Kapiteln.
+  Merge und Katalogeintrag machen Mensch und Orchestrator; den Schritt „Eintragen“ des Issues machst du nicht.
+- **Gerüst neuer Repos:** `lernapps init` mit genau dem Repo-Namen, danach `lernapps update`.
+- **Musterseite zuerst:** eine Seite fertig bauen und von einem frischen Agenten als Lernender prüfen lassen, dann die übrigen.
+- **Zwei Prüfungen vor dem PR**, je ein neuer Agent ohne Vorwissen: einer als Kind der Zielstufe (beide Sprachen), einer
+  fachlich (Chemie, Sicherheit, Bildrechte). Funde und Änderungen stehen im PR, Ungeprüftes heißt dort ungeprüft.
 - `LICENSE`: „Copyright (c) 2026 Oliver Jägle“.
-- Höchstens vier Sessions gleichzeitig.
-- Funde an Vorlage, Werkzeug und Karte meldest du. Du behebst sie nicht selbst.
+- Funde an Vorlage, Werkzeug und Karte sammelst du im PR. Du behebst sie nicht selbst.
+
+### Kontext klein halten (Mensch, 2026-12-23)
+
+- **Du koordinierst, Subagenten bauen.** Jedes Kapitel, jede Komponente und jede Prüfung bekommt einen eigenen Subagenten.
+- Du liest weder Seiten noch Komponenten noch lange Skill-Referenzen selbst. Du gibst dem Subagenten die Pfade.
+- Subagenten schreiben ihr Ergebnis in Dateien und antworten in höchstens zehn Zeilen: fertig, offen, Commit.
+- Ausgaben kürzen (`| tail -20`). Den Stand hält die Plandatei, nicht der Verlauf.
+- **Richtwert: unter 150.000 Token.** Der Orchestrator sieht nach.
+
+### Meldungen
+
+Melde dem Orchestrator per `send_message` nur dreierlei, je in höchstens fünf Zeilen: **Komponente fertig** (Repo, Pfad, Commit),
+**blockiert** (Aktion im Wortlaut, Grund), **PR fertig** (Link, offene Punkte). Keine Zwischenstände. Offene Fragen entscheidest
+du selbst und begründest sie im PR.
 
 ## Nachträge
 

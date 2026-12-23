@@ -46,6 +46,9 @@ Farbe, lesbar bei 360 px und im Dunkelmodus. Alle Texte kommen über Props, je S
 `matching` Bild und Zustand (drei `figure`), `single-choice` „Welches Bild zeigt das Wasser nach dem Verdampfen?“ mit den
 Fehlvorstellungen als Ablenker: größere Teilchen, Luft dazwischen, zerfallene Moleküle.
 
-## Offen
+## Umfang
 
-- Reicht „weniger Bewegung“, oder braucht die Lupe zusätzlich einen Pause-Knopf?
+#418 baut `kugel`. #420 ergänzt `atom` und `ion`. Zusammenstöße (#419) und das Herauslösen von Ionen (#426) sind eigene
+Erweiterungen der App, die sie braucht.
+
+Die Lupe hat einen **Pause-Knopf** (Mensch, 2026-12-23).

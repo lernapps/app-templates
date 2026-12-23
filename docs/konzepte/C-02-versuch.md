@@ -8,7 +8,7 @@ das „virtuelle Labor“ der Issues. Mockup: [ansehen](mockups/C-02-versuch.htm
 - Oben die Sicherheit (Schutzbrille, Piktogramme, Abzug), immer an derselben Stelle.
 - In der Mitte der Aufbau, darunter „Schritt 2 von 4“ und ein Satz, dann „Zurück“ und „Nächster Schritt“.
 - **Der Satz nennt nur, was man sieht.** „Es sprudelt“, nicht „Kohlenstoffdioxid entsteht“. Die Deutung folgt auf der Seite.
-- Thermometer und Voltmeter haben Zeiger oder Säule und Skala. Nur die Waage zeigt Ziffern, wie im Labor (Vorschlag).
+- Thermometer und Voltmeter haben Zeiger oder Säule und Skala. Nur die Waage zeigt Ziffern, wie im Labor.
 - Screenreader lesen im Satz auch den Stand der Messgeräte.
 
 ## Baukasten
@@ -49,6 +49,7 @@ Farbe, lesbar bei 360 px und im Dunkelmodus. Alle Texte kommen über Props, je S
   Issues es wollen.
 - **Nach dem Versuch:** `multiple-choice` „Was davon ist eine Beobachtung?“; Messwerte aus einer `figure` ablesen mit `number`.
 
-## Offen
+## Umfang
 
-- Ist die Waage mit Ziffern in Ordnung?
+#418 baut klein: Becherglas, Brenner, Thermometer, Leitfähigkeitsprüfer, Gasnachweise. #419 ergänzt Waage und Ballon.
+Alles Weitere ergänzt, wer es braucht. Destillation, Titration und Daniell-Element sind eigene Bilder der jeweiligen App.

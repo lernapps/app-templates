@@ -7,15 +7,15 @@ Die zehn Chemie-Explainer (Überblick [lernapps/apps#428](https://github.com/ler
 Bilder: Teilchen, Versuche, Periodensystem. Eine App kann keinen Code aus einer anderen App laden. Deshalb steht hier, wie
 jede gemeinsame Komponente aussieht und was sie tut. Jede App baut oder kopiert sie genau so.
 
-**Stand: Vorschlag (2026-12-23).** Welche Komponenten es gibt und wer sie baut, hat der Mensch bestätigt. Aussehen und
-Bedienung sind noch nicht abgenommen. Die Regeln des Epics stehen in [`epic/regeln.md`](epic/regeln.md).
+**Stand: abgenommen (Mensch, 2026-12-23).** Die Mockups gelten samt den Vorschlägen zu ihren offenen Punkten. Die Regeln des Epics stehen in [`epic/regeln.md`](epic/regeln.md).
 
 ## Regeln
 
-1. **Die Beschreibung hier ist verbindlich**, sobald sie abgenommen ist. Bei Widerspruch gilt sie vor dem Issue.
-2. **C-01 und C-02 entstehen vorab** und liegen dann als Kopiervorlage in `komponenten/`. C-03 bis C-06 baut der Explainer,
-   der sie zuerst braucht, und meldet dem Orchestrator Repo, Pfad und Commit.
-3. **Alle anderen kopieren** die Dateien und nennen die Herkunft im Dateikopf. Erweitern ist erlaubt, den Kern umbauen nicht.
+1. **Die Beschreibung hier ist verbindlich**. Bei Widerspruch gilt sie vor dem Issue.
+2. **Wer zuerst baut, steht in der Tabelle.** Er baut nur, was seine Seiten brauchen, und meldet dem Orchestrator Repo, Pfad
+   und Commit. Bewährt sich die Komponente dort, wird sie Kopiervorlage in `komponenten/`.
+3. **C-01, C-02 und C-03 kopieren alle anderen.** Bei C-04 bis C-06 ist nur das Bild verbindlich, nicht der Code: Die zweite
+   App entscheidet selbst, ob sie kopiert. Wer kopiert, übernimmt die Dateien und nennen die Herkunft im Dateikopf. Erweitern ist erlaubt, den Kern umbauen nicht.
 4. **Erweiterungen melden.** Der Orchestrator trägt sie hier ein.
 5. **Ändern geht nur hier.** Der Orchestrator meldet jede Änderung einmal an alle laufenden Sessions.
 
@@ -30,8 +30,8 @@ Material zeigen. Sie bringt ihr Bild als `figure` mit. Ausnahme: Übungskomponen
 
 | Kennung | Komponente | baut zuerst | nutzen | Mockup |
 |---|---|---|---|---|
-| [C-01](C-01-teilchen-lupe.md) | `TeilchenAnzeige` | vorab | #418, #419, #420, #421, #422, #424, #425, #426 | [ansehen](mockups/C-01-teilchen-lupe.html) |
-| [C-02](C-02-versuch.md) | `VersuchAnzeige` | vorab | #418, #419, #422, #424, #425, #426, #427 | [ansehen](mockups/C-02-versuch.html) |
+| [C-01](C-01-teilchen-lupe.md) | `TeilchenAnzeige` | #418 | #419, #420, #422, #424, #426 | [ansehen](mockups/C-01-teilchen-lupe.html) |
+| [C-02](C-02-versuch.md) | `VersuchAnzeige` | #418 | #419, #420, #422, #424, #425, #426, #427 | [ansehen](mockups/C-02-versuch.html) |
 | [C-03](C-03-periodensystem.md) | `PeriodensystemAnzeige` | #420 | #421, #422, #425 | [ansehen](mockups/C-03-periodensystem.html) |
 | [C-04](C-04-atom-bilanz.md) | `AtomBilanzAnzeige` | #421 | #425 | [ansehen](mockups/C-04-atom-bilanz.html) |
 | [C-05](C-05-ph-skala.md) | `PhSkalaAnzeige` | #424 | #426 | [ansehen](mockups/C-05-ph-skala.html) |
