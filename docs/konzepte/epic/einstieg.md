@@ -19,6 +19,16 @@ Welt und Frage; erfinde keine Geschichte.
 - **Wiederholungsseiten** (`recap`) bekommen keine Welt und keine Rolle (Regel `recap-no-setting`).
 - Das Lernziel („Nach dieser Seite kannst du …“) kommt nach der Welt, nicht davor. Gefahrenhinweise bleiben beim Versuch.
 
+**Satzbau**
+- Ein Gedanke je Satz, höchstens etwa 15 Wörter. Erkläre ein neues Wort in einem eigenen Satz, nicht als Einschub zwischen Kommas.
+- Führ nur ein, was der Einstieg wirklich braucht, höchstens zwei neue Wörter. Der Rest kommt, wenn er dran ist.
+- „Stell dir vor“ steht einmal in der App, auf der ersten Lernseite. Folgeseiten nennen den Ort einfach: „Im Labor steht heute …“
+- Streichst du dabei eine Erklärung, die weiter unten gebraucht wird, setz sie dorthin.
+
+| Überladen | In Schritten |
+|---|---|
+| „Stell dir vor, du prüfst im Chemielabor mit einer Lampe, ob durch Zuckerwasser, Salzsäure (eine saure Lösung) und Natronlauge (eine alkalische Lösung, das Gegenstück zu sauer) Strom fließt.“ | „Im Labor stehen drei Gläser: Zuckerwasser, Salzsäure und Natronlauge. Alle drei sehen aus wie Wasser. Ein Prüfgerät mit einer Lampe hilft weiter: Fließt Strom durch die Flüssigkeit, leuchtet die Lampe. Was steckt in den Gläsern?“ |
+
 **Beispiele**
 
 | Fällt mit der Tür ins Haus | Holt ab |
