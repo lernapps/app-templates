@@ -2,6 +2,8 @@ import { expect, test } from "vite-plus/test";
 import {
   ablesungen,
   begrenzt,
+  bildMasse,
+  FUSS_UNTEN,
   masse,
   lampenText,
   schrittText,
@@ -86,7 +88,10 @@ test("a screen reader reads each device that is there, and no other", () => {
 });
 
 test("a screen reader reads the gas from the delivery tube, in German and English", () => {
-  for (const [gas, klar] of [["Gas", "klar"], ["Gas", "clear"]] as const) {
+  for (const [gas, klar] of [
+    ["Gas", "klar"],
+    ["Gas", "clear"],
+  ] as const) {
     expect(ablesungen(["kalkwasser"], schritt({ gas: true }), { ...texte, gas, klar })).toEqual([gas, klar]);
     expect(ablesungen(["kalkwasser"], schritt({ gas: false }), { ...texte, gas, klar })).toEqual([klar]);
   }
@@ -103,7 +108,10 @@ test("a screen reader reads the balance and whether the vessel is open or closed
   const lies = (stand: Schritt["stand"], gefaess: "erlenmeyerkolben" | "reagenzglas" | "becherglas") =>
     ablesungen(["waage"], schritt(stand), texte, gefaess);
   expect(lies({ waage: 120 }, "erlenmeyerkolben")).toEqual(["Die Waage zeigt 120,0 g", "Offen"]);
-  expect(lies({ waage: 120, ballon: "prall" }, "erlenmeyerkolben")).toEqual(["Die Waage zeigt 120,0 g", "Ballon prall"]);
+  expect(lies({ waage: 120, ballon: "prall" }, "erlenmeyerkolben")).toEqual([
+    "Die Waage zeigt 120,0 g",
+    "Ballon prall",
+  ]);
   expect(lies({ ballon: "schlaff" }, "reagenzglas")).toEqual(["Ballon schlaff"]);
   // a beaker takes no balloon, and only the flask is read as open
   expect(lies({ ballon: "prall" }, "becherglas")).toEqual([]);
@@ -133,4 +141,12 @@ test("a weak glow has its own word, and counts as on without one", () => {
 
 test("a screen reader reads the label of the sample first", () => {
   expect(ablesungen(["leitfaehigkeit"], schritt({}, { name: "Kochsalz" }), texte)).toEqual(["Kochsalz", "Lampe aus"]);
+});
+
+test("the label of the sample stands below the feet, in a drawing of the same height in every step", () => {
+  const mit = bildMasse([schritt({}), schritt({ brenner: true }, { name: "Salz" })]);
+  // 13 px text: at most 12.5 above and 4 below the baseline
+  expect(mit.nameY - 12.5).toBeGreaterThan(FUSS_UNTEN);
+  expect(mit.nameY + 4).toBeLessThanOrEqual(mit.hoehe);
+  expect(bildMasse([schritt({})])).toEqual({ hoehe: 260, nameY: 257 });
 });

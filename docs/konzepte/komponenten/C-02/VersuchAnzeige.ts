@@ -139,6 +139,17 @@ export function skalenstriche(skala: Skala = STANDARD_SKALA): { wert: number; za
   return striche;
 }
 
+/** The lower edge of the feet of tripod, clamp, burner and balance (with their stroke). */
+export const FUSS_UNTEN = 248;
+
+/**
+ * The height of the drawing and the baseline of the label of the sample. With a label the drawing is taller, so that the
+ * 13 px text stands below the feet; in every step the same, so that nothing jumps.
+ */
+export function bildMasse(schritte: readonly Schritt[]): { hoehe: number; nameY: number } {
+  return schritte.some((s) => s.inhalt.name) ? { hoehe: 272, nameY: 266 } : { hoehe: 260, nameY: 257 };
+}
+
 /** The index within 0 … anzahl - 1. */
 export function begrenzt(index: number, anzahl: number): number {
   return Math.max(0, Math.min(anzahl - 1, index));
@@ -155,12 +166,7 @@ export function lampenText(lampe: Stand["lampe"], texte: Texte): string | undefi
 }
 
 /** What the devices of a step show, in words, for screen readers. A device without a text is left out. */
-export function ablesungen(
-  geraete: readonly Geraet[],
-  schritt: Schritt,
-  texte: Texte,
-  gefaess?: Gefaess,
-): string[] {
+export function ablesungen(geraete: readonly Geraet[], schritt: Schritt, texte: Texte, gefaess?: Gefaess): string[] {
   const { stand, inhalt } = schritt;
   const hat = (g: Geraet): boolean => geraete.includes(g);
   const zeilen: (string | undefined)[] = [];

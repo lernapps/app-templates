@@ -5,6 +5,7 @@ import { computed, ref } from "vue";
 import {
   ablesungen,
   begrenzt,
+  bildMasse,
   masse,
   lampenText,
   schrittText,
@@ -101,6 +102,7 @@ const lampenKlasse = computed(() => ({
 }));
 const gelesen = computed(() => ablesungen(props.geraete, schritt.value, props.texte, props.gefaess));
 const skala = computed(() => props.skala ?? STANDARD_SKALA);
+const bild = computed(() => bildMasse(props.schritte));
 
 // buttons stay focusable at the ends (aria-disabled), else the keyboard focus would be lost
 function gehe(d: number): void {
@@ -216,7 +218,7 @@ const eiswuerfel = computed(() => {
       </li>
     </ul>
 
-    <svg class="versuch-bild" viewBox="0 0 340 260" role="img" :aria-label="texte.bild">
+    <svg class="versuch-bild" :viewBox="`0 0 340 ${bild.hoehe}`" role="img" :aria-label="texte.bild">
       <!-- stand: a balance, else a tripod (beaker, flask) or a clamp (test tube) -->
       <g v-if="hat('waage')">
         <path class="v-strich" d="M104 184H216M160 185V196" />
@@ -234,7 +236,11 @@ const eiswuerfel = computed(() => {
       <g v-if="hat('brenner')">
         <path class="v-strich" d="M154 246V224H166V246M142 246H178" />
         <path v-if="stand.brenner" class="v-flamme" d="M160 188Q174 210 160 223Q146 210 160 188Z" />
-        <text v-if="stand.brenner ? texte.brennerAn : texte.brennerAus" :x="gefaess === 'reagenzglas' ? 182 : 232" :y="gefaess === 'reagenzglas' ? 234 : 222">
+        <text
+          v-if="stand.brenner ? texte.brennerAn : texte.brennerAus"
+          :x="gefaess === 'reagenzglas' ? 182 : 232"
+          :y="gefaess === 'reagenzglas' ? 234 : 222"
+        >
           {{ stand.brenner ? texte.brennerAn : texte.brennerAus }}
         </text>
       </g>
@@ -287,21 +293,13 @@ const eiswuerfel = computed(() => {
       </g>
 
       <!-- vessel -->
-      <path
-        v-if="gefaess === 'becherglas'"
-        class="v-glas"
-        d="M104 84L110 90V182H210V90L216 84"
-      />
+      <path v-if="gefaess === 'becherglas'" class="v-glas" d="M104 84L110 90V182H210V90L216 84" />
       <path
         v-else-if="gefaess === 'erlenmeyerkolben'"
         class="v-glas"
         d="M142 56H146V94L106 170Q102 182 114 182H206Q218 182 214 170L174 94V56H178"
       />
-      <path
-        v-else-if="!kopfueber"
-        class="v-glas"
-        d="M136 56H140V164A20 20 0 0 0 180 164V56H184"
-      />
+      <path v-else-if="!kopfueber" class="v-glas" d="M136 56H140V164A20 20 0 0 0 180 164V56H184" />
       <path v-else class="v-glas" d="M136 172H140V64A20 20 0 0 1 180 64V172H184" />
 
       <!-- rigid stopper in the mouth -->
@@ -356,7 +354,7 @@ const eiswuerfel = computed(() => {
       </g>
 
       <!-- label of the sample, below the stand: long names fit here -->
-      <text v-if="inhalt.name" x="160" y="257" text-anchor="middle">{{ inhalt.name }}</text>
+      <text v-if="inhalt.name" x="160" :y="bild.nameY" text-anchor="middle">{{ inhalt.name }}</text>
 
       <!-- glowing splint -->
       <g
@@ -534,7 +532,9 @@ const eiswuerfel = computed(() => {
 }
 .versuch-bild .v-ziffern {
   fill: #111111;
-  font: 700 18px ui-monospace, monospace;
+  font:
+    700 18px ui-monospace,
+    monospace;
 }
 .v-glutnester circle {
   fill: #ea580c;

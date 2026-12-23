@@ -1,6 +1,6 @@
 # Kopiervorlage C-02 Versuch (`VersuchAnzeige`)
 
-Herkunft: lernapps/chemie-stoffe, Commit d15effe, zusammengeführt mit lernapps/chemie-reaktionen, Commit 0e418e6 (Waage, Ballon, Stopfen).
+Herkunft: lernapps/chemie-stoffe, Commit cb910ae, zusammengeführt mit lernapps/chemie-reaktionen, Commit 0e418e6 (Waage, Ballon, Stopfen).
 
 - **Waage, Ballon, Erlenmeyerkolben und `glut`** stammen aus #419: lernapps/chemie-reaktionen, Branch
   `c02-waage-ballon`, Commit 28214e7, `konzepte/komponenten/C-02/`. chemie-stoffe hat sie noch nicht; wer dort
