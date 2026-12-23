@@ -81,6 +81,14 @@ export function feldwert(element: Eintrag, sicht: Sicht, komma: string): string 
   return wert === undefined ? "–" : zahl(wert, komma);
 }
 
+/** What the list for narrow screens says about an element: its kind, or the value of the view. */
+export function listenwert(element: Eintrag, sicht: Sicht, texte: Satztexte): string {
+  if (sicht === "art") return artName(element.art, texte);
+  return (sicht === "masse" ? element.masse : element.en) === undefined
+    ? texte.ohne
+    : feldwert(element, sicht, texte.komma);
+}
+
 export interface Satztexte {
   nummer: string;
   periode: string;

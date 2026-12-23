@@ -12,6 +12,7 @@ import {
   artName,
   enFarbe,
   feldwert,
+  listenwert,
   satz,
   sichtbar,
   spalten,
@@ -230,6 +231,12 @@ const setzeGruppen = (index: number) => (alle.value = index === 1);
       </template>
       <template v-else>{{ texte.hinweis }}</template>
     </p>
+    <!-- Narrow screens only: the cells have no room for values, so this list says them. -->
+    <ul v-if="alle || sicht !== 'art'" class="ps-werte" :aria-label="sichtNamen[sicht] ?? texte.tafel">
+      <li v-for="e in gezeigt" :key="e.symbol">
+        <strong>{{ e.symbol }}</strong> {{ e.name }}: {{ listenwert(e, sicht, texte) }}
+      </li>
+    </ul>
   </div>
 </template>
 
@@ -354,21 +361,48 @@ const setzeGruppen = (index: number) => (alle.value = index === 1);
   min-height: 3.2em;
   margin: 0;
 }
+.ps-werte {
+  display: none;
+}
 @media (max-width: 44rem) {
+  /* No room for values in the cells: visually hidden (still part of the name), the list says them. */
   .ps-feld small {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .ps-werte {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: 0.25rem 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+  /* 18 columns: about 15px each. Thin gaps and borders, so that both letters of a symbol fit. */
+  .ps-tafel.ps-alle {
+    gap: 1px;
   }
   .ps-alle .ps-feld {
     min-height: 1.875rem;
-    font-size: 0.55rem;
-    letter-spacing: -0.03em;
+    border-width: 1px;
+    font-size: 0.5rem;
+    letter-spacing: -0.04em;
     white-space: nowrap;
   }
   .ps-alle .ps-kopf {
     font-size: 0.5rem;
   }
-  .ps-alle .ps-feld.ps-grenzfall {
-    border-width: 3px;
+  /* A double border needs 3px: dotted instead, in the map and in its legend. */
+  .ps-alle .ps-feld.ps-grenzfall,
+  .ps-alle ~ .ps-legende .ps-grenzfall {
+    border-style: dotted;
+    border-width: 1px;
   }
   .ps-liste {
     display: block;

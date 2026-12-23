@@ -6,6 +6,7 @@ import {
   TEXT,
   enFarbe,
   feldwert,
+  listenwert,
   satz,
   sichtbar,
   spalten,
@@ -95,6 +96,13 @@ describe("texts", () => {
     expect(feldwert(Na, "masse", ",")).toBe("22,99");
     expect(feldwert(Na, "en", ".")).toBe("0.93");
     expect(feldwert(H, "en", ",")).toBe("–");
+  });
+
+  it("names the kind or the value in the list for narrow screens", () => {
+    expect(listenwert(Na, "art", texte)).toBe("Metall");
+    expect(listenwert(Na, "masse", texte)).toBe("22,99");
+    expect(listenwert(Na, "en", texte)).toBe("0,93");
+    expect(listenwert(H, "en", texte)).toBe("nicht angegeben");
   });
 
   it("describes an element, with values only for the offered views", () => {

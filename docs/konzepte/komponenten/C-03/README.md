@@ -1,6 +1,6 @@
 # Kopiervorlage C-03 Periodensystem (`PeriodensystemAnzeige`)
 
-Herkunft: lernapps/anorganische-chemie, Commit 9aa34cf (Branch `work`).
+Herkunft: lernapps/anorganische-chemie, Commit 5e03f37 (Branch `work`).
 
 | Datei hier | Pfad in der Herkunft |
 |---|---|
@@ -14,7 +14,9 @@ Die Werte in `data/elemente.yaml` gleichen denen in [`daten/elemente.yaml`](../.
 
 Offen:
 
-- Bis 44rem Breite zeigen die Felder keine Werte. Die Sicht Elektronegativität zeigt dann nur Farbe, die Sicht
-  Atommasse nichts. Den Wert nennt erst der Satz nach der Wahl.
+- Bis 44rem Breite stehen die Werte nicht in den Feldern, sondern in einer Liste unter der Karte. Mit Nebengruppen ist
+  sie lang (bei 320 px rund zwei Bildschirmhöhen).
+- Mit Nebengruppen sind die Felder bei 320 px etwa 16 px breit, die Symbole 8 px groß. Gewählt wird dann über das
+  Auswahlfeld.
 - Der Test importiert `vitest` statt `vite-plus/test`.
 - Die Styles sind nicht `scoped`.

@@ -35,13 +35,10 @@ Wer ein neues Modell einführt, sagt auf der Seite, was das alte nicht erklärt.
 | `start` | string | zuerst gezeigte Szene |
 | `regler` | `"temperatur"`, optional | Schieber für die Geschwindigkeit (#419) |
 | `texte` | `{ ebene, wahl, pause, weiter }`, Pflicht | Ebenen-Marke, Name der Szenenwahl, Knopf beim Laufen, Knopf beim Stehen |
-| `texte` | `{ ebene, wahl, pause, weiter }`, Pflicht | Ebenen-Marke, Name der Szenenwahl, Knopf beim Laufen, Knopf beim Stehen |
 
-Die [Kopiervorlage](komponenten/C-01/README.md) kann erst `kugel`: `arten` nur mit `id` und `name` (höchstens 3), `anordnung`
-ohne `gitter`, `start` optional, noch kein `regler`.
-
-Die [Kopiervorlage](komponenten/C-01/README.md) kann erst `kugel`: `arten` nur mit `id` und `name` (höchstens 3), `anordnung`
-ohne `gitter`, `start` optional, noch kein `regler`.
+Die [Kopiervorlage](komponenten/C-01/README.md) kann alle drei Modelle und `gitter`, aber noch keinen `regler`. `kugeln`
+und `ladung` sind optional, `symbol` ist eine Sprachkarte (`{ de: Na, en: Na }`), `x` und `y` sind Bild-Einheiten ab dem
+Mittelpunkt. `start` ist optional. `kugel` zeigt höchstens 3 Arten.
 
 Bei „weniger Bewegung“ (`prefers-reduced-motion`) steht das Bild still. Erster Aufbau auf Server und im Browser gleich:
 Die Plätze sind berechnet, nicht gewürfelt.
