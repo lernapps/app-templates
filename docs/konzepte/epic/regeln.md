@@ -143,5 +143,5 @@ du selbst und begründest sie im PR.
   Laborbuch‘“. Die Regel dazu: `konzepte/epic/einstieg.md`. Sie gilt für jede Lernseite, de und en.
 - Ein Subagent überarbeitet alle Einstiege der App in einem Zug, damit Welt und Rolle durchgehen. Übungen, IDs und Fachinhalt
   bleiben. Trag die Regel in `app-content` ein.
-- Danach liest ein neuer Agent mit `model: fable` als Neuling nur den Anfang jeder Lernseite, auch einzeln und in anderer
+- Danach liest ein neuer Agent (`model: sonnet` genügt, so der Mensch) als Neuling nur den Anfang jeder Lernseite, auch einzeln und in anderer
   Reihenfolge, und prüft nach `einstieg.md`. Fachinhalt und Übungen prüft er nicht noch einmal.
