@@ -21,13 +21,18 @@ export interface Inhalt {
   trueb?: boolean;
   /** The solid glows, e.g. burning steel wool. */
   glut?: boolean;
+  /** The solid is one piece that the rods touch, not a heap of powder. */
+  stueck?: boolean;
+  /** The label of the sample, written below the vessel. */
+  name?: string;
 }
 
 export interface Stand {
   /** Temperature in °C, whole degrees. */
   thermometer?: number;
   brenner?: boolean;
-  lampe?: boolean;
+  /** "schwach": the lamp glows, but less than with true. */
+  lampe?: boolean | "schwach";
   span?: "glimmt" | "flammt" | "aus";
   /** The splint is still above the mouth of the tube. */
   spanOben?: boolean;
@@ -70,6 +75,9 @@ export interface Texte {
   brennerAus?: string;
   lampeAn?: string;
   lampeAus?: string;
+  lampeSchwach?: string;
+  /** Writing on the power source, else "6 V ~". */
+  quelle?: string;
   spanGlimmt?: string;
   spanFlammt?: string;
   spanAus?: string;
@@ -139,6 +147,12 @@ export function schrittText(vorlage: string, index: number, anzahl: number): str
   return vorlage.replace("{n}", String(index + 1)).replace("{m}", String(anzahl));
 }
 
+/** The word for the lamp. Without `lampeSchwach` a weak glow is read as on. */
+export function lampenText(lampe: Stand["lampe"], texte: Texte): string | undefined {
+  if (lampe === "schwach") return texte.lampeSchwach ?? texte.lampeAn;
+  return lampe ? texte.lampeAn : texte.lampeAus;
+}
+
 /** What the devices of a step show, in words, for screen readers. A device without a text is left out. */
 export function ablesungen(
   geraete: readonly Geraet[],
@@ -160,7 +174,8 @@ export function ablesungen(
   } else if (stand.stopfen && gefaess !== "becherglas") zeilen.push(texte.stopfen);
   else if (gefaess === "erlenmeyerkolben") zeilen.push(texte.offen);
   if (hat("brenner")) zeilen.push(stand.brenner ? texte.brennerAn : texte.brennerAus);
-  if (hat("leitfaehigkeit")) zeilen.push(stand.lampe ? texte.lampeAn : texte.lampeAus);
+  if (inhalt.name !== undefined) zeilen.unshift(inhalt.name);
+  if (hat("leitfaehigkeit")) zeilen.push(lampenText(stand.lampe, texte));
   if (hat("glimmspan") && stand.span !== undefined) {
     zeilen.push({ glimmt: texte.spanGlimmt, flammt: texte.spanFlammt, aus: texte.spanAus }[stand.span]);
   }

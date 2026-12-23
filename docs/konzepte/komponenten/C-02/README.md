@@ -1,13 +1,13 @@
 # Kopiervorlage C-02 Versuch (`VersuchAnzeige`)
 
-Herkunft: lernapps/chemie-stoffe, Commit 9bc18a6 (Branch `work`): `src/components/` und `komponenten/versuch-anzeige/`.
+Herkunft: lernapps/chemie-stoffe, Commit d15effe, zusammengeführt mit lernapps/chemie-reaktionen, Commit 0e418e6 (Waage, Ballon, Stopfen).
 
 - **Waage, Ballon, Erlenmeyerkolben und `glut`** stammen aus #419: lernapps/chemie-reaktionen, Branch
   `c02-waage-ballon`, Commit 28214e7, `konzepte/komponenten/C-02/`. chemie-stoffe hat sie noch nicht; wer dort
   weiterbaut, übernimmt sie von hier.
 - **Es fehlen noch:** Schale, Eisbad, Voltmeter, Stoppuhr, Niederschlag und die Zeichen `ghs01`, `ghs04`, `ghs06`,
   `ghs08`, `ghs09`.
-- **Der GESTIS-Abgleich ist offen**, auch für die Versuche der Demo.
+- **Der Abgleich mit Sicherheitsdatenblatt, ECHA oder RiSU ist offen**, auch für die Versuche der Demo.
 
 Die Demo liegt hier in `demo/`. Ihre Pfade gelten für die Herkunft: Zum Starten die Komponente nach `src/components/`
 und die Demo nach `komponenten/versuch-anzeige/` legen. Die Prüfung braucht auch `axe-core`.
@@ -136,13 +136,18 @@ Leitfähigkeit, Glimmspan-, Kalkwasser- und Knallgasprobe.
 
 `inhalt` (alles optional): `fluessig` 0–1 (Füllhöhe), `farbe` (`farblos`, `wasser`, `blau`, `gelb`, `rot`, `violett`,
 `gruen`), `feststoff` (`weiss`, `grau`, `schwarz`, `braun`; liegt am Boden), `eis` (`viel`, `wenig`; nur Becherglas),
-`blasen`, `trueb`, `glut` (der Feststoff glüht).
+`blasen`, `trueb`, `glut` (der Feststoff glüht),
+`stueck: true` (Feststoff als ein Stück statt Pulver, die Stäbe liegen oben auf), `name` (Beschriftung der Probe unter
+dem Gefäß, de/en).
+
+Ergänzt am 2026-12-23, rückwärtskompatibel (alles optional): `lampe: "schwach"`, `lampeSchwach`, `quelle`, `stueck`,
+`name`. Wer die Komponente kopiert hat, übernimmt alle vier Dateien neu.
 
 | Gerät | `stand` | Wörter in `texte` |
 |---|---|---|
 | `brenner` | `brenner: true/false` | `brennerAn`, `brennerAus` |
 | `thermometer` | `thermometer: -10` (ganze °C; ohne Wert kein Thermometer) | `thermometer` (mit `{t}`) |
-| `leitfaehigkeit` | `lampe: true/false` | `lampeAn`, `lampeAus` |
+| `leitfaehigkeit` | `lampe: true/false/"schwach"` (blasse Lampe, zwei kurze Strahlen) | `lampeAn`, `lampeAus`, `lampeSchwach` (kurz, z. B. „Lampe schwach“: unter der Lampe ist wenig Platz); optional `quelle` (Schrift auf der Stromquelle, sonst „6 V ~“) |
 | `glimmspan` | `span: glimmt/flammt/aus`, `spanOben: true` (noch über dem Glas) | `spanGlimmt`, `spanFlammt`, `spanAus` |
 | `kalkwasser` | `gas: true/false`, Trübung über `inhalt.trueb` | `kalkwasser`, `gas`, `klar`, `trueb` |
 | `knallgas` | `knall: true/false` | `knall` |
@@ -151,12 +156,24 @@ Leitfähigkeit, Glimmspan-, Kalkwasser- und Knallgasprobe.
 
 - Der Satz nennt nur, was man sieht (oder hört). Die Deutung steht auf der Seite.
 - Screenreader lesen Satz und Stand der Geräte (`aria-live`). Ein fehlendes Wort lässt das Gerät dort aus.
-- Sicherheit gilt für die Konzentration im Versuch: je Versuch mit GESTIS abgleichen, auch die Beispiele der Demo.
+- Sicherheit gilt für die Konzentration im Versuch: je Versuch mit Sicherheitsdatenblatt, ECHA oder RiSU belegen, auch die Beispiele der Demo.
 - Bedienung per Maus, Touch, Tab und Enter/Leertaste; Ziele ≥ 44 px. Blasen bewegen sich dreimal und stehen dann,
   bei `prefers-reduced-motion` gar nicht.
 - Braucht vom Explainer: `--page-text`, `--page-muted`, `--page-background`, `--page-surface`, `--page-border`,
   `--page-accent`, `--page-on-accent`.
 - Größe: etwa 16 kB gzip (Quelltext ohne Test, Grenze 20 kB), davon gut die Hälfte Sicherheitszeichen.
+
+## Herkunft der Zeichen
+
+Die Pfade in `VersuchZeichen.ts` stammen aus gemeinfreien Dateien von Wikimedia Commons, abgerufen am 2026-12-23; die
+Pfaddaten sind unverändert, nur in TypeScript übertragen:
+[ISO 7010 M004](https://commons.wikimedia.org/wiki/File:ISO_7010_M004.svg) (`schutzbrille`),
+[ISO 7010 M009](https://commons.wikimedia.org/wiki/File:ISO_7010_M009.svg) (`handschuhe`),
+[GHS02](https://commons.wikimedia.org/wiki/File:GHS-pictogram-flamme.svg),
+[GHS03](https://commons.wikimedia.org/wiki/File:GHS-pictogram-rondflam.svg),
+[GHS05](https://commons.wikimedia.org/wiki/File:GHS-pictogram-acid.svg),
+[GHS07](https://commons.wikimedia.org/wiki/File:GHS-pictogram-exclam.svg).
+Das Zeichen `abzug` (in `VersuchAnzeige.vue`) ist selbst gezeichnet und kein genormtes Zeichen.
 
 ## Erweitern
 

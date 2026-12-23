@@ -15,5 +15,8 @@ const inLanguage = (value) => {
 };
 
 createApp({
-  render: () => versuche.map((v) => h("section", { id: v.id }, [h("h2", inLanguage(v.titel)), h(VersuchAnzeige, inLanguage(v.props))])),
+  render: () =>
+    versuche.map((v) =>
+      h("section", { id: v.id }, [h("h2", inLanguage(v.titel)), h(VersuchAnzeige, inLanguage(v.props))]),
+    ),
 }).mount("#demo");

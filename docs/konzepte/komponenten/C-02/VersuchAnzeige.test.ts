@@ -3,6 +3,7 @@ import {
   ablesungen,
   begrenzt,
   masse,
+  lampenText,
   schrittText,
   SKALA_OBEN,
   SKALA_UNTEN,
@@ -56,7 +57,11 @@ test("the column stands within the scale and rises with the temperature", () => 
 test("the scale names 0 and 100 and stays readable for wide ranges", () => {
   const zahlen = skalenstriche().flatMap((s) => (s.zahl === undefined ? [] : [s.zahl]));
   expect(zahlen).toEqual(["−20", "0", "20", "40", "60", "80", "100", "120"]);
-  for (const skala of [{ von: -20, bis: 40 }, { von: 0, bis: 250 }, { von: -200, bis: 900 }]) {
+  for (const skala of [
+    { von: -20, bis: 40 },
+    { von: 0, bis: 250 },
+    { von: -200, bis: 900 },
+  ]) {
     expect(skalenstriche(skala).length).toBeLessThanOrEqual(40);
   }
 });
@@ -68,9 +73,9 @@ test("steps stay within their range and are counted from 1", () => {
 });
 
 test("a screen reader reads each device that is there, and no other", () => {
-  expect(ablesungen(["brenner", "thermometer"], schritt({ brenner: true, thermometer: -10, lampe: true }), texte)).toEqual(
-    ["Thermometer: −10 °C", "Brenner an"],
-  );
+  expect(
+    ablesungen(["brenner", "thermometer"], schritt({ brenner: true, thermometer: -10, lampe: true }), texte),
+  ).toEqual(["Thermometer: −10 °C", "Brenner an"]);
   expect(ablesungen(["leitfaehigkeit"], schritt({}), texte)).toEqual(["Lampe aus"]);
   expect(ablesungen(["glimmspan"], schritt({ span: "flammt" }), texte)).toEqual(["Der Span flammt"]);
   expect(ablesungen(["kalkwasser"], schritt({}, { trueb: true }), texte)).toEqual(["trüb"]);
@@ -117,4 +122,15 @@ test("a screen reader reads the stopper instead of the open flask", () => {
 
 test("every safety sign has paths", () => {
   for (const z of Object.values(zeichen)) expect(z.pfade.length).toBeGreaterThan(0);
+});
+
+test("a weak glow has its own word, and counts as on without one", () => {
+  expect(lampenText("schwach", { ...texte, lampeSchwach: "Lampe leuchtet schwach" })).toBe("Lampe leuchtet schwach");
+  expect(lampenText("schwach", texte)).toBe("Lampe an");
+  expect(lampenText(true, texte)).toBe("Lampe an");
+  expect(lampenText(undefined, texte)).toBe("Lampe aus");
+});
+
+test("a screen reader reads the label of the sample first", () => {
+  expect(ablesungen(["leitfaehigkeit"], schritt({}, { name: "Kochsalz" }), texte)).toEqual(["Kochsalz", "Lampe aus"]);
 });

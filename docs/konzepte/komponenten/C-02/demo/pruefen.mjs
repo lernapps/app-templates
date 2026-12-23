@@ -38,7 +38,8 @@ for (const lang of ["de", "en"])
           for (let n = 1; n <= steps; n++) {
             assert.match(await satz.innerText(), new RegExp(`^\\S+ ${n} `), `${name} ${id}: step ${n}`);
             assert.doesNotMatch(await box.innerText(), /undefined|\{/, `${name} ${id}: texts`);
-            if (bilder && reducedMotion === "reduce") await box.screenshot({ path: `${bilder}/${name}-${id}-${n}.png` });
+            if (bilder && reducedMotion === "reduce")
+              await box.screenshot({ path: `${bilder}/${name}-${id}-${n}.png` });
             if (n < steps) await page.keyboard.press(n % 2 ? "Enter" : "Space");
           }
           await page.keyboard.press("Enter");
@@ -69,17 +70,25 @@ for (const lang of ["de", "en"])
           svgs.flatMap((svg) => {
             const r = svg.getBoundingClientRect();
             return [...svg.querySelectorAll("text")]
-              .filter((t) => t.getBoundingClientRect().left < r.left - 1 || t.getBoundingClientRect().right > r.right + 1)
+              .filter(
+                (t) => t.getBoundingClientRect().left < r.left - 1 || t.getBoundingClientRect().right > r.right + 1,
+              )
               .map((t) => t.textContent);
           }),
         );
         assert.deepEqual(outside, [], `${name}: texts inside`);
-        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${name}: width`);
+        assert.ok(
+          await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+          `${name}: width`,
+        );
 
         await page.reload();
         const bubbles = page.locator("#erhitzen .versuch");
         for (let n = 0; n < 3; n++) await bubbles.locator(".versuch-weiter").click();
-        const animation = await bubbles.locator(".v-blasen circle").first().evaluate((e) => getComputedStyle(e).animationName);
+        const animation = await bubbles
+          .locator(".v-blasen circle")
+          .first()
+          .evaluate((e) => getComputedStyle(e).animationName);
         assert.equal(animation === "none", reducedMotion === "reduce", `${name}: motion ${animation}`);
 
         await page.addScriptTag({ path: axe });
