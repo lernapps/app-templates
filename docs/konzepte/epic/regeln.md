@@ -114,4 +114,8 @@ du selbst und begründest sie im PR.
 
 ## Nachträge
 
-Noch keine.
+**1 · 2026-12-23 · Pläne genehmigt der Orchestrator**
+- Mensch, wörtlich: „Ja, guck dir die Pläne an und genehmige sie, wenn sie zum Gesamtplan passen. Ansonsten frag mich“.
+  Das gilt für die Haltepunkte Recherche und Plan samt Inhaltsmethode, nicht für Merge und Veröffentlichen.
+- Push Recherche und Plan zusammen auf `work` und melde „Plan bereit“ (Pfad, Commit). Ein frischer Agent prüft sie. Hake den
+  Haltepunkt erst nach der Antwort ab und nenne dort den Orchestrator als Genehmiger.
