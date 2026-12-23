@@ -43,7 +43,8 @@
   aussehen: { de: "weißes Pulver", en: "white powder" }
   dichte: 2.31
   loeslich: { de: "schlecht (2,4 g/L)", en: "poorly (2.4 g/L)" }
-  leitet: "nein"
+  # Fest nicht, in Wasser schwach: Wenig löst sich, das Gelöste liegt als Ionen vor.
+  leitet: geloest
 - id: ethanol
   name: { de: "Ethanol (Alkohol, Hauptteil von Spiritus)", en: "Ethanol (alcohol, main part of spirit)" }
   formel: "C2H5OH"
@@ -193,6 +194,7 @@
   dichte: 5.6
   schmelz: 1100
   loeslich: { de: "nicht", en: "not" }
+  # leitet fehlt mit Absicht: Halbleiter, Wert erst mit Quelle eintragen.
 - id: eisenoxid
   name: { de: "Eisen(III)-oxid", en: "Iron(III) oxide" }
   formel: "Fe2O3"
@@ -211,6 +213,7 @@
   schmelz: 2800
   siede: 3600
   loeslich: { de: "kaum", en: "hardly" }
+  # Gilt für den Feststoff. In Wasser entsteht etwas Magnesiumhydroxid, das leitet schwach.
   leitet: "nein"
 - id: kupfersulfat
   name: { de: "Kupfersulfat (wasserfrei)", en: "Copper sulfate (anhydrous)" }
