@@ -42,6 +42,7 @@ const props = defineProps<{
       knall?: boolean;
       waage?: number;
       ballon?: "schlaff" | "prall";
+      stopfen?: boolean;
     };
   }[];
   texte: {
@@ -77,6 +78,7 @@ const props = defineProps<{
     offen?: string;
     ballonSchlaff?: string;
     ballonPrall?: string;
+    stopfen?: string;
   };
   skala?: { von: number; bis: number };
 }>();
@@ -127,6 +129,8 @@ const ballonPfad = computed(() => {
     ? `M${l} 62 V54 C112 40 122 3 160 3 C198 3 208 40 ${r} 54 V62 Z`
     : `M${l} 62 V52 Q${l} 45 160 46 C190 46 202 62 196 88 Q188 96 184 84 Q188 62 ${r} 56 V62 Z`;
 });
+// a rigid stopper in the mouth; a balloon takes its place
+const stopfen = computed(() => props.gefaess !== "becherglas" && !ballon.value && stand.value.stopfen);
 const kopfueber = computed(() => hat("knallgas"));
 const spiegel = computed(() => gefaessMasse.value.boden - (inhalt.value.fluessig ?? 0) * gefaessMasse.value.hoch);
 const fluessigPfad = computed(() => {
@@ -274,6 +278,13 @@ const eiswuerfel = computed(() => {
         d="M136 56H140V164A20 20 0 0 0 180 164V56H184"
       />
       <path v-else class="v-glas" d="M136 172H140V64A20 20 0 0 1 180 64V172H184" />
+
+      <!-- rigid stopper in the mouth -->
+      <path
+        v-if="stopfen"
+        class="v-stopfen"
+        :d="`M${160 - muendung - 2} 44H${160 + muendung + 2}L${160 + muendung - 4} 68H${160 - muendung + 4}Z`"
+      />
 
       <!-- balloon over the mouth -->
       <path v-if="ballon" :d="ballonPfad" class="v-ballon" />
@@ -459,6 +470,12 @@ const eiswuerfel = computed(() => {
 .v-kohle {
   fill: #1f2937;
   stroke: var(--page-text);
+}
+.v-stopfen {
+  fill: #a16207;
+  stroke: var(--page-text);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
 }
 .v-ballon {
   fill: #f87171;

@@ -8,7 +8,7 @@ und die Demo nach `komponenten/teilchen-anzeige/` legen.
 
 Offen:
 
-- `regler` fehlt (#419), ebenso das Herauslösen von Ionen (#426).
+- Das Herauslösen von Ionen fehlt (#426). Regler, Zusammenstöße, Stoppuhr (#419): [README-stoesse.md](README-stoesse.md).
 - `kugeln` ist optional. Fehlt es bei `atom` oder `ion`, erscheint eine Kugel ohne Symbol. Die Seite gibt es immer an.
 - Bei Teilchen aus mehreren Kugeln (SO₄²⁻) verdeckt die Ladungsmarke ein Stück einer Kugel.
 - Die Farben stehen als Kopie in `TeilchenAnzeige.ts`. Kein Test liest `daten/elementfarben.yaml`.

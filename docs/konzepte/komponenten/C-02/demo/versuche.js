@@ -34,6 +34,7 @@ export const texte = {
   offen: t("Der Kolben ist offen", "The flask is open"),
   ballonSchlaff: t("Der Ballon ist schlaff", "The balloon is limp"),
   ballonPrall: t("Der Ballon ist aufgeblasen", "The balloon is blown up"),
+  stopfen: t("Ein Stopfen verschließt den Kolben", "A stopper closes the flask"),
 };
 
 const s = (de, en, inhalt, stand) => ({ satz: t(de, en), inhalt, stand });
@@ -78,5 +79,10 @@ export const versuche = [
     s("Ein Ballon verschließt den Kolben mit der Stahlwolle. Die Waage zeigt 121,5 g.", "A balloon closes the flask with the steel wool. The balance shows 121.5 g.", { feststoff: "grau" }, { waage: 121.5, ballon: "schlaff" }),
     s("Die Stahlwolle glüht. Der Ballon bläht sich auf.", "The steel wool glows. The balloon blows up.", { feststoff: "grau", glut: true }, { waage: 121.5, ballon: "prall" }),
     s("Alles ist abgekühlt. Die Stahlwolle ist schwarz. Die Waage zeigt wieder 121,5 g.", "Everything has cooled down. The steel wool is black. The balance shows 121.5 g again.", { feststoff: "schwarz" }, { waage: 121.5, ballon: "schlaff" }),
+  ]),
+  v("stahlwolle-stopfen", "Stahlwolle verbrennt: mit Stopfen", "Burning steel wool: with a stopper", "erlenmeyerkolben", ["waage"], ["schutzbrille"], [
+    s("Ein Stopfen verschließt den Kolben mit der Stahlwolle. Die Waage zeigt 135,0 g.", "A stopper closes the flask with the steel wool. The balance shows 135.0 g.", { feststoff: "grau" }, { waage: 135, stopfen: true }),
+    s("Die Stahlwolle glüht. Der Stopfen bleibt im Kolben.", "The steel wool glows. The stopper stays in the flask.", { feststoff: "grau", glut: true }, { waage: 135, stopfen: true }),
+    s("Die Stahlwolle glüht nicht mehr und ist schwarz. Die Waage zeigt 135,0 g.", "The steel wool no longer glows and is black. The balance shows 135.0 g.", { feststoff: "schwarz" }, { waage: 135, stopfen: true }),
   ]),
 ];

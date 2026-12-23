@@ -34,6 +34,7 @@ const texte: Texte = {
   offen: "Offen",
   ballonSchlaff: "Ballon schlaff",
   ballonPrall: "Ballon prall",
+  stopfen: "Stopfen",
 };
 const schritt = (stand: Schritt["stand"], inhalt: Schritt["inhalt"] = {}): Schritt => ({ satz: "", inhalt, stand });
 
@@ -102,6 +103,16 @@ test("a screen reader reads the balance and whether the vessel is open or closed
   // a beaker takes no balloon, and only the flask is read as open
   expect(lies({ ballon: "prall" }, "becherglas")).toEqual([]);
   expect(lies({}, "reagenzglas")).toEqual([]);
+});
+
+test("a screen reader reads the stopper instead of the open flask", () => {
+  const lies = (stand: Schritt["stand"], gefaess: "erlenmeyerkolben" | "reagenzglas" | "becherglas") =>
+    ablesungen(["waage"], schritt(stand), texte, gefaess);
+  expect(lies({ waage: 120, stopfen: true }, "erlenmeyerkolben")).toEqual(["Die Waage zeigt 120,0 g", "Stopfen"]);
+  expect(lies({ stopfen: true }, "reagenzglas")).toEqual(["Stopfen"]);
+  expect(lies({ stopfen: false }, "erlenmeyerkolben")).toEqual(["Offen"]);
+  expect(lies({ stopfen: true }, "becherglas")).toEqual([]);
+  expect(lies({ stopfen: true, ballon: "schlaff" }, "erlenmeyerkolben")).toEqual(["Ballon schlaff"]);
 });
 
 test("every safety sign has paths", () => {

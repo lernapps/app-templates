@@ -38,6 +38,8 @@ export interface Stand {
   waage?: number;
   /** A balloon closes the mouth: slack or blown up. Without it the vessel is open. Not on a beaker. */
   ballon?: "schlaff" | "prall";
+  /** A rigid stopper closes the mouth: nothing gets in or out, the volume stays. Not on a beaker, not with a balloon. */
+  stopfen?: boolean;
 }
 
 export interface Schritt {
@@ -84,6 +86,8 @@ export interface Texte {
   offen?: string;
   ballonSchlaff?: string;
   ballonPrall?: string;
+  /** Read while a stopper closes the vessel. */
+  stopfen?: string;
 }
 
 export interface Skala {
@@ -153,7 +157,8 @@ export function ablesungen(
   }
   if (stand.ballon !== undefined && gefaess !== "becherglas") {
     zeilen.push(stand.ballon === "prall" ? texte.ballonPrall : texte.ballonSchlaff);
-  } else if (gefaess === "erlenmeyerkolben") zeilen.push(texte.offen);
+  } else if (stand.stopfen && gefaess !== "becherglas") zeilen.push(texte.stopfen);
+  else if (gefaess === "erlenmeyerkolben") zeilen.push(texte.offen);
   if (hat("brenner")) zeilen.push(stand.brenner ? texte.brennerAn : texte.brennerAus);
   if (hat("leitfaehigkeit")) zeilen.push(stand.lampe ? texte.lampeAn : texte.lampeAus);
   if (hat("glimmspan") && stand.span !== undefined) {
