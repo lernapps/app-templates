@@ -35,7 +35,7 @@ const alle = [H, He, Na, Mg, Ca, Fe];
 const texte = {
   nummer: "Ordnungszahl",
   periode: "{n}. Periode",
-  hauptgruppe: "{n}. Hauptgruppe",
+  hauptgruppe: "{n}. Hauptgruppe (Gruppe {g})",
   nebengruppe: "Nebengruppe",
   masseName: "Atommasse",
   enName: "Elektronegativität",
@@ -106,9 +106,9 @@ describe("texts", () => {
   });
 
   it("describes an element, with values only for the offered views", () => {
-    expect(satz(Na, ["art"], texte)).toBe("Ordnungszahl 11, 3. Periode, I. Hauptgruppe, Metall.");
+    expect(satz(Na, ["art"], texte)).toBe("Ordnungszahl 11, 3. Periode, I. Hauptgruppe (Gruppe 1), Metall.");
     expect(satz(Na, ["art", "masse", "en"], texte)).toBe(
-      "Ordnungszahl 11, 3. Periode, I. Hauptgruppe, Metall. Atommasse 22,99\u00a0u. Elektronegativität 0,93.",
+      "Ordnungszahl 11, 3. Periode, I. Hauptgruppe (Gruppe 1), Metall. Atommasse 22,99\u00a0u. Elektronegativität 0,93.",
     );
     expect(satz(Fe, ["masse"], texte)).toBe(
       "Ordnungszahl 26, 4. Periode, Nebengruppe, Metall. Atommasse nicht angegeben.",

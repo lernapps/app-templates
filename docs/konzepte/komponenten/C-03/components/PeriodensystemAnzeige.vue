@@ -75,6 +75,7 @@ const felder = new Map<string, HTMLButtonElement>();
 
 const gruppen = computed(() => spalten(alle.value));
 const gezeigt = computed(() => sichtbar(props.elemente, alle.value));
+const perioden = computed(() => [...new Set(gezeigt.value.map((e) => e.periode))].sort((a, b) => a - b));
 const alleElemente = computed(() => sichtbar(props.elemente, modus.value !== "aus"));
 const element = computed(() => props.elemente.find((e) => e.symbol === gewaehlt.value));
 const tabZiel = computed(() =>
@@ -187,18 +188,26 @@ const setzeGruppen = (index: number) => (alle.value = index === 1);
       role="group"
       :aria-label="texte.tafel"
       :tabindex="alle ? 0 : undefined"
-      :style="{ gridTemplateColumns: `repeat(${gruppen.length}, minmax(var(--ps-spalte, 0px), 1fr))` }"
+      :style="{ gridTemplateColumns: `1.1rem repeat(${gruppen.length}, minmax(var(--ps-spalte, 0px), 1fr))` }"
     >
       <div
         v-for="(gruppe, index) in gruppen"
         :key="gruppe"
         class="ps-kopf"
         aria-hidden="true"
-        :style="{ gridArea: `1 / ${index + 1}` }"
+        :style="{ gridArea: `1 / ${index + 2}` }"
       >
         <b v-if="HAUPTGRUPPEN[gruppe]">{{ HAUPTGRUPPEN[gruppe] }}</b>
         <span>{{ gruppe }}</span>
       </div>
+      <span
+        v-for="periode in perioden"
+        :key="periode"
+        class="ps-zeile"
+        aria-hidden="true"
+        :style="{ gridArea: `${periode + 1} / 1` }"
+        >{{ periode }}</span
+      >
       <button
         v-for="e in gezeigt"
         :key="e.symbol"
@@ -206,7 +215,7 @@ const setzeGruppen = (index: number) => (alle.value = index === 1);
         type="button"
         class="ps-feld"
         :class="sicht === 'en' ? '' : `ps-${e.art}`"
-        :style="{ gridArea: `${e.periode + 1} / ${gruppen.indexOf(e.gruppe) + 1}`, background: farbe(e), color: TEXT }"
+        :style="{ gridArea: `${e.periode + 1} / ${gruppen.indexOf(e.gruppe) + 2}`, background: farbe(e), color: TEXT }"
         :aria-pressed="gewaehlt === e.symbol"
         :tabindex="tabZiel === e.symbol ? 0 : -1"
         @click="gewaehlt = e.symbol"
@@ -301,6 +310,13 @@ const setzeGruppen = (index: number) => (alle.value = index === 1);
   justify-content: flex-end;
   font-size: 0.6875rem;
   line-height: 1.2;
+  color: var(--page-muted);
+}
+.ps-zeile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6875rem;
   color: var(--page-muted);
 }
 .ps-feld {

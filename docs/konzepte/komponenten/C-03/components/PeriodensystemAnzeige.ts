@@ -113,7 +113,9 @@ export function satz(element: Eintrag, sichten: readonly Sicht[], texte: Satztex
   const teile = [
     `${texte.nummer} ${element.nummer}`,
     texte.periode.replace("{n}", String(element.periode)),
-    roemisch === undefined ? texte.nebengruppe : texte.hauptgruppe.replace("{n}", roemisch),
+    roemisch === undefined
+      ? texte.nebengruppe
+      : texte.hauptgruppe.replace("{n}", roemisch).replace("{g}", String(element.gruppe)),
     artName(element.art, texte),
   ];
   const werte: string[] = [];

@@ -1,6 +1,7 @@
 # Kopiervorlage C-03 Periodensystem (`PeriodensystemAnzeige`)
 
-Herkunft: lernapps/anorganische-chemie, Commit d3da4a1 (Branch `work`).
+Herkunft: lernapps/anorganische-chemie, Commit 4c823d3 (Branch `work`).
+Die Tafel zeigt links die Nummer der Periode. Der Text `hauptgruppe` kennt neben `{n}` (römisch) auch `{g}` (Gruppe 1–18).
 
 | Datei hier | Pfad in der Herkunft |
 |---|---|
