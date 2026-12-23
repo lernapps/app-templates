@@ -186,7 +186,8 @@ const setzeGruppen = (index: number) => (alle.value = index === 1);
       :class="{ 'ps-alle': alle }"
       role="group"
       :aria-label="texte.tafel"
-      :style="{ gridTemplateColumns: `repeat(${gruppen.length}, minmax(0, 1fr))` }"
+      :tabindex="alle ? 0 : undefined"
+      :style="{ gridTemplateColumns: `repeat(${gruppen.length}, minmax(var(--ps-spalte, 0px), 1fr))` }"
     >
       <div
         v-for="(gruppe, index) in gruppen"
@@ -336,6 +337,7 @@ const setzeGruppen = (index: number) => (alle.value = index === 1);
   outline: 3px solid var(--page-text);
   outline-offset: 0;
 }
+.ps-tafel:focus-visible,
 .ps-radio:focus-visible,
 .ps-feld:focus-visible,
 .ps-liste select:focus-visible {
@@ -384,25 +386,11 @@ const setzeGruppen = (index: number) => (alle.value = index === 1);
     font-size: 0.875rem;
     overflow-wrap: anywhere;
   }
-  /* 18 columns: about 15px each. Thin gaps and borders, so that both letters of a symbol fit. */
+  /* 18 columns do not fit with readable symbols: the map scrolls sideways. The padding keeps outlines visible. */
   .ps-tafel.ps-alle {
-    gap: 1px;
-  }
-  .ps-alle .ps-feld {
-    min-height: 1.875rem;
-    border-width: 1px;
-    font-size: 0.5rem;
-    letter-spacing: -0.04em;
-    white-space: nowrap;
-  }
-  .ps-alle .ps-kopf {
-    font-size: 0.5rem;
-  }
-  /* A double border needs 3px: dotted instead, in the map and in its legend. */
-  .ps-alle .ps-feld.ps-grenzfall,
-  .ps-alle ~ .ps-legende .ps-grenzfall {
-    border-style: dotted;
-    border-width: 1px;
+    --ps-spalte: 2rem;
+    overflow-x: auto;
+    padding: 5px;
   }
   .ps-liste {
     display: block;

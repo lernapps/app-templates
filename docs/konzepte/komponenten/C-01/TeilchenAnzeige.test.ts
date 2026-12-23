@@ -3,6 +3,7 @@ import {
   BREITE,
   FARBEN,
   HEIGHT,
+  MARKE,
   MAX,
   RADIUS,
   WIDTH,
@@ -13,6 +14,7 @@ import {
   kastenhoehe,
   ladungText,
   lage,
+  markenplatz,
   sorten,
   umkreis,
 } from "./TeilchenAnzeige.ts";
@@ -245,5 +247,29 @@ describe("bild", () => {
     expect(hoehe).toBeGreaterThanOrEqual(200);
     for (const { anordnung } of szenen)
       expect(bild(anordnung, liste, arten, 2, hoehe)).toEqual(bild(anordnung, liste, arten, 2, hoehe));
+  });
+});
+
+describe("markenplatz", () => {
+  const sulfat: Art = {
+    id: "so4",
+    ladung: -2,
+    kugeln: [
+      { symbol: "O", x: -23, y: 0 },
+      { symbol: "O", x: 23, y: 0 },
+      { symbol: "O", x: 0, y: 23 },
+      { symbol: "O", x: 0, y: -23 },
+      { symbol: "S", x: 0, y: 0 },
+    ],
+  };
+
+  it("covers no ball of the particle, however it is turned", () => {
+    for (let grad = 0; grad < 360; grad++) {
+      const teilchen = { x: 150, y: 100, sorte: 0, winkel: (grad * Math.PI) / 180 };
+      const atome = atomkugeln(sulfat, teilchen);
+      const marke = markenplatz(sulfat, teilchen, atome, { breite: BREITE, hoehe: 200 });
+      for (const k of atome)
+        expect(Math.hypot(k.x - marke.x, k.y - marke.y)).toBeGreaterThanOrEqual(farbe(k.symbol).radius + MARKE);
+    }
   });
 });

@@ -1,6 +1,6 @@
 # Kopiervorlage C-03 Periodensystem (`PeriodensystemAnzeige`)
 
-Herkunft: lernapps/anorganische-chemie, Commit 5e03f37 (Branch `work`).
+Herkunft: lernapps/anorganische-chemie, Commit d3da4a1 (Branch `work`).
 
 | Datei hier | Pfad in der Herkunft |
 |---|---|
@@ -16,7 +16,6 @@ Offen:
 
 - Bis 44rem Breite stehen die Werte nicht in den Feldern, sondern in einer Liste unter der Karte. Mit Nebengruppen ist
   sie lang (bei 320 px rund zwei Bildschirmhöhen).
-- Mit Nebengruppen sind die Felder bei 320 px etwa 16 px breit, die Symbole 8 px groß. Gewählt wird dann über das
-  Auswahlfeld.
+- Mit Nebengruppen scrollt die Tafel auf schmalen Schirmen seitlich (nur sie, nicht die Seite). Sie ist per Tab erreichbar.
 - Der Test importiert `vitest` statt `vite-plus/test`.
 - Die Styles sind nicht `scoped`.

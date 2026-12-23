@@ -1,6 +1,6 @@
 # Kopiervorlage C-01 Teilchen-Lupe (`TeilchenAnzeige`)
 
-Herkunft: lernapps/anorganische-chemie, Commit d16f97a (Branch `work`): `src/components/` und `komponenten/teilchen-anzeige/`.
+Herkunft: lernapps/anorganische-chemie, Commit d3da4a1 (Branch `work`): `src/components/` und `komponenten/teilchen-anzeige/`.
 Das Modell `kugel` stammt ursprünglich aus lernapps/chemie-stoffe, Commit 1d89e8b.
 
 Die Demo liegt hier in `demo/`. Ihre Pfade gelten für die Herkunft: Zum Starten die Komponente nach `src/components/`

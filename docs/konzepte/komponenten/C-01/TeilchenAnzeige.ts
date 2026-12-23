@@ -174,6 +174,34 @@ export function atomkugeln(art: Art | undefined, teilchen: Teilchen): Atom[] {
   });
 }
 
+/** Radius of the round mark with the charge of a particle of several balls. */
+export const MARKE = 9;
+
+/**
+ * Where that mark sits: at the upper right of the particle, turned as little as needed until it covers none of the
+ * particle's balls (or as little of them as possible), inside the box.
+ */
+export function markenplatz(
+  art: Art | undefined,
+  mitte: { x: number; y: number },
+  atome: readonly Atom[],
+  kasten: { breite: number; hoehe: number },
+): { x: number; y: number } {
+  const ab = umkreis(art) * 0.99;
+  const innen = (wert: number, bis: number) => rund(Math.max(MARKE + 1, Math.min(bis - MARKE - 1, wert)));
+  let beste = { x: 0, y: 0, frei: -Infinity };
+  for (let schritt = 0; schritt < 72; schritt++) {
+    // -45°, -40°, -50°, -35°, ...
+    const winkel = ((-45 + (schritt % 2 ? 1 : -1) * Math.ceil(schritt / 2) * 5) * Math.PI) / 180;
+    const x = innen(mitte.x + ab * Math.cos(winkel), kasten.breite);
+    const y = innen(mitte.y + ab * Math.sin(winkel), kasten.hoehe);
+    const frei = Math.min(...atome.map((k) => Math.hypot(k.x - x, k.y - y) - farbe(k.symbol).radius - MARKE));
+    if (frei > beste.frei) beste = { x, y, frei };
+    if (frei >= 1) break;
+  }
+  return { x: beste.x, y: beste.y };
+}
+
 /** How many atoms of each element a scene holds: before and after a reaction they must be the same. */
 export function atomzahlen(
   teilchen: readonly { art: string; anzahl: number }[],

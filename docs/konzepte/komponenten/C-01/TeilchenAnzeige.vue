@@ -7,6 +7,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import {
   BREITE,
   HEIGHT,
+  MARKE,
   RADIUS,
   WIDTH,
   atomkugeln,
@@ -16,6 +17,7 @@ import {
   kastenhoehe,
   ladungText,
   lage,
+  markenplatz,
   sorten,
   umkreis,
   type Teilchen,
@@ -84,16 +86,12 @@ function zeichnung(teilchen: Teilchen) {
   const art = props.arten[teilchen.sorte];
   const mehrere = bau(art).length > 1;
   const ladung = ladungText(art?.ladung);
+  const atome = atomkugeln(art, teilchen);
+  const masse = { breite: breite.value, hoehe: hoehe.value };
   return {
-    kugeln: atomkugeln(art, teilchen).map((k) => ({ ...k, ...farbe(k.symbol), ladung: mehrere ? "" : ladung })),
-    marke: mehrere && ladung ? { text: ladung, ...markenplatz(teilchen) } : undefined,
+    kugeln: atome.map((k) => ({ ...k, ...farbe(k.symbol), ladung: mehrere ? "" : ladung })),
+    marke: mehrere && ladung ? { text: ladung, ...markenplatz(art, teilchen, atome, masse) } : undefined,
   };
-}
-/** The charge of a particle of several balls sits at its upper right, inside the box. */
-function markenplatz(teilchen: Teilchen) {
-  const ab = umkreis(props.arten[teilchen.sorte]) * 0.7;
-  const innen = (wert: number, bis: number) => Math.max(10, Math.min(bis - 10, wert));
-  return { x: innen(teilchen.x + ab, breite.value), y: innen(teilchen.y - ab, hoehe.value) };
 }
 const gebilde = computed(() =>
   einfach.value ? [] : bild(szene.value.anordnung, liste.value, props.arten, zeit.value, hoehe.value).map(zeichnung),
@@ -214,7 +212,7 @@ function taste(event: KeyboardEvent, index: number): void {
           </text>
         </g>
         <g v-if="teilchen.marke" :transform="`translate(${teilchen.marke.x} ${teilchen.marke.y})`">
-          <circle class="teilchen-anzeige-marke" r="9" />
+          <circle class="teilchen-anzeige-marke" :r="MARKE" />
           <text class="teilchen-anzeige-marke-text" dy="0.35em">{{ teilchen.marke.text }}</text>
         </g>
       </g>
