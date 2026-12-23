@@ -136,3 +136,12 @@ du selbst und begründest sie im PR.
 - Steht `fable` nicht zur Verfügung, nimm kein anderes Modell, sondern melde es.
 - Wer noch baut, achtet gleich darauf: Jedes Kapitel beginnt mit einfachen, aber nicht trivialen Übungen und endet mit
   schwierigeren.
+
+**4 · 2026-12-23 · Einstiege holen ab (Mensch)**
+- Mensch, wörtlich: „sprachlich fällt oft eine Seite zu sehr ins Thema. Bspw. Anstatt ‚Du führst ein Laborbuch.‘ Wäre hilfreich
+  ‚Chemie findet meist in einem Labor statt. Stell Dir vor, Du arbeitest in einem Labor. Über Deine Versuche führst du ein
+  Laborbuch‘“. Die Regel dazu: `konzepte/epic/einstieg.md`. Sie gilt für jede Lernseite, de und en.
+- Ein Subagent überarbeitet alle Einstiege der App in einem Zug, damit Welt und Rolle durchgehen. Übungen, IDs und Fachinhalt
+  bleiben. Trag die Regel in `app-content` ein.
+- Danach liest ein neuer Agent mit `model: fable` als Neuling nur den Anfang jeder Lernseite, auch einzeln und in anderer
+  Reihenfolge, und prüft nach `einstieg.md`. Fachinhalt und Übungen prüft er nicht noch einmal.
