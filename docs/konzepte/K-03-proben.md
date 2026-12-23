@@ -4,6 +4,7 @@ Das Kind verändert ein Wort oder einen Satz und beobachtet, was passiert: Eine 
 Sprache.
 
 Zuerst gebaut in: `lernapps/deutsch-wortarten` (E01, #1477), Branch `work`: `WortProbe.vue/.ts` mit den Proben `artikel`, `konjugation`, `steigerung`, `beugen`, `fall`; Prop `klein` (Satz in Kleinbuchstaben, damit die Großschreibung das Nomen nicht verrät); Schluss `rest` („eine andere Wortart“); Satzproben als Modi von `SatzKarten` (K-04).
+Erweitert in: `lernapps/deutsch-verwandte-woerter-grossschreibung` (E06, #1481), Branch `work`, Commit `9399628`: Proben `verlaengern`, `ableiten`, `ersetzen-das` in `WortProbe.ts/.vue` (Kopie von deutsch-wortarten `d3db694`). Sätze als Daten (`src/data/proben.yaml`) statt aus dem Satzbaukasten, weil Rechtschreibung feste Wörter braucht. Antwort `{ ergebnis, schluss }`.
 
 Es gibt zwei Familien. **Satzproben** (umstellen, ersetzen, weglassen, erweitern) fragen den Satz. Sie sind Modi der
 Komponente `SatzKarten` und stehen im Vertrag von [K-04](K-04-satzkarten.md). **Wortproben** (Artikelprobe,
