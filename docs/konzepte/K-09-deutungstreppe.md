@@ -7,6 +7,8 @@ Deutung sagt, was die Stelle bedeutet. Die Hypothese sagt, worum es im ganzen Te
 stützen sie, widersprechen ihr oder sagen nichts zu ihr. Widerspricht ein Beleg, wird sie geändert oder verworfen.
 
 Zuerst gebaut in: `lernapps/deutsch-figuren-und-innere-welt` (E21, #1496), Commit `619f3bb`, Stand `59c4a19`: Deutungstreppe mit Stufen 2|3|4; bei zwei Ketten wählt das Kind je Deutung den Beleg (Paare aus `kette`, `auchBelege` für vertretbare Belege); freie eigene Deutung ungeprüft mit Musterlösung. Optionale Texte `paarFrage`, `paarLeer`, `meldungen.paarFalsch`. Offen: Ein Fehlgriff auf „Deutung“ verlangt trotzdem eine Belegwahl. Mockup:
+
+Erweitert in: `lernapps/deutsch-erzaehltexte-deuten` (E30, #1505): Prop `numberEvery` (Zeilennummern bei kurzen Texten). Fund: Die Meldung `passtDoch` nutzt `{zeile}`, bei einer Hypothese ohne `kette` bleibt sie leer („Lies Zeile :“); E30 formuliert sie in den Daten ohne `{zeile}`.
 [mockups/K-09-deutungstreppe.html](mockups/K-09-deutungstreppe.html).
 
 ## Wer es nutzt
