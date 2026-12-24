@@ -33,11 +33,11 @@ Timer: trig_01AeSNs793goEzqvGeQRPmhF (fällig 2026-12-24T13:19Z)
 | #1495 Sachlich schreiben | deutsch-sachlich-schreiben | session_016NmpwaBUmHfeqxPXsqduW5 | Checkpoint, PR #1 grün |
 | #1496 Figuren und innere Welt | deutsch-figuren-und-innere-welt | session_016NmpwZhHcqYJpxYAGG2YbM | Checkpoint, PR #1 grün |
 | #1497 Erzähler, Kurzgeschichte, Ballade | deutsch-erzaehler-kurzgeschichte-ballade | session_016NmpwbqSKBr6LiEwsjFx1Q | Checkpoint, PR #1 grün |
-| #1498 Argumentieren und diskutieren | deutsch-argumentieren-und-diskutieren | session_016NmpwZbrCG2qfYArRs5oDc | läuft |
+| #1498 Argumentieren und diskutieren | deutsch-argumentieren-und-diskutieren | session_016NmpwZbrCG2qfYArRs5oDc | Checkpoint, PR #1 grün |
 | #1499 Recherchieren, Interview, Referat, tiefer lesen | deutsch-recherche-referat-lesen | session_016Nmpwdf1pChavKZmTiexYN | läuft |
 | #1500 Zeitung, Reportage, Werbung, Film, Theater | deutsch-zeitung-werbung-film-theater | session_016NmpwbXV4hWM2Ao9VEAEYJ | läuft |
 | #1501 Sprache und Wirkung | deutsch-sprache-und-wirkung | session_016Nmpwb323YTMso6QsNFN8r | läuft |
-| #1502 Schule und Beruf | deutsch-schule-und-beruf | – | wartet |
+| #1502 Schule und Beruf | deutsch-schule-und-beruf | session_016NmpwbggU1idurWwrpP4Ry | läuft |
 | #1503 Texte und Quellen | deutsch-texte-und-quellen | – | wartet |
 | #1504 Erörtern, debattieren, Argumentation untersuchen | deutsch-eroertern-debattieren | – | wartet |
 | #1505 Erzähltexte deuten | deutsch-erzaehltexte-deuten | – | wartet |
@@ -55,3 +55,4 @@ Timer: trig_01AeSNs793goEzqvGeQRPmhF (fällig 2026-12-24T13:19Z)
 - K-05 Modus urteil: E14 (#1489) baut zuerst.
 - K-09 Deutungstreppe: E21 (#1496) baut zuerst. Figurenkonstellation: E21 (für E31).
 - K-08 ErzaehlerKamera: E22 (#1497) baut zuerst.
+- Regler-Bauplan-Generator: E25 baut, E26 kopiert (Commit weitergeben).
