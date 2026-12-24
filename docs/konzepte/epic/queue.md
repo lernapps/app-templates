@@ -38,9 +38,9 @@ Timer: trig_01DRmYJ8hiE11ozkLdQZ9dH4 (fällig 2026-12-24T18:21Z)
 | #1500 Zeitung, Reportage, Werbung, Film, Theater | deutsch-zeitung-werbung-film-theater | session_016NmpwbXV4hWM2Ao9VEAEYJ | gemergt (ea7e8c9) |
 | #1501 Sprache und Wirkung | deutsch-sprache-und-wirkung | session_016Nmpwb323YTMso6QsNFN8r | fertig, wartet auf Creator (Kap. 6) |
 | #1502 Schule und Beruf | deutsch-schule-und-beruf | session_016NmpwbggU1idurWwrpP4Ry | live, Katalog #1942 |
-| #1503 Texte und Quellen | deutsch-texte-und-quellen | session_016NmpwbWSZ8Xt8fAEFciSrH | läuft |
+| #1503 Texte und Quellen | deutsch-texte-und-quellen | session_016NmpwbWSZ8Xt8fAEFciSrH | gemergt (3bd5600) |
 | #1504 Erörtern, debattieren, Argumentation untersuchen | deutsch-eroertern-debattieren | session_016NmpwZJTC9N3PtpjNhEdug | gemergt (1ad353c) |
-| #1505 Erzähltexte deuten | deutsch-erzaehltexte-deuten | session_016NmpwcyivH8hSkxXE6hb77 | läuft |
+| #1505 Erzähltexte deuten | deutsch-erzaehltexte-deuten | session_016NmpwcyivH8hSkxXE6hb77 | gemergt (3e85efa) |
 | #1506 Gedichte, Novelle, Drama analysieren | deutsch-gedichte-novelle-drama | session_016NmpwbRwwTjxiVThU6W1wj | läuft |
 
 ## Zuteilung neuer Konzepte
