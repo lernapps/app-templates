@@ -4,6 +4,8 @@ Vier Fragen an jede Quelle – Wer? Wann? Wozu? Belege? – zeigen je auf eine S
 
 Zuerst gebaut in: `lernapps/deutsch-medien-entdecken` (E13, #1488), Branch `work`, Commit `e4faa3c`: `QuellenCheck.vue/.ts`, `QuelleAnzeige`, `Quellenbaukasten.ts`, Daten `quellentypen`, `quellenthemen`, `meldungen` (Quellentypen als Daten, damit E24 und E28 ergänzen). Modus `vergleichen` ab `4d50eae` (nur Paare mit verschiedenem Urteil). Entschieden in E13: „Kein Datum“ ist nie „passt“, höchstens „mit Vorsicht“; „Fachleute sagen“ ist kein Beleg; „nicht verlässlich“ bei drei Mängeln oder ohne Beleg und dazu unbekannt oder verkaufend; bei Netzwerk-Beiträgen nennt das Impressum den Betreiber. Erweitert in E13 (Checkliste, K-02): Prüfgegenstand „simulierte Quelle“, Commit `4d50eae`.
 
+Erweitert in: `lernapps/deutsch-texte-und-quellen` (E28, #1503), Commit `1fd7315`: Modus `quellenangabe` mit `Angabenbau.ts`, neue Props optional. Fund E28 an der Fassung aus E24: „vor 2 Wochen“ und „letzten Monat“ gelten als aktuell, auch bei Tagesfragen; einige Rollennamen passen grammatisch nicht zum zufälligen Vornamen. E28 hat es in den Daten behoben, E24 noch nicht.
+
 | Frage | fragt nach | Werte im Kern |
 |---|---|---|
 | Wer? | Person oder Einrichtung hinter der Quelle, und ob sie sich mit dem Thema auskennt | Name mit Fachbezug, Name ohne Fachbezug, unbekannt (kein Name, kein Impressum) |
