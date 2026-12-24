@@ -34,13 +34,13 @@ Timer: trig_01DRmYJ8hiE11ozkLdQZ9dH4 (fällig 2026-12-24T18:21Z)
 | #1496 Figuren und innere Welt | deutsch-figuren-und-innere-welt | session_016NmpwZhHcqYJpxYAGG2YbM | live (gemergt 2026-12-24) |
 | #1497 Erzähler, Kurzgeschichte, Ballade | deutsch-erzaehler-kurzgeschichte-ballade | session_016NmpwbqSKBr6LiEwsjFx1Q | live (gemergt 2026-12-24) |
 | #1498 Argumentieren und diskutieren | deutsch-argumentieren-und-diskutieren | session_016NmpwZbrCG2qfYArRs5oDc | live (gemergt 2026-12-24) |
-| #1499 Recherchieren, Interview, Referat, tiefer lesen | deutsch-recherche-referat-lesen | session_016Nmpwdf1pChavKZmTiexYN | läuft |
+| #1499 Recherchieren, Interview, Referat, tiefer lesen | deutsch-recherche-referat-lesen | session_016Nmpwdf1pChavKZmTiexYN | wird gemergt |
 | #1500 Zeitung, Reportage, Werbung, Film, Theater | deutsch-zeitung-werbung-film-theater | session_016NmpwbXV4hWM2Ao9VEAEYJ | gemergt (ea7e8c9) |
 | #1501 Sprache und Wirkung | deutsch-sprache-und-wirkung | session_016Nmpwb323YTMso6QsNFN8r | läuft |
 | #1502 Schule und Beruf | deutsch-schule-und-beruf | session_016NmpwbggU1idurWwrpP4Ry | Checkpoint, wird gemergt |
 | #1503 Texte und Quellen | deutsch-texte-und-quellen | session_016NmpwbWSZ8Xt8fAEFciSrH | läuft |
 | #1504 Erörtern, debattieren, Argumentation untersuchen | deutsch-eroertern-debattieren | session_016NmpwZJTC9N3PtpjNhEdug | läuft |
-| #1505 Erzähltexte deuten | deutsch-erzaehltexte-deuten | – | wartet |
+| #1505 Erzähltexte deuten | deutsch-erzaehltexte-deuten | session_016NmpwcyivH8hSkxXE6hb77 | läuft |
 | #1506 Gedichte, Novelle, Drama analysieren | deutsch-gedichte-novelle-drama | – | wartet |
 
 ## Zuteilung neuer Konzepte
