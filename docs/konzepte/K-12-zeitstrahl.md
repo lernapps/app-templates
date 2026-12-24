@@ -4,6 +4,7 @@ Jede Zeitform bekommt einen Platz auf einem waagrechten Strahl: Ein Pfeil zeigt 
 einen Bezugspunkt, und das Kind legt Sätze auf den Strahl oder wählt die Zeitform, die zu einem Platz passt.
 
 Zuerst gebaut in: `lernapps/deutsch-zeitformen` (E03, #1479), Branch `work`: `Zeitstrahl.vue/.ts/.test.ts`, Modi `platz`, `zeitform` (Eingabe `zeitform`, `form`, `tippen`; dazu `textsorte`, `gefuege`), `reihenfolge`; Props `plaetze`, `bezug`, `modus`, `zeitformen`, `eingabe`, `textsorte`, `vermutung`, `gefuege`, `zeitangaben` und die Data-Props von K-15. Größe samt Satzbaukasten 11,7 kB gzip.
+Erweitert in: `lernapps/deutsch-schreiben-planen-beschreiben` (E10, #1485), Branch `work`, Commit `10c18d9`: Modus `bericht` (3 bis 5 Berichtssätze aus Daten ordnen, `src/data/berichte.yaml`). Größe samt Satzbaukasten etwa 16,5 kB gzip.
 
 Präsens liegt beim Jetzt; mit einer Zeitangabe wie „morgen“ kann es auch in der Zukunft liegen. Präteritum und Perfekt
 liegen vor dem Jetzt. Sie unterscheiden sich nicht im Platz, sondern im Gebrauch: Präteritum vor allem im
