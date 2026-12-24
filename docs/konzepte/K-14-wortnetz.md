@@ -102,7 +102,7 @@ Lösung.
 - `src/components/Wortnetz.vue` mit `Wortnetz.test.ts`.
 - `src/components/Wortnetz.ts`: `generate`, `check`, `solution`, `wrong`, `reason`, `unanswered`, `describe`, `about`.
   Das Issue E07 nennt das Modul `Wortnetz.ts`; die Runtime verlangt den Namen der Komponente, also `Wortnetz.ts`.
-- `src/data/wortschatz.yaml`: die Wortliste (Nachtrag 3). Ein Explainer ergänzt Einträge und Felder, er ändert keine
+- `src/data/wortschatz.yaml` (oder `wortfamilien.yaml`): die Netze im gebauten Format `{id, kern:{wort,art,artikel?,stamm?}, nachbarn:[{wort,art,verbindungen:[ids]}], bauteile?}`; Verbindungsarten in `verbindungsarten.yaml`. Aktueller Stand: E06 Commit `8f0ba70`, dazu die Modi aus E07 (Nachtrag 3). Ein Explainer ergänzt Einträge und Felder, er ändert keine
   bestehenden.
 
 ## Bauen und Kopieren
