@@ -4,6 +4,7 @@ Das Kind schiebt Äußerungen auf einem Regler mit Stufen zwischen zwei Polen hi
 Nähe – Distanz, informieren – beeinflussen) und begründet den Platz mit Merkmalen, die es an der Äußerung zeigen kann.
 
 Zuerst gebaut in: `lernapps/deutsch-woerter-und-sprachebenen` (E07, #1482), Branch `work`: `Regler.vue/.ts/.test.ts`. Erweiterungen aus E07: Modus `fassung` nimmt optional `situationen`; Polpaar optional `zusammen` (alle Äußerungen aus einer Gruppe, für Wortfelder) und `mitte` (Name der Mittelstufe); `einordnen` verlangt neben der Stufe ±1 die richtige Reihenfolge der Äußerungen untereinander, und jede Runde hat je eine Äußerung von Stufe 1 und 5.
+Erweitert in: `lernapps/deutsch-sprache-in-gebrauch` (E19, #1494), PR #1: Modus `situation` (das Kind schiebt auf die Stufe, die die Situation verlangt; Nachbarstufe zählt), `nah` mit Situationen.
 Erweitert in E07 (PR #1, Stand `4398130`): Option `nah` (Fassungen benachbarter Stufen), Feld `botschaften` je Situation.
 
 Der Regler hat Stufen, keine zwei Fächer. Die meisten Äußerungen liegen irgendwo dazwischen. Den Platz bestimmen

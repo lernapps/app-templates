@@ -29,9 +29,9 @@ Timer: trig_018idMiJKZANgiE7oRnwRXma (fällig 2026-12-24T08:17Z)
 | #1491 Gedichte | deutsch-gedichte | session_016Nmpwa8DKFFtiFGxF5gexz | Checkpoint, PR #1 grün |
 | #1492 Satz und Verb | deutsch-satz-und-verb | session_016NmpwZRZaEs4pxSJdtRKqw | läuft |
 | #1493 Schwierige Fälle: Komma und Rechtschreibung | deutsch-schwierige-faelle | session_016NmpwZGFV4q2AYUw1qFrz2 | läuft |
-| #1494 Sprache in Gebrauch | deutsch-sprache-in-gebrauch | session_016NmpwZFUbNywkn5jowqfQF | läuft |
+| #1494 Sprache in Gebrauch | deutsch-sprache-in-gebrauch | session_016NmpwZFUbNywkn5jowqfQF | Checkpoint, PR #1 grün |
 | #1495 Sachlich schreiben | deutsch-sachlich-schreiben | session_016NmpwaBUmHfeqxPXsqduW5 | läuft |
-| #1496 Figuren und innere Welt | deutsch-figuren-und-innere-welt | – | wartet |
+| #1496 Figuren und innere Welt | deutsch-figuren-und-innere-welt | session_016NmpwZhHcqYJpxYAGG2YbM | läuft |
 | #1497 Erzähler, Kurzgeschichte, Ballade | deutsch-erzaehler-kurzgeschichte-ballade | – | wartet |
 | #1498 Argumentieren und diskutieren | deutsch-argumentieren-und-diskutieren | – | wartet |
 | #1499 Recherchieren, Interview, Referat, tiefer lesen | deutsch-recherche-referat-lesen | – | wartet |
