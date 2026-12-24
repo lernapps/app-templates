@@ -21,12 +21,12 @@ Timer: trig_018idMiJKZANgiE7oRnwRXma (fällig 2026-12-24T08:17Z)
 | #1482 Wörter und Sprachebenen | deutsch-woerter-und-sprachebenen | session_016NmpwaVtnryijumncv288c | Checkpoint, PR #1 grün |
 | #1483 Miteinander sprechen und überzeugen | deutsch-miteinander-sprechen-und-ueberzeugen | session_016Nmpwau1Lsm23Unm5L3Z5d | Checkpoint, PR #1 grün |
 | #1484 Vortragen und Szenen spielen | deutsch-vortragen-und-szenen-spielen | session_016NmpwZRFxzhHsNzSyTM4zE | Checkpoint, PR #1 grün |
-| #1485 Schreiben planen, beschreiben, berichten | deutsch-schreiben-planen-beschreiben | session_016NmpwaBy2qDqxGytpUUGBg | läuft |
+| #1485 Schreiben planen, beschreiben, berichten | deutsch-schreiben-planen-beschreiben | session_016NmpwaBy2qDqxGytpUUGBg | Checkpoint, PR #1 grün |
 | #1486 Eine Erzählung schreiben | deutsch-eine-erzaehlung-schreiben | session_016NmpwcTWETSNMAo9ncSAyq | Checkpoint, PR #1 grün |
 | #1487 Lesestrategien | deutsch-lesestrategien | session_016NmpwansFzWYnxNdymMCZE | läuft |
 | #1488 Medien entdecken | deutsch-medien-entdecken | session_016NmpwZKWS4moJRNAXFHY3z | läuft |
 | #1489 Geschichten verstehen | deutsch-geschichten-verstehen | session_016NmpwaThL81QYTCyr6VNY2 | läuft |
-| #1491 Gedichte | deutsch-gedichte | – | wartet |
+| #1491 Gedichte | deutsch-gedichte | session_016Nmpwa8DKFFtiFGxF5gexz | läuft |
 | #1492 Satz und Verb | deutsch-satz-und-verb | – | wartet |
 | #1493 Schwierige Fälle: Komma und Rechtschreibung | deutsch-schwierige-faelle | – | wartet |
 | #1494 Sprache in Gebrauch | deutsch-sprache-in-gebrauch | – | wartet |
@@ -52,3 +52,4 @@ Timer: trig_018idMiJKZANgiE7oRnwRXma (fällig 2026-12-24T08:17Z)
 - Lese-Werkzeugkasten: E12 (#1487) baut zuerst (für E24, E28).
 - Sortieren/Ordnen: E10 (#1485) gebaut (b8595fc, 5eb7fac).
 - K-11 QuellenCheck: E13 (#1488) baut zuerst (für E24, E28).
+- K-05 Modus urteil: E14 (#1489) baut zuerst.
