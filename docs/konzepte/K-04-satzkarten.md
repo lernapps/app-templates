@@ -4,6 +4,7 @@ Ein Satz liegt als Kartenfolge da: Jede Karte ist ein Satzglied, das gebeugte Ve
 Kind schiebt, benennt, ersetzt und trennt Karten, bis es den Bau des Satzes sieht.
 
 Zuerst gebaut in: `lernapps/deutsch-saetze-bauen` (E02, #1478), Branch `work`: `SatzKarten.vue`, Verteiler `SatzKarten.ts`, Kern `SatzKartenKern.ts`, Modi `SatzKartenUmstellen.ts`, `SatzKartenSchneiden.ts` (weitere folgen). Größe gzip 2,1 + 8,5 kB samt Satzbaukasten.
+Erweitert in: `lernapps/deutsch-satz-und-verb` (E17, #1492), Branch `work`: Modus `felder` (Vorfeld, linke Klammer, Mittelfeld, rechte Klammer, Nachfeld) mit kuratierten Sätzen aus `src/data/saetze.yaml` statt `baue`, weil Haupt- und Nebensatz zusammenpassen und die Formen stimmen müssen. Modus `gliedsatz` folgt in E17. Erweitert in `lernapps/deutsch-satzzeichen` (E04, PR #7): Modus `pfosten`, Props `ohneRahmen`, `umbau`.
 
 Die Karten bleiben ein Modell für alle Klassen. Was bei der Umstellprobe zusammenbleibt, ist eine Karte. Der Pfosten
 steht im Aussagesatz an zweiter Stelle, in der Entscheidungsfrage und in der Aufforderung an erster Stelle, im
