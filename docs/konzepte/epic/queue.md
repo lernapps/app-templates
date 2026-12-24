@@ -2,7 +2,7 @@
 
 Regeln des Creators (2026-12-23): Timer alle 5 h 1 min weckt Sessions. Nach den Fable-Prüfungen von Welle 1 alle restlichen Explainer starten, nie mehr als vier gleichzeitig (Sonnet). Sind alle erledigt, Timer löschen.
 "Erledigt" für eine Session = am Checkpoint „Veröffentlichen“ (Vorschau-PR grün, wartet auf Freigabe des Creators). Merge nur nach Ja des Creators. Seit 2026-12-24 12:20 UTC stehendes Ja: Jede App darf nach den letzten Überarbeitungen nach dem Fable-Review live gehen.
-Timer: trig_01DRmYJ8hiE11ozkLdQZ9dH4 (fällig 2026-12-24T18:21Z)
+Timer: kein Timer mehr (alle Sessions fertig, 24.12. 23:23 UTC) (fällig 2026-12-24T18:21Z)
 
 ## Fable-Prüfung Welle 1
 | App | Session | Stand |
@@ -41,7 +41,7 @@ Timer: trig_01DRmYJ8hiE11ozkLdQZ9dH4 (fällig 2026-12-24T18:21Z)
 | #1503 Texte und Quellen | deutsch-texte-und-quellen | session_016NmpwbWSZ8Xt8fAEFciSrH | gemergt (3bd5600) |
 | #1504 Erörtern, debattieren, Argumentation untersuchen | deutsch-eroertern-debattieren | session_016NmpwZJTC9N3PtpjNhEdug | gemergt (1ad353c) |
 | #1505 Erzähltexte deuten | deutsch-erzaehltexte-deuten | session_016NmpwcyivH8hSkxXE6hb77 | gemergt (3e85efa) |
-| #1506 Gedichte, Novelle, Drama analysieren | deutsch-gedichte-novelle-drama | session_016NmpwbRwwTjxiVThU6W1wj | läuft |
+| #1506 Gedichte, Novelle, Drama analysieren | deutsch-gedichte-novelle-drama | session_016NmpwbRwwTjxiVThU6W1wj | gemergt (78cba47) |
 
 ## Zuteilung neuer Konzepte
 - K-10 Argumentbaukasten: E08 (#1483) baut.
