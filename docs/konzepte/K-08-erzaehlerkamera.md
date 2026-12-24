@@ -5,6 +5,8 @@ Der Erzähler ist eine Kamera mit Reglern; das Kind stellt sie ein und sieht, wi
 Die Kamera steht in der erzählten Welt. Wer sie gebaut hat, die Autorin oder der Autor, steht draußen.
 
 Zuerst gebaut in: `lernapps/deutsch-erzaehler-kurzgeschichte-ballade` (E22, #1497), Branch `work`, Commit `2f377e2`: `ErzaehlerKamera*`, `KameraBild`; der Modus `verschieben` (nur Anzeige, keine Antwort) als eigene `ErzaehlerKameraAnzeige`, weil die Laufzeit jede Komponente mit Antwort als Übung behandelt. Mockup:
+
+Erweitert in: `lernapps/deutsch-erzaehltexte-deuten` (E30, #1505), Commit `410dc12`: KameraBild reagiert auch auf den Regler `verhalten`; `about.mistakes` nennt Form und Verhalten; Regler `verhalten` und `tempo` sind nur Daten.
 [mockups/K-08-erzaehlerkamera.html](mockups/K-08-erzaehlerkamera.html).
 
 ## Wer es nutzt
