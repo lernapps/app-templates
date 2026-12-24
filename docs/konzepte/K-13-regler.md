@@ -75,7 +75,7 @@ Mitte, also gerader Stufenzahl mit zwei Seiten, 0).
   Signal hat ein Gewicht. Zahl und Gewicht der Signale bestimmen die Stufe. `check` nimmt die Stufe des Bauplans und
   ihre Nachbarstufe an. `reason` nennt die Signale: „‚endlich‘ und ‚kluge‘ werten. Eine Nachricht würde nur sagen,
   was beschlossen wurde.“
-- **Zwei Regler zugleich (E26, Kapitel 2).** Ein Absatz wird auf „Verbalstil – Nominalstil“ **und** „Alltagssprache
+- **Zwei Regler zugleich (E26, Kapitel 3; zwei Regler-Instanzen auf einer Seite, kein Umbau am Kern).** Ein Absatz wird auf „Verbalstil – Nominalstil“ **und** „Alltagssprache
   – Fachsprache“ eingeordnet. Das Kind sieht, dass beide oft zusammen wandern.
 - **Wörter statt Äußerungen (E07, Kapitel 1).** Auf „langsam – schnell“ liegen Wörter eines Wortfelds (schleichen,
   schlendern, gehen, laufen, rennen). Ihr Merkmal ist eine Bedeutungsangabe („gemütlich und ohne Ziel“).
