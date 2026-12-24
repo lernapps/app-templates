@@ -27,7 +27,7 @@ Hauptteil heißt alles von Spannungsaufbau bis Höhepunkt.
 
 Mockup: [mockups/K-07-erzaehlkurve.html](mockups/K-07-erzaehlkurve.html)
 
-- Oben eine gezeichnete Kurve (SVG), darunter vier Zonen als Ablagen in derselben Reihenfolge. Jede Zone trägt Nummer, Namen und eine Leitfrage: „Stellt es jemanden vor?“, „Wird das Problem größer?“, „Entscheidet sich hier, wie es ausgeht?“, „Löst es sich?“
+- Oben eine gezeichnete Kurve (SVG), darunter vier Zonen als Ablagen in derselben Reihenfolge. Jede Zone trägt Nummer, Namen und eine Leitfrage: „Wer, wann, wo?“, „Wird das Problem größer?“, „Entscheidet sich hier, wie es ausgeht?“, „Wie endet die Geschichte?“ (geändert aus E11: „Löst es sich?“ war irreführend, weil sich das Problem im Höhepunkt löst)
 - Die Abschnitte liegen als Karten unter den Zonen. Das Kind tippt eine Karte an und dann eine Zone. Im Spannungsaufbau verschiebt es die Karten mit „hoch“ und „runter“ in die Reihenfolge.
 - Tastatur: Tab erreicht Karten und Zonen, Enter wählt. Die Ziffern 1 bis 4 legen die gewählte Karte in eine Zone. In einer Zone verschieben Pfeil hoch und runter die Karte. Escape hebt die Wahl auf.
 - Screenreader: Die Kurve ist Schmuck (`aria-hidden`), die Zonen sind eine geordnete Liste von Knöpfen mit Namen und Zahl der Karten. Karten melden `aria-pressed`; eine gelegte Karte nennt Zone und Platz („Spannungsaufbau, Platz 2 von 3“).
