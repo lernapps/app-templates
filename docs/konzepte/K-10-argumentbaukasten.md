@@ -67,7 +67,7 @@ Mockup: [mockups/K-10-argumentbaukasten.html](mockups/K-10-argumentbaukasten.htm
 
 ## Daten und Generator
 
-Datei `Streitfragen.ts`:
+Datei `src/data/streitfragen.yaml` (Nachtrag 3):
 
 - **Streitfrage:** `{ id, frage, these: { pro, contra }, bausteine }`.
 - **Baustein:** `{ id, text, typ, seite, argumentId, art?, gewicht?, quelle? }`.
@@ -93,7 +93,7 @@ Regeln der Daten:
 - `src/components/Argumentbaukasten.vue`: die Komponente.
 - `src/components/argumentbaukasten.ts`: Logikmodul mit `generate`, `check`, `solution`, `wrong`, `reason`, `unanswered`, `describe`, `about`. Der Name in Kleinschreibung stammt aus dem alten Vertrag; die Runtime erwartet `<Name>.ts` neben `<Name>.vue`, also `Argumentbaukasten.ts`. Siehe Offene Punkte.
 - `src/components/Argumentbaukasten.test.ts`: Tests.
-- `src/components/streitfragen.ts`: Streitfragen und Bausteine.
+- `src/data/streitfragen.yaml` (dazu `baukasten-texte.yaml`): Streitfragen und Bausteine, wie in E08 gebaut.
 - Props: `modus` (`stecken`, `waage`, `pruefen`; erweitert `ordnen`, `zerlegen`, `dialektik`), `streitfrage` (optional, sonst generiert), `seiten` (Beschriftung der Schalen, Vorschlag), `seed`, `checked`.
 
 ## Bauen und Kopieren
@@ -108,5 +108,5 @@ Wer den Argumentationsbaukasten zuerst braucht, baut ihn nach dieser Beschreibun
 4. **Andere Beschriftung der Waage.** E08 legt im Kapitel zu Konflikten die Anliegen zweier Menschen auf die Waage, E09 „hat gefallen“ und „weniger“. Vorschlag: Prop `seiten` beschriftet die Schalen; die Werte bleiben `pro` und `contra`. Zu entscheiden, ob die Konfliktwaage den Baukasten überhaupt nutzt; laut E08 sind Konflikte feste Aufgaben.
 5. **Zirkel als Fehler.** E23 übt Begründungen, die nur die These wiederholen („Hausaufgaben sind schlecht, weil sie nicht gut sind“). Vorschlag: Störer-Art `zirkel`, oder `behauptung-ohne-grund` nutzen. Zu entscheiden.
 6. **`dialektik` braucht die eigene Seite.** Sanduhr und Reißverschluss hängen davon ab, welche Seite das Kind vertritt. Die Aufgabe muss `eigeneSeite` tragen. Offen ist, ob der Reißverschluss mit Pro oder Contra beginnt; Vorschlag: mit der Gegenseite, damit die eigene Seite zuletzt steht.
-7. **Name des Logikmoduls.** Der alte Vertrag schreibt `Argumentbaukasten.ts`, die Runtime verlangt `Argumentbaukasten.ts`. Vorschlag: Runtime-Name.
+7. **Name des Logikmoduls.** Erledigt: `Argumentbaukasten.ts` (PascalCase, Nachtrag 2).
 8. **Plan-Werkzeug im Schreibfahrplan.** E08 und E29 lassen den Baukasten an Station 2 „sich öffnen“. Das gehört zu K-01, Offener Punkt 2.
