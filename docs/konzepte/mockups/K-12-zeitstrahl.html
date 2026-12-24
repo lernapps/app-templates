@@ -21,13 +21,13 @@
   .platz { position: relative; z-index: 1; font-size: .78rem; line-height: 1.2; padding: .35rem .15rem; min-height: 3rem;
     overflow-wrap: anywhere; hyphens: auto; }
   .platz[aria-checked="true"] { background: var(--page-accent); color: var(--page-on-accent); border-width: 3px; }
-  .platz[aria-checked="true"]::before { content: "✓ "; }
+  .platz[aria-checked="true"]::before { content: "➜ "; }
   .platz.zu { visibility: hidden; }
   .platz.fest { background: var(--page-accent); color: var(--page-on-accent); cursor: default; }
   .enden { display: flex; justify-content: space-between; font-size: .75rem; color: var(--page-muted); }
   .wahl { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem; }
   .wahl [role="radio"][aria-checked="true"] { background: var(--page-accent); color: var(--page-on-accent); }
-  .wahl [role="radio"][aria-checked="true"]::before { content: "✓ "; }
+  .wahl [role="radio"][aria-checked="true"]::before { content: "➜ "; }
   ol.ereignisse { list-style: none; padding: 0; margin: .5rem 0; display: grid; gap: .35rem; }
   ol.ereignisse li { display: flex; gap: .4rem; align-items: center; border: 2px solid var(--page-border); border-radius: .4rem;
     padding: .3rem .5rem; background: var(--page-background); }

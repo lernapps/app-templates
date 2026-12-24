@@ -4,7 +4,7 @@ Der Erzähler ist eine Kamera mit Reglern; das Kind stellt sie ein und sieht, wi
 
 Die Kamera steht in der erzählten Welt. Wer sie gebaut hat, die Autorin oder der Autor, steht draußen.
 
-Zuerst gebaut in: noch keine App. Mockup:
+Zuerst gebaut in: `lernapps/deutsch-erzaehler-kurzgeschichte-ballade` (E22, #1497), Branch `work`, Commit `2f377e2`: `ErzaehlerKamera*`, `KameraBild`; der Modus `verschieben` (nur Anzeige, keine Antwort) als eigene `ErzaehlerKameraAnzeige`, weil die Laufzeit jede Komponente mit Antwort als Übung behandelt. Mockup:
 [mockups/K-08-erzaehlerkamera.html](mockups/K-08-erzaehlerkamera.html).
 
 ## Wer es nutzt
@@ -24,7 +24,7 @@ Kamerasymbol, das die Stellung zeigt (nah oder fern, in der Figur oder außen); 
 - Tastatur: Jeder Regler ist eine `radiogroup`; Pfeiltasten wechseln die Stufe, Tab springt zum nächsten Regler.
 - Screenreader: Jeder Regler hat einen Namen („Form“), jede Stufe ein Wort. Wechselt die Fassung (Modus `verschieben`),
   meldet eine Live-Region „Fassung geändert: Er/Sie-Form, innen, nah“.
-- Nie nur Farbe: Die gewählte Stufe ist gefüllt und trägt ein Häkchen.
+- Nie nur Farbe: Die gewählte Stufe ist gefüllt und trägt Rahmen und „➜“, nie „✓“.
 - 360 px: Text oben, Kamera darunter. Die Stufen eines Reglers brechen um, wenn sie nicht in eine Zeile passen.
 - Zeilennummern zählen die Zeilen der Szene, nicht die Zeilen des Bildschirms, wie in K-16.
 

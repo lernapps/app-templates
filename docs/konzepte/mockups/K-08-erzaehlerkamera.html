@@ -18,7 +18,7 @@
   .stufen { display: flex; flex-wrap: wrap; gap: .25rem; }
   .stufen [role=radio] { font-size: .85rem; padding: .15rem .5rem; }
   .stufen [role=radio][aria-checked="true"] { background: var(--page-accent); color: var(--page-on-accent); }
-  .stufen [role=radio][aria-checked="true"]::before { content: "✓ "; }
+  .stufen [role=radio][aria-checked="true"]::before { content: "➜ "; }
   .stufen [role=radio][aria-disabled="true"] { opacity: .75; cursor: default; }
   .offen { font-size: .75rem; color: var(--page-muted); }
   .fassungen label { display: block; border: 2px solid var(--page-border-soft); border-radius: .4rem; padding: .4rem .6rem; margin: .4rem 0; background: var(--page-background); cursor: pointer; }
@@ -37,7 +37,7 @@
   <h1>Erzähler-Kamera</h1>
   <p class="hinweis">Links die Szene mit Zeilennummern, rechts die Kamera. Jeder Regler ist eine Gruppe von Knöpfen mit
     Wörtern (Pfeiltasten wechseln die Stufe, Tab springt zum nächsten Regler). Die gewählte Stufe ist gefüllt und trägt
-    ein Häkchen. „Prüfen“, Rückmeldung und „Lösung zeigen“ zeichnet der Explainer.</p>
+    einen Pfeil „➜“. „Prüfen“, Rückmeldung und „Lösung zeigen“ zeichnet der Explainer.</p>
 
   <h2>Modus <code>bestimmen</code>: Einstellung bestimmen (Kern, E22)</h2>
   <section class="uebung" aria-labelledby="u1">

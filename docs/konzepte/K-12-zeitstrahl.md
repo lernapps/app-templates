@@ -32,7 +32,7 @@ Mockup: [mockups/K-12-zeitstrahl.html](mockups/K-12-zeitstrahl.html).
 - Die Plätze sind feste Stufen, keine freie Skala: `vorvergangen`, `vergangen`, `jetzt`, `zukunft`, `vorzukunft`.
   Von links nach rechts: `vorvergangen`, `vergangen`, `jetzt`, `vorzukunft`, `zukunft`. Der Pfeil „dann“ steht in der
   Vergangenheit über `vergangen`, in der Zukunft über `zukunft`. Offen sind nur die Plätze, die `plaetze` nennt. Jeder Platz ist ein Knopf mit Namen („vor dem Jetzt“). Der gewählte
-  Platz bekommt einen Rahmen, ein Häkchen und eine Markierung auf dem Strahl, nie nur Farbe.
+  Platz bekommt einen Rahmen, „➜“ und eine Markierung auf dem Strahl, nie nur Farbe.
 - Ein Satz wird gelegt: Satz antippen, dann den Platz antippen. Tastatur: Tab erreicht die Plätze, Pfeil links und
   rechts wandert zwischen ihnen, Leertaste wählt. Die Plätze bilden eine Radiogruppe.
 - Screenreader: Der Strahl ist eine Gruppe mit Namen („Zeitstrahl“). Jeder Platz sagt seinen Namen und, ob der Pfeil
