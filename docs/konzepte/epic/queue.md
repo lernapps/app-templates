@@ -7,30 +7,30 @@ Timer: trig_01AeSNs793goEzqvGeQRPmhF (fällig 2026-12-24T13:19Z)
 ## Fable-Prüfung Welle 1
 | App | Session | Stand |
 |---|---|---|
-| E01 Wortarten | session_016Nmpwaxgc39CEhUbKQgTr4 | Checkpoint, PR #7 grün |
-| E02 Sätze bauen | session_016NmpwZWFbZRoPcAyqeLHpB | Checkpoint, PR #7 grün |
-| E03 Zeitformen | session_016NmpwZyFoMZDDgakrcqcYM | Checkpoint, PR #7 grün |
-| E04 Satzzeichen | session_016NmpwZFHCKCvDZxfdRgbgv | Checkpoint, PR #7 grün (Konflikt mit offenem PR #3 Sprachprüfung) |
-| E15 Märchen | session_016NmpwacXuJLxmr6zH4UNuf | Checkpoint, PR #7 grün |
+| E01 Wortarten | session_016Nmpwaxgc39CEhUbKQgTr4 | Fable-PR gemergt |
+| E02 Sätze bauen | session_016NmpwZWFbZRoPcAyqeLHpB | Fable-PR gemergt |
+| E03 Zeitformen | session_016NmpwZyFoMZDDgakrcqcYM | Fable-PR gemergt |
+| E04 Satzzeichen | session_016NmpwZFHCKCvDZxfdRgbgv | Fable-PR gemergt |
+| E15 Märchen | session_016NmpwacXuJLxmr6zH4UNuf | Fable-PR gemergt |
 
 ## Warteschlange (Reihenfolge = Start)
 | Issue | Repo | Session | Stand |
 |---|---|---|---|
-| #1480 Silben und Laute | deutsch-silben-und-laute | session_016NmpwcMTqbp5scTv6ajGrZ | Checkpoint, PR #1 grün |
-| #1481 Verwandte Wörter, Großschreibung, Nachschlagen | deutsch-verwandte-woerter-grossschreibung | session_016NmpwaX2G2bgGKGHr717o9 | Checkpoint, PR #1 grün |
-| #1482 Wörter und Sprachebenen | deutsch-woerter-und-sprachebenen | session_016NmpwaVtnryijumncv288c | Checkpoint, PR #1 grün |
-| #1483 Miteinander sprechen und überzeugen | deutsch-miteinander-sprechen-und-ueberzeugen | session_016Nmpwau1Lsm23Unm5L3Z5d | Checkpoint, PR #1 grün |
-| #1484 Vortragen und Szenen spielen | deutsch-vortragen-und-szenen-spielen | session_016NmpwZRFxzhHsNzSyTM4zE | Checkpoint, PR #1 grün |
-| #1485 Schreiben planen, beschreiben, berichten | deutsch-schreiben-planen-beschreiben | session_016NmpwaBy2qDqxGytpUUGBg | Checkpoint, PR #1 grün |
-| #1486 Eine Erzählung schreiben | deutsch-eine-erzaehlung-schreiben | session_016NmpwcTWETSNMAo9ncSAyq | Checkpoint, PR #1 grün |
-| #1487 Lesestrategien | deutsch-lesestrategien | session_016NmpwansFzWYnxNdymMCZE | Checkpoint, PR #1 grün |
-| #1488 Medien entdecken | deutsch-medien-entdecken | session_016NmpwZKWS4moJRNAXFHY3z | Checkpoint, PR #1 grün |
-| #1489 Geschichten verstehen | deutsch-geschichten-verstehen | session_016NmpwaThL81QYTCyr6VNY2 | Checkpoint, PR #1 grün |
-| #1491 Gedichte | deutsch-gedichte | session_016Nmpwa8DKFFtiFGxF5gexz | Checkpoint, PR #1 grün |
-| #1492 Satz und Verb | deutsch-satz-und-verb | session_016NmpwZRZaEs4pxSJdtRKqw | Checkpoint, PR #1 grün (Plan-Haken offen, Creator) |
-| #1493 Schwierige Fälle: Komma und Rechtschreibung | deutsch-schwierige-faelle | session_016NmpwZGFV4q2AYUw1qFrz2 | Checkpoint, PR #1 grün |
-| #1494 Sprache in Gebrauch | deutsch-sprache-in-gebrauch | session_016NmpwZFUbNywkn5jowqfQF | Checkpoint, PR #1 grün |
-| #1495 Sachlich schreiben | deutsch-sachlich-schreiben | session_016NmpwaBUmHfeqxPXsqduW5 | läuft |
+| #1480 Silben und Laute | deutsch-silben-und-laute | session_016NmpwcMTqbp5scTv6ajGrZ | live (gemergt 2026-12-24) |
+| #1481 Verwandte Wörter, Großschreibung, Nachschlagen | deutsch-verwandte-woerter-grossschreibung | session_016NmpwaX2G2bgGKGHr717o9 | live (gemergt 2026-12-24) |
+| #1482 Wörter und Sprachebenen | deutsch-woerter-und-sprachebenen | session_016NmpwaVtnryijumncv288c | live (gemergt 2026-12-24) |
+| #1483 Miteinander sprechen und überzeugen | deutsch-miteinander-sprechen-und-ueberzeugen | session_016Nmpwau1Lsm23Unm5L3Z5d | live (gemergt 2026-12-24) |
+| #1484 Vortragen und Szenen spielen | deutsch-vortragen-und-szenen-spielen | session_016NmpwZRFxzhHsNzSyTM4zE | live (gemergt 2026-12-24) |
+| #1485 Schreiben planen, beschreiben, berichten | deutsch-schreiben-planen-beschreiben | session_016NmpwaBy2qDqxGytpUUGBg | live (gemergt 2026-12-24) |
+| #1486 Eine Erzählung schreiben | deutsch-eine-erzaehlung-schreiben | session_016NmpwcTWETSNMAo9ncSAyq | live (gemergt 2026-12-24) |
+| #1487 Lesestrategien | deutsch-lesestrategien | session_016NmpwansFzWYnxNdymMCZE | live (gemergt 2026-12-24) |
+| #1488 Medien entdecken | deutsch-medien-entdecken | session_016NmpwZKWS4moJRNAXFHY3z | live (gemergt 2026-12-24) |
+| #1489 Geschichten verstehen | deutsch-geschichten-verstehen | session_016NmpwaThL81QYTCyr6VNY2 | live (gemergt 2026-12-24) |
+| #1491 Gedichte | deutsch-gedichte | session_016Nmpwa8DKFFtiFGxF5gexz | live (gemergt 2026-12-24) |
+| #1492 Satz und Verb | deutsch-satz-und-verb | session_016NmpwZRZaEs4pxSJdtRKqw | live (gemergt 2026-12-24) |
+| #1493 Schwierige Fälle: Komma und Rechtschreibung | deutsch-schwierige-faelle | session_016NmpwZGFV4q2AYUw1qFrz2 | live (gemergt 2026-12-24) |
+| #1494 Sprache in Gebrauch | deutsch-sprache-in-gebrauch | session_016NmpwZFUbNywkn5jowqfQF | live (gemergt 2026-12-24) |
+| #1495 Sachlich schreiben | deutsch-sachlich-schreiben | session_016NmpwaBUmHfeqxPXsqduW5 | zurück (Nacharbeit) |
 | #1496 Figuren und innere Welt | deutsch-figuren-und-innere-welt | session_016NmpwZhHcqYJpxYAGG2YbM | läuft |
 | #1497 Erzähler, Kurzgeschichte, Ballade | deutsch-erzaehler-kurzgeschichte-ballade | session_016NmpwbqSKBr6LiEwsjFx1Q | läuft |
 | #1498 Argumentieren und diskutieren | deutsch-argumentieren-und-diskutieren | session_016NmpwZbrCG2qfYArRs5oDc | läuft |

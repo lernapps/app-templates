@@ -3,10 +3,11 @@
 These, Begründung und Beispiel oder Beleg sind Bausteine, die das Kind zu einem Argument zusammensteckt, und Pro und Contra liegen auf einer Waage.
 
 Zuerst gebaut in: `lernapps/deutsch-miteinander-sprechen-und-ueberzeugen` (E08, #1483), Branch `work`: `Argumentbaukasten.vue/.ts/.test.ts`, Daten `src/data/streitfragen.yaml` und `baukasten-texte.yaml`. Kernmodi `stecken`, `waage`, `pruefen`; Erweiterung `sortieren` (Prop `typen`: These, Begründung, Beispiel oder Grund, Überredung); Props `seiteVorgeben`, `mitStoerer`; Ablege-Knöpfe unter der Karte. Offen: Waage ohne Störer, Stecken mit nur einem Argument.
+Erweitert in: `lernapps/deutsch-argumentieren-und-diskutieren` (E23, #1498), Branch `work`, ab Commit `cfe73e6`: Beleg als eigener Typ beim Sortieren, Störer `zirkel`, Feld `warum` je Begründung, Meldung mit Fehlerzahl; es folgen `gewicht`, `vergleichen`, `ordnen`, `entkraeften`.
 
 - Die **These** sagt, was ich meine.
 - Die **Begründung** sagt, warum.
-- Das **Beispiel** oder der **Beleg** zeigt, dass es stimmt: Ein Beispiel erzählt einen Fall, ein Beleg nennt eine Tatsache, eine Zahl oder eine Fachperson.
+- Das **Beispiel** oder der **Beleg** zeigt, dass es stimmt: Ein Beispiel erzählt einen Fall, ein Beleg sagt, woher man es weiß (Zählung, Befragung, Schriftstück, Fachperson). Eine Begründung nennt nie eine Quelle (geschärft in E23; „eine Zahl macht noch keinen Beleg“).
 - Was keine Begründung ist, aber so tut (Drohung, Schmeichelei, Versprechen, „alle machen das“, Behauptung ohne Grund), ist **Überredung**. Solche Störer passen in keinen Slot.
 
 ## Wer es nutzt
