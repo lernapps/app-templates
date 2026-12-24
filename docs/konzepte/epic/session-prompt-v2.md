@@ -4,7 +4,7 @@ Du baust einen Explainer für lernapps.net im Epic „Explainer Deutsch“ (lern
 
 ## Lies zuerst, ganz
 1. Das Issue: `gh api repos/lernapps/apps/issues/{{ISSUE}} --jq .body`
-2. Die gemeinsamen Regeln des Epics, Kommentar „Gemeinsame Regeln für alle Sessions des Epics“ in #488: `gh api "repos/lernapps/apps/issues/488/comments?per_page=100" --jq '.[]|select(.body|startswith("## Gemeinsame Regeln"))|.body'`. Bei Widerspruch gelten die Regeln vor dem Issue. Lies vor allem die Nachträge 4 und 5.
+2. Die gemeinsamen Regeln des Epics, Kommentar „Gemeinsame Regeln für alle Sessions des Epics“ in #488: `gh api "repos/lernapps/apps/issues/488/comments?per_page=100" --jq '.[]|select(.body|startswith("## Gemeinsame Regeln"))|.body'`. Bei Widerspruch gelten die Regeln vor dem Issue. Lies vor allem die Nachträge 4 bis 6.
 3. Die Beschreibung des Überblicks #488, vor allem „Gemeinsame Konzepte“, „Annotierter Text (K-16)“, „Generierte Aufgaben“ und „Die Methode der Explainer-Issues“.
 4. Die Beschreibungen der gemeinsamen Konzepte, die dein Issue nennt, und ihre Mockups: Branch `konzepte/deutsch` von `lernapps/app-templates`, Ordner `docs/konzepte/`. Lesen geht ohne Klonen: `gh api "repos/lernapps/app-templates/contents/docs/konzepte/<Datei>?ref=konzepte/deutsch" --jq .content | base64 -d`. Wenn das nicht geht, ist das Repo öffentlich und lässt sich mit `git clone --depth 1 -b konzepte/deutsch` lesen. Kommst du nicht an lernapps/apps, stehen Issue, Überblick und Regeln gespiegelt in `docs/konzepte/epic/`.
 
