@@ -23,11 +23,11 @@ Timer: trig_018idMiJKZANgiE7oRnwRXma (fällig 2026-12-24T08:17Z)
 | #1484 Vortragen und Szenen spielen | deutsch-vortragen-und-szenen-spielen | session_016NmpwZRFxzhHsNzSyTM4zE | Checkpoint, PR #1 grün |
 | #1485 Schreiben planen, beschreiben, berichten | deutsch-schreiben-planen-beschreiben | session_016NmpwaBy2qDqxGytpUUGBg | Checkpoint, PR #1 grün |
 | #1486 Eine Erzählung schreiben | deutsch-eine-erzaehlung-schreiben | session_016NmpwcTWETSNMAo9ncSAyq | Checkpoint, PR #1 grün |
-| #1487 Lesestrategien | deutsch-lesestrategien | session_016NmpwansFzWYnxNdymMCZE | läuft |
+| #1487 Lesestrategien | deutsch-lesestrategien | session_016NmpwansFzWYnxNdymMCZE | Checkpoint, PR #1 grün |
 | #1488 Medien entdecken | deutsch-medien-entdecken | session_016NmpwZKWS4moJRNAXFHY3z | läuft |
 | #1489 Geschichten verstehen | deutsch-geschichten-verstehen | session_016NmpwaThL81QYTCyr6VNY2 | läuft |
 | #1491 Gedichte | deutsch-gedichte | session_016Nmpwa8DKFFtiFGxF5gexz | läuft |
-| #1492 Satz und Verb | deutsch-satz-und-verb | – | wartet |
+| #1492 Satz und Verb | deutsch-satz-und-verb | session_016NmpwZRZaEs4pxSJdtRKqw | läuft |
 | #1493 Schwierige Fälle: Komma und Rechtschreibung | deutsch-schwierige-faelle | – | wartet |
 | #1494 Sprache in Gebrauch | deutsch-sprache-in-gebrauch | – | wartet |
 | #1495 Sachlich schreiben | deutsch-sachlich-schreiben | – | wartet |
