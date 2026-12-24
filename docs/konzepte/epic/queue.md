@@ -1,8 +1,8 @@
 # Deutsch-Epic: Warteschlange (Orchestrator)
 
 Regeln des Creators (2026-12-23): Timer alle 5 h 1 min weckt Sessions. Nach den Fable-Prüfungen von Welle 1 alle restlichen Explainer starten, nie mehr als vier gleichzeitig (Sonnet). Sind alle erledigt, Timer löschen.
-"Erledigt" für eine Session = am Checkpoint „Veröffentlichen“ (Vorschau-PR grün, wartet auf Freigabe des Creators). Merge nur nach Ja des Creators.
-Timer: trig_01AeSNs793goEzqvGeQRPmhF (fällig 2026-12-24T13:19Z)
+"Erledigt" für eine Session = am Checkpoint „Veröffentlichen“ (Vorschau-PR grün, wartet auf Freigabe des Creators). Merge nur nach Ja des Creators. Seit 2026-12-24 12:20 UTC stehendes Ja: Jede App darf nach den letzten Überarbeitungen nach dem Fable-Review live gehen.
+Timer: trig_01DRmYJ8hiE11ozkLdQZ9dH4 (fällig 2026-12-24T18:21Z)
 
 ## Fable-Prüfung Welle 1
 | App | Session | Stand |
@@ -30,10 +30,10 @@ Timer: trig_01AeSNs793goEzqvGeQRPmhF (fällig 2026-12-24T13:19Z)
 | #1492 Satz und Verb | deutsch-satz-und-verb | session_016NmpwZRZaEs4pxSJdtRKqw | live (gemergt 2026-12-24) |
 | #1493 Schwierige Fälle: Komma und Rechtschreibung | deutsch-schwierige-faelle | session_016NmpwZGFV4q2AYUw1qFrz2 | live (gemergt 2026-12-24) |
 | #1494 Sprache in Gebrauch | deutsch-sprache-in-gebrauch | session_016NmpwZFUbNywkn5jowqfQF | live (gemergt 2026-12-24) |
-| #1495 Sachlich schreiben | deutsch-sachlich-schreiben | session_016NmpwaBUmHfeqxPXsqduW5 | Checkpoint, PR #1 grün |
-| #1496 Figuren und innere Welt | deutsch-figuren-und-innere-welt | session_016NmpwZhHcqYJpxYAGG2YbM | Checkpoint, PR #1 grün |
-| #1497 Erzähler, Kurzgeschichte, Ballade | deutsch-erzaehler-kurzgeschichte-ballade | session_016NmpwbqSKBr6LiEwsjFx1Q | Checkpoint, PR #1 grün |
-| #1498 Argumentieren und diskutieren | deutsch-argumentieren-und-diskutieren | session_016NmpwZbrCG2qfYArRs5oDc | Checkpoint, PR #1 grün |
+| #1495 Sachlich schreiben | deutsch-sachlich-schreiben | session_016NmpwaBUmHfeqxPXsqduW5 | live (gemergt 2026-12-24) |
+| #1496 Figuren und innere Welt | deutsch-figuren-und-innere-welt | session_016NmpwZhHcqYJpxYAGG2YbM | live (gemergt 2026-12-24) |
+| #1497 Erzähler, Kurzgeschichte, Ballade | deutsch-erzaehler-kurzgeschichte-ballade | session_016NmpwbqSKBr6LiEwsjFx1Q | live (gemergt 2026-12-24) |
+| #1498 Argumentieren und diskutieren | deutsch-argumentieren-und-diskutieren | session_016NmpwZbrCG2qfYArRs5oDc | live (gemergt 2026-12-24) |
 | #1499 Recherchieren, Interview, Referat, tiefer lesen | deutsch-recherche-referat-lesen | session_016Nmpwdf1pChavKZmTiexYN | läuft |
 | #1500 Zeitung, Reportage, Werbung, Film, Theater | deutsch-zeitung-werbung-film-theater | session_016NmpwbXV4hWM2Ao9VEAEYJ | läuft |
 | #1501 Sprache und Wirkung | deutsch-sprache-und-wirkung | session_016Nmpwb323YTMso6QsNFN8r | läuft |
@@ -56,3 +56,4 @@ Timer: trig_01AeSNs793goEzqvGeQRPmhF (fällig 2026-12-24T13:19Z)
 - K-09 Deutungstreppe: E21 (#1496) baut zuerst. Figurenkonstellation: E21 (für E31).
 - K-08 ErzaehlerKamera: E22 (#1497) baut zuerst.
 - Regler-Bauplan-Generator: E25 baut, E26 kopiert (Commit weitergeben).
+- E25: FilmKamera 9557dc7, Treppenvergleich 8a3e416, Regler Bauplan fc9e85f/04d6f4c, Sortieren woerter e2dc03a.
