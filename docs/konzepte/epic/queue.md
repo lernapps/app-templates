@@ -24,11 +24,11 @@ Timer: trig_018idMiJKZANgiE7oRnwRXma (fällig 2026-12-24T08:17Z)
 | #1485 Schreiben planen, beschreiben, berichten | deutsch-schreiben-planen-beschreiben | session_016NmpwaBy2qDqxGytpUUGBg | Checkpoint, PR #1 grün |
 | #1486 Eine Erzählung schreiben | deutsch-eine-erzaehlung-schreiben | session_016NmpwcTWETSNMAo9ncSAyq | Checkpoint, PR #1 grün |
 | #1487 Lesestrategien | deutsch-lesestrategien | session_016NmpwansFzWYnxNdymMCZE | Checkpoint, PR #1 grün |
-| #1488 Medien entdecken | deutsch-medien-entdecken | session_016NmpwZKWS4moJRNAXFHY3z | läuft |
+| #1488 Medien entdecken | deutsch-medien-entdecken | session_016NmpwZKWS4moJRNAXFHY3z | Checkpoint, PR #1 grün |
 | #1489 Geschichten verstehen | deutsch-geschichten-verstehen | session_016NmpwaThL81QYTCyr6VNY2 | läuft |
 | #1491 Gedichte | deutsch-gedichte | session_016Nmpwa8DKFFtiFGxF5gexz | läuft |
 | #1492 Satz und Verb | deutsch-satz-und-verb | session_016NmpwZRZaEs4pxSJdtRKqw | läuft |
-| #1493 Schwierige Fälle: Komma und Rechtschreibung | deutsch-schwierige-faelle | – | wartet |
+| #1493 Schwierige Fälle: Komma und Rechtschreibung | deutsch-schwierige-faelle | session_016NmpwZGFV4q2AYUw1qFrz2 | läuft |
 | #1494 Sprache in Gebrauch | deutsch-sprache-in-gebrauch | – | wartet |
 | #1495 Sachlich schreiben | deutsch-sachlich-schreiben | – | wartet |
 | #1496 Figuren und innere Welt | deutsch-figuren-und-innere-welt | – | wartet |
