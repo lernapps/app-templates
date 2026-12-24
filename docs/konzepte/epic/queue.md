@@ -27,13 +27,13 @@ Timer: trig_01AeSNs793goEzqvGeQRPmhF (fällig 2026-12-24T13:19Z)
 | #1488 Medien entdecken | deutsch-medien-entdecken | session_016NmpwZKWS4moJRNAXFHY3z | Checkpoint, PR #1 grün |
 | #1489 Geschichten verstehen | deutsch-geschichten-verstehen | session_016NmpwaThL81QYTCyr6VNY2 | Checkpoint, PR #1 grün |
 | #1491 Gedichte | deutsch-gedichte | session_016Nmpwa8DKFFtiFGxF5gexz | Checkpoint, PR #1 grün |
-| #1492 Satz und Verb | deutsch-satz-und-verb | session_016NmpwZRZaEs4pxSJdtRKqw | läuft |
+| #1492 Satz und Verb | deutsch-satz-und-verb | session_016NmpwZRZaEs4pxSJdtRKqw | Checkpoint, PR #1 grün (Plan-Haken offen, Creator) |
 | #1493 Schwierige Fälle: Komma und Rechtschreibung | deutsch-schwierige-faelle | session_016NmpwZGFV4q2AYUw1qFrz2 | Checkpoint, PR #1 grün |
 | #1494 Sprache in Gebrauch | deutsch-sprache-in-gebrauch | session_016NmpwZFUbNywkn5jowqfQF | Checkpoint, PR #1 grün |
 | #1495 Sachlich schreiben | deutsch-sachlich-schreiben | session_016NmpwaBUmHfeqxPXsqduW5 | läuft |
 | #1496 Figuren und innere Welt | deutsch-figuren-und-innere-welt | session_016NmpwZhHcqYJpxYAGG2YbM | läuft |
 | #1497 Erzähler, Kurzgeschichte, Ballade | deutsch-erzaehler-kurzgeschichte-ballade | session_016NmpwbqSKBr6LiEwsjFx1Q | läuft |
-| #1498 Argumentieren und diskutieren | deutsch-argumentieren-und-diskutieren | – | wartet |
+| #1498 Argumentieren und diskutieren | deutsch-argumentieren-und-diskutieren | session_016NmpwZbrCG2qfYArRs5oDc | läuft |
 | #1499 Recherchieren, Interview, Referat, tiefer lesen | deutsch-recherche-referat-lesen | – | wartet |
 | #1500 Zeitung, Reportage, Werbung, Film, Theater | deutsch-zeitung-werbung-film-theater | – | wartet |
 | #1501 Sprache und Wirkung | deutsch-sprache-und-wirkung | – | wartet |
