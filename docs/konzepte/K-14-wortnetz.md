@@ -4,6 +4,8 @@ Ein Wort steht als Knoten in der Mitte, Kandidaten liegen im Kreis darum, und da
 Synonym, Gegenwort, Ober- oder Unterbegriff, andere Bedeutung, Wortfamilie oder keine.
 
 Zuerst gebaut in: `lernapps/deutsch-verwandte-woerter-grossschreibung` (E06, #1481), Branch `work`, Commit `3de8b4a`: `Wortnetz.vue/.ts/.test.ts`, `Zufall.ts`, Daten `src/data/verbindungsarten.yaml` (Verbindungsarten als Daten: `{id, name, muster, probe}`), `meldungen.yaml` (`netz.*`, `art.*`), `wortfamilien.yaml`. Modi als Einträge der Tabelle `MODI`. Format: `{id, kern:{wort,art,artikel?,stamm?}, nachbarn:[{wort,art,verbindungen:[ids]}], bauteile?}`; leere `verbindungen` = keine. Stämme der Kandidaten werden erst nach „Prüfen“ markiert. E07 ergänzt die Modi `bedeutung`, `einsetzen` und die Verbindung `wortfeld`.
+
+Erweitert in: `lernapps/deutsch-gedichte-novelle-drama` (E31, #1506): Steckbrief mit Drama-Daten (Gattung „geschlossenes Drama“) und Feld `eigen` (eigene Aussage ohne Anführungszeichen).
 Erweitert in E19 (PR #1): Steckbrief mit `wandel.spur`, `auch`, `ohneSpur`.
 Erweitert in: `lernapps/deutsch-sprache-in-gebrauch` (E19, #1494), Branch `work`, Commits `bd1c286`, `0610d20`: Modus `steckbrief` (Gruppe Erbwort, Lehnwort, Fremdwort und Herkunftssprache aus Wort und Spur; Herkunft am DWDS geprüft). Kopie aus E07 `9c01a9a` plus E06 `8f0ba70`.
 Erweitert in: `lernapps/deutsch-woerter-und-sprachebenen` (E07, #1482), PR #1, Stand `4398130`: Modi `bedeutung` und `einsetzen`, Auftrag je Verbindungsart, Netzfilter, Verbindung `wortfeld`. Offen: Netze markieren nicht jedes falsche Wort; kleine Pools.

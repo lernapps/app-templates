@@ -3,6 +3,8 @@
 Jede Figur bekommt eine Karte mit vier Feldern, und die Handlung steigt als Treppe aus Schritten bis zum Höhepunkt.
 
 Zuerst gebaut in: `lernapps/deutsch-maerchen-fabeln-sagen` (E15, #1490), Branch `work`: `Handlungstreppe.vue/.ts` (Modus `ordnen`, Erweiterung `lehre`), `HandlungstreppeAnzeige.vue`, `Figurenkarte.vue/.ts` (Modi `felder`, `eigenschaft`; `urteil` noch nicht gebaut), Hilfsmodul `Zufall.ts`. Mockup:
+
+Erweitert in: `lernapps/deutsch-gedichte-novelle-drama` (E31, #1506): Figurenkarte mit Modus `absicht` (aus E09) in der Fassung von E25, damit eine vollständigste Fassung; Rahmen/Binnen als zwei Handlungstreppen plus Sortieren, Modus `rahmen` weiter nicht gebaut.
 Erweitert in: `lernapps/deutsch-geschichten-verstehen` (E14, #1489), Branch `work`, Commit `b2318dd`: Handlungstreppe optional `themen` und `groesse` (3 bis 8 Stufen, aus `Geschichtenbaukasten.ts`), `hoehepunktFrage` (die Rückmeldung nennt den Höhepunkt nicht); `HandlungstreppeAnzeige` optional `hoehepunkt`-Markierung. Modus `urteil` der Figurenkarte (Commit `e0ed38f`, Feldrahmen `c939533`): Das Kind beurteilt eine Figur und belegt das Urteil mit einer Textstelle; die Rückmeldung prüft, ob die Stelle das Urteil stützt.
 Erweitert in: `lernapps/deutsch-vortragen-und-szenen-spielen` (E09, #1484), Branch `work`, Commit `56ab528`: Modus `absicht` der Figurenkarte.
 [mockups/K-05-figurenkarte.html](mockups/K-05-figurenkarte.html). Platzhalter für `reason`: `{gewaehlt}`. Die alten Platzhalter bleiben.
