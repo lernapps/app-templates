@@ -28,11 +28,11 @@ Timer: trig_018idMiJKZANgiE7oRnwRXma (fällig 2026-12-24T08:17Z)
 | #1489 Geschichten verstehen | deutsch-geschichten-verstehen | session_016NmpwaThL81QYTCyr6VNY2 | Checkpoint, PR #1 grün |
 | #1491 Gedichte | deutsch-gedichte | session_016Nmpwa8DKFFtiFGxF5gexz | Checkpoint, PR #1 grün |
 | #1492 Satz und Verb | deutsch-satz-und-verb | session_016NmpwZRZaEs4pxSJdtRKqw | läuft |
-| #1493 Schwierige Fälle: Komma und Rechtschreibung | deutsch-schwierige-faelle | session_016NmpwZGFV4q2AYUw1qFrz2 | läuft |
+| #1493 Schwierige Fälle: Komma und Rechtschreibung | deutsch-schwierige-faelle | session_016NmpwZGFV4q2AYUw1qFrz2 | Checkpoint, PR #1 grün |
 | #1494 Sprache in Gebrauch | deutsch-sprache-in-gebrauch | session_016NmpwZFUbNywkn5jowqfQF | Checkpoint, PR #1 grün |
 | #1495 Sachlich schreiben | deutsch-sachlich-schreiben | session_016NmpwaBUmHfeqxPXsqduW5 | läuft |
 | #1496 Figuren und innere Welt | deutsch-figuren-und-innere-welt | session_016NmpwZhHcqYJpxYAGG2YbM | läuft |
-| #1497 Erzähler, Kurzgeschichte, Ballade | deutsch-erzaehler-kurzgeschichte-ballade | – | wartet |
+| #1497 Erzähler, Kurzgeschichte, Ballade | deutsch-erzaehler-kurzgeschichte-ballade | session_016NmpwbqSKBr6LiEwsjFx1Q | läuft |
 | #1498 Argumentieren und diskutieren | deutsch-argumentieren-und-diskutieren | – | wartet |
 | #1499 Recherchieren, Interview, Referat, tiefer lesen | deutsch-recherche-referat-lesen | – | wartet |
 | #1500 Zeitung, Reportage, Werbung, Film, Theater | deutsch-zeitung-werbung-film-theater | – | wartet |
@@ -53,3 +53,4 @@ Timer: trig_018idMiJKZANgiE7oRnwRXma (fällig 2026-12-24T08:17Z)
 - Sortieren/Ordnen: E10 (#1485) gebaut (b8595fc, 5eb7fac).
 - K-11 QuellenCheck: E13 (#1488) baut zuerst (für E24, E28).
 - K-05 Modus urteil: E14 (#1489) baut zuerst.
+- K-09 Deutungstreppe: E21 (#1496) baut zuerst. Figurenkonstellation: E21 (für E31).
