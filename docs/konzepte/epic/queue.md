@@ -20,11 +20,11 @@ Timer: trig_01GetACC2QBWnoaKKiuDkmjK (fällig 2026-12-24T03:15Z)
 | #1481 Verwandte Wörter, Großschreibung, Nachschlagen | deutsch-verwandte-woerter-grossschreibung | session_016NmpwaX2G2bgGKGHr717o9 | Checkpoint, PR #1 grün |
 | #1482 Wörter und Sprachebenen | deutsch-woerter-und-sprachebenen | session_016NmpwaVtnryijumncv288c | Checkpoint, PR #1 grün |
 | #1483 Miteinander sprechen und überzeugen | deutsch-miteinander-sprechen-und-ueberzeugen | session_016Nmpwau1Lsm23Unm5L3Z5d | Checkpoint, PR #1 grün |
-| #1484 Vortragen und Szenen spielen | deutsch-vortragen-und-szenen-spielen | session_016NmpwZRFxzhHsNzSyTM4zE | läuft |
+| #1484 Vortragen und Szenen spielen | deutsch-vortragen-und-szenen-spielen | session_016NmpwZRFxzhHsNzSyTM4zE | Checkpoint, PR #1 grün |
 | #1485 Schreiben planen, beschreiben, berichten | deutsch-schreiben-planen-beschreiben | session_016NmpwaBy2qDqxGytpUUGBg | läuft |
 | #1486 Eine Erzählung schreiben | deutsch-eine-erzaehlung-schreiben | session_016NmpwcTWETSNMAo9ncSAyq | läuft |
 | #1487 Lesestrategien | deutsch-lesestrategien | session_016NmpwansFzWYnxNdymMCZE | läuft |
-| #1488 Medien entdecken | deutsch-medien-entdecken | – | wartet |
+| #1488 Medien entdecken | deutsch-medien-entdecken | session_016NmpwZKWS4moJRNAXFHY3z | läuft |
 | #1489 Geschichten verstehen | deutsch-geschichten-verstehen | – | wartet |
 | #1491 Gedichte | deutsch-gedichte | – | wartet |
 | #1492 Satz und Verb | deutsch-satz-und-verb | – | wartet |
@@ -49,3 +49,5 @@ Timer: trig_01GetACC2QBWnoaKKiuDkmjK (fällig 2026-12-24T03:15Z)
 - K-17 SilbenBogen/Wortkasten: E05 (#1480) baut, neu (für E06/E18).
 - K-03: E06 ergänzt Proben verlaengern, ableiten, ersetzen-das (Kopie von wortarten work d3db694).
 - K-01: E08 kopiert von maerchen work (PR #7).
+- Lese-Werkzeugkasten: E12 (#1487) baut zuerst (für E24, E28).
+- Sortieren/Ordnen: E10 (#1485) gebaut (b8595fc, 5eb7fac).

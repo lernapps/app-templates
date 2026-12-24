@@ -3,6 +3,7 @@
 Jede Figur bekommt eine Karte mit vier Feldern, und die Handlung steigt als Treppe aus Schritten bis zum Höhepunkt.
 
 Zuerst gebaut in: `lernapps/deutsch-maerchen-fabeln-sagen` (E15, #1490), Branch `work`: `Handlungstreppe.vue/.ts` (Modus `ordnen`, Erweiterung `lehre`), `HandlungstreppeAnzeige.vue`, `Figurenkarte.vue/.ts` (Modi `felder`, `eigenschaft`; `urteil` noch nicht gebaut), Hilfsmodul `Zufall.ts`. Mockup:
+Erweitert in: `lernapps/deutsch-vortragen-und-szenen-spielen` (E09, #1484), Branch `work`, Commit `56ab528`: Modus `absicht` der Figurenkarte.
 [mockups/K-05-figurenkarte.html](mockups/K-05-figurenkarte.html). Platzhalter für `reason`: `{gewaehlt}`. Die alten Platzhalter bleiben.
 
 ## Wer es nutzt

@@ -3,6 +3,7 @@
 Schreiben ist ein Weg mit vier Stationen, und der Fahrplan bleibt in jeder Schreibform derselbe: Nur Auftrag, Karten und Checkliste wechseln.
 
 Zuerst gebaut in: `lernapps/deutsch-maerchen-fabeln-sagen` (E15, #1490), Branch `work`: `Schreibfahrplan.vue/.ts` (Modus `zuordnen`), `SchreibfahrplanAnzeige.vue/.ts` (mit `planHinweis` an Station 2 und Checkliste an Station 4). Platzhalter für `reason`: `{gewaehlt}`, `{gewaehltNr}`, `{gewaehltName}`, `{gewaehltFrage}`. Die alten Platzhalter bleiben.
+Erweitert in: `lernapps/deutsch-vortragen-und-szenen-spielen` (E09, #1484), Branch `work`, Commit `5dc692d`: Zusatzzeile je Station am Auftrag; die festen Namen der Stationen bleiben.
 
 Die vier Stationen, ihre Namen und ihre Reihenfolge stehen fest:
 
