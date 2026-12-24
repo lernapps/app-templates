@@ -2,7 +2,7 @@
 
 Vier Fragen an jede Quelle – Wer? Wann? Wozu? Belege? – zeigen je auf eine Stelle der Quelle, und aus den vier Antworten folgt ein Urteil in drei Stufen.
 
-Zuerst gebaut in: noch keine App.
+Zuerst gebaut in: `lernapps/deutsch-medien-entdecken` (E13, #1488), Branch `work`, Commit `e4faa3c`: `QuellenCheck.vue/.ts`, `QuelleAnzeige`, `Quellenbaukasten.ts`, Daten `quellentypen`, `quellenthemen`, `meldungen` (Quellentypen als Daten, damit E24 und E28 ergänzen). Modus `vergleichen` ab `4d50eae` (nur Paare mit verschiedenem Urteil). Entschieden in E13: „Kein Datum“ ist nie „passt“, höchstens „mit Vorsicht“; „Fachleute sagen“ ist kein Beleg; „nicht verlässlich“ bei drei Mängeln oder ohne Beleg und dazu unbekannt oder verkaufend; bei Netzwerk-Beiträgen nennt das Impressum den Betreiber. Erweitert in E13 (Checkliste, K-02): Prüfgegenstand „simulierte Quelle“, Commit `4d50eae`.
 
 | Frage | fragt nach | Werte im Kern |
 |---|---|---|
