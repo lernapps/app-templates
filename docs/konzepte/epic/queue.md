@@ -37,8 +37,8 @@ Timer: trig_01DRmYJ8hiE11ozkLdQZ9dH4 (fällig 2026-12-24T18:21Z)
 | #1499 Recherchieren, Interview, Referat, tiefer lesen | deutsch-recherche-referat-lesen | session_016Nmpwdf1pChavKZmTiexYN | läuft |
 | #1500 Zeitung, Reportage, Werbung, Film, Theater | deutsch-zeitung-werbung-film-theater | session_016NmpwbXV4hWM2Ao9VEAEYJ | läuft |
 | #1501 Sprache und Wirkung | deutsch-sprache-und-wirkung | session_016Nmpwb323YTMso6QsNFN8r | läuft |
-| #1502 Schule und Beruf | deutsch-schule-und-beruf | session_016NmpwbggU1idurWwrpP4Ry | läuft |
-| #1503 Texte und Quellen | deutsch-texte-und-quellen | – | wartet |
+| #1502 Schule und Beruf | deutsch-schule-und-beruf | session_016NmpwbggU1idurWwrpP4Ry | Checkpoint, wird gemergt |
+| #1503 Texte und Quellen | deutsch-texte-und-quellen | session_016NmpwbWSZ8Xt8fAEFciSrH | läuft |
 | #1504 Erörtern, debattieren, Argumentation untersuchen | deutsch-eroertern-debattieren | – | wartet |
 | #1505 Erzähltexte deuten | deutsch-erzaehltexte-deuten | – | wartet |
 | #1506 Gedichte, Novelle, Drama analysieren | deutsch-gedichte-novelle-drama | – | wartet |
