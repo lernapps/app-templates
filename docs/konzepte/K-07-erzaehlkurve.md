@@ -3,6 +3,7 @@
 Einleitung, Spannungsaufbau, Höhepunkt und Schluss liegen als Kurve auf dem Bildschirm, und das Kind legt Textstücke darauf, prüft Geschichten und plant eigene.
 
 Zuerst gebaut in: `lernapps/deutsch-maerchen-fabeln-sagen` (E15, #1490), Branch `work`: `Erzaehlkurve.vue/.ts` (Modi `legen` mit `folgen`, `planen`; `pruefen` noch nicht gebaut). Entschieden: Einleitung und Schluss müssen erst ab vier Stichworten belegt sein. Platzhalter für `reason`: `{gewaehlt}`. Die alten Platzhalter bleiben.
+Erweitert in: `lernapps/deutsch-eine-erzaehlung-schreiben` (E11, #1486), Branch `work`, ab Commit `b517dd0`: Modi `pruefen` (die Geschichte steht in Reihenfolge da, nicht auf der Kurve, sonst sieht man die leere Zone ohne Nachdenken) und `vergleichen` (`versatz` weit oder knapp); Geschichten aus `Erzaehlbaukasten` (Prop `themen`); `reizlisten`; freie Pläne (`plan.frei`, `muster`; Rückmeldung prüft nur: jedes Wort hat einen Platz, genau ein Höhepunkt, Einleitung und Schluss ab vier Wörtern); Kurve nach „Prüfen“.
 
 Die vier Grundzonen und ihre Reihenfolge stehen fest:
 
