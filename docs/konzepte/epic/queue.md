@@ -2,7 +2,7 @@
 
 Regeln des Creators (2026-12-23): Timer alle 5 h 1 min weckt Sessions. Nach den Fable-Prüfungen von Welle 1 alle restlichen Explainer starten, nie mehr als vier gleichzeitig (Sonnet). Sind alle erledigt, Timer löschen.
 "Erledigt" für eine Session = am Checkpoint „Veröffentlichen“ (Vorschau-PR grün, wartet auf Freigabe des Creators). Merge nur nach Ja des Creators.
-Timer: trig_018idMiJKZANgiE7oRnwRXma (fällig 2026-12-24T08:17Z)
+Timer: trig_01AeSNs793goEzqvGeQRPmhF (fällig 2026-12-24T13:19Z)
 
 ## Fable-Prüfung Welle 1
 | App | Session | Stand |
@@ -54,3 +54,4 @@ Timer: trig_018idMiJKZANgiE7oRnwRXma (fällig 2026-12-24T08:17Z)
 - K-11 QuellenCheck: E13 (#1488) baut zuerst (für E24, E28).
 - K-05 Modus urteil: E14 (#1489) baut zuerst.
 - K-09 Deutungstreppe: E21 (#1496) baut zuerst. Figurenkonstellation: E21 (für E31).
+- K-08 ErzaehlerKamera: E22 (#1497) baut zuerst.
