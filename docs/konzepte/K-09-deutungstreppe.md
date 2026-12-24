@@ -10,6 +10,8 @@ Zuerst gebaut in: `lernapps/deutsch-figuren-und-innere-welt` (E21, #1496), Commi
 
 Fund E30: `pruefen` verlangt alle `bauen`-Texte (leere Strings nötig); der Screenreader liest die Zeile im Beleg doppelt.
 
+Erweitert in E30 (Fable-Runde): Die Hypothese (Stufe 4) zählt nur, wenn sie alle gewählten Ketten trägt (vorher `.some`, das ließ falsche Lösungen gelten). In E21 ohne Folgen, weil E21 zwei Ketten nur mit 3 Stufen nutzt. `pruefen`: stützt und widerspricht → nur „ändern“, nur widerspricht → nur „verwerfen“. K-16-Hülle MarkingExercise mit `numberEvery`.
+
 Erweitert in: `lernapps/deutsch-erzaehltexte-deuten` (E30, #1505): Prop `numberEvery` (Zeilennummern bei kurzen Texten). Fund: Die Meldung `passtDoch` nutzt `{zeile}`, bei einer Hypothese ohne `kette` bleibt sie leer („Lies Zeile :“); E30 formuliert sie in den Daten ohne `{zeile}`.
 [mockups/K-09-deutungstreppe.html](mockups/K-09-deutungstreppe.html).
 
