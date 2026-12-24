@@ -39,9 +39,9 @@ Timer: trig_01DRmYJ8hiE11ozkLdQZ9dH4 (fällig 2026-12-24T18:21Z)
 | #1501 Sprache und Wirkung | deutsch-sprache-und-wirkung | session_016Nmpwb323YTMso6QsNFN8r | läuft |
 | #1502 Schule und Beruf | deutsch-schule-und-beruf | session_016NmpwbggU1idurWwrpP4Ry | Checkpoint, wird gemergt |
 | #1503 Texte und Quellen | deutsch-texte-und-quellen | session_016NmpwbWSZ8Xt8fAEFciSrH | läuft |
-| #1504 Erörtern, debattieren, Argumentation untersuchen | deutsch-eroertern-debattieren | session_016NmpwZJTC9N3PtpjNhEdug | läuft |
+| #1504 Erörtern, debattieren, Argumentation untersuchen | deutsch-eroertern-debattieren | session_016NmpwZJTC9N3PtpjNhEdug | gemergt (1ad353c) |
 | #1505 Erzähltexte deuten | deutsch-erzaehltexte-deuten | session_016NmpwcyivH8hSkxXE6hb77 | läuft |
-| #1506 Gedichte, Novelle, Drama analysieren | deutsch-gedichte-novelle-drama | – | wartet |
+| #1506 Gedichte, Novelle, Drama analysieren | deutsch-gedichte-novelle-drama | session_016NmpwbRwwTjxiVThU6W1wj | läuft |
 
 ## Zuteilung neuer Konzepte
 - K-10 Argumentbaukasten: E08 (#1483) baut.
