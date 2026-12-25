@@ -1,0 +1,30 @@
+1476|deutsch-satzzeichen|Satzzeichen|5-6
+1477|deutsch-wortarten|Wortarten|5-6
+1478|deutsch-saetze-bauen|Sätze bauen|5-6
+1479|deutsch-zeitformen|Zeitformen|5-6
+1480|deutsch-silben-und-laute|Silben und Laute|5-6
+1481|deutsch-verwandte-woerter-grossschreibung|Verwandte Wörter, Großschreibung, Nachschlagen|5-6
+1482|deutsch-woerter-und-sprachebenen|Wörter und Sprachebenen|5-6
+1483|deutsch-miteinander-sprechen-und-ueberzeugen|Miteinander sprechen und überzeugen|5-6
+1484|deutsch-vortragen-und-szenen-spielen|Vortragen und Szenen spielen|5-6
+1485|deutsch-schreiben-planen-beschreiben|Schreiben planen, beschreiben, berichten|5-6
+1486|deutsch-eine-erzaehlung-schreiben|Eine Erzählung schreiben|5-6
+1487|deutsch-lesestrategien|Lesestrategien|5-6
+1488|deutsch-medien-entdecken|Medien entdecken|5-6
+1489|deutsch-geschichten-verstehen|Geschichten verstehen|5-6
+1490|deutsch-maerchen-fabeln-sagen|Märchen, Fabeln, Sagen|5-6
+1491|deutsch-gedichte|Gedichte|5-6
+1492|deutsch-satz-und-verb|Satz und Verb|7-8
+1493|deutsch-schwierige-faelle|Schwierige Fälle: Komma und Rechtschreibung|7-8
+1494|deutsch-sprache-in-gebrauch|Sprache in Gebrauch|7-8
+1495|deutsch-sachlich-schreiben|Sachlich schreiben|7-8
+1496|deutsch-figuren-und-innere-welt|Figuren und innere Welt|7-8
+1497|deutsch-erzaehler-kurzgeschichte-ballade|Erzähler, Kurzgeschichte, Ballade|7-8
+1498|deutsch-argumentieren-und-diskutieren|Argumentieren und diskutieren|7-8
+1499|deutsch-recherche-referat-lesen|Recherche, Interview und Referat|7-8
+1500|deutsch-zeitung-werbung-film-theater|Zeitung, Reportage, Werbung, Film, Theater|7-8
+1502|deutsch-schule-und-beruf|Schule und Beruf|9-10
+1503|deutsch-texte-und-quellen|Texte und Quellen|9-10
+1504|deutsch-eroertern-debattieren|Erörtern und debattieren|9-10
+1505|deutsch-erzaehltexte-deuten|Erzähltexte deuten|9-10
+1506|deutsch-gedichte-novelle-drama|Gedichte, Novelle, Drama|9-10
