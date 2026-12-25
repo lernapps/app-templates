@@ -23,4 +23,10 @@ Mit dem Werkzeug `send_message` des Servers „claude-code-remote“, `session_i
 Funde an Vorlage, Werkzeug oder Komponenten meldest du, behebst sie aber nicht. Kurz berichten: Entscheidung und Grund. Ungeprüftes nennst du als ungeprüft.
 Nutzungslimit: Unterbricht dich ein Limit, mach beim nächsten Anstoß dort weiter, wo `git status` und der letzte Commit auf `ueberarbeitung` stehen. Committe und pushe oft. Hak Plan-Aufgaben sofort ab.
 
+## Erfahrungen aus den ersten Überarbeitungen
+- Zuordnungen, deren Etiketten auf einen bestimmten Eintrag zugeschnitten sind, verraten die Lösung. Etiketten neutral und gleich gebaut; die Begründung gehört in die Rückmeldung.
+- Generierte Aufgaben dürfen die Lösung nicht durch Äußerliches verraten (Großschreibung am Satzanfang, Länge, Stellung).
+- Namen von Figuren: keine, die zusammen mit negativen Eigenschaften ein Klischee über Herkunft bedienen.
+- Generierte Sätze: höchstens etwa einer von sieben schräg, und nur gewollt. Zähl an 40 Stichproben nach.
+
 Fang mit dem Lesen an.

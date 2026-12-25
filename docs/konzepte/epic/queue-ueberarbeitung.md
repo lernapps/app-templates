@@ -4,11 +4,11 @@ Timer: trig_01BwpyBMDjf6gHtLHAXzMVAU (03:23 UTC 26.12.)
 
 | Nr | Issue | Repo | Session | Status |
 |---|---|---|---|---|
-| Ü01 | #1476 Satzzeichen | deutsch-satzzeichen | session_016NmpwbABA3nBkFwPyD3gXC | läuft |
-| Ü02 | #1477 Wortarten | deutsch-wortarten | session_016Nmpwc7s3JD8tRjHuFucdD | läuft |
-| Ü03 | #1478 Sätze bauen | deutsch-saetze-bauen | session_016NmpwaMxZJjLoeVo58kaMu | läuft |
+| Ü01 | #1476 Satzzeichen | deutsch-satzzeichen | session_016NmpwbABA3nBkFwPyD3gXC | gemergt #9 (5dd50a8), Folge-PR Komponenten |
+| Ü02 | #1477 Wortarten | deutsch-wortarten | session_016Nmpwc7s3JD8tRjHuFucdD | gemergt #9 (fdf1583), Folge-PR klein |
+| Ü03 | #1478 Sätze bauen | deutsch-saetze-bauen | session_016NmpwaMxZJjLoeVo58kaMu | fertig (#8 b84bede, #9 6b3adb2) |
 | Ü04 | #1479 Zeitformen | deutsch-zeitformen | session_016Nmpwb1hRuWL9KRiQhwdFe | läuft |
-| Ü05 | #1480 Silben und Laute | deutsch-silben-und-laute | – | wartet |
+| Ü05 | #1480 Silben und Laute | deutsch-silben-und-laute | session_016NmpwczLdSreqFJtf14g5f | läuft |
 | Ü06 | #1481 Verwandte Wörter, Großschreibung, Nachschlagen | deutsch-verwandte-woerter-grossschreibung | – | wartet |
 | Ü07 | #1482 Wörter und Sprachebenen | deutsch-woerter-und-sprachebenen | – | wartet |
 | Ü08 | #1483 Miteinander sprechen und überzeugen | deutsch-miteinander-sprechen-und-ueberzeugen | – | wartet |
