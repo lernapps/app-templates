@@ -197,8 +197,8 @@ Nr. | W | p | Lösung | F1 | F2
     - Tipp der App: Das Ganze und der Teil stehen schon da. Was fehlt?
   - In einer Klasse fehlen 9 Kinder, das sind 30 %. Wie viele Kinder hat die Klasse?: Grundwert – Die 9 Kinder sind nur der Teil zu 30 %. Gesucht ist die ganze Klasse.
     - Tipp der App: Sind die 9 Kinder die ganze Klasse oder nur ein Teil davon?
-  - Nach 12 % Rabatt hast du 30 € gespart. Wie teuer war der Roller vorher?: Grundwert – Die 30 € sind der gesparte Teil. Gesucht ist der ganze alte Preis.
+  - Auf einen Roller gibt es 12 % Rabatt. Du sparst 30 €. Wie viel kostet er ohne Rabatt?: Grundwert – Die 30 € sind der gesparte Teil. Gesucht ist der ganze Preis ohne Rabatt.
     - Tipp der App: Sind die 30 € der ganze Preis? Wofür stehen die 12 %?
-- Lösung: Eine Jacke kostet 80 €. Es gibt 25 % Rabatt. Wie viel Geld sparst du? – Prozentwert; Von 200 Losen gewinnen 15 %. Wie viele Lose gewinnen? – Prozentwert; Von 30 Kindern kommen 12 mit dem Rad. Wie viel Prozent der Kinder sind das? – Prozentsatz; In einer Klasse fehlen 9 Kinder, das sind 30 %. Wie viele Kinder hat die Klasse? – Grundwert; Nach 12 % Rabatt hast du 30 € gespart. Wie teuer war der Roller vorher? – Grundwert
+- Lösung: Eine Jacke kostet 80 €. Es gibt 25 % Rabatt. Wie viel Geld sparst du? – Prozentwert; Von 200 Losen gewinnen 15 %. Wie viele Lose gewinnen? – Prozentwert; Von 30 Kindern kommen 12 mit dem Rad. Wie viel Prozent der Kinder sind das? – Prozentsatz; In einer Klasse fehlen 9 Kinder, das sind 30 %. Wie viele Kinder hat die Klasse? – Grundwert; Auf einen Roller gibt es 12 % Rabatt. Du sparst 30 €. Wie viel kostet er ohne Rabatt? – Grundwert
 - Erklärung: Das Ganze ist der Grundwert, der Teil davon der Prozentwert, und der Anteil in Prozent ist der Prozentsatz.
 - Link: [../?via=tutor#gesucht](../?via=tutor#gesucht)
