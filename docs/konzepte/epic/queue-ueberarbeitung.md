@@ -18,13 +18,13 @@ Timer: trig_01JriVvr4NkSb9CakiPjjJpc (08:25 UTC 26.12.)
 | Ü12 | #1487 Lesestrategien | deutsch-lesestrategien | session_016NmpwdnKMPq6o48oVDroNa | fertig (#3 83b5349, #4) |
 | Ü13 | #1488 Medien entdecken | deutsch-medien-entdecken | session_016NmpwcSxF26MP2UWMW3Mva | fertig (#3 a89cd2e, #4) |
 | Ü14 | #1489 Geschichten verstehen | deutsch-geschichten-verstehen | session_016NmpwaWR47f8kH8uxAan4X | fertig (#3 43432ed, #4) |
-| Ü15 | #1490 Märchen, Fabeln, Sagen | deutsch-maerchen-fabeln-sagen | session_016Nmpwbj5aczyXcYUDqKPMq | läuft |
-| Ü16 | #1491 Gedichte | deutsch-gedichte | session_016NmpwZXtps5bGkdVeiTRDp | gemergt #3 (fdba0ba), Abschluss-PR |
+| Ü15 | #1490 Märchen, Fabeln, Sagen | deutsch-maerchen-fabeln-sagen | session_016Nmpwbj5aczyXcYUDqKPMq | fertig (#8 835f2f2, #9) |
+| Ü16 | #1491 Gedichte | deutsch-gedichte | session_016NmpwZXtps5bGkdVeiTRDp | fertig (#3 fdba0ba, #4 wird gemergt) |
 | Ü17 | #1492 Satz und Verb | deutsch-satz-und-verb | session_016NmpwaWchkE4pidqCYHipM | läuft |
-| Ü18 | #1493 Schwierige Fälle: Komma und Rechtschreibung | deutsch-schwierige-faelle | session_016Nmpwcjc7Bi6mzn2aLCrdf | läuft |
+| Ü18 | #1493 Schwierige Fälle: Komma und Rechtschreibung | deutsch-schwierige-faelle | session_016Nmpwcjc7Bi6mzn2aLCrdf | gemergt #4 (561433c), Folge-PR |
 | Ü19 | #1494 Sprache in Gebrauch | deutsch-sprache-in-gebrauch | session_016Nmpwa6EWNDo1xRrUb9Yq5 | läuft |
-| Ü20 | #1495 Sachlich schreiben | deutsch-sachlich-schreiben | – | wartet |
-| Ü21 | #1496 Figuren und innere Welt | deutsch-figuren-und-innere-welt | – | wartet |
+| Ü20 | #1495 Sachlich schreiben | deutsch-sachlich-schreiben | session_016NmpwajBF8VYF9jP8xA7Zi | läuft |
+| Ü21 | #1496 Figuren und innere Welt | deutsch-figuren-und-innere-welt | session_016NmpwcLsNkqiu5dfXfw64S | läuft |
 | Ü22 | #1497 Erzähler, Kurzgeschichte, Ballade | deutsch-erzaehler-kurzgeschichte-ballade | – | wartet |
 | Ü23 | #1498 Argumentieren und diskutieren | deutsch-argumentieren-und-diskutieren | – | wartet |
 | Ü24 | #1499 Recherche, Interview und Referat | deutsch-recherche-referat-lesen | – | wartet |
