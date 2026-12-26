@@ -27,10 +27,10 @@ Timer: trig_01JriVvr4NkSb9CakiPjjJpc (08:25 UTC 26.12.)
 | Ü21 | #1496 Figuren und innere Welt | deutsch-figuren-und-innere-welt | session_016NmpwcLsNkqiu5dfXfw64S | fertig (#4 d288cb1, #5) |
 | Ü22 | #1497 Erzähler, Kurzgeschichte, Ballade | deutsch-erzaehler-kurzgeschichte-ballade | session_016NmpwarvqaE7G1xyjiUGnq | fertig (#4 b347a49, #5) |
 | Ü23 | #1498 Argumentieren und diskutieren | deutsch-argumentieren-und-diskutieren | session_016NmpwcqixTJ22qn5x5nLRj | fertig (#4 00ed205, #5) |
-| Ü24 | #1499 Recherche, Interview und Referat | deutsch-recherche-referat-lesen | session_016Nmpwd1HBGtAk5t9eECqsZ | gemergt #5 (920e3e4), Folge-PR |
-| Ü25 | #1500 Zeitung, Reportage, Werbung, Film, Theater | deutsch-zeitung-werbung-film-theater | session_016NmpwaE9WMEac4iPqQT2B5 | läuft |
-| Ü26 | #1502 Schule und Beruf | deutsch-schule-und-beruf | session_016NmpwacmnBnAujybzh7jdo | gemergt #4 (73c6cdb), Folge-PR |
+| Ü24 | #1499 Recherche, Interview und Referat | deutsch-recherche-referat-lesen | session_016Nmpwd1HBGtAk5t9eECqsZ | fertig (#5 920e3e4, #6) |
+| Ü25 | #1500 Zeitung, Reportage, Werbung, Film, Theater | deutsch-zeitung-werbung-film-theater | session_016NmpwaE9WMEac4iPqQT2B5 | gemergt #4 (2b75ce1), Abschluss-PR |
+| Ü26 | #1502 Schule und Beruf | deutsch-schule-und-beruf | session_016NmpwacmnBnAujybzh7jdo | fertig (#4 73c6cdb, #5) |
 | Ü27 | #1503 Texte und Quellen | deutsch-texte-und-quellen | session_016NmpwcyJNhr1ZUAEWc8y9n | läuft |
 | Ü28 | #1504 Erörtern und debattieren | deutsch-eroertern-debattieren | session_016NmpwZN3jXBG677i9JX45R | läuft |
 | Ü29 | #1505 Erzähltexte deuten | deutsch-erzaehltexte-deuten | session_016Nmpwda7st116McA7LBTMB | läuft |
-| Ü30 | #1506 Gedichte, Novelle, Drama | deutsch-gedichte-novelle-drama | – | wartet |
+| Ü30 | #1506 Gedichte, Novelle, Drama | deutsch-gedichte-novelle-drama | session_016NmpwaaZ5aNJ4SYrnXECLP | läuft |
