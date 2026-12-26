@@ -20,17 +20,17 @@ Timer: trig_01JriVvr4NkSb9CakiPjjJpc (08:25 UTC 26.12.)
 | Ü14 | #1489 Geschichten verstehen | deutsch-geschichten-verstehen | session_016NmpwaWR47f8kH8uxAan4X | fertig (#3 43432ed, #4) |
 | Ü15 | #1490 Märchen, Fabeln, Sagen | deutsch-maerchen-fabeln-sagen | session_016Nmpwbj5aczyXcYUDqKPMq | fertig (#8 835f2f2, #9) |
 | Ü16 | #1491 Gedichte | deutsch-gedichte | session_016NmpwZXtps5bGkdVeiTRDp | fertig (#3 fdba0ba, #4 wird gemergt) |
-| Ü17 | #1492 Satz und Verb | deutsch-satz-und-verb | session_016NmpwaWchkE4pidqCYHipM | gemergt #4 (507b5d2), Abschluss-PR |
+| Ü17 | #1492 Satz und Verb | deutsch-satz-und-verb | session_016NmpwaWchkE4pidqCYHipM | fertig (#4 507b5d2, #5) |
 | Ü18 | #1493 Schwierige Fälle: Komma und Rechtschreibung | deutsch-schwierige-faelle | session_016Nmpwcjc7Bi6mzn2aLCrdf | fertig (#4 561433c, #5) |
 | Ü19 | #1494 Sprache in Gebrauch | deutsch-sprache-in-gebrauch | session_016Nmpwa6EWNDo1xRrUb9Yq5 | fertig (#3 4ec04eb, #4) |
 | Ü20 | #1495 Sachlich schreiben | deutsch-sachlich-schreiben | session_016NmpwajBF8VYF9jP8xA7Zi | fertig (#4 e65f9b5, #5) |
 | Ü21 | #1496 Figuren und innere Welt | deutsch-figuren-und-innere-welt | session_016NmpwcLsNkqiu5dfXfw64S | fertig (#4 d288cb1, #5) |
 | Ü22 | #1497 Erzähler, Kurzgeschichte, Ballade | deutsch-erzaehler-kurzgeschichte-ballade | session_016NmpwarvqaE7G1xyjiUGnq | fertig (#4 b347a49, #5) |
 | Ü23 | #1498 Argumentieren und diskutieren | deutsch-argumentieren-und-diskutieren | session_016NmpwcqixTJ22qn5x5nLRj | fertig (#4 00ed205, #5) |
-| Ü24 | #1499 Recherche, Interview und Referat | deutsch-recherche-referat-lesen | session_016Nmpwd1HBGtAk5t9eECqsZ | läuft |
+| Ü24 | #1499 Recherche, Interview und Referat | deutsch-recherche-referat-lesen | session_016Nmpwd1HBGtAk5t9eECqsZ | gemergt #5 (920e3e4), Folge-PR |
 | Ü25 | #1500 Zeitung, Reportage, Werbung, Film, Theater | deutsch-zeitung-werbung-film-theater | session_016NmpwaE9WMEac4iPqQT2B5 | läuft |
-| Ü26 | #1502 Schule und Beruf | deutsch-schule-und-beruf | session_016NmpwacmnBnAujybzh7jdo | läuft |
+| Ü26 | #1502 Schule und Beruf | deutsch-schule-und-beruf | session_016NmpwacmnBnAujybzh7jdo | gemergt #4 (73c6cdb), Folge-PR |
 | Ü27 | #1503 Texte und Quellen | deutsch-texte-und-quellen | session_016NmpwcyJNhr1ZUAEWc8y9n | läuft |
-| Ü28 | #1504 Erörtern und debattieren | deutsch-eroertern-debattieren | – | wartet |
-| Ü29 | #1505 Erzähltexte deuten | deutsch-erzaehltexte-deuten | – | wartet |
+| Ü28 | #1504 Erörtern und debattieren | deutsch-eroertern-debattieren | session_016NmpwZN3jXBG677i9JX45R | läuft |
+| Ü29 | #1505 Erzähltexte deuten | deutsch-erzaehltexte-deuten | session_016Nmpwda7st116McA7LBTMB | läuft |
 | Ü30 | #1506 Gedichte, Novelle, Drama | deutsch-gedichte-novelle-drama | – | wartet |

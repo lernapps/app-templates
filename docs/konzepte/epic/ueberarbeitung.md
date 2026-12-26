@@ -30,5 +30,7 @@ Nutzungslimit: Unterbricht dich ein Limit, mach beim nächsten Anstoß dort weit
 - Generierte Sätze: höchstens etwa einer von sieben schräg, und nur gewollt. Zähl an 40 Stichproben nach.
 - Die richtige Antwort ist nie systematisch die längste oder anders gebaut als die Ablenker.
 - Prüf vorher, ob im Repo offene PRs anderer Autoren liegen; wenn ja, nenn sie und übernimm, was noch passt.
+- Kein Text für Lernende nennt eine Klassenstufe, auch nicht in Beispielen („9b“, „aus Klasse 10“).
+- In Mehrfachauswahlen wechselt die Zahl der richtigen Antworten.
 
 Fang mit dem Lesen an.
