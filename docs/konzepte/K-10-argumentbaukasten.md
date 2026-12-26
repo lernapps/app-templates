@@ -4,6 +4,8 @@ These, Begründung und Beispiel oder Beleg sind Bausteine, die das Kind zu einem
 
 Zuerst gebaut in: `lernapps/deutsch-miteinander-sprechen-und-ueberzeugen` (E08, #1483), Branch `work`: `Argumentbaukasten.vue/.ts/.test.ts`, Daten `src/data/streitfragen.yaml` und `baukasten-texte.yaml`. Kernmodi `stecken`, `waage`, `pruefen`; Erweiterung `sortieren` (Prop `typen`: These, Begründung, Beispiel oder Grund, Überredung); Props `seiteVorgeben`, `mitStoerer`; Ablege-Knöpfe unter der Karte. Offen: Waage ohne Störer, Stecken mit nur einem Argument.
 
+Erweitert in: `lernapps/deutsch-miteinander-sprechen-und-ueberzeugen` (Überarbeitung, PR #4): Feld `zwei` im Modus `stecken` (zwei Argumente stecken).
+
 Erweitert in: `lernapps/deutsch-eroertern-debattieren` (E29, #1504), Commit `381b142`: Modi `dialektik` (Reißverschluss, Gegenseite zuerst) und `zerlegen` (mit Typ `information`), Feld `quelle` mit Quellenpflicht. Dazu eigene Komponente `Gliederung` (`765779e`).
 Erweitert in: `lernapps/deutsch-argumentieren-und-diskutieren` (E23, #1498), Branch `work`, ab Commit `cfe73e6`: Beleg als eigener Typ beim Sortieren, Störer `zirkel`, Feld `warum` je Begründung, Meldung mit Fehlerzahl; Stand `8f47428`: Modi `vergleichen`, `ordnen`, `entkraeften`; Störer `zirkel` gilt beim Stecken auch als These; Meldungen mit `{typ}`, beim Prüfen je Teil.
 
