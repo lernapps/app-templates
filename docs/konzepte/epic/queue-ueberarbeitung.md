@@ -21,12 +21,12 @@ Timer: trig_01JriVvr4NkSb9CakiPjjJpc (08:25 UTC 26.12.)
 | Ü15 | #1490 Märchen, Fabeln, Sagen | deutsch-maerchen-fabeln-sagen | session_016Nmpwbj5aczyXcYUDqKPMq | fertig (#8 835f2f2, #9) |
 | Ü16 | #1491 Gedichte | deutsch-gedichte | session_016NmpwZXtps5bGkdVeiTRDp | fertig (#3 fdba0ba, #4 wird gemergt) |
 | Ü17 | #1492 Satz und Verb | deutsch-satz-und-verb | session_016NmpwaWchkE4pidqCYHipM | läuft |
-| Ü18 | #1493 Schwierige Fälle: Komma und Rechtschreibung | deutsch-schwierige-faelle | session_016Nmpwcjc7Bi6mzn2aLCrdf | gemergt #4 (561433c), Folge-PR |
-| Ü19 | #1494 Sprache in Gebrauch | deutsch-sprache-in-gebrauch | session_016Nmpwa6EWNDo1xRrUb9Yq5 | läuft |
-| Ü20 | #1495 Sachlich schreiben | deutsch-sachlich-schreiben | session_016NmpwajBF8VYF9jP8xA7Zi | läuft |
+| Ü18 | #1493 Schwierige Fälle: Komma und Rechtschreibung | deutsch-schwierige-faelle | session_016Nmpwcjc7Bi6mzn2aLCrdf | fertig (#4 561433c, #5) |
+| Ü19 | #1494 Sprache in Gebrauch | deutsch-sprache-in-gebrauch | session_016Nmpwa6EWNDo1xRrUb9Yq5 | gemergt #3 (4ec04eb), Abschluss-PR |
+| Ü20 | #1495 Sachlich schreiben | deutsch-sachlich-schreiben | session_016NmpwajBF8VYF9jP8xA7Zi | fertig (#4 e65f9b5, #5) |
 | Ü21 | #1496 Figuren und innere Welt | deutsch-figuren-und-innere-welt | session_016NmpwcLsNkqiu5dfXfw64S | läuft |
-| Ü22 | #1497 Erzähler, Kurzgeschichte, Ballade | deutsch-erzaehler-kurzgeschichte-ballade | – | wartet |
-| Ü23 | #1498 Argumentieren und diskutieren | deutsch-argumentieren-und-diskutieren | – | wartet |
+| Ü22 | #1497 Erzähler, Kurzgeschichte, Ballade | deutsch-erzaehler-kurzgeschichte-ballade | session_016NmpwarvqaE7G1xyjiUGnq | läuft |
+| Ü23 | #1498 Argumentieren und diskutieren | deutsch-argumentieren-und-diskutieren | session_016NmpwcqixTJ22qn5x5nLRj | läuft |
 | Ü24 | #1499 Recherche, Interview und Referat | deutsch-recherche-referat-lesen | – | wartet |
 | Ü25 | #1500 Zeitung, Reportage, Werbung, Film, Theater | deutsch-zeitung-werbung-film-theater | – | wartet |
 | Ü26 | #1502 Schule und Beruf | deutsch-schule-und-beruf | – | wartet |
