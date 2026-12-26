@@ -44,7 +44,7 @@ Nennt die Adresse dieser Seite `bedarf=`, gilt jeder Abschnitt, den sie nennt, m
 - „Das brauchst du hier“
 - „Prozentwert“ · Aufgaben A1, A2, A3
 - „Prozentsatz“ · Aufgaben A4, A5
-- „Grundwert“ · Aufgaben A6, A7
+- „Grundwert“ · Aufgaben A6, A7, A8
 
 ## Die Aufgaben dieser Selbsteinschätzung
 
@@ -55,3 +55,4 @@ Nennt die Adresse dieser Seite `bedarf=`, gilt jeder Abschnitt, den sie nennt, m
 - A5: Aufgabe prozentsatz-ueben der Seite „Prozentsatz“
 - A6: Aufgabe klammern der Seite „Grundwert“ (immer dieselbe Aufgabe, auch auf der Seite: richtig kann gemerkt sein)
 - A7: Aufgabe grundwert-ueben der Seite „Grundwert“
+- A8: Aufgabe gesucht der Seite „Grundwert“ (immer dieselbe Aufgabe, auch auf der Seite: richtig kann gemerkt sein)
