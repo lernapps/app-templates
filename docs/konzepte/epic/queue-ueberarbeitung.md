@@ -1,6 +1,6 @@
 # Überarbeitung nach Nachtrag 7 (Creator: je vier parallel, PRs prüfen und mergen, wenn schlüssig)
 Prompt: siehe Ü01; Anweisung docs/konzepte/epic/ueberarbeitung.md. Tag ueberarbeitung. E26 (#1501) läuft separat in session_016Nmpwb323YTMso6QsNFN8r.
-Timer: trig_01JriVvr4NkSb9CakiPjjJpc (08:25 UTC 26.12.)
+Timer: keiner mehr (alle fertig, 26.12. 06:47 UTC)
 
 | Nr | Issue | Repo | Session | Status |
 |---|---|---|---|---|
@@ -28,9 +28,9 @@ Timer: trig_01JriVvr4NkSb9CakiPjjJpc (08:25 UTC 26.12.)
 | Ü22 | #1497 Erzähler, Kurzgeschichte, Ballade | deutsch-erzaehler-kurzgeschichte-ballade | session_016NmpwarvqaE7G1xyjiUGnq | fertig (#4 b347a49, #5) |
 | Ü23 | #1498 Argumentieren und diskutieren | deutsch-argumentieren-und-diskutieren | session_016NmpwcqixTJ22qn5x5nLRj | fertig (#4 00ed205, #5) |
 | Ü24 | #1499 Recherche, Interview und Referat | deutsch-recherche-referat-lesen | session_016Nmpwd1HBGtAk5t9eECqsZ | fertig (#5 920e3e4, #6) |
-| Ü25 | #1500 Zeitung, Reportage, Werbung, Film, Theater | deutsch-zeitung-werbung-film-theater | session_016NmpwaE9WMEac4iPqQT2B5 | gemergt #4 (2b75ce1), Abschluss-PR |
+| Ü25 | #1500 Zeitung, Reportage, Werbung, Film, Theater | deutsch-zeitung-werbung-film-theater | session_016NmpwaE9WMEac4iPqQT2B5 | fertig (#4 2b75ce1, #5) |
 | Ü26 | #1502 Schule und Beruf | deutsch-schule-und-beruf | session_016NmpwacmnBnAujybzh7jdo | fertig (#4 73c6cdb, #5) |
-| Ü27 | #1503 Texte und Quellen | deutsch-texte-und-quellen | session_016NmpwcyJNhr1ZUAEWc8y9n | läuft |
-| Ü28 | #1504 Erörtern und debattieren | deutsch-eroertern-debattieren | session_016NmpwZN3jXBG677i9JX45R | läuft |
-| Ü29 | #1505 Erzähltexte deuten | deutsch-erzaehltexte-deuten | session_016Nmpwda7st116McA7LBTMB | läuft |
-| Ü30 | #1506 Gedichte, Novelle, Drama | deutsch-gedichte-novelle-drama | session_016NmpwaaZ5aNJ4SYrnXECLP | läuft |
+| Ü27 | #1503 Texte und Quellen | deutsch-texte-und-quellen | session_016NmpwcyJNhr1ZUAEWc8y9n | fertig (#4 85d430b, #5) |
+| Ü28 | #1504 Erörtern und debattieren | deutsch-eroertern-debattieren | session_016NmpwZN3jXBG677i9JX45R | fertig (#4 db418d5, #5) |
+| Ü29 | #1505 Erzähltexte deuten | deutsch-erzaehltexte-deuten | session_016Nmpwda7st116McA7LBTMB | fertig (#4 ec358f8, #5) |
+| Ü30 | #1506 Gedichte, Novelle, Drama | deutsch-gedichte-novelle-drama | session_016NmpwaaZ5aNJ4SYrnXECLP | fertig (#4 c23aeab, #5) |
