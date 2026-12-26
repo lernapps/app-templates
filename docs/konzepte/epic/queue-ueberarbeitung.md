@@ -12,12 +12,12 @@ Timer: trig_01BwpyBMDjf6gHtLHAXzMVAU (03:23 UTC 26.12.)
 | Ü06 | #1481 Verwandte Wörter, Großschreibung, Nachschlagen | deutsch-verwandte-woerter-grossschreibung | session_016NmpwctDXK3V6rkMrGUoMJ | fertig (#3 a600916, #4 f8a3481) |
 | Ü07 | #1482 Wörter und Sprachebenen | deutsch-woerter-und-sprachebenen | session_016NmpwdC1Me26aWoa8mGHZK | fertig (#3 5806571, #4 9fe9e55) |
 | Ü08 | #1483 Miteinander sprechen und überzeugen | deutsch-miteinander-sprechen-und-ueberzeugen | session_016NmpwbtQQJJW3SHAuUFrcB | fertig (#3 ae2e694, #4 afebdd5) |
-| Ü09 | #1484 Vortragen und Szenen spielen | deutsch-vortragen-und-szenen-spielen | session_016NmpwcUzmf3ErYUvDkHUqq | läuft |
-| Ü10 | #1485 Schreiben planen, beschreiben, berichten | deutsch-schreiben-planen-beschreiben | session_016NmpwaRa6cvLeJwuyHGctE | läuft |
+| Ü09 | #1484 Vortragen und Szenen spielen | deutsch-vortragen-und-szenen-spielen | session_016NmpwcUzmf3ErYUvDkHUqq | gemergt #4 (2600973), Abschluss-PR |
+| Ü10 | #1485 Schreiben planen, beschreiben, berichten | deutsch-schreiben-planen-beschreiben | session_016NmpwaRa6cvLeJwuyHGctE | fertig (#3 f8fb212, #4) |
 | Ü11 | #1486 Eine Erzählung schreiben | deutsch-eine-erzaehlung-schreiben | session_016Nmpwd7D84zH2XS7fzRTix | läuft |
 | Ü12 | #1487 Lesestrategien | deutsch-lesestrategien | session_016NmpwdnKMPq6o48oVDroNa | läuft |
 | Ü13 | #1488 Medien entdecken | deutsch-medien-entdecken | session_016NmpwcSxF26MP2UWMW3Mva | läuft |
-| Ü14 | #1489 Geschichten verstehen | deutsch-geschichten-verstehen | – | wartet |
+| Ü14 | #1489 Geschichten verstehen | deutsch-geschichten-verstehen | session_016NmpwaWR47f8kH8uxAan4X | läuft |
 | Ü15 | #1490 Märchen, Fabeln, Sagen | deutsch-maerchen-fabeln-sagen | – | wartet |
 | Ü16 | #1491 Gedichte | deutsch-gedichte | – | wartet |
 | Ü17 | #1492 Satz und Verb | deutsch-satz-und-verb | – | wartet |
