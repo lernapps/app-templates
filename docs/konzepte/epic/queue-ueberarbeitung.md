@@ -22,13 +22,13 @@ Timer: trig_01JriVvr4NkSb9CakiPjjJpc (08:25 UTC 26.12.)
 | Ü16 | #1491 Gedichte | deutsch-gedichte | session_016NmpwZXtps5bGkdVeiTRDp | fertig (#3 fdba0ba, #4 wird gemergt) |
 | Ü17 | #1492 Satz und Verb | deutsch-satz-und-verb | session_016NmpwaWchkE4pidqCYHipM | läuft |
 | Ü18 | #1493 Schwierige Fälle: Komma und Rechtschreibung | deutsch-schwierige-faelle | session_016Nmpwcjc7Bi6mzn2aLCrdf | fertig (#4 561433c, #5) |
-| Ü19 | #1494 Sprache in Gebrauch | deutsch-sprache-in-gebrauch | session_016Nmpwa6EWNDo1xRrUb9Yq5 | gemergt #3 (4ec04eb), Abschluss-PR |
+| Ü19 | #1494 Sprache in Gebrauch | deutsch-sprache-in-gebrauch | session_016Nmpwa6EWNDo1xRrUb9Yq5 | fertig (#3 4ec04eb, #4) |
 | Ü20 | #1495 Sachlich schreiben | deutsch-sachlich-schreiben | session_016NmpwajBF8VYF9jP8xA7Zi | fertig (#4 e65f9b5, #5) |
-| Ü21 | #1496 Figuren und innere Welt | deutsch-figuren-und-innere-welt | session_016NmpwcLsNkqiu5dfXfw64S | läuft |
+| Ü21 | #1496 Figuren und innere Welt | deutsch-figuren-und-innere-welt | session_016NmpwcLsNkqiu5dfXfw64S | gemergt #4 (d288cb1), Abschluss-PR |
 | Ü22 | #1497 Erzähler, Kurzgeschichte, Ballade | deutsch-erzaehler-kurzgeschichte-ballade | session_016NmpwarvqaE7G1xyjiUGnq | läuft |
-| Ü23 | #1498 Argumentieren und diskutieren | deutsch-argumentieren-und-diskutieren | session_016NmpwcqixTJ22qn5x5nLRj | läuft |
-| Ü24 | #1499 Recherche, Interview und Referat | deutsch-recherche-referat-lesen | – | wartet |
-| Ü25 | #1500 Zeitung, Reportage, Werbung, Film, Theater | deutsch-zeitung-werbung-film-theater | – | wartet |
+| Ü23 | #1498 Argumentieren und diskutieren | deutsch-argumentieren-und-diskutieren | session_016NmpwcqixTJ22qn5x5nLRj | gemergt #4 (00ed205), Abschluss-PR |
+| Ü24 | #1499 Recherche, Interview und Referat | deutsch-recherche-referat-lesen | session_016Nmpwd1HBGtAk5t9eECqsZ | läuft |
+| Ü25 | #1500 Zeitung, Reportage, Werbung, Film, Theater | deutsch-zeitung-werbung-film-theater | session_016NmpwaE9WMEac4iPqQT2B5 | läuft |
 | Ü26 | #1502 Schule und Beruf | deutsch-schule-und-beruf | – | wartet |
 | Ü27 | #1503 Texte und Quellen | deutsch-texte-und-quellen | – | wartet |
 | Ü28 | #1504 Erörtern und debattieren | deutsch-eroertern-debattieren | – | wartet |
