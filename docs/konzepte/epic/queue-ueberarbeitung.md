@@ -1,6 +1,6 @@
 # Überarbeitung nach Nachtrag 7 (Creator: je vier parallel, PRs prüfen und mergen, wenn schlüssig)
 Prompt: siehe Ü01; Anweisung docs/konzepte/epic/ueberarbeitung.md. Tag ueberarbeitung. E26 (#1501) läuft separat in session_016Nmpwb323YTMso6QsNFN8r.
-Timer: trig_01BwpyBMDjf6gHtLHAXzMVAU (03:23 UTC 26.12.)
+Timer: trig_01JriVvr4NkSb9CakiPjjJpc (08:25 UTC 26.12.)
 
 | Nr | Issue | Repo | Session | Status |
 |---|---|---|---|---|
@@ -16,13 +16,13 @@ Timer: trig_01BwpyBMDjf6gHtLHAXzMVAU (03:23 UTC 26.12.)
 | Ü10 | #1485 Schreiben planen, beschreiben, berichten | deutsch-schreiben-planen-beschreiben | session_016NmpwaRa6cvLeJwuyHGctE | fertig (#3 f8fb212, #4) |
 | Ü11 | #1486 Eine Erzählung schreiben | deutsch-eine-erzaehlung-schreiben | session_016Nmpwd7D84zH2XS7fzRTix | fertig (#3 c0028e3, #4) |
 | Ü12 | #1487 Lesestrategien | deutsch-lesestrategien | session_016NmpwdnKMPq6o48oVDroNa | fertig (#3 83b5349, #4) |
-| Ü13 | #1488 Medien entdecken | deutsch-medien-entdecken | session_016NmpwcSxF26MP2UWMW3Mva | gemergt #3 (a89cd2e), Abschluss-PR |
-| Ü14 | #1489 Geschichten verstehen | deutsch-geschichten-verstehen | session_016NmpwaWR47f8kH8uxAan4X | gemergt #3 (43432ed), Abschluss-PR |
+| Ü13 | #1488 Medien entdecken | deutsch-medien-entdecken | session_016NmpwcSxF26MP2UWMW3Mva | fertig (#3 a89cd2e, #4) |
+| Ü14 | #1489 Geschichten verstehen | deutsch-geschichten-verstehen | session_016NmpwaWR47f8kH8uxAan4X | fertig (#3 43432ed, #4) |
 | Ü15 | #1490 Märchen, Fabeln, Sagen | deutsch-maerchen-fabeln-sagen | session_016Nmpwbj5aczyXcYUDqKPMq | läuft |
-| Ü16 | #1491 Gedichte | deutsch-gedichte | session_016NmpwZXtps5bGkdVeiTRDp | läuft |
+| Ü16 | #1491 Gedichte | deutsch-gedichte | session_016NmpwZXtps5bGkdVeiTRDp | gemergt #3 (fdba0ba), Abschluss-PR |
 | Ü17 | #1492 Satz und Verb | deutsch-satz-und-verb | session_016NmpwaWchkE4pidqCYHipM | läuft |
 | Ü18 | #1493 Schwierige Fälle: Komma und Rechtschreibung | deutsch-schwierige-faelle | session_016Nmpwcjc7Bi6mzn2aLCrdf | läuft |
-| Ü19 | #1494 Sprache in Gebrauch | deutsch-sprache-in-gebrauch | – | wartet |
+| Ü19 | #1494 Sprache in Gebrauch | deutsch-sprache-in-gebrauch | session_016Nmpwa6EWNDo1xRrUb9Yq5 | läuft |
 | Ü20 | #1495 Sachlich schreiben | deutsch-sachlich-schreiben | – | wartet |
 | Ü21 | #1496 Figuren und innere Welt | deutsch-figuren-und-innere-welt | – | wartet |
 | Ü22 | #1497 Erzähler, Kurzgeschichte, Ballade | deutsch-erzaehler-kurzgeschichte-ballade | – | wartet |
