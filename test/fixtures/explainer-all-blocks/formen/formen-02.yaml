@@ -175,6 +175,44 @@ blocks:
         links:
           - title: { de: "Kreis (Wikipedia)", en: "Circle (Wikipedia, German)" }
             url: https://de.wikipedia.org/wiki/Kreis_(Geometrie)
+      - type: categorization
+        id: formen-seiten
+        text:
+          {
+            de: "Ordne jede Form ein. Eine passt in zwei Fächer.",
+            en: "Sort each shape. One of them fits two categories.",
+          }
+        criterion: { de: "Art des Rands", en: "Kind of outline" }
+        categories:
+          - { de: "nur gerade", en: "straight only" }
+          - { de: "nur gebogen", en: "curved only" }
+          - { de: "gerade und gebogen", en: "straight and curved" }
+        items:
+          - text: { de: "Dreieck", en: "Triangle" }
+            category: nur gerade
+            hint: { de: "Fahre den Rand mit dem Finger ab.", en: "Trace the outline with your finger." }
+            reason: { de: "Ein Dreieck hat drei Strecken.", en: "A triangle has three segments." }
+          - text: { de: "Kreis", en: "Circle" }
+            category: nur gebogen
+            hint: { de: "Gibt es eine Stelle, an die ein Lineal passt?", en: "Does a ruler fit anywhere?" }
+            reason: { de: "Ein Kreis ist überall gebogen.", en: "A circle is curved everywhere." }
+          - text: { de: "Halbkreis mit Durchmesser", en: "Half disc with its diameter" }
+            category: gerade und gebogen
+            hint: { de: "Sieh dir jedes Stück des Rands an.", en: "Look at each part of the outline." }
+            reason:
+              { de: "Der Durchmesser ist gerade, der Bogen nicht.", en: "The diameter is straight, the arc is not." }
+          - text: { de: "Quadrat mit runden Ecken", en: "Square with round corners" }
+            category: gerade und gebogen
+            alsoAccepted:
+              - category: nur gerade
+                reason: { de: "Von weitem sieht man nur die Seiten.", en: "From a distance only the sides are seen." }
+            hint: { de: "Schau dir die Ecken genau an.", en: "Look closely at the corners." }
+            reason:
+              { de: "Die Seiten sind gerade, die Ecken gebogen.", en: "The sides are straight, the corners curved." }
+        explanation: { de: "Der Rand zählt, nicht die Größe.", en: "The outline counts, not the size." }
+        examples:
+          accepted: [[0, 1, 2, 2], [0, 1, 2, 0]]
+          rejected: [[0, 1, 2, 1]]
       - type: generated
         id: symbole
         given:

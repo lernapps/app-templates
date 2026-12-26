@@ -173,5 +173,39 @@
         "url": "https://de.wikipedia.org/wiki/Iguaz%C3%BA-Wasserf%C3%A4lle"
       }
     ]
+  },
+  {
+    "id": "naturwunder-art",
+    "type": "categorization",
+    "text": "Ordne die Naturwunder ein.",
+    "criterion": "Art der Landschaft",
+    "categories": ["Wasserfall", "Berg", "Fluss"],
+    "items": [
+      {
+        "text": "Iguazú",
+        "category": "Wasserfall",
+        "hint": "Was tut das Wasser dort: fließen oder stürzen?",
+        "reason": "Bei Iguazú stürzt Wasser über viele Kanten."
+      },
+      {
+        "text": "Uluru",
+        "category": "Berg",
+        "hint": "Ist das Wasser oder Fels?",
+        "reason": "Der Uluru ist ein einzelner Felsberg."
+      },
+      {
+        "text": "Amazonas",
+        "category": "Fluss",
+        "hint": "Fließt es weit, oder stürzt es an einer Stelle?",
+        "reason": "Der Amazonas fließt durch Südamerika in den Atlantik."
+      },
+      {
+        "text": "Nil",
+        "category": "Fluss",
+        "hint": "Überlege, ob man darauf weit fahren kann.",
+        "reason": "Der Nil fließt durch Afrika ins Mittelmeer."
+      }
+    ],
+    "explanation": "Ein Fluss fließt, ein Wasserfall stürzt, ein Berg ragt auf."
   }
 ]

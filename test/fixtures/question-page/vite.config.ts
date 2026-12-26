@@ -43,7 +43,7 @@ const page: Plugin = {
     const json = JSON.stringify(all).replace(/</g, "\\u003c");
     const body = [
       `<main class="quiz" id="aufgaben">`,
-      `<h1>Naturwunder: sechs Aufgaben</h1>`,
+      `<h1>Naturwunder: sieben Aufgaben</h1>`,
       `<p>Zu jedem Naturwunder eine Aufgabe, von jeder Art eine. Unter jeder Aufgabe steht ihre Lösung.</p>`,
       ...all.map(exercise),
       `</main>`,

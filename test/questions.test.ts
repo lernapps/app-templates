@@ -255,6 +255,10 @@ describe("one question's controls", () => {
         number: [/inputmode="decimal"/g, 1],
         ordering: [/<li data-item="/g, item.type === "ordering" ? item.items.length : 0],
         matching: [/<select /g, item.type === "matching" ? item.pairs.length : 0],
+        categorization: [
+          /type="radio"/g,
+          item.type === "categorization" ? item.items.length * item.categories.length : 0,
+        ],
       } as const;
       const [pattern, expected] = controls[item.type];
       expect(count(html, pattern)).toBe(expected);
