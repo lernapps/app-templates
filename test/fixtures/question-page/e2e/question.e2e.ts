@@ -23,7 +23,7 @@ const solution = (page: Page, item: Question) =>
   page.locator("section", { has: exercise(page, item) }).locator("details");
 
 test("the page has one question of each type", () => {
-  expect(new Set(questions.map((item) => item.type)).size).toBe(6);
+  expect(new Set(questions.map((item) => item.type)).size).toBe(7);
 });
 
 test.describe("with JavaScript", () => {
@@ -94,7 +94,7 @@ test.describe("without JavaScript", () => {
   for (const item of questions) {
     test(`${item.id} (${item.type}): the question reads, its solution opens`, async ({ page }) => {
       await page.goto("./");
-      await expect(exercise(page, item).locator("legend")).toHaveText(item.text);
+      await expect(exercise(page, item).locator("legend.question-text")).toHaveText(item.text);
       await expect(exercise(page, item).locator("input, select, .question-order > li").first()).toBeVisible();
       await expect(exercise(page, item).getByRole("button", { name: messages.check })).toBeHidden();
       await expect(exercise(page, item).locator(".question-reveal")).toBeHidden();

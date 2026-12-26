@@ -34,6 +34,24 @@ const fixture = (name: string): Site => {
   return loadSite(root, 0);
 };
 
+describe("a categorization on the tutor page", () => {
+  test("has its criterion, hints, reasons and borderline items", () => {
+    const site = fixture("explainer-all-blocks");
+    const page = contentPages(site).find((entry) => entry.file.includes("formen-02"));
+    if (page === undefined) throw new Error("the fixture has formen-02");
+    const markdown = tutorPageMarkdown(site, page, "de", new Map());
+    expect(markdown).toContain("### Aufgabe formen-seiten");
+    for (const text of [
+      "Art des Rands",
+      "Schau dir die Ecken genau an.",
+      "Die Seiten sind gerade, die Ecken gebogen.",
+      "Von weitem sieht man nur die Seiten.",
+    ]) {
+      expect(markdown).toContain(text);
+    }
+  });
+});
+
 /** The logic of AssignLabels without its table of tasks: a component that declares no inputs and outputs. */
 const { template: _template, params: _params, mistakes: _mistakes, show: _show, ...undeclared } = assignLabels;
 

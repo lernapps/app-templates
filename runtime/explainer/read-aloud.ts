@@ -573,6 +573,7 @@ const IGNORED_SELECTOR = [
   ".question-option",
   ".question-number",
   ".question-pairs",
+  ".question-categories",
   ".question-feedback",
   ".question-feedback-row",
   ".question-reveal",
