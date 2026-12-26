@@ -10,13 +10,13 @@ Timer: trig_01BwpyBMDjf6gHtLHAXzMVAU (03:23 UTC 26.12.)
 | Ü04 | #1479 Zeitformen | deutsch-zeitformen | session_016Nmpwb1hRuWL9KRiQhwdFe | fertig (#8 76aa35b, #9 90204ad) |
 | Ü05 | #1480 Silben und Laute | deutsch-silben-und-laute | session_016NmpwczLdSreqFJtf14g5f | fertig (#3 2b7ac1c, #4 wird gemergt) |
 | Ü06 | #1481 Verwandte Wörter, Großschreibung, Nachschlagen | deutsch-verwandte-woerter-grossschreibung | session_016NmpwctDXK3V6rkMrGUoMJ | fertig (#3 a600916, #4 f8a3481) |
-| Ü07 | #1482 Wörter und Sprachebenen | deutsch-woerter-und-sprachebenen | session_016NmpwdC1Me26aWoa8mGHZK | läuft |
-| Ü08 | #1483 Miteinander sprechen und überzeugen | deutsch-miteinander-sprechen-und-ueberzeugen | session_016NmpwbtQQJJW3SHAuUFrcB | gemergt #3 (ae2e694), Folge-PR |
+| Ü07 | #1482 Wörter und Sprachebenen | deutsch-woerter-und-sprachebenen | session_016NmpwdC1Me26aWoa8mGHZK | fertig (#3 5806571, #4 9fe9e55) |
+| Ü08 | #1483 Miteinander sprechen und überzeugen | deutsch-miteinander-sprechen-und-ueberzeugen | session_016NmpwbtQQJJW3SHAuUFrcB | fertig (#3 ae2e694, #4 afebdd5) |
 | Ü09 | #1484 Vortragen und Szenen spielen | deutsch-vortragen-und-szenen-spielen | session_016NmpwcUzmf3ErYUvDkHUqq | läuft |
 | Ü10 | #1485 Schreiben planen, beschreiben, berichten | deutsch-schreiben-planen-beschreiben | session_016NmpwaRa6cvLeJwuyHGctE | läuft |
 | Ü11 | #1486 Eine Erzählung schreiben | deutsch-eine-erzaehlung-schreiben | session_016Nmpwd7D84zH2XS7fzRTix | läuft |
-| Ü12 | #1487 Lesestrategien | deutsch-lesestrategien | – | wartet |
-| Ü13 | #1488 Medien entdecken | deutsch-medien-entdecken | – | wartet |
+| Ü12 | #1487 Lesestrategien | deutsch-lesestrategien | session_016NmpwdnKMPq6o48oVDroNa | läuft |
+| Ü13 | #1488 Medien entdecken | deutsch-medien-entdecken | session_016NmpwcSxF26MP2UWMW3Mva | läuft |
 | Ü14 | #1489 Geschichten verstehen | deutsch-geschichten-verstehen | – | wartet |
 | Ü15 | #1490 Märchen, Fabeln, Sagen | deutsch-maerchen-fabeln-sagen | – | wartet |
 | Ü16 | #1491 Gedichte | deutsch-gedichte | – | wartet |
