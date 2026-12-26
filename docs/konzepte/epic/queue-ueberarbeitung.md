@@ -15,12 +15,12 @@ Timer: trig_01BwpyBMDjf6gHtLHAXzMVAU (03:23 UTC 26.12.)
 | Ü09 | #1484 Vortragen und Szenen spielen | deutsch-vortragen-und-szenen-spielen | session_016NmpwcUzmf3ErYUvDkHUqq | fertig (#4 2600973, #5) |
 | Ü10 | #1485 Schreiben planen, beschreiben, berichten | deutsch-schreiben-planen-beschreiben | session_016NmpwaRa6cvLeJwuyHGctE | fertig (#3 f8fb212, #4) |
 | Ü11 | #1486 Eine Erzählung schreiben | deutsch-eine-erzaehlung-schreiben | session_016Nmpwd7D84zH2XS7fzRTix | fertig (#3 c0028e3, #4) |
-| Ü12 | #1487 Lesestrategien | deutsch-lesestrategien | session_016NmpwdnKMPq6o48oVDroNa | läuft |
+| Ü12 | #1487 Lesestrategien | deutsch-lesestrategien | session_016NmpwdnKMPq6o48oVDroNa | fertig (#3 83b5349, #4) |
 | Ü13 | #1488 Medien entdecken | deutsch-medien-entdecken | session_016NmpwcSxF26MP2UWMW3Mva | läuft |
-| Ü14 | #1489 Geschichten verstehen | deutsch-geschichten-verstehen | session_016NmpwaWR47f8kH8uxAan4X | läuft |
+| Ü14 | #1489 Geschichten verstehen | deutsch-geschichten-verstehen | session_016NmpwaWR47f8kH8uxAan4X | gemergt #3 (43432ed), Abschluss-PR |
 | Ü15 | #1490 Märchen, Fabeln, Sagen | deutsch-maerchen-fabeln-sagen | session_016Nmpwbj5aczyXcYUDqKPMq | läuft |
-| Ü16 | #1491 Gedichte | deutsch-gedichte | session_016NmpwZXtps5bGkdVeiTRDp | Bestand, wartet auf Platz |
-| Ü17 | #1492 Satz und Verb | deutsch-satz-und-verb | – | wartet |
+| Ü16 | #1491 Gedichte | deutsch-gedichte | session_016NmpwZXtps5bGkdVeiTRDp | läuft |
+| Ü17 | #1492 Satz und Verb | deutsch-satz-und-verb | session_016NmpwaWchkE4pidqCYHipM | läuft |
 | Ü18 | #1493 Schwierige Fälle: Komma und Rechtschreibung | deutsch-schwierige-faelle | – | wartet |
 | Ü19 | #1494 Sprache in Gebrauch | deutsch-sprache-in-gebrauch | – | wartet |
 | Ü20 | #1495 Sachlich schreiben | deutsch-sachlich-schreiben | – | wartet |

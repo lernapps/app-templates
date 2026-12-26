@@ -28,5 +28,7 @@ Nutzungslimit: Unterbricht dich ein Limit, mach beim nächsten Anstoß dort weit
 - Generierte Aufgaben dürfen die Lösung nicht durch Äußerliches verraten (Großschreibung am Satzanfang, Länge, Stellung).
 - Namen von Figuren: keine, die zusammen mit negativen Eigenschaften ein Klischee über Herkunft bedienen.
 - Generierte Sätze: höchstens etwa einer von sieben schräg, und nur gewollt. Zähl an 40 Stichproben nach.
+- Die richtige Antwort ist nie systematisch die längste oder anders gebaut als die Ablenker.
+- Prüf vorher, ob im Repo offene PRs anderer Autoren liegen; wenn ja, nenn sie und übernimm, was noch passt.
 
 Fang mit dem Lesen an.
