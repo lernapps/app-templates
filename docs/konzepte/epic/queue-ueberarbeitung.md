@@ -8,13 +8,13 @@ Timer: trig_01BwpyBMDjf6gHtLHAXzMVAU (03:23 UTC 26.12.)
 | Ü02 | #1477 Wortarten | deutsch-wortarten | session_016Nmpwc7s3JD8tRjHuFucdD | fertig (#9 fdf1583, #10 862f5d4) |
 | Ü03 | #1478 Sätze bauen | deutsch-saetze-bauen | session_016NmpwaMxZJjLoeVo58kaMu | fertig (#8 b84bede, #9 6b3adb2) |
 | Ü04 | #1479 Zeitformen | deutsch-zeitformen | session_016Nmpwb1hRuWL9KRiQhwdFe | fertig (#8 76aa35b, #9 90204ad) |
-| Ü05 | #1480 Silben und Laute | deutsch-silben-und-laute | session_016NmpwczLdSreqFJtf14g5f | läuft |
-| Ü06 | #1481 Verwandte Wörter, Großschreibung, Nachschlagen | deutsch-verwandte-woerter-grossschreibung | session_016NmpwctDXK3V6rkMrGUoMJ | läuft |
+| Ü05 | #1480 Silben und Laute | deutsch-silben-und-laute | session_016NmpwczLdSreqFJtf14g5f | fertig (#3 2b7ac1c, #4 wird gemergt) |
+| Ü06 | #1481 Verwandte Wörter, Großschreibung, Nachschlagen | deutsch-verwandte-woerter-grossschreibung | session_016NmpwctDXK3V6rkMrGUoMJ | fertig (#3 a600916, #4 f8a3481) |
 | Ü07 | #1482 Wörter und Sprachebenen | deutsch-woerter-und-sprachebenen | session_016NmpwdC1Me26aWoa8mGHZK | läuft |
-| Ü08 | #1483 Miteinander sprechen und überzeugen | deutsch-miteinander-sprechen-und-ueberzeugen | session_016NmpwbtQQJJW3SHAuUFrcB | läuft |
-| Ü09 | #1484 Vortragen und Szenen spielen | deutsch-vortragen-und-szenen-spielen | – | wartet |
-| Ü10 | #1485 Schreiben planen, beschreiben, berichten | deutsch-schreiben-planen-beschreiben | – | wartet |
-| Ü11 | #1486 Eine Erzählung schreiben | deutsch-eine-erzaehlung-schreiben | – | wartet |
+| Ü08 | #1483 Miteinander sprechen und überzeugen | deutsch-miteinander-sprechen-und-ueberzeugen | session_016NmpwbtQQJJW3SHAuUFrcB | gemergt #3 (ae2e694), Folge-PR |
+| Ü09 | #1484 Vortragen und Szenen spielen | deutsch-vortragen-und-szenen-spielen | session_016NmpwcUzmf3ErYUvDkHUqq | läuft |
+| Ü10 | #1485 Schreiben planen, beschreiben, berichten | deutsch-schreiben-planen-beschreiben | session_016NmpwaRa6cvLeJwuyHGctE | läuft |
+| Ü11 | #1486 Eine Erzählung schreiben | deutsch-eine-erzaehlung-schreiben | session_016Nmpwd7D84zH2XS7fzRTix | läuft |
 | Ü12 | #1487 Lesestrategien | deutsch-lesestrategien | – | wartet |
 | Ü13 | #1488 Medien entdecken | deutsch-medien-entdecken | – | wartet |
 | Ü14 | #1489 Geschichten verstehen | deutsch-geschichten-verstehen | – | wartet |
