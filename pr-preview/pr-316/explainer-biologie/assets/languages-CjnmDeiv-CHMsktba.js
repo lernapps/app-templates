@@ -1,0 +1,1 @@
+var e=[`de`,`en`],t=t=>e.includes(t),n={de:`de-DE`,en:`en-GB`},r=e=>n[t(e)?e:`de`],i=(e,n)=>e[t(n)?n:`de`];function a(e,t){return typeof e==`string`?e:e[t]??e.de??``}export{r as n,i as r,a as t};
