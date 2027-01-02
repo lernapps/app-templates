@@ -11,7 +11,9 @@ Zwei Verbesserungen am Explainer:
 ## Key Decisions
 - Workflow `tdd`: erst der fehlschlagende Test, dann die Änderung.
 - Speicher (Vorschlag): `createSettings(app, "explainer").save(key, value, "archetype")` aus `@lernapps/tooling/storage`, wie beim Vorlesen und bei `tutor-bedarf`. Passt zu `con-state-on-device` und `if-device-storage`; kein neuer Baustein. Das ersetzt die Entscheidung „Kein localStorage für den Stepper“ (Plan feat-explainer-section-stepper).
-- Offen (Frage an den Owner): Was heißt „Kapitel ausklappen“? (a) „Alle anzeigen“ im Stepper, (b) Kapitel in der Seitenleiste „Inhalt“.
+- Owner, 2027-01-02: Gemeint ist (A) „Alle anzeigen“ im Stepper, nicht die Kapitel der Seitenleiste.
+- Nur der Umschalter „Alle anzeigen“/„Schrittweise“ speichert. Ein Klick auf einen Abschnitt schaltet die Seite um, ohne zu speichern.
+- Ist „alle“ gemerkt, bleibt es auch bei Adressen und Links mit Anker: Der Browser scrollt zum Anker, nichts klappt zu.
 
 
 ## Notes
@@ -30,7 +32,7 @@ Dateien: `runtime/explainer/feedback-client.ts`, `explainer.ts` (`startStepper`)
 ### Tasks
 - [x] Fehler 1 nachstellen und Ursache finden
 - [x] Speicher für alle Explainer finden
-- [ ] Bedeutung von „Kapitel ausklappen“ mit dem Owner klären
+- [x] Bedeutung von „Kapitel ausklappen“ mit dem Owner klären
 
 ### Completed
 - [x] Created development plan file
@@ -40,7 +42,9 @@ Dateien: `runtime/explainer/feedback-client.ts`, `explainer.ts` (`startStepper`)
 - Ursache bekannt; Bedeutung von „Kapitel ausklappen“ geklärt; Owner stimmt zu.
 
 ### Tasks
-- [ ] *To be added when this phase becomes active*
+- [x] e2e „a note's link leads to its block“: gleiche Seite, zweiter Klick, andere Seite; Seite lädt nicht neu. Schlägt fehl: Block nicht im Bild (Abschnitt zugeklappt).
+- [x] e2e „all sections shown is remembered for every explainer“: nächste Seite, Anker, Klick auf einen Abschnitt, zurück auf „Schrittweise“. Schlägt fehl: `aria-pressed` ist nach dem Seitenwechsel `false`.
+- [x] Bestehende Prüfungen „nichts gespeichert“ lassen den Schlüssel `lernapps:settings:explainer:abschnitte` zu, weil `showAllSections` ihn setzt; der Stepper-Test schaltet vor dem Anker-Sprung auf „Schrittweise“.
 
 ### Completed
 *None yet*
@@ -50,7 +54,8 @@ Dateien: `runtime/explainer/feedback-client.ts`, `explainer.ts` (`startStepper`)
 - Neue Tests schlagen aus dem richtigen Grund fehl.
 
 ### Tasks
-- [ ] *To be added when this phase becomes active*
+- [ ] `feedback-client.ts`: „Zur Stelle“ auf derselben Seite ohne Neuladen; Abschnitt des Blocks öffnen
+- [ ] `explainer.ts`: Umschalter merken und beim Start lesen; Anker klappen bei „alle“ nichts zu
 
 ### Completed
 *None yet*
@@ -60,7 +65,8 @@ Dateien: `runtime/explainer/feedback-client.ts`, `explainer.ts` (`startStepper`)
 - Alle Tests grün.
 
 ### Tasks
-- [ ] *To be added when this phase becomes active*
+- [ ] arc42 anpassen (bb-shell: was auf dem Gerät bleibt)
+- [ ] `vp check`, `check:vue`, Unit-Tests, `lernapps check`
 
 ### Completed
 *None yet*

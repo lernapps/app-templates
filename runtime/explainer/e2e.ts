@@ -327,6 +327,12 @@ async function expectVocabularies(page: Page, item: PageOutline): Promise<void> 
   }
 }
 
+/** The key of the view of a page's sections, all or step by step: a setting for every explainer (explainer.ts). */
+const SECTIONS_SETTING = "lernapps:settings:explainer:abschnitte";
+
+/** What a check leaves on the device by reading a page: the pages read, and all sections shown (showAllSections). */
+const OWN_TRACES = /^lernapps:(?:[^:]+:read|settings:explainer:abschnitte)$/;
+
 /** Expands all sections when the page's section stepper is active, so block-level checks can reach every section. */
 async function showAllSections(page: Page): Promise<void> {
   const button = page.locator("main .explainer-stepper-all");
@@ -594,7 +600,7 @@ async function checkSpeaking(
   ).toEqual([]);
   expect(
     (await page.evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)])).filter(
-      (key) => !/^lernapps:[^:]+:read$/.test(key),
+      (key) => !OWN_TRACES.test(key),
     ),
     `${task.id}: the recording is stored nowhere`,
   ).toEqual([]);
@@ -754,7 +760,7 @@ async function checkVideos(page: Page, item: PageOutline, origin: string): Promi
   const stored = () =>
     page
       .evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)])
-      .then((keys) => keys.filter((key) => !/^lernapps:[^:]+:read$/.test(key)));
+      .then((keys) => keys.filter((key) => !OWN_TRACES.test(key)));
   await page.goto(`./${item.url}`);
   await showAllSections(page);
   const videos = page.locator("main figure.explainer-video");
@@ -2084,9 +2090,7 @@ function explainerSuite(root: string, part: "content" | "runtime"): void {
             expect(sideways, `${item.url} does not scroll sideways at 360 px`).toBeLessThanOrEqual(0);
             // only an open task keeps something in sessionStorage, and scrolling to the last exercise may mark the page read
             expect(
-              (await page.evaluate(() => Object.keys(localStorage))).filter(
-                (key) => !/^lernapps:[^:]+:read$/.test(key),
-              ),
+              (await page.evaluate(() => Object.keys(localStorage))).filter((key) => !OWN_TRACES.test(key)),
             ).toEqual([]);
             const kept = await page.evaluate(() => Object.keys(sessionStorage));
             expect(
@@ -2169,7 +2173,7 @@ function explainerSuite(root: string, part: "content" | "runtime"): void {
             await checkComponents(page, item);
             expect(
               (await page.evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)])).filter(
-                (key) => !/^lernapps:[^:]+:read$/.test(key),
+                (key) => !OWN_TRACES.test(key),
               ),
             ).toEqual([]);
           });
@@ -2856,6 +2860,49 @@ function explainerSuite(root: string, part: "content" | "runtime"): void {
         );
       });
 
+      const stepped = (app.pages["de"] ?? []).find((candidate) => candidate.sections.length >= 2);
+      if (stepped !== undefined) {
+        test("a note's link leads to its block: in a hidden section, again, and from another page", async ({
+          page,
+        }) => {
+          desktopOnly(page);
+          await page.goto(`./${stepped.url}?feedback`);
+          const panel = page.locator("aside.explainer-feedback");
+          await panel.getByRole("button", { name: t("feedbackHelpDone"), exact: true }).click();
+          // a note in the last section, then back to the first: the note's block is hidden
+          const steps = page.locator("main .explainer-stepper-step");
+          await steps.last().click();
+          const last = page.locator("main.explainer > section.explainer-section").last();
+          const block = last.locator(".explainer-block").first();
+          const add = block.locator(":scope > .explainer-feedback-add");
+          await block.hover();
+          await add.click();
+          const form = panel.locator("form.explainer-feedback-form");
+          await form.getByLabel(t("feedbackYourNote")).fill("Notiz im letzten Abschnitt");
+          await form.getByRole("button", { name: t("feedbackSave"), exact: true }).click();
+          const go = panel.getByRole("link", { name: t("feedbackGoTo"), exact: true });
+          const arrived = async (from: string) => {
+            await expect(block, `${from}: the block is in view`).toBeInViewport();
+            await expect(add, `${from}: the focus is on the block`).toBeFocused();
+          };
+          // on the same page, without loading it again: that would draw new tasks and lose the answers
+          await page.evaluate(() => document.documentElement.setAttribute("data-same-page", ""));
+          for (const from of ["the same page", "the same page, a second time"]) {
+            await steps.first().click();
+            await expect(block).toBeHidden();
+            await go.click();
+            await arrived(from);
+            await expect(page.locator("html"), `${from}: not loaded again`).toHaveAttribute("data-same-page", "");
+          }
+          const elsewhere = (app.pages["de"] ?? []).find((candidate) => candidate.url !== stepped.url);
+          if (elsewhere === undefined) return;
+          await page.goto(`./${elsewhere.url}`);
+          await go.click();
+          await page.waitForURL((url) => url.pathname.endsWith(`/${stepped.url}`));
+          await arrived("another page");
+        });
+      }
+
       test("the start page offers it to teachers and parents", async ({ page }) => {
         desktopOnly(page);
         await page.goto("./");
@@ -2894,7 +2941,8 @@ function explainerSuite(root: string, part: "content" | "runtime"): void {
           await page.locator("main .explainer-stepper-all").click();
           await expect(sections.nth(0)).toBeVisible();
           await expect(sections.nth(1)).toBeVisible();
-          // opening with a hash jumps straight to that section on desktop
+          // opening with a hash jumps straight to that section on desktop, step by step
+          await page.locator("main .explainer-stepper-all").click();
           const secondHeading = sections.nth(1).locator(":scope > h2");
           const secondId = await secondHeading.getAttribute("id");
           if (secondId) {
@@ -2912,6 +2960,43 @@ function explainerSuite(root: string, part: "content" | "runtime"): void {
             await expect(progress.locator(".explainer-progress-fill")).toHaveAttribute("style", /width:\s*100%/);
           }
         }
+      });
+    }
+
+    if (multiSection !== undefined) {
+      test("all sections shown is remembered for every explainer, until step by step is chosen", async ({ page }) => {
+        desktopOnly(page);
+        const next = (app.pages["de"] ?? []).find(
+          (candidate) => candidate.sections.length >= 2 && candidate.url !== multiSection.url,
+        );
+        const sections = page.locator("main.explainer > section.explainer-section");
+        const toggle = page.locator("main .explainer-stepper-all");
+        const shows = async (url: string, all: boolean) => {
+          await page.goto(`./${url}`);
+          await expect(toggle).toHaveAttribute("aria-pressed", String(all));
+          await expect(sections.nth(0)).toBeVisible();
+          await expect(sections.nth(1)).toBeVisible({ visible: all });
+        };
+        const other = next?.url ?? multiSection.url;
+        await shows(multiSection.url, false);
+        await toggle.click();
+        // the next page opens with all sections; the choice is no value of this app but of every explainer
+        await shows(other, true);
+        const kept = await page.evaluate(() => Object.keys(localStorage));
+        expect(kept.filter((key) => !key.endsWith(":read"))).toEqual([SECTIONS_SETTING]);
+        // an address with a section shows it, with the others still there
+        const id = multiSection.sections[1]?.id;
+        if (id !== undefined) {
+          await shows(`${multiSection.url}#${id}`, true);
+          await expect(page.locator(`[id="${id}"]`)).toBeInViewport();
+        }
+        // a click on one section is for this page only
+        await page.locator("main .explainer-stepper-step").nth(1).click();
+        await expect(sections.nth(0)).toBeHidden();
+        await shows(other, true);
+        // step by step again, for every page
+        await toggle.click();
+        await shows(multiSection.url, false);
       });
     }
 
