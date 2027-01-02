@@ -57,6 +57,8 @@
 // page, it opens on its help, keeps notes with the marked text across pages and a reload, copies them in the app's
 // order, marks a note whose block changed, deletes one and all after a question, and once ended keeps only that its
 // help was seen, so that it does not open on the help again.
+// A note's link leads to its block, also in a section the stepper hides, and loads no page the reader is on. "Alle
+// anzeigen" of the section stepper holds on the next page and for every explainer, until "Schrittweise".
 // No page stores anything on the device before a choice of the learner. The tests run in parallel, with reduced motion; the preset runs
 // them at desktop width and at 360 px; `lernapps check` adds axe and the width on the pages it visits.
 import { modelTexts } from "./model/texts.ts";

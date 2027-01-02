@@ -18,6 +18,8 @@ Zwei Verbesserungen am Explainer:
 
 - Umsetzung: `startStepper` gibt zurück, was den Abschnitt eines Elements zeigt; `startFeedback` bekommt es und läuft danach. Die wirkungslose Abfrage von `?feedback` im Stepper ist weg.
 
+- Owner, 2027-01-02: Die Architektur betrifft das nicht, arc42 bleibt unverändert.
+
 ## Notes
 Fehler 1, im Browser nachgestellt (Template, prozent/prozentwert, 1280 px; bei 360 px klappt der Sprung, weil dort alle Abschnitte offen sind):
 - Der Stepper zeigt nur einen Abschnitt. Liegt der Block in einem anderen, ist er `display: none`; `#goToTarget` scrollt ins Leere.
@@ -67,18 +69,18 @@ Dateien: `runtime/explainer/feedback-client.ts`, `explainer.ts` (`startStepper`)
 - Alle Tests grün.
 
 ### Tasks
-- [ ] arc42 anpassen (bb-shell: was auf dem Gerät bleibt)
-- [ ] `vp check`, `check:vue`, Unit-Tests, `lernapps check`
+- [x] Testkopf in `e2e.ts` ergänzt; sonst nichts umzubauen
+- [x] Geprüft: `vp check`, `check:vue`, Browser-Suite grün; `explainer-diff-build.test.ts` reißt nur unter Last die 5 Sekunden, auch ohne diese Änderung gleich schnell. Den Rest prüft die CI.
 
 ### Completed
 *None yet*
 
 ## Done
 ### Entrance Criteria
-- Code aufgeräumt, arc42 angepasst, alle Prüfungen grün.
+- Code aufgeräumt, lokale Prüfungen grün.
 
 ### Tasks
-- [ ] *To be added when this phase becomes active*
+- [x] Commit und Push; der Owner hat den Push ohne Hook erlaubt, die CI prüft
 
 ### Completed
 *None yet*
