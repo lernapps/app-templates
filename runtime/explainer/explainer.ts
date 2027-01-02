@@ -858,10 +858,10 @@ export function startExplainer(root: Document = document, signal?: AbortSignal):
   startSelfTests(root);
   startAudio(root);
   startReadAloud(root);
-  startFeedback(root);
   startDiff(root);
   startSidebar(root);
-  startStepper(root, signal);
+  // the stepper first: the feedback mode goes to a note's block, whose section the stepper may hide
+  startFeedback(root, startStepper(root, signal));
   startReadProgress(root);
   startAssessment(root, {
     chosen: (storage, ways) => new WayChoice(storage, ways).get(),
@@ -942,6 +942,11 @@ const shortened = (text: string): string => {
 };
 
 const READ_KEY = "read";
+
+/** The key of the learner's setting how a page shows its sections, for every explainer, and its values. */
+const SECTIONS_KEY = "abschnitte";
+type SectionsView = "alle" | "schrittweise";
+const isSectionsView = (value: unknown): value is SectionsView => value === "alle" || value === "schrittweise";
 
 /** Opens the learning-path sidebar by default on wide screens; mobile stays folded and focus mode remains toggleable. */
 function startSidebar(root: Document): void {
@@ -1026,15 +1031,19 @@ function startReadProgress(root: Document): void {
 
 /**
  * Turns top-level sections of a content page into a clickable step-by-step view with JavaScript,
- * while keeping the page complete without JavaScript, in diff/feedback mode, and when printing.
+ * while keeping the page complete without JavaScript, in diff mode, and when printing. "Alle anzeigen" and
+ * "Schrittweise" are kept on the device as a setting for every explainer (createSettings); a click on one section is
+ * for this page only. While all sections show, a link to a section hides none of them.
+ * Returns what shows the section an element is in, for a caller that goes to it.
  */
-function startStepper(root: Document, signal?: AbortSignal): void {
+function startStepper(root: Document, signal?: AbortSignal): (element: Element) => void {
+  const nothingHidden = () => {};
   const main = root.querySelector<HTMLElement>("main.explainer[data-page-key]");
-  if (!main) return;
-  if (root.querySelector("main [data-diff]")) return;
-  if (new URLSearchParams(root.location.search).has("feedback")) return;
+  if (!main) return nothingHidden;
+  if (root.querySelector("main [data-diff]")) return nothingHidden;
   const sections = [...main.querySelectorAll<HTMLElement>(":scope > section.explainer-section")];
-  if (sections.length < 2) return;
+  if (sections.length < 2) return nothingHidden;
+  const settings = createSettings(main.dataset["storage"] ?? "explainer", ARCHETYPE);
 
   const lang = root.documentElement.lang || "de";
   const titles = sections.map((section, index) => {
@@ -1074,6 +1083,7 @@ function startStepper(root: Document, signal?: AbortSignal): void {
   allButton.textContent = message(lang, "stepperAll");
   allButton.addEventListener("click", () => {
     showAll = !showAll;
+    settings.save(SECTIONS_KEY, (showAll ? "alle" : "schrittweise") satisfies SectionsView, "archetype");
     render();
   });
 
@@ -1100,20 +1110,26 @@ function startStepper(root: Document, signal?: AbortSignal): void {
   const lastSection = sections[sections.length - 1];
   lastSection?.after(pager);
 
+  /** The section `element` is or is in, by its number. */
+  const stepOf = (element: Element): number | undefined => {
+    const found = sections.findIndex((section) => section.contains(element));
+    return found >= 0 ? found : undefined;
+  };
+
   const stepForHash = (hash: string): number | undefined => {
     if (!hash || hash === "#") return undefined;
     const id = decodeURIComponent(hash.slice(1));
     const target = root.getElementById(id);
-    if (!target) return undefined;
-    const found = sections.findIndex((section) => section === target || section.contains(target));
-    return found >= 0 ? found : undefined;
+    return target ? stepOf(target) : undefined;
   };
 
   const isDesktop = () => typeof window !== "undefined" && window.matchMedia("(min-width: 48rem)").matches;
   const hashStep = stepForHash(root.location.hash);
   let active = hashStep ?? 0;
-  // Desktop starts stepped; narrow viewports start expanded for natural vertical scrolling unless opened via hash
-  let showAll = !isDesktop() && hashStep === undefined;
+  // Desktop starts stepped unless the learner chose all sections; narrow viewports start expanded for natural vertical
+  // scrolling unless opened via hash
+  let showAll =
+    settings.load(SECTIONS_KEY, isSectionsView)?.value === "alle" || (!isDesktop() && hashStep === undefined);
 
   const progressBar = root.querySelector<HTMLElement>(".explainer-progress");
   const progressFill = progressBar?.querySelector<HTMLElement>(".explainer-progress-fill");
@@ -1179,13 +1195,17 @@ function startStepper(root: Document, signal?: AbortSignal): void {
     }
   };
 
+  /** Shows the step `index`, if any, unless all sections show anyway. */
+  const reveal = (index: number | undefined) => {
+    if (index !== undefined && !showAll) showStep(index, false);
+  };
+
   // Internal hash links, hash changes, and viewport scrolling (when all sections are shown)
   if (typeof window !== "undefined") {
     window.addEventListener(
       "hashchange",
       () => {
-        const target = stepForHash(root.location.hash);
-        if (target !== undefined) showStep(target, false);
+        reveal(stepForHash(root.location.hash));
       },
       signal === undefined ? undefined : { signal },
     );
@@ -1202,8 +1222,7 @@ function startStepper(root: Document, signal?: AbortSignal): void {
     if (!link) return;
     const href = link.getAttribute("href");
     if (!href) return;
-    const target = stepForHash(href);
-    if (target !== undefined) showStep(target, false);
+    reveal(stepForHash(href));
   });
 
   // Switching on feedback mode expands all sections so any block can be annotated
@@ -1214,4 +1233,5 @@ function startStepper(root: Document, signal?: AbortSignal): void {
   });
 
   render();
+  return (element) => reveal(stepOf(element));
 }

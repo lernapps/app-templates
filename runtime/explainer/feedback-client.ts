@@ -86,13 +86,16 @@ class Feedback {
   readonly #panel: HTMLElement;
   readonly #lang: string;
   readonly #url: string;
+  /** Shows the section an element is in, when the page hides it (the stepper, explainer.ts). */
+  readonly #reveal: (element: Element) => void;
   #state: FeedbackState | undefined;
   /** The block the form is for, and the text marked last within a block. */
   #block: HTMLElement | undefined;
   #marked: { block: HTMLElement; text: string } | undefined;
   #say: ReturnType<typeof setTimeout> | undefined;
 
-  constructor(root: Document, panel: HTMLElement, data: FeedbackData) {
+  constructor(root: Document, panel: HTMLElement, data: FeedbackData, reveal: (element: Element) => void) {
+    this.#reveal = reveal;
     this.#root = root;
     this.#panel = panel;
     this.#data = data;
@@ -455,6 +458,14 @@ class Feedback {
     const go = this.#root.createElement("a");
     go.href = `${note.url}#${TARGET}${note.position}`;
     go.textContent = this.#t("feedbackGoTo");
+    if (note.url === this.#url) {
+      // on this page already: the link would load it again where its address has task numbers, and do nothing where the
+      // address has this fragment; a click that opens a new tab or window stays the link's
+      go.addEventListener("click", (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        if (this.#goTo(note.position)) event.preventDefault();
+      });
+    }
     const remove = this.#root.createElement("button");
     remove.type = "button";
     remove.className = "explainer-feedback-delete";
@@ -469,14 +480,20 @@ class Feedback {
   #goToTarget(): void {
     const hash = decodeURIComponent(this.#root.location.hash.slice(1));
     if (!hash.startsWith(TARGET)) return;
-    const position = hash.slice(TARGET.length);
+    this.#goTo(hash.slice(TARGET.length));
+  }
+
+  /** Goes to the block at `position`: its section shown, scrolled to, the focus on its button; false without one. */
+  #goTo(position: string): boolean {
     const block = [...this.#root.querySelectorAll<HTMLElement>("main .explainer-block")].find(
       (candidate) => candidate.dataset["block"] === position,
     );
-    if (!block) return;
+    if (!block) return false;
+    this.#reveal(block);
     block.scrollIntoView({ block: "center" });
     const button = block.querySelector<HTMLElement>(":scope > .explainer-feedback-add");
     if (button) moveFocus(button);
+    return true;
   }
 
   #help(open: boolean): void {
@@ -562,9 +579,10 @@ function fromTemplate(root: Document, selector: string): HTMLElement | undefined
 
 /**
  * Starts the feedback mode's ways in, and the mode itself when it is on for this app or the address switches it on.
- * The bar and the start page's section come from their <template>s: without JavaScript there is no mode.
+ * The bar and the start page's section come from their <template>s: without JavaScript there is no mode. `reveal` shows
+ * the section an element is in, when the page hides it.
  */
-export function startFeedback(root: Document): void {
+export function startFeedback(root: Document, reveal: (element: Element) => void = () => {}): void {
   fromTemplate(root, ".explainer-feedback-about-template");
   const panel = fromTemplate(root, ".explainer-feedback-template");
   const script = panel?.querySelector("script.explainer-feedback-data");
@@ -575,5 +593,5 @@ export function startFeedback(root: Document): void {
   } catch {
     return;
   }
-  new Feedback(root, panel, data).start();
+  new Feedback(root, panel, data, reveal).start();
 }
